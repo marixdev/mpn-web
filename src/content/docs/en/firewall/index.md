@@ -1,6 +1,6 @@
 ---
 title: Firewall
-description: Block every connection to the server except the ports you allow, and block IP addresses.
+description: Control inbound traffic and block individual IP addresses or networks.
 ---
 
 ![The Firewall page](../../../../assets/screenshots/en/firewall.png)

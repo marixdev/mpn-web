@@ -15,6 +15,6 @@ Terminal cần bật đăng nhập SSH/SFTP cho website, xem [SSH/SFTP](/website
 
 - **Đang kết nối…** rồi **Đã kết nối**.
 - **Phiên đã kết thúc**: bạn gõ `exit` hoặc phiên bị đóng.
-- **Không kết nối được**: thường do khoá của bảng điều khiển hỏng. Vào thẻ SSH/SFTP và nhấn **Khôi phục khoá**.
+- **Không kết nối được**: thường do khoá của bảng điều khiển hỏng. Mở mục SSH/SFTP trong tab Tổng quan và nhấn **Khôi phục khoá**.
 
 Số terminal mở cùng lúc có giới hạn. Nếu báo "quá nhiều terminal", đóng bớt phiên cũ rồi thử lại.

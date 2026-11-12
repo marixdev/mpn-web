@@ -28,7 +28,7 @@ Khi đã có chứng chỉ, thẻ hiển thị tên miền, nguồn chứng ch�
 3. Mở cổng 80 ra Internet, kể cả trong tường lửa của nhà cung cấp VPS.
 4. Nhập tên miền rồi nhấn **Cấp chứng chỉ**.
 
-Panel kiểm tra DNS trước. Nếu tên miền chưa trỏ về máy chủ, panel báo lỗi thay vì gửi yêu cầu để bị từ chối. Khi xác nhận, panel mở một khối nginx ở cổng 80 chỉ dành cho tên miền của panel, trả thử thách của Let's Encrypt và chuyển các yêu cầu khác sang cổng của panel. Địa chỉ IP không cấp được chứng chỉ.
+Panel kiểm tra DNS trước. Nếu tên miền chưa trỏ về máy chủ, panel báo lỗi thay vì gửi yêu cầu để bị từ chối. Khi xác nhận, panel mở một khối Nginx ở cổng 80 chỉ dành cho tên miền của panel, phản hồi yêu cầu xác thực của Let's Encrypt và chuyển các yêu cầu khác sang cổng của panel. Trong mục này, Mini Panel chỉ hỗ trợ cấp chứng chỉ cho tên miền.
 
 ### Dán chứng chỉ riêng
 
@@ -43,7 +43,7 @@ Chứng chỉ riêng không tự gia hạn. Hãy dán bản mới trước khi h
 Sau khi có chứng chỉ khớp tên, thẻ liệt kê các địa chỉ dùng được:
 
 - Panel: `https://tên-miền:2610`, phpMyAdmin: `https://tên-miền:2611`.
-- Khi chứng chỉ là Let's Encrypt hoặc chứng chỉ riêng khớp tên, nginx còn phục vụ tên miền ở cổng 443: panel ở `https://tên-miền`, phpMyAdmin ở `https://tên-miền/pma/`. Vào bằng IP thì vẫn dùng hai cổng trên.
+- Khi chứng chỉ là Let's Encrypt hoặc chứng chỉ riêng khớp tên, Nginx còn phục vụ tên miền ở cổng 443: panel ở `https://tên-miền`, phpMyAdmin ở `https://tên-miền/pma/`. Vào bằng IP thì vẫn dùng hai cổng trên.
 
 :::note
 Phiên đăng nhập gắn với địa chỉ nó được tạo. Sau khi đổi chứng chỉ, hãy mở panel bằng tên miền mới và đăng nhập lại.

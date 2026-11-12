@@ -16,7 +16,7 @@ When the website already has HTTPS, the top of the tab shows:
 
 Let's Encrypt certificates renew automatically. Custom certificates do not, so paste a new one before the old one expires.
 
-## Issue Let's Encrypt
+## Get a Let's Encrypt certificate
 
 1. Point the domain's **A** record to the server's IP address (the tab shows the domain and IP to use).
 2. Click **Issue Let's Encrypt**.

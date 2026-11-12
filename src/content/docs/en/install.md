@@ -22,7 +22,7 @@ The installer will:
 
 1. Check the operating system and architecture, and stop if they aren't supported.
 2. Download the `mpn` program from the [latest GitHub release](https://github.com/marixdev/mini-panel/releases/latest) and compare its SHA-256 with the `SHA256SUMS` file. If they don't match, it stops and installs nothing.
-3. Install nginx 1.28.3 (a pinned version from nginx.org) with the pagespeed module. The ModSecurity module, built for this exact nginx, is installed only when you turn on the web application firewall on the [Security](/en/security/) tab, because it uses more RAM.
+3. Install Nginx 1.28.3 (a pinned version from nginx.org) with the pagespeed module. The ModSecurity module, built for this exact Nginx, is installed only when you turn on the web application firewall on the [Security](/en/security/) tab, because it uses more RAM.
 4. Install the panel as two services, `mpn-web` (unprivileged) and `mpn-root` (the privileged helper), with a self-signed TLS certificate so the panel serves HTTPS from the start.
 5. Print instructions and the address to open the panel, in the form `https://<your-ip>:2610/setup`.
 
@@ -57,7 +57,7 @@ sh install.sh
 2. Go to the [Services](/en/services/) page to install PHP, Node.js and a database as you need.
 3. [Add a website](/en/websites/add/), point its domain at the server's IP, then turn on [SSL](/en/websites/ssl/).
 
-If your VPS provider has its own firewall, open TCP ports 80, 443 and 2610.
+If your VPS provider has its own firewall, open TCP ports 80 and 443 and the panel port (2610 by default).
 
 :::caution
 The installer does **not** create an administrator account. Until one exists, anyone who opens the panel address before you can create it. Open the panel and create your account **immediately** after the installer finishes.

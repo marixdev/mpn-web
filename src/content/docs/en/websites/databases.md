@@ -1,6 +1,6 @@
 ---
 title: Databases
-description: Create, change the password of and delete databases, and open phpMyAdmin.
+description: Create and delete databases, change database passwords, and open phpMyAdmin.
 ---
 
 The **Databases** tab manages a website's databases. Each database has its own user, which can access only that database.

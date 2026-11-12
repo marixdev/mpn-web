@@ -7,7 +7,7 @@ description: Start, stop, reload and install the components Mini Panel manages.
 
 The **Services** page lists what Mini Panel manages on the server. Installed components can be started, stopped or reloaded right here. Components that are not installed can be installed with one button.
 
-## Groups
+## Service groups
 
 - **Background services**: the web server, security and mail server programs. The mail suite and fail2ban are installed from their own pages.
 - **Database server**: each machine uses one kind, MariaDB or MySQL. Pick a version before installing. Available versions depend on the operating system. Once one exists, the other kind cannot be installed here.

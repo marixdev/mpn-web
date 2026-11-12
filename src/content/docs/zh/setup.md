@@ -15,11 +15,11 @@ description: 为面板创建第一个管理员账户。
 - **密码**：至少 12 个字符。使用口令短语效果很好，例如 `purple-horse-jumps-the-fence`。
 - **确认密码**：必须与上面的密码一致。
 
-点击**创建账户并登录**。面板会将账户保存到 `/var/lib/mpn-web/account.json`（仅面板可读，root 辅助程序无法读取），然后直接进入主页面。
+点击**创建账户并登录**。面板会将账户保存到 `/var/lib/mpn-web/account.json`（由面板直接管理，无需经过 root 辅助程序），然后直接进入主页面。
 
-<Aside type="caution" title="仅支持一个账户">
-Mini Panel 只支持一个管理员账户，不存在多用户或角色的概念。如果需要共享访问权限，请通过安全的方式共享密码，或启用[双因素认证](/zh/account-settings/)以增强安全性。
-</Aside>
+:::caution[仅支持一个账户]
+Mini Panel 仅支持一个管理员账户，不提供按用户分配角色的功能。建议启用[双因素认证](/zh/account-settings/)来保护账户。
+:::
 
 ## 创建账户之后
 

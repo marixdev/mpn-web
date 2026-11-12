@@ -28,7 +28,7 @@ Once a certificate is installed, the card shows the domain, the source and the a
 3. Open port 80 to the Internet, including in your VPS provider's firewall.
 4. Enter the domain and click **Issue certificate**.
 
-The panel checks DNS first. If the domain does not point to the server yet, it reports the problem instead of sending a request that would be rejected. For verification, the panel opens an nginx server block on port 80 for the panel's domain only. It answers the Let's Encrypt challenge and sends other requests to the panel's port. IP addresses cannot get a certificate.
+The panel checks DNS first. If the domain does not point to the server yet, it reports the problem instead of sending a request that would be rejected. For verification, the panel opens an Nginx server block on port 80 for the panel's domain only. It answers the Let's Encrypt challenge and sends other requests to the panel's port. This panel workflow issues certificates for domain names only.
 
 ### Paste a custom certificate
 
@@ -43,7 +43,7 @@ A custom certificate does not renew automatically. Paste a new one before it exp
 Once a certificate matches the domain, the card lists the addresses that work:
 
 - Panel: `https://domain:2610`, phpMyAdmin: `https://domain:2611`.
-- With a Let's Encrypt or custom certificate that matches the name, nginx also serves the domain on port 443: the panel at `https://domain` and phpMyAdmin at `https://domain/pma/`. Opening the panel by IP still uses the two ports above.
+- With a Let's Encrypt or custom certificate that matches the name, Nginx also serves the domain on port 443: the panel at `https://domain` and phpMyAdmin at `https://domain/pma/`. Opening the panel by IP still uses the two ports above.
 
 :::note
 A sign-in session is tied to the address it was created on. After changing the certificate, open the panel using the new domain and sign in again.

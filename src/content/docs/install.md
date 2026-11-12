@@ -22,7 +22,7 @@ Bộ cài sẽ:
 
 1. Kiểm tra hệ điều hành và kiến trúc, dừng lại nếu không được hỗ trợ.
 2. Tải chương trình `mpn` từ [bản phát hành mới nhất trên GitHub](https://github.com/marixdev/mini-panel/releases/latest) và so mã SHA-256 với tệp `SHA256SUMS`. Nếu không khớp thì dừng và không cài gì.
-3. Cài nginx 1.28.3 (phiên bản cố định từ nginx.org) cùng mô-đun pagespeed. Mô-đun ModSecurity được build cho đúng bản nginx này và chỉ cài khi bạn bật tường lửa ứng dụng web trong tab [Bảo mật](/security/), vì nó tốn thêm RAM.
+3. Cài Nginx 1.28.3 (phiên bản cố định từ nginx.org) cùng mô-đun pagespeed. Mô-đun ModSecurity được build cho đúng bản Nginx này và chỉ cài khi bạn bật tường lửa ứng dụng web trong tab [Bảo mật](/security/), vì nó tốn thêm RAM.
 4. Cài panel thành hai dịch vụ: `mpn-web` (không có quyền root) và `mpn-root` (helper có quyền root), cùng chứng chỉ TLS tự ký để panel chạy HTTPS ngay từ đầu.
 5. In ra hướng dẫn và địa chỉ để mở panel, dạng `https://<ip-của-bạn>:2610/setup`.
 
@@ -57,7 +57,7 @@ sh install.sh
 2. Vào trang [Dịch vụ](/services/) để cài PHP, Node.js và cơ sở dữ liệu theo nhu cầu.
 3. [Thêm website](/websites/add/), trỏ tên miền về IP của máy chủ rồi bật [SSL](/websites/ssl/).
 
-Nếu nhà cung cấp VPS có tường lửa riêng, hãy mở các cổng TCP 80, 443 và 2610.
+Nếu nhà cung cấp VPS có tường lửa riêng, hãy mở các cổng TCP 80, 443 và cổng panel (mặc định là 2610).
 
 :::caution
 Bộ cài **không** tạo sẵn tài khoản quản trị. Khi chưa có tài khoản, bất kỳ ai mở được địa chỉ panel trước bạn có thể tạo tài khoản quản trị đó. Hãy mở panel và tạo tài khoản **ngay** sau khi bộ cài chạy xong.

@@ -11,7 +11,7 @@ Once you have an [account](/en/setup/), open `https://<vps-ip>:2610/login`.
 
 Enter your username and password, then click **Sign in**.
 
-After too many failed attempts, the panel temporarily locks your IP address for a few dozen seconds — a built-in guard against password guessing, with no need for a separate fail2ban jail on the login page itself (fail2ban is still used on the [Security page](/en/security/) for SSH).
+After too many failed attempts, the panel temporarily blocks sign-in attempts from your IP address for a few dozen seconds — a built-in guard against password guessing, with no need for a separate fail2ban jail on the login page itself (fail2ban is still used on the [Security page](/en/security/) for SSH).
 
 ## Signing in with two-factor authentication (2FA)
 

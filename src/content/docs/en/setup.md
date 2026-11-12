@@ -15,11 +15,11 @@ Fill in the form:
 - **Password**: at least 12 characters. A passphrase works well, e.g. `purple-horse-jumps-the-fence`.
 - **Confirm password**: must match the password above.
 
-Click **Create account and sign in**. The panel saves the account to `/var/lib/mpn-web/account.json` (readable only by the panel, not through the root helper) and takes you straight to the main page.
+Click **Create account and sign in**. The panel saves the account to `/var/lib/mpn-web/account.json` (managed directly by the panel without the root helper) and takes you straight to the main page.
 
-<Aside type="caution" title="Only one account">
-Mini Panel supports exactly one administrator account — there's no concept of multiple users or roles. If you need to share access, share the password securely, or enable [two-factor authentication](/en/account-settings/) for extra security.
-</Aside>
+:::caution[Only one account]
+Mini Panel supports one administrator account and has no per-user roles. Protect the account with [two-factor authentication](/en/account-settings/).
+:::
 
 ## After creating the account
 

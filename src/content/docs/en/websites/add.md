@@ -32,7 +32,7 @@ Click **Create and apply**. The panel will:
 
 1. Create the system account (if it doesn't exist yet).
 2. Create the home directory and web directory (`htdocs`, or the directory you specified).
-3. Generate the nginx configuration and apply it right away (`nginx -t` runs before reloading).
+3. Generate the Nginx configuration and apply it right away (`nginx -t` runs before reloading).
 4. For PHP: provision a dedicated PHP-FPM pool for the website.
 5. For Node.js/Python: create a dedicated systemd service that starts automatically with the server.
 

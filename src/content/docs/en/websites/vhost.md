@@ -1,9 +1,9 @@
 ---
 title: Custom vHost
-description: View and edit a website's nginx configuration by hand.
+description: View and edit a website's Nginx configuration by hand.
 ---
 
-The **vHost** tab shows the website's full nginx configuration and lets you rewrite it when you need rewrite rules, headers or special locations.
+The **vHost** tab shows the website's full Nginx configuration and lets you rewrite it when you need rewrite rules, headers or special locations.
 
 ## Default and custom
 
@@ -17,7 +17,7 @@ The badge at the top of the tab shows the state:
 1. Edit the text in the **Configuration** field.
 2. Click save.
 
-The panel validates with `nginx -t` before applying. If nginx reports an error, **the running configuration is kept** and the detailed error appears on the page. The maximum size is shown under the field.
+The panel validates with `nginx -t` before applying. If Nginx reports an error, **the running configuration is kept** and the detailed error appears on the page. The maximum size is shown under the field.
 
 :::caution
 If the website has SSL, keep the `location /.well-known/acme-challenge/` block so the Let's Encrypt certificate can renew.

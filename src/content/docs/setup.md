@@ -17,11 +17,11 @@ Sau khi [cài đặt](/install/) xong, mở địa chỉ panel (`https://<ip-vps
 - **Mật khẩu**: ít nhất 12 ký tự. Có thể dùng cả một câu làm mật khẩu (passphrase), ví dụ `con-meo-den-nhay-qua-hang-rao`.
 - **Nhập lại mật khẩu**: phải khớp với mật khẩu trên.
 
-Nhấn **Tạo tài khoản và đăng nhập**. Panel lưu tài khoản vào `/var/lib/mpn-web/account.json` (chỉ panel đọc được, không qua root helper) và đưa bạn vào thẳng trang chính.
+Nhấn **Tạo tài khoản và đăng nhập**. Panel lưu tài khoản vào `/var/lib/mpn-web/account.json` (do panel trực tiếp quản lý, không qua root helper) và đưa bạn vào thẳng trang chính.
 
-<Aside type="caution" title="Chỉ có một tài khoản">
-Mini Panel chỉ hỗ trợ một tài khoản quản trị duy nhất, không có khái niệm nhiều người dùng hay phân quyền. Nếu cần chia sẻ quyền truy cập, hãy chia sẻ mật khẩu một cách an toàn, hoặc bật [xác thực hai lớp](/account-settings/) để tăng bảo mật.
-</Aside>
+:::caution[Chỉ có một tài khoản]
+Mini Panel hỗ trợ một tài khoản quản trị và không có phân quyền theo người dùng. Bật [xác thực hai bước](/account-settings/) để bảo vệ tài khoản.
+:::
 
 ## Sau khi tạo tài khoản
 

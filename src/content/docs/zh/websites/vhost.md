@@ -1,9 +1,9 @@
 ---
 title: 自定义 vHost
-description: 手动查看和编辑网站的 nginx 配置。
+description: 手动查看和编辑网站的 Nginx 配置。
 ---
 
-**vHost** 标签页显示网站完整的 nginx 配置。当您需要重写规则、响应头或特殊 location 时，可以在此重写配置。
+**vHost** 标签页显示网站完整的 Nginx 配置。当您需要重写规则、响应头或特殊 location 时，可以在此重写配置。
 
 ## 面板生成与自定义配置
 
@@ -17,7 +17,7 @@ description: 手动查看和编辑网站的 nginx 配置。
 1. 编辑**配置**字段中的文本。
 2. 点击**保存并应用**。
 
-面板会先用 `nginx -t` 进行验证，然后再应用。如果 nginx 报错，**将保留正在运行的配置**，并在页面上显示详细错误。字段下方显示最大允许大小。
+面板会先用 `nginx -t` 进行验证，然后再应用。如果 Nginx 报错，**将保留正在运行的配置**，并在页面上显示详细错误。字段下方显示最大允许大小。
 
 :::caution
 如果网站已启用 SSL，请保留 `location /.well-known/acme-challenge/` 代码块，以确保 Let's Encrypt 证书可以续期。

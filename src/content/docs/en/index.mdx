@@ -1,9 +1,9 @@
 ---
 title: Mini Panel
-description: A lightweight VPS control panel, a single binary that runs well on a 1 GB RAM server.
+description: A lightweight VPS control panel, distributed as a single binary for VPS instances with at least 1 GB of RAM.
 template: splash
 hero:
-  tagline: A lightweight VPS control panel written in Go. One binary, no containers, built to run well on a 1 GB RAM server.
+  tagline: A lightweight VPS control panel written in Go. One binary, no containers, requires at least 1 GB of VPS RAM.
   image:
     file: ../../../assets/logo.svg
     alt: Mini Panel logo
@@ -26,11 +26,10 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 
 </div>
 
-<p class="landing-install-note">Run as root. The installer sets up nginx and the panel, then prints what to do next: open <code>https://&lt;your-ip&gt;:2610/setup</code> to create the administrator account, then install PHP, Node.js and a database as you like on the Services page.</p>
+<p class="landing-install-note">Run as root. The installer sets up Nginx and the panel, then prints what to do next: open <code>https://&lt;your-ip&gt;:2610/setup</code> to create the administrator account, then install PHP, Node.js and a database as you like on the Services page.</p>
 
 <div class="landing-stats">
 	<div class="landing-stat"><strong>1</strong><span>single Go binary</span></div>
-	<div class="landing-stat"><strong>&lt; 50 MB</strong><span>RAM while the panel runs</span></div>
 	<div class="landing-stat"><strong>1 GB</strong><span>minimum VPS RAM</span></div>
 	<div class="landing-stat"><strong>1 command</strong><span>to install</span></div>
 </div>
@@ -39,7 +38,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 
 <span class="landing-eyebrow">Features</span>
 
-## Everything a web VPS needs
+## Website hosting and server management
 
 <p class="landing-lead">Manage websites, databases, mail, SSL, backups and security from one interface.</p>
 
@@ -72,7 +71,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 	<a class="landing-feature" href="/en/firewall/">
 		<span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span>
 		<h3>Firewall</h3>
-		<p>Built on nftables, never locks you out of SSH or the panel.</p>
+		<p>Uses nftables and keeps the SSH and panel ports open in its default rules.</p>
 	</a>
 	<a class="landing-feature wide" href="/en/security/">
 		<span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
@@ -92,7 +91,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 
 <span class="landing-eyebrow">Interface</span>
 
-## Clean, clear, easy to use
+## Interface preview
 
 <p class="landing-lead">A few of the main pages, in light and dark themes.</p>
 
@@ -138,7 +137,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 	<div>
 		<span class="tag">Security</span>
 		<h3>Smaller attack surface</h3>
-		<p>The web interface never touches the machine directly. Every change goes through a request sent to the root helper.</p>
+		<p>The web interface sends requests for privileged system operations to the root helper.</p>
 	</div>
 </div>
 

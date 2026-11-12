@@ -47,7 +47,7 @@ Right-click an entry to open its menu. The menu depends on the entry: files have
 
 **Cut** moves the entries, **Copy** makes copies. Click **Cancel** on the paste bar to drop them. The waiting list lives only in the open browser tab and works only within the same website.
 
-A directory cannot be pasted into itself or into one of its subdirectories. If an error happens partway, the panel reports how many files and directories were done before it.
+A directory cannot be pasted into itself or into one of its subdirectories. If an error happens partway, the panel reports how many files and directories it processed before the error.
 
 ## Editing files
 
@@ -64,7 +64,7 @@ The panel skips links and special files inside a ZIP, and refuses ZIP files that
 
 ## Changing permissions
 
-**Change permissions** opens a dialog with nine boxes (Read, Write, Execute / enter for Owner, Group, Others) or an octal field such as `644`. For directories you can apply the change to their contents recursively, choosing files only, directories only or both. Common values: files `644`, directories `755`.
+**Change permissions** opens a dialog with nine boxes (read, write and execute permissions for the owner, group and others) or an octal field such as `644`. For directories you can apply the change to their contents recursively, choosing files only, directories only or both. Common values: files `644`, directories `755`.
 
 If the website account is not in a directory's group, the system may remove its setgid bit when permissions change. The panel tells you when this happens.
 

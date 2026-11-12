@@ -1,6 +1,6 @@
 ---
 title: Websites overview
-description: The websites list and the website types Mini Panel supports.
+description: View your websites and learn which site types Mini Panel supports.
 ---
 
 The **Websites** page is the panel's main page — it lists every website currently running on the server.
@@ -30,6 +30,6 @@ Each type has different settings tabs once you open a website's detail page — 
 ## What you can do from here
 
 - [Add a new website](/en/websites/add/)
-- Click a website's name to open its detail page, with tabs: Overview, SSH/SFTP, Databases, Backups...
-- **Apply**: reload the website's nginx configuration (useful after a manual edit, or if the running configuration seems out of sync with saved settings).
+- Click a website's name to open its detail page, with tabs: Overview, Databases, Backups, and more. The SSH/SFTP settings are in Overview.
+- **Apply**: reload the website's Nginx configuration (useful after a manual edit, or if the running configuration seems out of sync with saved settings).
 - **Remove**: delete the website from the server (with a confirmation step before it happens).

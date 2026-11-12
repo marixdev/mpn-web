@@ -15,6 +15,6 @@ The terminal needs SSH/SFTP login enabled for the website, see [SSH/SFTP](/en/we
 
 - **Connecting…** then **Connected**.
 - **Session ended**: you typed `exit` or the session was closed.
-- **Could not connect**: usually the panel's key is broken. Open the SSH/SFTP card and click **Restore key**.
+- **Could not connect**: usually the panel's key is broken. Open the SSH/SFTP card in Overview in Overview and click **Restore key**.
 
 The number of terminals open at once is limited. If the panel reports too many terminals, close older sessions and try again.

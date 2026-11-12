@@ -21,7 +21,7 @@ description: 登录面板，包括使用双因素认证登录。
 
 ## 忘记密码
 
-Mini Panel 没有「忘记密码」的邮件找回功能，因为面板不依赖邮件服务器。如果您被锁在外面，请以 root 身份 SSH 登录 VPS，然后运行：
+Mini Panel 没有「忘记密码」的邮件找回功能，因为面板不依赖邮件服务器。如果您无法登录面板，请以 root 身份 SSH 登录 VPS，然后运行：
 
 ```bash
 mpn web passwd

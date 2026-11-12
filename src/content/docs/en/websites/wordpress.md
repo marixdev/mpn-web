@@ -1,11 +1,11 @@
 ---
-title: WordPress and code
+title: WordPress and PHP applications
 description: Install WordPress or a PHP framework, manage plugins, themes and updates.
 ---
 
-## Installing code
+## Installing an application
 
-For a PHP website, either when creating it ([Adding a website](/en/websites/add/)) or later from the Overview tab, you can pick a code base for the panel to download and configure:
+For a PHP website, either when creating it ([Adding a website](/en/websites/add/)) or later from the Overview tab, you can choose an application for the panel to download and configure:
 
 | Code | Document root | Notes |
 |---|---|---|

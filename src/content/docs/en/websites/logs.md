@@ -10,7 +10,7 @@ The **Logs** tab shows the last lines of the website's logs, newest at the botto
 Pick one at the top right:
 
 - **Access**: every request sent to the website.
-- **Error**: nginx errors.
+- **Error**: Nginx errors.
 - **Application**: only for Node.js and Python websites, read from the website's systemd service.
 
 ## Search and line count
@@ -21,7 +21,7 @@ Pick one at the top right:
 
 Above the log box you see the file path, its size, the number of matching lines, and a **Truncated** badge when the result is too long. If the file does not exist yet, the panel shows the path it looked for.
 
-## Rotation
+## Log rotation
 
 Old logs are rotated daily and 14 copies are kept.
 

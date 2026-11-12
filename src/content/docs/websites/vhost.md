@@ -1,9 +1,9 @@
 ---
 title: vHost tuỳ chỉnh
-description: Xem và tự sửa cấu hình nginx của một website.
+description: Xem và tự sửa cấu hình Nginx của một website.
 ---
 
-Tab **vHost** hiển thị toàn bộ cấu hình nginx của website và cho phép bạn tự viết lại khi cần quy tắc rewrite, header hoặc location đặc biệt.
+Tab **vHost** hiển thị toàn bộ cấu hình Nginx của website và cho phép bạn tự viết lại khi cần quy tắc rewrite, header hoặc location đặc biệt.
 
 ## Mặc định và tuỳ chỉnh
 
@@ -17,7 +17,7 @@ Nhãn ở đầu tab cho biết trạng thái:
 1. Sửa nội dung trong ô **Cấu hình**.
 2. Nhấn lưu.
 
-Panel kiểm tra bằng `nginx -t` trước khi áp dụng. Nếu nginx báo lỗi, **cấu hình đang chạy được giữ nguyên** và lỗi chi tiết hiện ngay trên trang. Dung lượng tối đa được ghi dưới ô nhập.
+Panel kiểm tra bằng `nginx -t` trước khi áp dụng. Nếu Nginx báo lỗi, **cấu hình đang chạy được giữ nguyên** và lỗi chi tiết hiện ngay trên trang. Dung lượng tối đa được ghi dưới ô nhập.
 
 :::caution
 Nếu website đang có SSL, giữ nguyên đoạn `location /.well-known/acme-challenge/` để chứng chỉ Let's Encrypt gia hạn được.

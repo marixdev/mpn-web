@@ -21,12 +21,12 @@ Besides the password, signing in also needs a 6-digit code from an authenticator
 2. Scan the QR code with the authenticator app, or enter the **Manual key** into the app.
 3. Enter the 6-digit code now shown and click **Confirm and enable**.
 
-From the next sign-in, after the correct password the panel asks for the 6-digit code. After too many wrong attempts you must sign in again from the start.
+The next time you sign in, enter your password followed by the six-digit code. After too many wrong attempts you must sign in again from the start.
 
 ### Turning off 2FA
 
 This needs both the password and the current code, so someone who gets hold of your session still cannot turn it off.
 
-### Lost your authenticator app
+### Recovering access without your authenticator
 
 Sign in to the server over SSH and run the command shown on the Settings page to turn 2FA off, then sign in with the password only.

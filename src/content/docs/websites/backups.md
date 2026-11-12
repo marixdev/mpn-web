@@ -22,7 +22,7 @@ Nhấn **Sao lưu** trong mục **Sao lưu ngay** để tạo một bản thủ 
 Nhấn **Khôi phục** ở bản cần dùng, chọn khôi phục tệp, cơ sở dữ liệu hoặc cả hai.
 
 :::caution
-Khôi phục ghi đè các tệp có trong bản sao lưu và các bảng trong bản dump. Tệp và bảng tạo sau thời điểm sao lưu vẫn còn. Nếu trạng thái hiện tại quan trọng, hãy sao lưu mới trước.
+Khi khôi phục, các tệp và bảng hiện có cùng tên sẽ bị ghi đè bằng nội dung trong bản sao lưu. Tệp và bảng tạo sau thời điểm sao lưu vẫn còn. Nếu trạng thái hiện tại quan trọng, hãy sao lưu mới trước.
 :::
 
 ## Xoá các bản cũ

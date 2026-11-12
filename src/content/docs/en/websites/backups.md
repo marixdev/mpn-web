@@ -1,6 +1,6 @@
 ---
 title: Backups
-description: Nightly automatic backups, backup now, restore and Google Drive sync.
+description: Create scheduled or manual backups, restore data, and sync backups to Google Drive.
 ---
 
 The **Backups** tab manages backups of a website's files and databases.
@@ -22,7 +22,7 @@ Click **Back up** in the **Back up now** section to create a manual copy, for ex
 Click **Restore** on the copy you want, then choose files, database or both.
 
 :::caution
-Restoring overwrites the files in the backup and the tables in the dump. Files and tables created after the backup remain. If the current state matters, take a fresh backup first.
+Restoring replaces matching files and database tables on the server with the backed-up versions. Files and tables created after the backup remain. If the current state matters, take a fresh backup first.
 :::
 
 ## Deleting old copies

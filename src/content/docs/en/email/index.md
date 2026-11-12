@@ -21,7 +21,7 @@ If Exim, Sendmail or OpenSMTPD holds port 25 on the machine, remove it first.
 
 ## TLS certificate
 
-The initial certificate is self-signed, so mail apps will warn. Click **Get Let's Encrypt certificate** for the mail server name before real use. It needs the A record to be correct and nginx running on port 80. The panel renews it automatically.
+The initial certificate is self-signed, so mail apps will warn. Click **Get Let's Encrypt certificate** for the mail server name before real use. It needs the A record to be correct and Nginx running on port 80. The panel renews it automatically.
 
 ## Mail domains
 
@@ -31,7 +31,7 @@ If the domain uses Cloudflare, see [Adding DNS through Cloudflare](/en/email/clo
 
 ## Mailboxes and aliases
 
-Mailboxes and aliases are also managed in each website's **Email** tab, as in cPanel.
+You can also manage mailboxes and aliases in each website’s **Email** tab.
 
 - **Mailboxes**: name, a 10 to 128 character password (the panel stores only a hash), and an optional maximum size.
 - **Aliases**: mail sent to an alias is forwarded to up to 20 target addresses, including ones on other domains.

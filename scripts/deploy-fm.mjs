@@ -47,8 +47,11 @@ try {
     const del = flash(await r3.text());
     return { upload, unzip, del };
   }, { site: SITE, dir: DIR, zipName, data });
-  console.log(JSON.stringify(out, null, 2));
-  if (!out.upload?.ok || !/Extracted/.test(out.unzip ?? '')) process.exitCode = 1;
+  // The unzip and delete replies are redirects to the list, so check the list itself: the zip must be gone.
+  await page.reload({ waitUntil: 'networkidle2' });
+  const zipLeft = await page.$(`#fm-body tr[data-name="${zipName}"]`);
+  console.log(JSON.stringify({ upload: out.upload, zipRemoved: !zipLeft }, null, 2));
+  if (!out.upload?.ok || zipLeft) process.exitCode = 1;
 } catch (e) {
   console.error('ERROR', e.message);
   process.exitCode = 1;

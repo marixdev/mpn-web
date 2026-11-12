@@ -1,6 +1,6 @@
 ---
 title: 安全
-description: 面板自身的 SSL 证书、带 OWASP 规则的 ModSecurity 网站应用防火墙，以及 fail2ban。
+description: 面板自身的 SSL 证书、带 OWASP 规则的 ModSecurity Web 应用防火墙，以及 fail2ban。
 ---
 
 ![安全页面](../../../../assets/screenshots/zh/security.png)
@@ -28,7 +28,7 @@ description: 面板自身的 SSL 证书、带 OWASP 规则的 ModSecurity 网站
 3. 对互联网开放 80 端口，包括 VPS 服务商的防火墙。
 4. 输入域名，然后点击**签发证书**。
 
-面板会先检查 DNS。如果域名尚未指向服务器，面板会报告问题，而不是发送一个必定被拒绝的请求。为完成验证，面板会在 80 端口上为面板域名单独开启一个 nginx 服务器块。它负责应答 Let's Encrypt 的验证请求，并将其他请求转发到面板端口。IP 地址无法获得证书。
+面板会先检查 DNS。如果域名尚未指向服务器，面板会报告问题，而不是发送一个必定被拒绝的请求。为完成验证，面板会在 80 端口上为面板域名单独开启一个 Nginx 服务器块。它负责应答 Let's Encrypt 的验证请求，并将其他请求转发到面板端口。此功能仅支持为域名签发证书。
 
 ### 粘贴自定义证书
 
@@ -43,7 +43,7 @@ description: 面板自身的 SSL 证书、带 OWASP 规则的 ModSecurity 网站
 证书与域名匹配后，卡片会列出可用的地址：
 
 - 面板：`https://domain:2610`，phpMyAdmin：`https://domain:2611`。
-- 若使用与该名称匹配的 Let's Encrypt 或自定义证书，nginx 还会在 443 端口上提供该域名服务：面板位于 `https://domain`，phpMyAdmin 位于 `https://domain/pma/`。通过 IP 打开面板时，仍使用上述两个端口。
+- 若使用与该名称匹配的 Let's Encrypt 或自定义证书，Nginx 还会在 443 端口上提供该域名服务：面板位于 `https://domain`，phpMyAdmin 位于 `https://domain/pma/`。通过 IP 打开面板时，仍使用上述两个端口。
 
 :::note
 登录会话与创建时所用的地址绑定。更改证书后，请使用新域名打开面板并重新登录。
@@ -53,7 +53,7 @@ description: 面板自身的 SSL 证书、带 OWASP 规则的 ModSecurity 网站
 
 打开**恢复为自签名证书**，然后点击**使用自签名证书**。面板将停止在该域名上响应，只能通过 IP 地址和自签名证书访问。
 
-## 网站应用防火墙
+## Web 应用防火墙
 
 它会检查发送到网站的每个请求，拦截 SQL 注入、XSS、未授权的文件读取、远程命令执行和扫描器。它适用于所有网站。面板和 phpMyAdmin 不受影响。
 

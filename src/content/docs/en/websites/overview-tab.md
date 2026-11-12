@@ -17,14 +17,14 @@ Open a website from the [Websites](/en/websites/) page to land on the **Overview
 ### PHP
 
 - **PHP version**: switch quickly between installed versions.
-- **Common settings**: `memory_limit`, `max_execution_time`, `upload_max_filesize` and similar. Only these values can be changed, so one website cannot exceed the isolation limits of another.
+- **Common settings**: `memory_limit`, `max_execution_time`, `upload_max_filesize` and similar. The panel limits each website to the supported PHP settings.
 - **Other settings**: less common php.ini options, hidden by default.
 
 ### Node.js
 
 - **Node.js version**
 - **Entry file**: path relative to the document root, e.g. `server.js` or `dist/index.js`.
-- **Application port**: nginx forwards requests to this port. The app must listen on it (through the `PORT` environment variable).
+- **Application port**: Nginx forwards requests to this port. The app must listen on it (through the `PORT` environment variable).
 - **Maximum RAM**: an application that exceeds this limit is stopped and restarted automatically.
 
 ### Python
@@ -34,7 +34,7 @@ Open a website from the [Websites](/en/websites/) page to land on the **Overview
 
 ### Reverse proxy
 
-- **Upstream address**: the HTTP/HTTPS address nginx forwards requests to.
+- **Upstream address**: the HTTP/HTTPS address Nginx forwards requests to.
 
 ## Document root
 

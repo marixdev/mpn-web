@@ -32,7 +32,7 @@ Nhấn **Tạo và áp dụng**. Panel sẽ:
 
 1. Tạo tài khoản hệ thống (nếu chưa có).
 2. Tạo thư mục home và thư mục web (`htdocs` hoặc thư mục bạn chỉ định).
-3. Sinh cấu hình nginx và áp dụng ngay (`nginx -t` trước khi reload).
+3. Sinh cấu hình Nginx và áp dụng ngay (`nginx -t` trước khi reload).
 4. Với PHP: cấp sẵn pool PHP-FPM riêng cho website.
 5. Với Node.js/Python: tạo service systemd riêng, tự khởi động cùng máy chủ.
 

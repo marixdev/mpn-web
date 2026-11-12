@@ -1,6 +1,6 @@
 ---
 title: 防火墙
-description: 除您允许的端口外，阻止所有连接到服务器的请求，并可封锁 IP 地址。
+description: 控制访问服务器的入站流量，并可封锁指定的 IP 地址。
 ---
 
 ![防火墙页面](../../../../assets/screenshots/zh/firewall.png)

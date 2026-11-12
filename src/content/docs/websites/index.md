@@ -30,6 +30,6 @@ Mỗi loại có các tab cấu hình khác nhau khi mở chi tiết một websi
 ## Các việc có thể làm từ đây
 
 - [Thêm website mới](/websites/add/)
-- Nhấn vào tên một website để mở trang chi tiết, với các tab: Tổng quan, SSH/SFTP, Cơ sở dữ liệu, Sao lưu...
-- **Áp dụng**: tải lại cấu hình nginx của website (hữu ích sau khi sửa tay, hoặc khi nghi ngờ cấu hình đang chạy không khớp với cài đặt đã lưu).
+- Nhấn vào tên một website để mở trang chi tiết, với các tab: Tổng quan, Cơ sở dữ liệu, Sao lưu… Mục SSH/SFTP nằm trong tab Tổng quan.
+- **Áp dụng**: tải lại cấu hình Nginx của website (hữu ích sau khi sửa tay, hoặc khi nghi ngờ cấu hình đang chạy không khớp với cài đặt đã lưu).
 - **Gỡ**: xoá website khỏi máy chủ (có xác nhận trước khi thực hiện).

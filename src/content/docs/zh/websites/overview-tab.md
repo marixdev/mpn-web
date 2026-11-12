@@ -17,14 +17,14 @@ description: 网站的状态、PHP/Node.js/Python 设置及各项选项。
 ### PHP
 
 - **PHP 版本**：快速切换已安装的版本。
-- **常用设置**：`memory_limit`、`max_execution_time`、`upload_max_filesize` 等。只能修改这些值，以确保一个网站不会超出另一个网站的隔离限制。
+- **常用设置**：`memory_limit`、`max_execution_time`、`upload_max_filesize` 等。面板仅开放受支持的 PHP 参数供各网站调整。
 - **更多设置**：较少使用的 php.ini 选项，默认隐藏。
 
 ### Node.js
 
 - **Node.js 版本**
 - **入口文件**：相对于网站根目录的路径，例如 `server.js` 或 `dist/index.js`。
-- **应用端口**：nginx 将请求转发到此端口。应用必须监听该端口（通过 `PORT` 环境变量）。
+- **应用端口**：Nginx 将请求转发到此端口。应用必须监听该端口（通过 `PORT` 环境变量）。
 - **最大内存（MB）**：超出此限制的应用会被自动停止并重新启动。
 
 ### Python
@@ -34,7 +34,7 @@ description: 网站的状态、PHP/Node.js/Python 设置及各项选项。
 
 ### 反向代理
 
-- **目标地址**：nginx 转发请求的 HTTP/HTTPS 地址。
+- **目标地址**：Nginx 转发请求的 HTTP/HTTPS 地址。
 
 ## 网站根目录
 

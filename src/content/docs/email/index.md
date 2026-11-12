@@ -21,7 +21,7 @@ Nếu máy đang có Exim, Sendmail hoặc OpenSMTPD chiếm cổng 25, hãy g�
 
 ## Chứng chỉ TLS
 
-Chứng chỉ ban đầu là loại tự ký nên ứng dụng thư sẽ cảnh báo. Nhấn **Lấy chứng chỉ Let's Encrypt** cho tên máy chủ thư trước khi dùng thật. Cần bản ghi A đã trỏ đúng và nginx chạy ở cổng 80. Panel tự gia hạn.
+Chứng chỉ ban đầu là loại tự ký nên ứng dụng thư sẽ cảnh báo. Nhấn **Lấy chứng chỉ Let's Encrypt** cho tên máy chủ thư trước khi dùng thật. Cần bản ghi A đã trỏ đúng và Nginx chạy ở cổng 80. Panel tự gia hạn.
 
 ## Tên miền thư
 
@@ -31,7 +31,7 @@ Nếu tên miền dùng Cloudflare, xem [Thêm DNS qua Cloudflare](/email/cloudf
 
 ## Hộp thư và bí danh
 
-Hộp thư và bí danh cũng quản lý ngay trong thẻ **Email** của từng website, giống cPanel.
+Bạn cũng có thể quản lý hộp thư và bí danh trong tab **Email** của từng website.
 
 - **Hộp thư**: tên, mật khẩu 10 đến 128 ký tự (panel chỉ lưu bản băm), dung lượng tối đa tuỳ chọn.
 - **Bí danh**: thư gửi tới bí danh được chuyển tới tối đa 20 địa chỉ đích, kể cả ở tên miền khác.

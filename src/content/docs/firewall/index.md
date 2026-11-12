@@ -1,6 +1,6 @@
 ---
 title: Tường lửa
-description: Chặn mọi kết nối vào máy chủ trừ những cổng bạn cho phép, chặn địa chỉ IP.
+description: Kiểm soát kết nối đến máy chủ và chặn địa chỉ IP hoặc dải mạng.
 ---
 
 ![Trang Tường lửa](../../../assets/screenshots/vi/firewall.png)

@@ -17,14 +17,14 @@ Mở một website từ trang [Website](/websites/) để vào tab **Tổng quan
 ### PHP
 
 - **Phiên bản PHP**: đổi nhanh giữa các phiên bản đã cài.
-- **Cài đặt thường dùng**: `memory_limit`, `max_execution_time`, `upload_max_filesize`... — chỉ các giá trị này được phép đổi, để một website không thể vượt qua giới hạn cách ly của website khác.
+- **Cài đặt thường dùng**: `memory_limit`, `max_execution_time`, `upload_max_filesize`... — panel chỉ cho phép thay đổi các thiết lập PHP được hỗ trợ.
 - **Cài đặt khác**: các tuỳ chọn php.ini ít dùng hơn, ẩn mặc định.
 
 ### Node.js
 
 - **Phiên bản Node.js**
 - **Tệp khởi động**: đường dẫn tương đối từ thư mục gốc, ví dụ `server.js` hoặc `dist/index.js`.
-- **Cổng ứng dụng**: nginx chuyển tiếp request tới cổng này; ứng dụng phải lắng nghe đúng cổng (qua biến môi trường `PORT`).
+- **Cổng ứng dụng**: Nginx chuyển tiếp request tới cổng này; ứng dụng phải lắng nghe đúng cổng (qua biến môi trường `PORT`).
 - **RAM tối đa**: ứng dụng vượt ngưỡng này bị dừng và tự khởi động lại.
 
 ### Python
@@ -34,7 +34,7 @@ Mở một website từ trang [Website](/websites/) để vào tab **Tổng quan
 
 ### Reverse proxy
 
-- **Địa chỉ đích**: địa chỉ HTTP/HTTPS nginx chuyển tiếp request tới.
+- **Địa chỉ đích**: địa chỉ HTTP/HTTPS Nginx chuyển tiếp request tới.
 
 ## Thư mục gốc
 

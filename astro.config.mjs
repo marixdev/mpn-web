@@ -2,6 +2,33 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+// On a visitor's first page, pick the language by country: Vietnam gets Vietnamese, China gets Chinese, everyone else
+// English. The country comes from api.country.is (the visitor's IP is sent there once). If that fails or is slow, the
+// browser's time zone decides instead. The choice goes into the "lang" cookie, which the language menu also sets, so
+// it happens only once and a language picked by hand always wins. Search engine crawlers are never redirected.
+const geoLanguage = `(() => {
+  try {
+    if (/(^|; )lang=/.test(document.cookie) || /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) return;
+    const keep = (lang) => { document.cookie = 'lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); };
+    const go = (lang) => {
+      keep(lang);
+      const rest = location.pathname.replace(/^\\/(en|zh)(\\/|$)/, '/');
+      const want = lang === 'vi' ? rest : '/' + lang + rest;
+      if (want !== location.pathname) location.replace(want + location.search + location.hash);
+    };
+    const byZone = () => {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return /^Asia\\/(Ho_Chi_Minh|Saigon)$/.test(tz) ? 'vi' : /^Asia\\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)$/.test(tz) ? 'zh' : 'en';
+    };
+    const ctl = new AbortController();
+    setTimeout(() => ctl.abort(), 2500);
+    fetch('https://api.country.is/', { signal: ctl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => go(d.country === 'VN' ? 'vi' : d.country === 'CN' ? 'zh' : 'en'))
+      .catch(() => go(byZone()));
+  } catch (_) {}
+})();`;
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://mpanel.biz',
@@ -11,6 +38,7 @@ export default defineConfig({
 			logo: { src: './src/assets/logo.svg', alt: 'Mini Panel' },
 			customCss: ['./src/styles/landing.css'],
 			components: { Footer: './src/components/Footer.astro' },
+			head: [{ tag: 'script', content: geoLanguage }],
 			defaultLocale: 'root',
 			locales: {
 				root: { label: 'Tiếng Việt', lang: 'vi' },

@@ -22,8 +22,13 @@ const label = labels[Astro.locals.starlightRoute.lang] ?? labels.en;
 </a>
 
 <script>
-	// The server sends a visitor without a "lang" cookie to the language of their country. Once they choose one in the
-	// language menu, the cookie keeps that choice for a year.
+	// The footer sits inside Starlight's main pane, which is its own stacking context, so on wide docs pages the fixed
+	// table of contents on the right covers the button and takes its clicks. Moving the button to <body> puts it above.
+	const fab = document.querySelector('.discord-fab');
+	if (fab && fab.parentElement !== document.body) document.body.append(fab);
+
+	// A visitor without a "lang" cookie is sent to the language of their country once (see astro.config.mjs). Once they
+	// choose one in the language menu, the cookie keeps that choice for a year.
 	document.addEventListener('change', (event) => {
 		const select = event.target;
 		if (!(select instanceof HTMLSelectElement) || !select.closest('starlight-lang-select')) return;

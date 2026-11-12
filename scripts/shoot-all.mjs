@@ -38,7 +38,7 @@ const browser = await puppeteer.launch({
 });
 
 try {
-  for (const lang of ['vi', 'en']) {
+  for (const lang of (process.env.MPN_LANGS ?? 'vi,en').split(',')) {
     const out = ROOT + lang + '/';
     mkdirSync(out, { recursive: true });
     const ctx = await browser.createBrowserContext();

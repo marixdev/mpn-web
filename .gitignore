@@ -26,3 +26,5 @@ pnpm-debug.log*
 /v-*.jpg
 /shot.mjs
 /_cmp.mjs
+/fab-*.png
+/_shot-*.mjs

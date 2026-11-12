@@ -1,0 +1,68 @@
+---
+title: Installation
+description: Install Mini Panel on your VPS with one command.
+---
+
+## Requirements
+
+- A VPS running Debian 12/13 or Ubuntu 22.04/24.04/26.04, x86_64 architecture.
+- At least 1 GB RAM.
+- Root access (or `sudo`).
+- A public IP address; a domain name is optional and can be added later.
+
+## Installing
+
+SSH into the VPS as root, then run:
+
+```bash
+curl -fsSL https://mpanel.biz/install.sh | sh
+```
+
+The installer will:
+
+1. Check the operating system and architecture, and stop if they aren't supported.
+2. Download the `mpn` program from the [latest GitHub release](https://github.com/marixdev/mini-panel/releases/latest) and compare its SHA-256 with the `SHA256SUMS` file. If they don't match, it stops and installs nothing.
+3. Install nginx 1.28.3 (a pinned version from nginx.org) with the pagespeed module. The ModSecurity module, built for this exact nginx, is installed only when you turn on the web application firewall on the [Security](/en/security/) tab, because it uses more RAM.
+4. Install the panel as two services, `mpn-web` (unprivileged) and `mpn-root` (the privileged helper), with a self-signed TLS certificate so the panel serves HTTPS from the start.
+5. Print instructions and the address to open the panel, in the form `https://<your-ip>:2610/setup`.
+
+Installation takes a few minutes depending on network speed.
+
+The installer does **not** install PHP, Node.js or a database. Pick what your websites need on the [Services](/en/services/) page after signing in: PHP 7.0 to 8.5, Node.js 18 to 24, MariaDB or MySQL, phpMyAdmin.
+
+### Options
+
+| Variable | Meaning |
+|---|---|
+| `MPN_VERSION` | Install a fixed release, such as `1.0.0`. The default is the latest release. |
+| `MPN_PANEL_PORT` | HTTPS port of the panel. The default is `2610`. |
+
+Example:
+
+```bash
+curl -fsSL https://mpanel.biz/install.sh | MPN_VERSION=1.0.0 sh
+```
+
+To read the installer before running it:
+
+```bash
+curl -fsSLO https://mpanel.biz/install.sh
+less install.sh
+sh install.sh
+```
+
+## After installing
+
+1. Open `https://<your-ip>:2610/setup` and create the administrator account. See [First-run setup](/en/setup/).
+2. Go to the [Services](/en/services/) page to install PHP, Node.js and a database as you need.
+3. [Add a website](/en/websites/add/), point its domain at the server's IP, then turn on [SSL](/en/websites/ssl/).
+
+If your VPS provider has its own firewall, open TCP ports 80, 443 and 2610.
+
+:::caution
+The installer does **not** create an administrator account. Until one exists, anyone who opens the panel address before you can create it. Open the panel and create your account **immediately** after the installer finishes.
+:::
+
+## Updating
+
+Run the install command again. It downloads the latest release and replaces the `mpn` program; websites, databases and the administrator account are kept.

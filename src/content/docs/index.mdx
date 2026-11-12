@@ -1,0 +1,175 @@
+---
+title: Mini Panel
+description: Panel quản trị VPS nhẹ, một tệp thực thi duy nhất, chạy tốt trên máy chủ 1 GB RAM.
+template: splash
+hero:
+  tagline: Panel quản trị VPS nhẹ viết bằng Go. Một binary duy nhất, không container, chạy tốt trên máy chủ 1 GB RAM.
+  image:
+    file: ../../assets/logo.svg
+    alt: Logo Mini Panel
+  actions:
+    - text: Cài đặt ngay
+      link: /install/
+      icon: right-arrow
+    - text: Giới thiệu
+      link: /intro/
+      variant: secondary
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="landing-hero-install">
+
+```bash frame="none"
+curl -fsSL https://mpanel.biz/install.sh | sh
+```
+
+</div>
+
+<p class="landing-install-note">Chạy bằng quyền root. Bộ cài cài nginx và panel, rồi in hướng dẫn: mở <code>https://&lt;ip-máy-chủ&gt;:2610/setup</code> để tạo tài khoản quản trị, sau đó cài PHP, Node.js, cơ sở dữ liệu theo ý bạn trong trang Dịch vụ.</p>
+
+<div class="landing-stats">
+	<div class="landing-stat"><strong>1</strong><span>binary Go duy nhất</span></div>
+	<div class="landing-stat"><strong>&lt; 50 MB</strong><span>RAM khi panel chạy</span></div>
+	<div class="landing-stat"><strong>1 GB</strong><span>RAM tối thiểu của VPS</span></div>
+	<div class="landing-stat"><strong>1 lệnh</strong><span>để cài đặt</span></div>
+</div>
+
+<section class="landing-section">
+
+<span class="landing-eyebrow">Tính năng</span>
+
+## Mọi thứ một VPS web cần
+
+<p class="landing-lead">Quản lý website, cơ sở dữ liệu, thư, SSL, sao lưu và bảo mật trong một giao diện.</p>
+
+<div class="landing-bento">
+	<a class="landing-feature wide" href="/websites/">
+		<span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+		<h3>Website</h3>
+		<p>PHP, Node.js, Python, static và reverse proxy. Mỗi loại có tab cấu hình riêng, kèm cron, nhật ký và terminal.</p>
+	</a>
+	<a class="landing-feature" href="/websites/databases/">
+		<span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+		<h3>Cơ sở dữ liệu</h3>
+		<p>MariaDB hoặc MySQL, mỗi database có một người dùng riêng.</p>
+	</a>
+	<a class="landing-feature" href="/websites/ssl/">
+		<span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+		<h3>SSL</h3>
+		<p>Let's Encrypt tự động gia hạn, hoặc dùng chứng chỉ của bạn.</p>
+	</a>
+	<a class="landing-feature wide" href="/email/">
+		<span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+		<h3>Email</h3>
+		<p>Postfix, Dovecot và OpenDKIM, webmail riêng theo từng tên miền.</p>
+	</a>
+	<a class="landing-feature" href="/websites/backups/">
+		<span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+		<h3>Sao lưu</h3>
+		<p>Tự động mỗi đêm, giữ 7 bản gần nhất, đồng bộ lên Google Drive.</p>
+	</a>
+	<a class="landing-feature" href="/firewall/">
+		<span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span>
+		<h3>Tường lửa</h3>
+		<p>Dựa trên nftables, không khoá nhầm cổng SSH và cổng panel.</p>
+	</a>
+	<a class="landing-feature wide" href="/security/">
+		<span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+		<h3>Bảo mật</h3>
+		<p>ModSecurity với bộ luật OWASP CRS và fail2ban chặn dò mật khẩu.</p>
+	</a>
+	<a class="landing-feature wide" href="/monitor/">
+		<span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+		<h3>Giám sát</h3>
+		<p>CPU, bộ nhớ, ổ đĩa và mạng theo thời gian thực.</p>
+	</a>
+</div>
+
+</section>
+
+<section class="landing-section landing-shots">
+
+<span class="landing-eyebrow">Giao diện</span>
+
+## Gọn, rõ, dễ dùng
+
+<p class="landing-lead">Một vài trang chính của panel, có giao diện sáng và tối.</p>
+
+<Tabs>
+	<TabItem label="Website">
+		![Trang danh sách Website](../../assets/screenshots/vi/websites.png)
+	</TabItem>
+	<TabItem label="Email">
+		![Trang Email](../../assets/screenshots/vi/email.png)
+	</TabItem>
+	<TabItem label="Giám sát">
+		![Trang Giám sát](../../assets/screenshots/vi/monitor.png)
+	</TabItem>
+	<TabItem label="Tường lửa">
+		![Trang Tường lửa](../../assets/screenshots/vi/firewall.png)
+	</TabItem>
+	<TabItem label="Bảo mật">
+		![Trang Bảo mật](../../assets/screenshots/vi/security.png)
+	</TabItem>
+</Tabs>
+
+</section>
+
+<section class="landing-section">
+
+<span class="landing-eyebrow">Kiến trúc</span>
+
+## Nhẹ và tách quyền rõ ràng
+
+<p class="landing-lead">Mini Panel không cần MySQL riêng hay PHP để chạy panel. Giao diện web và phần chạy lệnh hệ thống là hai tiến trình tách biệt.</p>
+
+<div class="landing-arch">
+	<div>
+		<span class="tag">Không root</span>
+		<h3>mpn-web</h3>
+		<p>Chạy không có quyền root, chỉ phục vụ giao diện HTTP(S).</p>
+	</div>
+	<div>
+		<span class="tag">Root</span>
+		<h3>mpn-root</h3>
+		<p>Helper chạy với quyền root, thực thi các lệnh hệ thống thật như tạo website hay cài dịch vụ.</p>
+	</div>
+	<div>
+		<span class="tag">Bảo mật</span>
+		<h3>Giảm diện tấn công</h3>
+		<p>Giao diện web không chạm trực tiếp vào máy chủ. Mọi thay đổi đều đi qua một yêu cầu gửi tới root helper.</p>
+	</div>
+</div>
+
+</section>
+
+<section class="landing-section">
+
+<span class="landing-eyebrow">Tương thích</span>
+
+## Yêu cầu hệ thống
+
+<ul class="landing-reqs">
+	<li>Debian 12 / 13</li>
+	<li>Ubuntu 22.04 / 24.04 / 26.04</li>
+	<li>x86_64</li>
+	<li>Từ 1 GB RAM</li>
+	<li>Quyền root</li>
+</ul>
+
+</section>
+
+<div class="landing-cta">
+
+## Sẵn sàng thử Mini Panel?
+
+Cài đặt trong vài phút và quản lý VPS của bạn bằng một panel gọn nhẹ.
+
+<div class="landing-cta-actions">
+	<a class="primary" href="/install/">Cài đặt ngay</a>
+	<a href="/intro/">Đọc giới thiệu</a>
+	<a href="https://github.com/marixdev/mini-panel">GitHub</a>
+</div>
+
+</div>

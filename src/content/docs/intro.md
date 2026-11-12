@@ -16,9 +16,11 @@ Mini Panel (`mpn`) là panel quản trị máy chủ web, viết bằng Go, ch�
 - **Bảo mật**: ModSecurity + OWASP CRS, fail2ban chặn dò mật khẩu.
 - **Giám sát**: CPU, RAM, disk, network theo thời gian thực.
 
-## Vì sao không dùng cPanel/CloudPanel/aaPanel
+## Mini Panel sinh ra để làm gì
 
-Mini Panel không nhằm thay thế các panel lớn. Mục tiêu là **nhẹ**: không cần MySQL riêng cho panel, không cần PHP để chạy panel, không có hàng trăm tính năng không dùng tới. Toàn bộ panel là một file Go binary, dưới 50 MB RAM khi chạy.
+Mini Panel dành cho người tự quản một hoặc vài VPS nhỏ và muốn chạy website, cơ sở dữ liệu, email trên đó mà không phải gõ lệnh cho từng việc. Panel lo các việc lặp lại hằng ngày: tạo website, cấp SSL, sao lưu, mở cổng tường lửa, xem nhật ký.
+
+Panel giữ cho mình phần tài nguyên nhỏ nhất, để RAM và CPU dành cho website. Panel không cần MySQL hay PHP để tự chạy. Toàn bộ panel là một file Go binary, dùng dưới 50 MB RAM khi chạy, nên vẫn chạy tốt trên VPS 1 GB RAM.
 
 ## Kiến trúc tổng quan
 

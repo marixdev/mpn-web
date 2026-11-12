@@ -32,6 +32,7 @@ export default defineConfig({
 					{ label: 'Tổng quan Website', translations: { en: 'Websites overview', 'zh-CN': '网站概览' }, slug: 'websites' },
 					{ label: 'Thêm website', translations: { en: 'Adding a website', 'zh-CN': '添加网站' }, slug: 'websites/add' },
 					{ label: 'Tab Tổng quan', translations: { en: 'Overview tab', 'zh-CN': '概览标签页' }, slug: 'websites/overview-tab' },
+					{ label: 'Tệp', translations: { en: 'Files', 'zh-CN': '文件' }, slug: 'websites/files' },
 					{ label: 'SSH / SFTP', translations: { en: 'SSH / SFTP', 'zh-CN': 'SSH / SFTP' }, slug: 'websites/ssh' },
 					{ label: 'Cơ sở dữ liệu', translations: { en: 'Databases', 'zh-CN': '数据库' }, slug: 'websites/databases' },
 					{ label: 'Sao lưu', translations: { en: 'Backups', 'zh-CN': '备份' }, slug: 'websites/backups' },

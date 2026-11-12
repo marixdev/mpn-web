@@ -16,9 +16,11 @@ Mini Panel (`mpn`) is a web server admin panel written in Go, shipped as a singl
 - **Security**: ModSecurity + OWASP CRS, fail2ban against password guessing.
 - **Monitoring**: CPU, memory, disk and network in real time.
 
-## Why not cPanel, CloudPanel or aaPanel
+## What Mini Panel is for
 
-Mini Panel isn't meant to replace the larger panels. The goal is to stay **light**: no dedicated MySQL database for the panel itself, no PHP runtime needed to run the panel, no hundreds of unused features. The whole panel is one Go binary, using under 50 MB of RAM while running.
+Mini Panel is for people who run one or a few small VPS machines themselves and want to host websites, databases and email on them without typing commands for every task. The panel handles the everyday work: creating websites, issuing SSL certificates, backups, opening firewall ports and reading logs.
+
+The panel keeps its own footprint as small as possible, so memory and CPU go to the websites. It needs no MySQL or PHP to run itself. The whole panel is one Go binary using under 50 MB of RAM, so it runs comfortably on a 1 GB VPS.
 
 ## Architecture overview
 

@@ -5,7 +5,7 @@ description: Cài Mini Panel lên VPS của bạn bằng một lệnh.
 
 ## Yêu cầu
 
-- VPS chạy Debian 12/13 hoặc Ubuntu 22.04/24.04/26.04, kiến trúc x86_64.
+- VPS chạy Debian 12/13 hoặc Ubuntu 22.04/24.04/26.04, kiến trúc x86_64 hoặc arm64 (aarch64).
 - Tối thiểu 1 GB RAM.
 - Quyền root (hoặc `sudo`).
 - Một địa chỉ IP công khai; tên miền là tùy chọn, có thể thêm sau.

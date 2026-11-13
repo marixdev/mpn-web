@@ -5,7 +5,7 @@ description: 用一条命令在您的 VPS 上安装 Mini Panel。
 
 ## 系统要求
 
-- 运行 Debian 12/13 或 Ubuntu 22.04/24.04/26.04 的 VPS，x86_64 架构。
+- 运行 Debian 12/13 或 Ubuntu 22.04/24.04/26.04 的 VPS，x86_64 或 arm64（aarch64）架构。
 - 至少 1 GB 内存。
 - Root 权限（或 `sudo`）。
 - 公网 IP 地址；域名可选，之后可以再添加。

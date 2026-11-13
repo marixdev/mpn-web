@@ -23,7 +23,8 @@ die()  { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 [ "$(uname -s)" = "Linux" ] || die "Mini Panel runs on Linux only"
 case "$(uname -m)" in
   x86_64|amd64) ARCH=amd64 ;;
-  *) die "unsupported CPU $(uname -m); Mini Panel needs x86_64" ;;
+  aarch64|arm64) ARCH=arm64 ;;
+  *) die "unsupported CPU $(uname -m); Mini Panel needs x86_64 or arm64 (aarch64)" ;;
 esac
 command -v systemctl >/dev/null 2>&1 || die "systemd is required"
 

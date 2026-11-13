@@ -5,7 +5,7 @@ description: Install Mini Panel on your VPS with one command.
 
 ## Requirements
 
-- A VPS running Debian 12/13 or Ubuntu 22.04/24.04/26.04, x86_64 or arm64 (aarch64) architecture.
+- A VPS running Debian 12/13, Ubuntu 22.04/24.04/26.04, or AlmaLinux, Rocky Linux, CentOS Stream 9/10; x86_64 or arm64 (aarch64) architecture.
 - At least 1 GB RAM.
 - Root access (or `sudo`).
 - A public IP address; a domain name is optional and can be added later.
@@ -50,6 +50,17 @@ curl -fsSLO https://mpanel.biz/install.sh
 less install.sh
 sh install.sh
 ```
+
+## AlmaLinux, Rocky Linux and CentOS Stream
+
+On these systems Mini Panel does a few things differently from Debian and Ubuntu:
+
+- Nginx 1.28.3 comes from the nginx.org repository and is locked with `dnf versionlock`, so `dnf upgrade` leaves it alone.
+- PHP 7.4 and newer come from the Remi repository (it needs EPEL, which the installer turns on). PHP 7.0 to 7.3 and the ModSecurity module are built by the project and checked by SHA-256.
+- MariaDB comes from rpm.mariadb.org and MySQL from repo.mysql.com. Version 10 has MySQL 8.4 only, because repo.mysql.com does not publish MySQL 8.0 for it.
+- **SELinux stays on.** The panel labels the website folders, the logs, the PHP-FPM sockets and its own ports, so there is no need to turn SELinux off.
+- **firewalld is turned off.** The panel manages the firewall with nftables on the [Firewall](/en/firewall/) page.
+- PHP 7.0 to 7.3 on version 10 have no `intl` extension.
 
 ## After installing
 

@@ -5,7 +5,7 @@ description: Cài Mini Panel lên VPS của bạn bằng một lệnh.
 
 ## Yêu cầu
 
-- VPS chạy Debian 12/13 hoặc Ubuntu 22.04/24.04/26.04, kiến trúc x86_64 hoặc arm64 (aarch64).
+- VPS chạy Debian 12/13, Ubuntu 22.04/24.04/26.04, hoặc AlmaLinux, Rocky Linux, CentOS Stream 9/10; kiến trúc x86_64 hoặc arm64 (aarch64).
 - Tối thiểu 1 GB RAM.
 - Quyền root (hoặc `sudo`).
 - Một địa chỉ IP công khai; tên miền là tùy chọn, có thể thêm sau.
@@ -50,6 +50,17 @@ curl -fsSLO https://mpanel.biz/install.sh
 less install.sh
 sh install.sh
 ```
+
+## AlmaLinux, Rocky Linux và CentOS Stream
+
+Trên các hệ này, Mini Panel làm thêm vài việc so với Debian và Ubuntu:
+
+- Nginx 1.28.3 lấy từ kho nginx.org và được khoá phiên bản bằng `dnf versionlock`, để `dnf upgrade` không thay nó.
+- PHP 7.4 trở lên lấy từ kho Remi (cần EPEL, bộ cài tự bật). PHP 7.0 đến 7.3 và mô-đun ModSecurity do dự án tự build, có kiểm mã SHA-256.
+- MariaDB lấy từ rpm.mariadb.org, MySQL từ repo.mysql.com. Trên bản 10 chỉ có MySQL 8.4, vì repo.mysql.com không phát hành MySQL 8.0 cho hệ này.
+- **SELinux vẫn bật.** Panel tự gán nhãn cho thư mục website, log, socket PHP-FPM và cổng của panel, nên bạn không cần tắt SELinux.
+- **firewalld bị tắt.** Panel quản lý tường lửa bằng nftables ở trang [Tường lửa](/firewall/).
+- PHP 7.0 đến 7.3 trên bản 10 không có tiện ích `intl`.
 
 ## Sau khi cài
 

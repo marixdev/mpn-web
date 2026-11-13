@@ -31,16 +31,24 @@ command -v systemctl >/dev/null 2>&1 || die "systemd is required"
 [ -r /etc/os-release ] || die "cannot read /etc/os-release"
 # shellcheck disable=SC1091
 . /etc/os-release
+# AlmaLinux and Rocky Linux give the minor release in VERSION_ID (9.8, 10.2), CentOS Stream only the major one.
+MPN_FAMILY=debian
 case "${ID:-}:${VERSION_ID:-}" in
   ubuntu:22.04|ubuntu:24.04|ubuntu:26.04|debian:12|debian:13) ;;
-  *) die "unsupported system ${PRETTY_NAME:-unknown}; supported: Ubuntu 22.04, 24.04, 26.04, Debian 12, 13" ;;
+  almalinux:9|almalinux:9.*|almalinux:10|almalinux:10.*|rocky:9|rocky:9.*|rocky:10|rocky:10.*|centos:9|centos:10) MPN_FAMILY=el ;;
+  *) die "unsupported system ${PRETTY_NAME:-unknown}; supported: Ubuntu 22.04, 24.04, 26.04, Debian 12, 13, AlmaLinux, Rocky Linux and CentOS Stream 9, 10" ;;
 esac
 case "$MPN_PORT" in ''|*[!0-9]*) die "MPN_PANEL_PORT must be a number" ;; esac
 
 if ! command -v curl >/dev/null 2>&1 || ! command -v sha256sum >/dev/null 2>&1; then
   say "Installing curl"
-  DEBIAN_FRONTEND=noninteractive apt-get update -qq
-  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates coreutils
+  if [ "$MPN_FAMILY" = el ]; then
+    # The images ship curl-minimal, which gives the curl command; asking for curl would conflict with it.
+    dnf -y -q install ca-certificates coreutils || die "dnf could not install coreutils"
+  else
+    DEBIAN_FRONTEND=noninteractive apt-get update -qq
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates coreutils
+  fi
 fi
 
 case "$MPN_WANT" in ''|v[0-9]*|[0-9]*) ;; *) die "MPN_VERSION must look like 1.0.0" ;; esac
@@ -97,6 +105,14 @@ cat <<EOF
   3. Add a website, point its domain to $IP and turn on SSL.
 
   If your provider has a firewall, open TCP ports 80, 443 and $MPN_PORT.
+EOF
+if [ "$MPN_FAMILY" = el ]; then
+  cat <<EOF
+  On this system firewalld was turned off: the panel manages the firewall itself (Firewall page).
+  SELinux stays on; the panel labels the folders of the websites for nginx and PHP-FPM.
+EOF
+fi
+cat <<EOF
   Forgot the password later? Run: mpn web passwd
   Documentation: https://mpanel.biz
 
@@ -111,6 +127,11 @@ cat <<EOF
   3. Thêm website, trỏ tên miền về $IP rồi bật SSL.
 
   Mở các cổng TCP 80, 443 và $MPN_PORT nếu nhà cung cấp có tường lửa riêng.
+EOF
+if [ "$MPN_FAMILY" = el ]; then
+  echo "  firewalld đã được tắt: panel tự quản lý tường lửa (trang Tường lửa). SELinux vẫn bật."
+fi
+cat <<EOF
   Tài liệu: https://mpanel.biz
 
 EOF

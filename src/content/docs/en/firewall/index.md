@@ -15,7 +15,7 @@ The **SSH** port and the **panel** port (with phpMyAdmin) are always open and ca
 
 Click **Enable firewall**. The first time, the panel installs nftables if missing and opens ports 80 and 443 (websites) plus the SSH and panel ports. The server can still reach the Internet normally.
 
-**Disable firewall** keeps the rules and only stops applying them. If the machine runs ufw or firewalld, turn it off first: two firewalls together make the rules unpredictable.
+**Disable firewall** keeps the rules and only stops applying them. If the machine runs ufw, turn it off first: two firewalls together make the rules unpredictable. On AlmaLinux, Rocky Linux and CentOS Stream the installer has already turned firewalld off.
 
 ## Adding a rule
 

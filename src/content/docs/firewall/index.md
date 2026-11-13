@@ -15,7 +15,7 @@ Cổng **SSH** và cổng **panel** (cùng phpMyAdmin) luôn mở và không xo�
 
 Nhấn **Bật tường lửa**. Lần đầu, panel cài nftables nếu chưa có và mở sẵn cổng 80, 443 (website), cùng cổng SSH và panel. Máy vẫn truy cập ra ngoài bình thường.
 
-**Tắt tường lửa** giữ lại các luật, chỉ ngừng áp dụng. Nếu máy đang chạy ufw hoặc firewalld, hãy tắt chúng trước, vì hai tường lửa chạy cùng nhau làm luật khó đoán.
+**Tắt tường lửa** giữ lại các luật, chỉ ngừng áp dụng. Nếu máy đang chạy ufw, hãy tắt nó trước, vì hai tường lửa chạy cùng nhau làm luật khó đoán. Trên AlmaLinux, Rocky Linux và CentOS Stream, bộ cài đã tự tắt firewalld.
 
 ## Thêm luật
 

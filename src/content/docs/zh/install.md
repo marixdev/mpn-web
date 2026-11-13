@@ -5,7 +5,7 @@ description: 用一条命令在您的 VPS 上安装 Mini Panel。
 
 ## 系统要求
 
-- 运行 Debian 12/13 或 Ubuntu 22.04/24.04/26.04 的 VPS，x86_64 或 arm64（aarch64）架构。
+- 运行 Debian 12/13、Ubuntu 22.04/24.04/26.04，或 AlmaLinux、Rocky Linux、CentOS Stream 9/10 的 VPS，x86_64 或 arm64（aarch64）架构。
 - 至少 1 GB 内存。
 - Root 权限（或 `sudo`）。
 - 公网 IP 地址；域名可选，之后可以再添加。
@@ -50,6 +50,17 @@ curl -fsSLO https://mpanel.biz/install.sh
 less install.sh
 sh install.sh
 ```
+
+## AlmaLinux、Rocky Linux 与 CentOS Stream
+
+在这些系统上，Mini Panel 与 Debian、Ubuntu 有以下不同：
+
+- Nginx 1.28.3 来自 nginx.org 软件源，并用 `dnf versionlock` 锁定版本，`dnf upgrade` 不会更换它。
+- PHP 7.4 及以上来自 Remi 软件源（需要 EPEL，安装程序会自动启用）。PHP 7.0 至 7.3 和 ModSecurity 模块由本项目自行构建，并校验 SHA-256。
+- MariaDB 来自 rpm.mariadb.org，MySQL 来自 repo.mysql.com。版本 10 只有 MySQL 8.4，因为 repo.mysql.com 没有为它发布 MySQL 8.0。
+- **SELinux 保持开启。** 面板会为网站目录、日志、PHP-FPM 套接字和面板端口设置标签，无需关闭 SELinux。
+- **firewalld 会被关闭。** 面板在[防火墙](/zh/firewall/)页面用 nftables 管理防火墙。
+- 版本 10 上的 PHP 7.0 至 7.3 没有 `intl` 扩展。
 
 ## 安装之后
 

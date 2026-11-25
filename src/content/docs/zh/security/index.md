@@ -69,6 +69,12 @@ description: 面板自身的 SSL 证书、带 OWASP 规则的 ModSecurity Web �
 
 首次使用时，面板会安装 `libnginx-mod-http-modsecurity` 和 `modsecurity-crs`。规则集约占用 30 至 60 MB 内存。被捕获的请求会记录到 `/var/log/mpn/modsec_audit.log`（保留 7 天）。实际被拦截的请求还会写入 `/var/log/mpn/sites/<website>/error.log`。
 
+## Cloudflare 后的访客地址
+
+网站经 Cloudflare 代理时，Nginx 只能看到 Cloudflare 的地址。开启 **Cloudflare 后的访客地址**卡片后，日志、fail2ban 和防火墙会看到访客的真实地址。在终端中：`mpn security cloudflare -on -apply`。
+
+Nginx 只在来自 Cloudflare 公布网段的连接上采用 `CF-Connecting-IP` 头中的地址，其他人发送的该头会被忽略。默认关闭。
+
 ## fail2ban
 
 在多次 SSH 或面板登录失败后，以及在多次被 OWASP 规则拦截的请求之后，它会封禁该 IP 地址。封禁时长为 1 小时。

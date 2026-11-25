@@ -23,6 +23,15 @@ description: 手动查看和编辑网站的 Nginx 配置。
 如果网站已启用 SSL，请保留 `location /.well-known/acme-challenge/` 代码块，以确保 Let's Encrypt 证书可以续期。
 :::
 
+## 手写配置的限制
+
+Nginx 在切换到 worker 账户之前以 root 身份打开日志文件，因此面板会对手写配置做额外检查（1.2.0 起）：
+
+- `access_log` 和 `error_log` 只能写入 `/var/log/mpn/sites/<网站>/` 中的文件（或 `off`、`stderr`、`syslog:`）。
+- 读取其他文件或影响整台机器的指令会被拒绝：`include`（Nginx 和面板的参数文件除外）、`load_module`、网站证书目录之外的 `ssl_certificate`、`*_temp_path`、`*_cache_path`、`user`、`pid` 等。
+
+面板会指出被拒绝的行。已有手写配置违反这些限制的网站，在下次应用时会报错，修改该行后即可恢复。
+
 ## 自定义配置生效期间
 
 以下更改**不会自动应用**于手写的配置，在您恢复默认配置之前，面板会拒绝这些更改：

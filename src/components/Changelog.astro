@@ -1,0 +1,131 @@
+---
+// The changelog of Mini Panel, read from the repository. It is rendered when the site is built, so the page works without
+// JavaScript and search engines see it; the browser then fetches the file again and replaces the list when the
+// repository has changed since the build. The first heading and intro of the file are dropped: the page has its own.
+import { marked } from 'marked';
+import { changelog, changelogPageUrl, changelogUrl } from '../lib/release';
+
+interface Props {
+	lang: string;
+}
+const { lang } = Astro.props;
+const text: Record<string, { source: string; failed: string }> = {
+	vi: { source: 'Nguồn: CHANGELOG.vi.md trên GitHub', failed: 'Không tải được nhật ký thay đổi. Xem trực tiếp trên GitHub:' },
+	en: { source: 'Source: CHANGELOG.md on GitHub', failed: 'The changelog could not be loaded. Read it on GitHub:' },
+	'zh-CN': { source: '来源：GitHub 上的 CHANGELOG.zh.md', failed: '无法加载更新日志。请在 GitHub 上查看：' },
+};
+const t = text[lang] ?? text.en;
+const page = changelogPageUrl(lang);
+
+// body drops everything before the first release heading and the link references at the end.
+function body(md: string): string {
+	const start = md.search(/^## \[/m);
+	return (start >= 0 ? md.slice(start) : md).replace(/^\[[^\]]+\]:\s+\S+\s*$/gm, '').trim();
+}
+const md = await changelog(lang);
+// Links in the file are relative to the repository (README.zh.md); point them at GitHub so they work on this site.
+const html = md
+	? (await marked.parse(body(md), { gfm: true })).replace(
+			/href="(?![a-z]+:|#|\/)([^"]*)"/gi,
+			'href="https://github.com/marixdev/mini-panel/blob/main/$1"',
+		)
+	: '';
+---
+
+<div class="changelog" data-changelog data-src={changelogUrl(lang)}>
+	{
+		html ? (
+			<div class="changelog-body" data-changelog-body set:html={html} />
+		) : (
+			<p>
+				{t.failed} <a href={page}>{page}</a>
+			</p>
+		)
+	}
+	<p class="changelog-source"><a href={page}>{t.source}</a></p>
+</div>
+
+<script>
+	import { marked } from 'marked';
+
+	// Links in the file are relative to the repository; make them point to GitHub so they still work on this site.
+	const REPO_BLOB = 'https://github.com/marixdev/mini-panel/blob/main/';
+
+	function body(md: string): string {
+		const start = md.search(/^## \[/m);
+		return (start >= 0 ? md.slice(start) : md).replace(/^\[[^\]]+\]:\s+\S+\s*$/gm, '').trim();
+	}
+
+	function fixLinks(root: Element) {
+		for (const a of root.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+			const href = a.getAttribute('href') ?? '';
+			if (!/^[a-z]+:|^#|^\//i.test(href)) a.href = REPO_BLOB + href;
+			if (/^https?:/i.test(a.href) && !a.href.startsWith(location.origin)) a.rel = 'noopener noreferrer';
+		}
+	}
+
+	// The changelog comes from the project's own repository, but it is still a remote file: only the elements Markdown
+	// produces are kept, and every attribute except href (and only http(s) or relative ones) is removed.
+	const ALLOWED = new Set(['H2', 'H3', 'H4', 'P', 'UL', 'OL', 'LI', 'A', 'CODE', 'PRE', 'STRONG', 'EM', 'BLOCKQUOTE', 'BR', 'HR', 'DEL']);
+	function clean(html: string): DocumentFragment {
+		const tpl = document.createElement('template');
+		tpl.innerHTML = html;
+		const walk = (node: Element) => {
+			for (const el of [...node.children]) {
+				if (!ALLOWED.has(el.tagName)) {
+					el.replaceWith(document.createTextNode(el.textContent ?? ''));
+					continue;
+				}
+				for (const attr of [...el.attributes]) {
+					const keep = el.tagName === 'A' && attr.name === 'href' && !/^\s*(javascript|data|vbscript):/i.test(attr.value);
+					if (!keep) el.removeAttribute(attr.name);
+				}
+				walk(el);
+			}
+		};
+		walk(tpl.content as unknown as Element);
+		return tpl.content;
+	}
+
+	for (const box of document.querySelectorAll<HTMLElement>('[data-changelog]')) {
+		const shown = box.querySelector('[data-changelog-body]');
+		if (shown) fixLinks(shown);
+		fetch(box.dataset.src!, { cache: 'no-cache' })
+			.then((r) => (r.ok ? r.text() : Promise.reject()))
+			.then(async (md) => {
+				const fresh = document.createElement('div');
+				fresh.className = 'changelog-body';
+				fresh.dataset.changelogBody = '';
+				fresh.append(clean(await marked.parse(body(md), { gfm: true })));
+				fixLinks(fresh);
+				if (shown && shown.innerHTML === fresh.innerHTML) return;
+				if (shown) shown.replaceWith(fresh);
+				else box.querySelector('p')?.replaceWith(fresh);
+			})
+			.catch(() => {});
+	}
+</script>
+
+<style>
+	.changelog :global(h2) {
+		margin-top: 2.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		font-size: var(--sl-text-h3);
+	}
+	.changelog :global(.changelog-body > h2:first-child) {
+		margin-top: 0;
+		padding-top: 0;
+		border-top: 0;
+	}
+	.changelog :global(h3) {
+		margin-top: 1.25rem;
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-gray-2);
+	}
+	.changelog-source {
+		margin-top: 2.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>

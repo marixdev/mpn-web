@@ -1,0 +1,161 @@
+---
+// The landing page hero: headline, tagline and buttons from the page's frontmatter, the install command with a copy
+// button, and a screenshot of the panel. The version badge is read from the latest GitHub release when the site is
+// built, and the browser asks GitHub again when the page loads, so a release made after the last build still shows.
+import { Image } from 'astro:assets';
+import { latestVersion, RELEASES_URL } from '../lib/release';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+
+const version = await latestVersion();
+const lang = Astro.locals.starlightRoute.lang;
+const base = lang === 'vi' ? '/vi' : lang === 'zh-CN' ? '/zh' : '';
+const dir = lang === 'en' ? 'en' : lang === 'zh-CN' ? 'zh' : 'vi';
+
+const text: Record<string, { label: string; news: string; copy: string; copied: string; note: string; shot: string }> = {
+	vi: {
+		label: 'Xem thay đổi của bản',
+		news: 'Có gì mới',
+		copy: 'Sao chép lệnh cài đặt',
+		copied: 'Đã sao chép',
+		note: 'Chạy với quyền root, rồi mở liên kết thiết lập mà bộ cài in ra để tạo tài khoản quản trị.',
+		shot: 'Trang Giám sát của Mini Panel',
+	},
+	en: {
+		label: 'See what changed in',
+		news: 'What’s new',
+		copy: 'Copy the install command',
+		copied: 'Copied',
+		note: 'Run as root, then open the setup link the installer prints to create an administrator account.',
+		shot: 'The Monitoring page of Mini Panel',
+	},
+	'zh-CN': {
+		label: '查看更新内容：',
+		news: '更新内容',
+		copy: '复制安装命令',
+		copied: '已复制',
+		note: '以 root 身份运行，然后打开安装程序输出的设置链接，创建管理员账户。',
+		shot: 'Mini Panel 的监控页面',
+	},
+};
+const t = text[lang] ?? text.en;
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshots/*/monitor.png', { eager: true });
+const shot = shots[`../assets/screenshots/${dir}/monitor.png`]?.default;
+const command = 'curl -fsSL https://mpanel.biz/install.sh | sh';
+---
+
+<div class="lp-hero">
+	<div class="lp-hero-copy">
+		{
+			version && (
+				<a class="lp-badge" href={`${base}/changelog/`} data-version-badge data-label={t.label} aria-label={`${t.label} ${version}`}>
+					<span class="lp-badge-dot" aria-hidden="true" />
+					<span class="lp-badge-ver">v<span data-version>{version}</span></span>
+					<span class="lp-badge-news">{t.news}</span>
+					<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+				</a>
+			)
+		}
+		<h1 id="_top" data-page-title set:html={title} />
+		{tagline && <p class="lp-tagline" set:html={tagline} />}
+
+		<div class="lp-install">
+			<span class="lp-install-prompt" aria-hidden="true">$</span>
+			<code data-command>{command}</code>
+			<button type="button" class="lp-copy" data-copy aria-label={t.copy} title={t.copy} data-copied={t.copied}>
+				<svg class="lp-copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>
+				<svg class="lp-check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+			</button>
+			<span class="lp-sr-only" role="status" data-copy-status></span>
+		</div>
+		<p class="lp-install-note" set:html={t.note} />
+
+		{
+			actions.length > 0 && (
+				<div class="lp-actions">
+					{actions.map(({ link, text, variant }) => (
+						<a class:list={['lp-btn', variant === 'primary' || !variant ? 'lp-btn-primary' : 'lp-btn-secondary']} href={link}>
+							{text}
+							{(variant === 'primary' || !variant) && (
+								<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+							)}
+						</a>
+					))}
+				</div>
+			)
+		}
+	</div>
+
+	{
+		shot && (
+			<figure class="lp-window">
+				<div class="lp-window-bar" aria-hidden="true">
+					<span /><span /><span />
+					<div class="lp-window-url">https://server:2610/monitor</div>
+				</div>
+				<div class="lp-window-body">
+					<Image src={shot} alt={t.shot} widths={[640, 960, 1440]} sizes="(min-width: 62rem) 38rem, 100vw" loading="eager" fetchpriority="high" />
+				</div>
+			</figure>
+		)
+	}
+</div>
+
+<script define:vars={{ releasesUrl: RELEASES_URL }}>
+	// Copy the install command. navigator.clipboard needs a secure context, which the live site has.
+	const btn = document.querySelector('[data-copy]');
+	const status = document.querySelector('[data-copy-status]');
+	const cmd = document.querySelector('[data-command]');
+	let timer;
+	btn?.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(cmd.textContent.trim());
+			btn.dataset.state = 'copied';
+			status.textContent = btn.dataset.copied;
+			clearTimeout(timer);
+			timer = setTimeout(() => {
+				delete btn.dataset.state;
+				status.textContent = '';
+			}, 2000);
+		} catch (_) {
+			// Clipboard blocked: select the text so the visitor can copy it by hand.
+			const range = document.createRange();
+			range.selectNodeContents(cmd);
+			const sel = getSelection();
+			sel.removeAllRanges();
+			sel.addRange(range);
+		}
+	});
+
+	// Check GitHub for a newer release. GitHub allows 60 unauthenticated API calls an hour per IP, so the answer is kept
+	// for an hour.
+	const badge = document.querySelector('[data-version-badge]');
+	if (badge) {
+		const show = (v) => {
+			if (!/^\d+\.\d+\.\d+$/.test(v)) return;
+			badge.querySelector('[data-version]').textContent = v;
+			badge.setAttribute('aria-label', badge.dataset.label + ' ' + v);
+		};
+		const KEY = 'mpn-latest-version';
+		let cached = null;
+		try {
+			cached = JSON.parse(localStorage.getItem(KEY) || 'null');
+		} catch (_) {}
+		if (cached && Date.now() - cached.at < 3600e3) {
+			show(cached.v);
+		} else {
+			fetch(releasesUrl, { headers: { Accept: 'application/vnd.github+json' } })
+				.then((r) => (r.ok ? r.json() : Promise.reject()))
+				.then((d) => {
+					const v = String(d.tag_name || '').replace(/^v/, '');
+					show(v);
+					try {
+						localStorage.setItem(KEY, JSON.stringify({ v, at: Date.now() }));
+					} catch (_) {}
+				})
+				.catch(() => {});
+		}
+	}
+</script>

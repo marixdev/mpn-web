@@ -1,35 +1,35 @@
 ---
-title: Tổng quan Website
-description: Danh sách website và các loại website Mini Panel hỗ trợ.
+title: Websites overview
+description: View your websites and learn which site types Mini Panel supports.
 ---
 
-Trang **Website** là trang chính của panel — nơi liệt kê toàn bộ website đang chạy trên máy chủ.
+The **Websites** page is the panel's main page — it lists every website currently running on the server.
 
-![Trang danh sách Website với một website PHP demo-com đang chạy](../../../assets/screenshots/vi/websites.png)
+![Websites list page with one running PHP website, demo-com](../../../assets/screenshots/en/websites.png)
 
-## Thông tin hiển thị mỗi website
+## Information shown for each website
 
-- **Tên**: tên hệ thống của website (dùng làm tên tài khoản SSH/SFTP, tên thư mục home).
-- **Loại**: PHP, Node.js, Python, Static hoặc Reverse proxy.
-- **Tên miền**: tên miền chính; các tên miền phụ hiện gọn dưới dạng "+N tên miền khác".
-- **Chi tiết**: phiên bản runtime (PHP 8.4, Node 22...) hoặc địa chỉ đích (với reverse proxy).
-- **SSL**: có/không có chứng chỉ TLS.
+- **Name**: the website's system name (used as the SSH/SFTP account name and home directory name).
+- **Type**: PHP, Node.js, Python, Static or Reverse proxy.
+- **Domain**: the primary domain; extra domains collapse into "+N other domains".
+- **Details**: the runtime version (PHP 8.4, Node 22...) or the upstream address (for reverse proxy).
+- **SSL**: whether a TLS certificate is installed.
 
-## Các loại website
+## Website types
 
-| Loại | Dùng cho | Thư mục gốc mặc định |
+| Type | Used for | Default document root |
 |---|---|---|
-| **PHP** | WordPress, Laravel, mã PHP tự viết | `htdocs` (hoặc `public` nếu dùng khung PHP) |
-| **Node.js** | Ứng dụng Node chạy thường trực (Express, Next.js...) | thư mục được chỉ định khi tạo |
-| **Python** | Flask, Django, FastAPI chạy qua virtualenv riêng | thư mục được chỉ định khi tạo |
-| **Static** | HTML/CSS/JS tĩnh, không cần xử lý phía server | `htdocs` |
-| **Reverse proxy** | Chuyển tiếp request tới một địa chỉ khác (ứng dụng chạy ở máy/cổng khác) | không áp dụng |
+| **PHP** | WordPress, Laravel, custom PHP code | `htdocs` (or `public` when using a PHP framework) |
+| **Node.js** | Long-running Node apps (Express, Next.js...) | the directory chosen at creation |
+| **Python** | Flask, Django, FastAPI, running in their own virtualenv | the directory chosen at creation |
+| **Static** | Plain HTML/CSS/JS, no server-side processing | `htdocs` |
+| **Reverse proxy** | Forwards requests to another address (an app running on a different host/port) | not applicable |
 
-Mỗi loại có các tab cấu hình khác nhau khi mở chi tiết một website — xem [Thêm website](/websites/add/) và [Tab Tổng quan](/websites/overview-tab/).
+Each type has different settings tabs once you open a website's detail page — see [Adding a website](/websites/add/) and [Overview tab](/websites/overview-tab/).
 
-## Các việc có thể làm từ đây
+## What you can do from here
 
-- [Thêm website mới](/websites/add/)
-- Nhấn vào tên một website để mở trang chi tiết, với các tab: Tổng quan, Cơ sở dữ liệu, Sao lưu… Mục SSH/SFTP nằm trong tab Tổng quan.
-- **Áp dụng**: tải lại cấu hình Nginx của website (hữu ích sau khi sửa tay, hoặc khi nghi ngờ cấu hình đang chạy không khớp với cài đặt đã lưu).
-- **Gỡ**: xoá website khỏi máy chủ (có xác nhận trước khi thực hiện).
+- [Add a new website](/websites/add/)
+- Click a website's name to open its detail page, with tabs: Overview, Databases, Backups, and more. The SSH/SFTP settings are in Overview.
+- **Apply**: reload the website's Nginx configuration (useful after a manual edit, or if the running configuration seems out of sync with saved settings).
+- **Remove**: delete the website from the server (with a confirmation step before it happens).

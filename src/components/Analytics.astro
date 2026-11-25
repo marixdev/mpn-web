@@ -1,0 +1,58 @@
+---
+const endpoint = import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT ?? 'https://mpanel.goatcounter.com/count';
+const labels: Record<string, string> = {
+	vi: 'Tổng lượt truy cập',
+	en: 'Total visits',
+	'zh-CN': '总访问量',
+};
+const label = labels[Astro.locals.starlightRoute.lang] ?? labels.en;
+const counterUrl = endpoint ? new URL('/counter/TOTAL.json', endpoint).href : '';
+---
+
+{endpoint && (
+	<p class="visitor-counter" data-counter-url={counterUrl}>
+		<span>{label}</span>
+		<strong aria-live="polite">—</strong>
+		<span class="counter-credit">· GoatCounter</span>
+	</p>
+)}
+
+{import.meta.env.PROD && endpoint && (
+	<script is:inline data-goatcounter={endpoint} async src="https://gc.zgo.at/count.js"></script>
+)}
+
+<script>
+	const counter = document.querySelector<HTMLElement>('[data-counter-url]');
+	const value = counter?.querySelector('strong');
+	if (counter?.dataset.counterUrl && value) {
+		fetch(counter.dataset.counterUrl, { signal: AbortSignal.timeout(8000) })
+			.then((response) => {
+				if (!response.ok) throw new Error('Counter unavailable');
+				return response.json();
+			})
+			.then((data) => {
+				if (typeof data.count === 'string' || typeof data.count === 'number') {
+					value.textContent = String(data.count);
+				}
+			})
+			.catch(() => { /* Keep the placeholder when public counts are unavailable. */ });
+	}
+</script>
+
+<style>
+	.visitor-counter {
+		display: flex;
+		justify-content: center;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 1.5rem 0 0;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+	}
+	.visitor-counter strong {
+		color: var(--sl-color-text);
+		font-variant-numeric: tabular-nums;
+	}
+	.counter-credit { font-size: 0.85em; }
+</style>

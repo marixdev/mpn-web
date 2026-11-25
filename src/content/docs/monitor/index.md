@@ -1,22 +1,22 @@
 ---
-title: Giám sát
-description: Theo dõi CPU, bộ nhớ, ổ đĩa, mạng và dịch vụ của máy chủ.
+title: Monitoring
+description: Watch the server's CPU, memory, disk, network and services.
 ---
 
-![Trang Giám sát](../../../assets/screenshots/vi/monitor.png)
+![The Monitoring page](../../../assets/screenshots/en/monitor.png)
 
-Trang **Giám sát** hiển thị tình trạng bộ xử lý, bộ nhớ, ổ đĩa và mạng. Số liệu lấy mỗi 30 giây và giữ 24 giờ. Panel mới cài cần vài phút để có đủ hai lần đo trước khi vẽ biểu đồ.
+The **Monitoring** page shows the state of the processor, memory, disks and network. Figures are sampled every 30 seconds and kept for 24 hours. A freshly installed panel needs a few minutes to collect two samples before charts appear.
 
-## Khoảng thời gian
+## Time range
 
-Chọn **1 giờ**, **6 giờ** hoặc **24 giờ** để đổi phạm vi các biểu đồ. Mỗi biểu đồ có thể xem dạng bảng.
+Choose **1 hour**, **6 hours** or **24 hours** to change the range of the charts. Each chart can also be viewed as a table.
 
-## Các chỉ số
+## Metrics
 
-- **Bộ xử lý**: mức dùng CPU và số nhân.
-- **Bộ nhớ**: mức đang dùng, không tính bộ nhớ đệm hệ thống có thể thu hồi; kèm swap.
-- **Tải trung bình**: trong 1 phút, so với số nhân. Bằng số nhân là đầy tải. Nhãn: Bình thường, Khá cao, Quá tải.
-- **Thời gian chạy**: từ lần khởi động gần nhất.
-- **Ổ đĩa**: mức dùng từng phân vùng. Nhãn **Sắp đầy** và **Gần hết chỗ** báo sớm.
-- **Mạng**: tốc độ nhận và gửi qua các card mạng thật.
-- **Dịch vụ**: Đang chạy, Đã dừng hoặc Lỗi. Quản lý chi tiết ở [Dịch vụ](/services/).
+- **Processor**: CPU usage and core count.
+- **Memory**: used memory, excluding reclaimable system cache, plus swap.
+- **Load average**: 1-minute load compared with the core count. A load equal to the core count is full. Labels: Normal, Fairly high, Overloaded.
+- **Uptime**: since the last boot.
+- **Disk**: usage per partition. The **Filling up** and **Almost full** labels warn early.
+- **Network**: receive and send speed across physical network interfaces.
+- **Services**: Running, Stopped or Failed. Manage them in [Services](/services/).

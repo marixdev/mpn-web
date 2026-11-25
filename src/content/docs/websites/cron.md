@@ -1,35 +1,35 @@
 ---
 title: Cron
-description: Đặt lịch chạy lệnh định kỳ cho website.
+description: Schedule recurring commands for a website.
 ---
 
-Tab **Cron** quản lý các công việc định kỳ của website. Mỗi công việc chạy bằng chính tài khoản hệ thống của website, nên không đụng được vào tệp của website khác.
+The **Cron** tab manages a website's scheduled jobs. Each job runs as the website's own system account, so it cannot touch another website's files.
 
-## Danh sách công việc
+## Job list
 
-Bảng liệt kê từng công việc với bốn cột:
+The table lists each job with four columns:
 
-- **Chạy**: lịch ở dạng dễ đọc, kèm biểu thức cron gốc nếu khác.
-- **Lệnh**: lệnh sẽ chạy.
-- **Trạng thái**: Bật hoặc Tắt.
-- **Thao tác**: **Tạm dừng** / **Tiếp tục** và **Xoá**.
+- **Runs**: the schedule in readable form, with the raw cron expression when it differs.
+- **Command**: the command that will run.
+- **State**: On or Off.
+- **Actions**: **Pause** / **Resume** and **Delete**.
 
-Tạm dừng giữ lại công việc nhưng không chạy, tiện khi cần tắt tạm thời.
+Pausing keeps the job but stops it from running, which is handy for a temporary shut-off.
 
-## Thêm công việc
+## Adding a job
 
-1. Ở ô **Chạy**, chọn một lịch có sẵn (mặc định là 3 giờ sáng mỗi ngày).
-2. Nếu cần lịch riêng, điền ô **Hoặc lịch tự viết** gồm năm trường cách nhau bằng dấu cách: `phút giờ ngày tháng thứ`, ví dụ `*/10 8-18 * * 1-5`. Khi ô này có nội dung, nó được dùng thay cho lựa chọn bên trái.
-3. Nhập **Lệnh**, rồi nhấn **Thêm**.
+1. In **Runs**, pick a preset schedule (the default is 3 AM every day).
+2. For a custom schedule, fill in **Or a custom schedule** with five fields separated by spaces: `minute hour day month weekday`, for example `*/10 8-18 * * 1-5`. When this field has content, it replaces the preset on the left.
+3. Enter the **Command**, then click **Add**.
 
-Mỗi website có số công việc tối đa, hiển thị cạnh nút Thêm.
+Each website has a maximum number of jobs, shown next to the Add button.
 
-## Lưu ý khi viết lệnh
+## Writing the command
 
-- Lệnh chạy bằng `/bin/sh`, thư mục làm việc là thư mục chính của website.
-- Dùng đường dẫn đầy đủ, ví dụ `php8.4 /home/<tên-website>/htdocs/cron.php`.
-- Kết quả bị bỏ đi. Muốn giữ lại, thêm `>> ~/cron.log 2>&1` ở cuối lệnh.
+- The command runs through `/bin/sh`, with the website's home directory as the working directory.
+- Use full paths, for example `php8.4 /home/<website-name>/htdocs/cron.php`.
+- Output is discarded. To keep it, append `>> ~/cron.log 2>&1` to the command.
 
 :::tip
-Với WordPress, nên tắt `WP_CRON` mặc định và gọi `wp-cron.php` từ đây theo lịch cố định, để tác vụ không phụ thuộc vào lượt truy cập.
+For WordPress, disable the built-in `WP_CRON` and call `wp-cron.php` from here on a fixed schedule, so scheduled tasks do not depend on visitor traffic.
 :::

@@ -1,6 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // On a visitor's first page, pick the language by country: Vietnam gets Vietnamese, China gets Chinese, everyone else
 // English. The country comes from api.country.is (the visitor's IP is sent there once). If that fails or is slow, the
@@ -12,8 +15,8 @@ const geoLanguage = `(() => {
     const keep = (lang) => { document.cookie = 'lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); };
     const go = (lang) => {
       keep(lang);
-      const rest = location.pathname.replace(/^\\/(en|zh)(\\/|$)/, '/');
-      const want = lang === 'vi' ? rest : '/' + lang + rest;
+      const rest = location.pathname.replace(/^\\/(vi|zh)(\\/|$)/, '/');
+      const want = lang === 'en' ? rest : '/' + lang + rest;
       if (want !== location.pathname) location.replace(want + location.search + location.hash);
     };
     const byZone = () => {
@@ -29,20 +32,42 @@ const geoLanguage = `(() => {
   } catch (_) {}
 })();`;
 
+// Old English URLs (/en/<page>) moved to the root. Each English page gets a redirect from its /en/ address, generated from
+// the files in src/content/docs so new pages need no entry here. The Vietnamese and Chinese folders are skipped.
+function legacyEnglishRedirects() {
+	const docs = fileURLToPath(new URL('./src/content/docs/', import.meta.url));
+	const redirects = { '/en': '/' };
+	const walk = (dir, rel) => {
+		for (const entry of readdirSync(dir, { withFileTypes: true })) {
+			if (entry.isDirectory()) {
+				if (!rel && (entry.name === 'vi' || entry.name === 'zh')) continue;
+				walk(join(dir, entry.name), rel ? `${rel}/${entry.name}` : entry.name);
+			} else if (/\.mdx?$/.test(entry.name)) {
+				const name = entry.name.replace(/\.mdx?$/, '');
+				const page = name === 'index' ? rel : rel ? `${rel}/${name}` : name;
+				redirects[page ? `/en/${page}` : '/en'] = page ? `/${page}/` : '/';
+			}
+		}
+	};
+	walk(docs, '');
+	return redirects;
+}
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://mpanel.biz',
+	redirects: legacyEnglishRedirects(),
 	integrations: [
 		starlight({
 			title: 'Mini Panel',
 			logo: { src: './src/assets/logo.svg', alt: 'Mini Panel' },
 			customCss: ['./src/styles/landing.css'],
-			components: { Footer: './src/components/Footer.astro' },
+			components: { Footer: './src/components/Footer.astro', Hero: './src/components/Hero.astro' },
 			head: [{ tag: 'script', content: geoLanguage }],
 			defaultLocale: 'root',
 			locales: {
-				root: { label: 'Tiếng Việt', lang: 'vi' },
-				en: { label: 'English', lang: 'en' },
+				root: { label: 'English', lang: 'en' },
+				vi: { label: 'Tiếng Việt', lang: 'vi' },
 				zh: { label: '简体中文', lang: 'zh-CN' },
 			},
 			social: [
@@ -50,46 +75,49 @@ export default defineConfig({
 				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/QCzpvyYpKc' },
 			],
 			sidebar: [
-				{ label: 'Bắt đầu', translations: { en: 'Getting started', 'zh-CN': '入门' }, items: [
-					{ label: 'Giới thiệu', translations: { en: 'Introduction', 'zh-CN': '简介' }, slug: 'intro' },
-					{ label: 'Cài đặt', translations: { en: 'Installation', 'zh-CN': '安装' }, slug: 'install' },
-					{ label: 'Thiết lập lần đầu', translations: { en: 'First-run setup', 'zh-CN': '首次设置' }, slug: 'setup' },
-					{ label: 'Đăng nhập', translations: { en: 'Signing in', 'zh-CN': '登录' }, slug: 'login' },
+				{ label: 'Getting started', translations: { vi: 'Bắt đầu', 'zh-CN': '入门' }, items: [
+					{ label: 'Introduction', translations: { vi: 'Giới thiệu', 'zh-CN': '简介' }, slug: 'intro' },
+					{ label: 'Installation', translations: { vi: 'Cài đặt', 'zh-CN': '安装' }, slug: 'install' },
+					{ label: 'First-run setup', translations: { vi: 'Thiết lập lần đầu', 'zh-CN': '首次设置' }, slug: 'setup' },
+					{ label: 'Signing in', translations: { vi: 'Đăng nhập', 'zh-CN': '登录' }, slug: 'login' },
+					{ label: 'Changelog', translations: { vi: 'Nhật ký thay đổi', 'zh-CN': '更新日志' }, slug: 'changelog' },
 				] },
-				{ label: 'Website', translations: { en: 'Websites', 'zh-CN': '网站' }, items: [
-					{ label: 'Tổng quan Website', translations: { en: 'Websites overview', 'zh-CN': '网站概览' }, slug: 'websites' },
-					{ label: 'Thêm website', translations: { en: 'Adding a website', 'zh-CN': '添加网站' }, slug: 'websites/add' },
-					{ label: 'Tab Tổng quan', translations: { en: 'Overview tab', 'zh-CN': '概览标签页' }, slug: 'websites/overview-tab' },
-					{ label: 'Tệp', translations: { en: 'Files', 'zh-CN': '文件' }, slug: 'websites/files' },
-					{ label: 'SSH / SFTP', translations: { en: 'SSH / SFTP', 'zh-CN': 'SSH / SFTP' }, slug: 'websites/ssh' },
-					{ label: 'Cơ sở dữ liệu', translations: { en: 'Databases', 'zh-CN': '数据库' }, slug: 'websites/databases' },
-					{ label: 'Sao lưu', translations: { en: 'Backups', 'zh-CN': '备份' }, slug: 'websites/backups' },
-					{ label: 'SSL', translations: { en: 'SSL', 'zh-CN': 'SSL' }, slug: 'websites/ssl' },
-					{ label: 'vHost tùy chỉnh', translations: { en: 'Custom vHost', 'zh-CN': '自定义 vHost' }, slug: 'websites/vhost' },
-					{ label: 'Cron', translations: { en: 'Cron', 'zh-CN': '计划任务' }, slug: 'websites/cron' },
-					{ label: 'Nhật ký', translations: { en: 'Logs', 'zh-CN': '日志' }, slug: 'websites/logs' },
-					{ label: 'Terminal', translations: { en: 'Terminal', 'zh-CN': '终端' }, slug: 'websites/terminal' },
-					{ label: 'WordPress', translations: { en: 'WordPress', 'zh-CN': 'WordPress' }, slug: 'websites/wordpress' },
+				{ label: 'Websites', translations: { vi: 'Website', 'zh-CN': '网站' }, items: [
+					{ label: 'Websites overview', translations: { vi: 'Tổng quan Website', 'zh-CN': '网站概览' }, slug: 'websites' },
+					{ label: 'Adding a website', translations: { vi: 'Thêm website', 'zh-CN': '添加网站' }, slug: 'websites/add' },
+					{ label: 'Overview tab', translations: { vi: 'Tab Tổng quan', 'zh-CN': '概览标签页' }, slug: 'websites/overview-tab' },
+					{ label: 'Files', translations: { vi: 'Tệp', 'zh-CN': '文件' }, slug: 'websites/files' },
+					{ label: 'SSH / SFTP', translations: { vi: 'SSH / SFTP', 'zh-CN': 'SSH / SFTP' }, slug: 'websites/ssh' },
+					{ label: 'Databases', translations: { vi: 'Cơ sở dữ liệu', 'zh-CN': '数据库' }, slug: 'websites/databases' },
+					{ label: 'Backups', translations: { vi: 'Sao lưu', 'zh-CN': '备份' }, slug: 'websites/backups' },
+					{ label: 'SSL', translations: { vi: 'SSL', 'zh-CN': 'SSL' }, slug: 'websites/ssl' },
+					{ label: 'Custom vHost', translations: { vi: 'vHost tùy chỉnh', 'zh-CN': '自定义 vHost' }, slug: 'websites/vhost' },
+					{ label: 'Cron', translations: { vi: 'Cron', 'zh-CN': '计划任务' }, slug: 'websites/cron' },
+					{ label: 'Logs', translations: { vi: 'Nhật ký', 'zh-CN': '日志' }, slug: 'websites/logs' },
+					{ label: 'Terminal', translations: { vi: 'Terminal', 'zh-CN': '终端' }, slug: 'websites/terminal' },
+					{ label: 'WordPress', translations: { vi: 'WordPress', 'zh-CN': 'WordPress' }, slug: 'websites/wordpress' },
 				] },
-				{ label: 'Email', translations: { en: 'Email', 'zh-CN': '邮件' }, items: [
-					{ label: 'Máy chủ Email', translations: { en: 'Mail server', 'zh-CN': '邮件服务器' }, slug: 'email' },
-					{ label: 'Webmail', translations: { en: 'Webmail', 'zh-CN': 'Webmail' }, slug: 'email/webmail' },
-					{ label: 'DNS qua Cloudflare', translations: { en: 'DNS via Cloudflare', 'zh-CN': '通过 Cloudflare 配置 DNS' }, slug: 'email/cloudflare' },
+				{ label: 'Email', translations: { vi: 'Email', 'zh-CN': '邮件' }, items: [
+					{ label: 'Mail server', translations: { vi: 'Máy chủ Email', 'zh-CN': '邮件服务器' }, slug: 'email' },
+					{ label: 'Webmail', translations: { vi: 'Webmail', 'zh-CN': 'Webmail' }, slug: 'email/webmail' },
+					{ label: 'DNS via Cloudflare', translations: { vi: 'DNS qua Cloudflare', 'zh-CN': '通过 Cloudflare 配置 DNS' }, slug: 'email/cloudflare' },
 				] },
-				{ label: 'Giám sát', translations: { en: 'Monitoring', 'zh-CN': '监控' }, items: [
-					{ label: 'Giám sát máy chủ', translations: { en: 'Server monitoring', 'zh-CN': '服务器监控' }, slug: 'monitor' },
+				{ label: 'Monitoring', translations: { vi: 'Giám sát', 'zh-CN': '监控' }, items: [
+					{ label: 'Server monitoring', translations: { vi: 'Giám sát máy chủ', 'zh-CN': '服务器监控' }, slug: 'monitor' },
+					{ label: 'Telegram alerts', translations: { vi: 'Cảnh báo Telegram', 'zh-CN': 'Telegram 警报' }, slug: 'notify' },
+					{ label: 'Activity log', translations: { vi: 'Nhật ký hoạt động', 'zh-CN': '操作日志' }, slug: 'activity' },
 				] },
-				{ label: 'Tường lửa', translations: { en: 'Firewall', 'zh-CN': '防火墙' }, items: [
-					{ label: 'Tường lửa', translations: { en: 'Firewall', 'zh-CN': '防火墙' }, slug: 'firewall' },
+				{ label: 'Firewall', translations: { vi: 'Tường lửa', 'zh-CN': '防火墙' }, items: [
+					{ label: 'Firewall', translations: { vi: 'Tường lửa', 'zh-CN': '防火墙' }, slug: 'firewall' },
 				] },
-				{ label: 'Dịch vụ', translations: { en: 'Services', 'zh-CN': '服务' }, items: [
-					{ label: 'Quản lý dịch vụ', translations: { en: 'Managing services', 'zh-CN': '管理服务' }, slug: 'services' },
+				{ label: 'Services', translations: { vi: 'Dịch vụ', 'zh-CN': '服务' }, items: [
+					{ label: 'Managing services', translations: { vi: 'Quản lý dịch vụ', 'zh-CN': '管理服务' }, slug: 'services' },
 				] },
-				{ label: 'Bảo mật', translations: { en: 'Security', 'zh-CN': '安全' }, items: [
-					{ label: 'WAF & fail2ban', translations: { en: 'WAF & fail2ban', 'zh-CN': 'WAF 与 fail2ban' }, slug: 'security' },
+				{ label: 'Security', translations: { vi: 'Bảo mật', 'zh-CN': '安全' }, items: [
+					{ label: 'WAF & fail2ban', translations: { vi: 'WAF & fail2ban', 'zh-CN': 'WAF 与 fail2ban' }, slug: 'security' },
 				] },
-				{ label: 'Cài đặt tài khoản', translations: { en: 'Account settings', 'zh-CN': '账户设置' }, items: [
-					{ label: 'Mật khẩu & 2FA', translations: { en: 'Password & 2FA', 'zh-CN': '密码与 2FA' }, slug: 'account-settings' },
+				{ label: 'Account settings', translations: { vi: 'Cài đặt tài khoản', 'zh-CN': '账户设置' }, items: [
+					{ label: 'Password & 2FA', translations: { vi: 'Mật khẩu & 2FA', 'zh-CN': '密码与 2FA' }, slug: 'account-settings' },
 				] },
 			],
 		}),

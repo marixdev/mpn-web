@@ -1,5 +1,22 @@
 # mpn-web
 
+## GoatCounter
+
+The default endpoint is `https://mpanel.goatcounter.com/count` for `mpanel.biz`.
+No environment configuration or API key is needed. To use another GoatCounter
+site, copy `.env.example` to `.env` and set `PUBLIC_GOATCOUNTER_ENDPOINT` to
+the `data-goatcounter` URL from its installation code.
+
+Run `npm run build` and upload `dist/`. Tracking is enabled only in production
+builds, and is shared across all languages.
+The footer displays the site-wide total using GoatCounter's public counter.
+Enable "Allow adding visitor counts on your website" in GoatCounter site
+settings. Until enabled, or if the request fails, the footer shows a dash.
+Counts can be cached by GoatCounter for up to four hours. Detailed statistics
+remain available in your GoatCounter dashboard.
+After deploying, visit the website and check the dashboard with your ad blocker
+disabled. Set the endpoint to an empty string to build without tracking.
+
 Trang giới thiệu và tài liệu của Mini Panel tại [mpanel.biz](https://mpanel.biz), dựng bằng Astro Starlight. Tiếng Việt là ngôn ngữ chính (`src/content/docs/`), tiếng Anh nằm ở `src/content/docs/en/`.
 
 `public/install.sh` là bộ cài một dòng, phục vụ ở `https://mpanel.biz/install.sh`:

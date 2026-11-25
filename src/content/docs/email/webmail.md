@@ -1,33 +1,33 @@
 ---
 title: Webmail
-description: Đọc và gửi thư trong trình duyệt, ở trang Email hoặc ngay tại /webmail/ của website.
+description: Read and send mail in the browser, from the Email page or at a website's own /webmail/.
 ---
 
-Webmail cho phép đọc và gửi thư trong trình duyệt. Đăng nhập bằng địa chỉ email đầy đủ và mật khẩu hộp thư.
+Webmail lets you read and send mail in the browser. Sign in with the full email address and the mailbox password.
 
-## Webmail của máy chủ
+## Server webmail
 
-Trong trang [Email](/email/), mục **Web mail** bật hoặc tắt webmail cho cả máy. Đó là một chương trình Go nhỏ riêng, nghe trên một cổng cạnh cổng panel và dùng chung chứng chỉ của panel.
+On the [Email](/email/) page, the **Web mail** section turns webmail on or off for the whole machine. It is a small separate Go program that listens on a port next to the panel's port and shares the panel's certificate.
 
-- Chương trình tự thoát sau 15 phút không ai dùng và tự chạy lại khi có người mở, nên lúc rảnh nó không chiếm RAM.
-- Lần đầu, panel tải chương trình về và kiểm tra mã băm trước khi cài.
-- Panel tự thêm luật tường lửa cho cổng webmail khi tường lửa của panel đang bật.
-- Cần cài panel trên máy này, vì webmail dùng cổng và chứng chỉ của panel.
+- The program exits after 15 minutes of nobody using it and restarts when someone opens it, so it uses no RAM while idle.
+- The first time, the panel downloads the program and verifies its checksum before installing.
+- The panel adds a firewall rule for the webmail port when the panel firewall is on.
+- The panel must be installed on this machine, because webmail uses its port and certificate.
 
-## Webmail tại tên miền của website
+## Webmail on a website's domain
 
-Thẻ **Webmail tại tên miền này** trong tab Tổng quan của website bật webmail ngay tại `/webmail/` của chính website, không cần thêm tên miền hay chứng chỉ. Dùng được với cả tên miền phụ.
+The **Webmail on this domain** card in the website's Overview tab turns on webmail at the website's own `/webmail/`, with no extra domain or certificate. It also works with extra domains.
 
-Điều kiện:
+Requirements:
 
-- Máy chủ thư và webmail đã bật ở trang Email.
-- Website đã có [SSL](/websites/ssl/), vì mật khẩu không được nhập trên kết nối thường.
-- Nếu website dùng [vHost tuỳ chỉnh](/websites/vhost/), panel không tự thêm được, hãy thêm đoạn cấu hình `/webmail/` vào vHost bằng tay.
+- The mail server and webmail are turned on in the Email page.
+- The website has [SSL](/websites/ssl/), because passwords must not be typed over a plain connection.
+- If the website uses a [custom vHost](/websites/vhost/), the panel cannot add it for you. Add the `/webmail/` block to the vHost by hand.
 
 :::caution
-Webmail dùng chung gốc với website. Nếu website có lỗ hổng chạy mã, người đang mở webmail ở đó có thể bị đọc thư. Chỉ bật ở website bạn tin cậy.
+Webmail shares its origin with the website. If the website has a code-execution vulnerability, someone with webmail open there could have their mail read. Turn it on only for websites you trust.
 :::
 
-## Ngôn ngữ
+## Language
 
-Webmail là chương trình riêng nên chưa tự đổi ngôn ngữ theo công tắc ngôn ngữ của panel.
+Webmail is a separate program, so it does not yet follow the panel's language switch.

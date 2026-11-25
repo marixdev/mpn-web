@@ -1,46 +1,46 @@
 ---
 title: Email
-description: Máy chủ thư riêng với Postfix, Dovecot và OpenDKIM; tên miền, hộp thư, bí danh.
+description: Your own mail server with Postfix, Dovecot and OpenDKIM; domains, mailboxes and aliases.
 ---
 
-![Trang Email của panel](../../../assets/screenshots/vi/email.png)
+![The panel's Email page](../../../assets/screenshots/en/email.png)
 
-Trang **Email** quản lý máy chủ thư của cả máy: nhận và gửi thư cho tên miền của các website, hộp thư đọc qua IMAP. Máy chủ thư chỉ được cài khi bạn bật.
+The **Email** page manages the server-wide mail server: it receives and sends mail for your websites' domains, and mailboxes are read over IMAP. The mail server is installed only when you turn it on.
 
-## Bật máy chủ thư
+## Turning on the mail server
 
-Khi bật, panel cài Postfix (nhận và gửi), Dovecot (hộp thư, IMAP) và OpenDKIM (ký thư). Ba dịch vụ này tốn khoảng 40 đến 80 MB RAM. Tắt lại thì dịch vụ dừng, hộp thư và khoá DKIM vẫn được giữ.
+When enabled, the panel installs Postfix (receive and send), Dovecot (mailboxes, IMAP) and OpenDKIM (signing). These three services use about 40 to 80 MB of RAM. Turning it off stops the services and keeps mailboxes and DKIM keys.
 
-1. Nhập **Tên máy chủ thư**, ví dụ `mail.example.com`.
-2. Trỏ bản ghi **A** của tên này về IP máy chủ, và đặt **PTR** (reverse DNS) của IP trùng với tên đó ở nơi thuê máy chủ.
-3. Nhấn **Bật máy chủ thư**.
+1. Enter the **Mail server name**, for example `mail.example.com`.
+2. Point its **A** record to the server IP, and set the IP's **PTR** (reverse DNS) to the same name at your hosting provider.
+3. Click **Enable mail server**.
 
-Panel mở các cổng thư trong tường lửa nếu tường lửa của panel đang bật. Nhiều nhà cung cấp VPS chặn cổng 25 gửi ra, hãy hỏi họ mở nếu thư không đi được.
+The panel opens the mail ports in the firewall if the panel firewall is on. Many VPS providers block outbound port 25. Ask them to open it if mail does not go out.
 
-Nếu máy đang có Exim, Sendmail hoặc OpenSMTPD chiếm cổng 25, hãy gỡ chúng trước.
+If Exim, Sendmail or OpenSMTPD holds port 25 on the machine, remove it first.
 
-## Chứng chỉ TLS
+## TLS certificate
 
-Chứng chỉ ban đầu là loại tự ký nên ứng dụng thư sẽ cảnh báo. Nhấn **Lấy chứng chỉ Let's Encrypt** cho tên máy chủ thư trước khi dùng thật. Cần bản ghi A đã trỏ đúng và Nginx chạy ở cổng 80. Panel tự gia hạn.
+The initial certificate is self-signed, so mail apps will warn. Click **Get Let's Encrypt certificate** for the mail server name before real use. It needs the A record to be correct and Nginx running on port 80. The panel renews it automatically.
 
-## Tên miền thư
+## Mail domains
 
-Thêm tên miền ở mục **Tên miền thư**. Panel tạo khoá DKIM và hiện các bản ghi DNS cần thêm (MX, SPF, DKIM, DMARC). DMARC bắt đầu ở chế độ theo dõi (`p=none`).
+Add a domain in **Mail domains**. The panel creates a DKIM key and shows the DNS records to add (MX, SPF, DKIM, DMARC). DMARC starts in monitoring mode (`p=none`).
 
-Nếu tên miền dùng Cloudflare, xem [Thêm DNS qua Cloudflare](/email/cloudflare/).
+If the domain uses Cloudflare, see [Adding DNS through Cloudflare](/email/cloudflare/).
 
-## Hộp thư và bí danh
+## Mailboxes and aliases
 
-Bạn cũng có thể quản lý hộp thư và bí danh trong tab **Email** của từng website.
+You can also manage mailboxes and aliases in each website’s **Email** tab.
 
-- **Hộp thư**: tên, mật khẩu 10 đến 128 ký tự (panel chỉ lưu bản băm), dung lượng tối đa tuỳ chọn.
-- **Bí danh**: thư gửi tới bí danh được chuyển tới tối đa 20 địa chỉ đích, kể cả ở tên miền khác.
-- Xoá tên miền sẽ xoá mọi hộp thư và bí danh của nó khỏi panel; tick thêm ô để xoá luôn thư đã lưu trên đĩa.
+- **Mailboxes**: name, a 10 to 128 character password (the panel stores only a hash), and an optional maximum size.
+- **Aliases**: mail sent to an alias is forwarded to up to 20 target addresses, including ones on other domains.
+- Deleting a domain removes all its mailboxes and aliases from the panel. Tick the extra box to also delete the stored mail on disk.
 
-## Cấu hình ứng dụng thư
+## Mail client settings
 
-- **Nhận (IMAP)**: máy chủ thư của bạn, cổng 993 (SSL/TLS).
-- **Gửi (SMTP)**: cổng 465 (SSL/TLS) hoặc 587 (STARTTLS).
-- Tên đăng nhập là địa chỉ email đầy đủ.
+- **Incoming (IMAP)**: your mail server name, port 993 (SSL/TLS).
+- **Outgoing (SMTP)**: port 465 (SSL/TLS) or 587 (STARTTLS).
+- The username is the full email address.
 
-Xem tiếp [Webmail](/email/webmail/).
+Next: [Webmail](/email/webmail/).

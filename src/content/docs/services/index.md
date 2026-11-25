@@ -1,27 +1,38 @@
 ---
-title: Dịch vụ
-description: Khởi động, dừng, nạp lại và cài đặt các thành phần Mini Panel quản lý.
+title: Services
+description: Start, stop, reload and install the components Mini Panel manages.
 ---
 
-![Trang Dịch vụ](../../../assets/screenshots/vi/services.png)
+![The Services page](../../../assets/screenshots/en/services.png)
 
-Trang **Dịch vụ** liệt kê những gì Mini Panel quản lý trên máy chủ. Thành phần đã cài thì khởi động, dừng hoặc nạp lại ngay tại đây; thành phần chưa cài thì cài bằng một nút.
+The **Services** page lists what Mini Panel manages on the server. Installed components can be started, stopped or reloaded right here. Components that are not installed can be installed with one button.
 
-## Các nhóm
+## Service groups
 
-- **Dịch vụ chạy nền**: web server, bảo mật và các chương trình của máy chủ thư. Bộ thư và fail2ban cài ở trang riêng của chúng.
-- **Máy chủ cơ sở dữ liệu**: mỗi máy dùng một loại, MariaDB hoặc MySQL. Chọn phiên bản trước khi cài; phiên bản có sẵn phụ thuộc hệ điều hành. Đã có máy chủ thì không cài thêm loại kia ở đây.
-- **Phiên bản PHP**: cài thêm khi một website cần. Một phiên bản chỉ chạy khi có website dùng nó, nên phiên bản mới cài ở trạng thái đã dừng.
-- **Phiên bản Node.js**: cài vào `/opt/node`. Website Node chọn phiên bản khi tạo hoặc trong cài đặt của website.
-- **Công cụ**: phpMyAdmin, mở bằng nút trong tab [Cơ sở dữ liệu](/websites/databases/) của từng website.
+- **Background services**: the web server, security and mail server programs. The mail suite and fail2ban are installed from their own pages.
+- **Database server**: each machine uses one kind, MariaDB or MySQL. Pick a version before installing. Available versions depend on the operating system. Once one exists, the other kind cannot be installed here.
+- **PHP versions**: install more when a website needs them. A version runs only when a website uses it, so a freshly installed version shows as stopped.
+- **Node.js versions**: installed into `/opt/node`. A Node website picks its version at creation or in its settings.
+- **Tools**: phpMyAdmin, opened from the button in each website's [Databases](/websites/databases/) tab. From 1.2.0, installing MariaDB or MySQL also installs phpMyAdmin.
 
-## Trạng thái và thao tác
+## States and actions
 
-Trạng thái: **Chưa cài**, **Đã cài**, **Đang chạy**, **Đã dừng**, **Lỗi**.
+States: **Not installed**, **Installed**, **Running**, **Stopped**, **Failed**.
 
-- **Nạp lại**: đọc lại cấu hình mà không ngắt kết nối đang có.
-- **Khởi động lại**: dừng rồi chạy lại.
-- **Dừng**: các website dùng dịch vụ này sẽ không hoạt động đúng cho tới khi khởi động lại. Panel yêu cầu xác nhận.
-- **Cài đặt**: có thể mất vài phút, đừng đóng trang.
+- **Reload**: re-reads configuration without dropping existing connections.
+- **Restart**: stops then starts again.
+- **Stop**: websites using the service will not work properly until it is started again. The panel asks for confirmation.
+- **Install**: can take a few minutes, so do not close the page.
+- **Remove**: see below.
 
-Panel, SSH và tường lửa không nằm trong danh sách này vì dừng chúng sẽ làm bạn mất quyền truy cập.
+The panel, SSH and the firewall are not in this list, because stopping them would cut your access.
+
+## Removing
+
+From 1.3.0, a PHP version, a Node.js version, phpMyAdmin and fail2ban have a **Remove** button. Type the name to confirm. The program is removed, but its settings stay, so installing it again from this page brings them back.
+
+- A PHP or Node.js version that a website runs on shows **In use** instead. Hover over it to see which websites; give them another version first.
+- PHP 8.3 stays in use while phpMyAdmin is installed, because phpMyAdmin runs on it.
+- MariaDB, MySQL and the mail programs cannot be removed here, because their databases and mailboxes would go with them.
+
+Each removal is recorded as Important in the [activity log](/activity/).

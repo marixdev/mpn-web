@@ -1,49 +1,50 @@
 ---
-title: Tab Tổng quan
-description: Trạng thái, cấu hình PHP/Node.js/Python và các tuỳ chọn của website.
+title: Overview tab
+description: Status, PHP/Node.js/Python settings and options for a website.
 ---
 
-Mở một website từ trang [Website](/websites/) để vào tab **Tổng quan** — tab mặc định của trang chi tiết website.
+Open a website from the [Websites](/websites/) page to land on the **Overview** tab, the default tab of the website detail page.
 
-## Thông tin trạng thái
+## Status information
 
-- **Trạng thái**: Đang chạy / Đã dừng (với Node.js, Python — PHP và static luôn "chạy" vì chạy qua nginx/PHP-FPM dùng chung).
-- **Dung lượng đĩa**: tổng dung lượng thư mục home của website. Với thư mục rất lớn, panel chỉ báo "quá lớn để đo nhanh" để tránh treo trang.
-- **Chứng chỉ SSL**: còn bao nhiêu ngày, hoặc "Chưa có chứng chỉ".
-- **Bản sao lưu gần nhất**: thời điểm sao lưu thành công gần nhất.
+- **Status**: Running / Stopped (for Node.js and Python. PHP and static sites are always "running" because they are served by the shared nginx/PHP-FPM).
+- **Disk usage**: total size of the website's home directory. For very large directories the panel shows "too large to measure quickly" so the page does not hang.
+- **SSL certificate**: days remaining, or "No certificate".
+- **Latest backup**: time of the most recent successful backup.
 
-## Cấu hình theo loại website
+## Settings by website type
 
 ### PHP
 
-- **Phiên bản PHP**: đổi nhanh giữa các phiên bản đã cài.
-- **Cài đặt thường dùng**: `memory_limit`, `max_execution_time`, `upload_max_filesize`... — panel chỉ cho phép thay đổi các thiết lập PHP được hỗ trợ.
-- **Cài đặt khác**: các tuỳ chọn php.ini ít dùng hơn, ẩn mặc định.
+- **PHP version**: switch quickly between installed versions.
+- **Common settings**: `memory_limit`, `max_execution_time`, `upload_max_filesize` and similar. The panel limits each website to the supported PHP settings.
+- **Other settings**: less common php.ini options, hidden by default.
 
 ### Node.js
 
-- **Phiên bản Node.js**
-- **Tệp khởi động**: đường dẫn tương đối từ thư mục gốc, ví dụ `server.js` hoặc `dist/index.js`.
-- **Cổng ứng dụng**: Nginx chuyển tiếp request tới cổng này; ứng dụng phải lắng nghe đúng cổng (qua biến môi trường `PORT`).
-- **RAM tối đa**: ứng dụng vượt ngưỡng này bị dừng và tự khởi động lại.
+- **Node.js version**
+- **Entry file**: path relative to the document root, e.g. `server.js` or `dist/index.js`.
+- **Application port**: leave it empty and the app listens on the Unix socket `/run/mpn-app/<website>/app.sock`, which only Nginx can reach (the default for new websites from 1.2.0). The path is in the `SOCKET` environment variable, and `PORT` holds the same path, so Node.js's `server.listen(process.env.PORT)` keeps working. Enter a port number and the app listens on `127.0.0.1` at `PORT`. On AlmaLinux, Rocky Linux and CentOS Stream apps always use a port.
+- **Maximum RAM**: an application that exceeds this limit is stopped and restarted automatically.
 
 ### Python
 
-- **Phiên bản Python**
-- **Tệp khởi động**: đường dẫn hoặc `-m tên_module`. Chạy trong virtualenv riêng (`~/venv`) của website.
+- **Python version**
+- **Entry file**: a path, or `-m module_name`. The app runs in the website's own virtualenv (`~/venv`).
+- **Application port**: as for Node.js, empty means a Unix socket. A Python app reads the path from `SOCKET`, for example `gunicorn --bind unix:$SOCKET app:app`.
 
 ### Reverse proxy
 
-- **Địa chỉ đích**: địa chỉ HTTP/HTTPS Nginx chuyển tiếp request tới.
+- **Upstream address**: the HTTP/HTTPS address Nginx forwards requests to.
 
-## Thư mục gốc
+## Document root
 
-Mặc định là `htdocs`. Có thể đổi sang thư mục con, ví dụ `public` cho Laravel. Panel tự tạo thư mục nếu chưa tồn tại.
+Defaults to `htdocs`. You can switch to a subdirectory, for example `public` for Laravel. The panel creates the directory if it does not exist.
 
-## Áp dụng thay đổi
+## Applying changes
 
-Nhấn **Lưu cài đặt** để panel dựng lại và kiểm tra cấu hình trước khi tải. Nếu kiểm tra thất bại (ví dụ `nginx -t` báo lỗi), panel **giữ nguyên cấu hình đang chạy** và báo lỗi chi tiết — website không bị gián đoạn.
+Click **Save settings**. The panel rebuilds the configuration and validates it before loading. If validation fails (for example `nginx -t` reports an error), the panel **keeps the running configuration** and shows the detailed error, so the website is not interrupted.
 
-## Xoá website
+## Deleting a website
 
-Mục **Xoá website** ở cuối tab, có xác nhận bằng cách gõ lại tên website. Theo mặc định chỉ xoá cấu hình và gỡ khỏi panel; tick thêm ô "Đồng thời xoá tài khoản hệ thống, thư mục home và toàn bộ tệp" nếu muốn xoá sạch.
+The **Delete website** section is at the bottom of the tab and requires typing the website name to confirm. By default it only removes the configuration and unregisters the site from the panel. Tick "Also delete the system account, home directory and all files" to remove everything.

@@ -1,34 +1,34 @@
 ---
 title: SSH/SFTP
-description: Bật đăng nhập SSH/SFTP, đặt lại mật khẩu và khoá của bảng điều khiển.
+description: Enable SSH/SFTP login, reset the password and restore the panel's key.
 ---
 
-SSH/SFTP là một thẻ trong tab [Tổng quan](/websites/overview-tab/), không phải tab riêng. Địa chỉ cũ `/sites/<tên>/ssh` vẫn dùng được và chuyển về Tổng quan.
+SSH/SFTP is a card in the [Overview](/websites/overview-tab/) tab, not a tab of its own. The old address `/sites/<name>/ssh` still works and redirects to the Overview.
 
-Dùng để tải tệp lên và quản lý website bằng dòng lệnh hoặc phần mềm SFTP.
+Use it to upload files and manage the website from the command line or SFTP software.
 
-## Thông tin kết nối
+## Connection details
 
-Thẻ hiển thị **Máy chủ**, **Cổng**, **Tài khoản** và **Trạng thái** (Đang bật / Đang tắt). Nhấn vào từng ô để sao chép giá trị.
+The card shows **Host**, **Port**, **Account** and **State** (On / Off). Click a field to copy its value.
 
-## Bật đăng nhập
+## Enabling login
 
-Nhấn **Bật đăng nhập**. Panel tạo mật khẩu ngẫu nhiên và hiện **một lần duy nhất** trên trang kết quả. Panel không lưu mật khẩu ở đâu, hãy sao chép ngay.
+Click **Enable login**. The panel generates a random password and shows it **only once** on the result page. The panel stores it nowhere, so copy it right away.
 
-## Đặt lại mật khẩu
+## Resetting the password
 
-**Đặt lại mật khẩu** làm mật khẩu cũ ngừng dùng được ngay. Phần mềm SFTP hoặc người đang dùng tài khoản phải nhập mật khẩu mới, và mật khẩu mới cũng chỉ hiện một lần.
+**Reset password** stops the old password working immediately. SFTP software and anyone using the account must enter the new one, which is also shown only once.
 
-## Tắt đăng nhập
+## Disabling login
 
-**Tắt đăng nhập** khoá mật khẩu: tài khoản không vào được bằng SSH hay SFTP nữa. Website vẫn chạy bình thường. Bật lại sẽ tạo mật khẩu mới.
+**Disable login** locks the password: the account can no longer sign in through SSH or SFTP. The website keeps running. Enabling login again creates a new password.
 
-Khi đăng nhập đang tắt, [Terminal](/websites/terminal/) và trình quản lý tệp của bảng điều khiển cũng không dùng được.
+While login is off, the [Terminal](/websites/terminal/) and the panel's file manager are unavailable too.
 
-## Khoá của bảng điều khiển
+## The panel's key
 
-Terminal và trình quản lý tệp đăng nhập bằng một khoá riêng nên không cần mật khẩu ở trên. Trạng thái khoá có ba dạng:
+The terminal and file manager sign in with a separate key, so they do not need the password above. The key shows one of three states:
 
-- **Đăng nhập được**: bình thường.
-- **Không đăng nhập được, hãy khôi phục**: nhấn **Khôi phục khoá** để panel cài lại khoá.
-- **Chưa kiểm tra**.
+- **Can sign in**: normal.
+- **Cannot sign in, restore it**: click **Restore key** and the panel reinstalls the key.
+- **Not checked**.

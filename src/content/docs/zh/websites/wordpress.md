@@ -14,6 +14,7 @@ description: 安装 WordPress 或 PHP 框架，管理插件、主题和更新。
 | **CodeIgniter 4** | `public` | 创建 `.env` 文件和数据库 |
 | **CakePHP** | `webroot` | |
 | **Yii 2** | `web` | 以生产模式运行 |
+| **phpBB** | `htdocs` | 论坛。创建数据库；您在 phpBB 安装程序中完成安装（见下文） |
 
 每个应用都有最低 PHP 版本要求。如果网站使用的 PHP 版本过低，面板会提示，您需要在概览标签页中更改版本。
 
@@ -23,6 +24,18 @@ description: 安装 WordPress 或 PHP 框架，管理插件、主题和更新。
 - 如果安装失败，面板会清理已下载的内容，网站本身保留，您可以在概览标签页中重试。
 
 如需自行通过 SFTP 或文件标签页上传代码，请选择"空白，我自行上传代码"。
+
+## phpBB
+
+面板从 phpbb.com 下载 phpBB 3.3.19，校验其 SHA-256，创建数据库，并写入专为 phpBB 准备的 nginx 配置：通过 `app.php` 实现友好网址、支持 PATH_INFO，并禁止访客访问 `config`、`cache`、`files`、`includes`、`store` 和 `vendor` 目录。
+
+phpBB 使用自带的安装程序完成安装，因此面板比 WordPress 少做最后一步：
+
+1. 结果页显示数据库名、用户名和密码，请保存。
+2. 打开 `http://您的域名/install/`。在数据库步骤中选择 **MySQL with MySQLi**，服务器填 `localhost`，端口留空，再填入结果页中的数据库名、用户名和密码。
+3. 完成安装程序并创建管理员。
+
+创建管理员后一分钟内，面板会从 nginx 中移除 `/install/` 并删除 `install` 目录。在此之前，概览标签页会显示安装程序的链接。
 
 ## WordPress 标签页
 

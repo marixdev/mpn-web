@@ -1,86 +1,86 @@
 ---
-title: Tệp
-description: Quản lý tệp của website ngay trong trình duyệt, gồm tải lên, sửa, nén, đổi quyền, cắt, sao chép và dán.
+title: Files
+description: Manage a website's files in the browser, including upload, edit, compress, permissions, cut, copy and paste.
 ---
 
-Tab **Tệp** là trình quản lý tệp của website. Mọi thao tác chạy bằng tài khoản hệ thống của website qua SFTP, nên chỉ chạm được vào tệp của website đó và có đúng quyền của tài khoản đó.
+The **Files** tab is the website's file manager. Every action runs as the website's system account over SFTP, so it can only touch that website's files and has exactly that account's permissions.
 
-![Tab Tệp đang mở thư mục htdocs](../../../assets/screenshots/vi/site-files.png)
+![The Files tab showing the htdocs directory](../../../assets/screenshots/en/site-files.png)
 
-## Điều kiện
+## Requirements
 
-Tab Tệp cần bật đăng nhập SSH/SFTP cho website, xem [SSH/SFTP](/websites/ssh/). Nếu panel báo không đăng nhập được bằng tài khoản website, vào thẻ SSH/SFTP và kiểm tra khoá của panel.
+The Files tab needs SSH/SFTP login enabled for the website, see [SSH/SFTP](/websites/ssh/). If the panel says it cannot sign in as the website account, open the SSH/SFTP card and check the panel key.
 
-## Duyệt thư mục
+## Browsing
 
-- Thanh đường dẫn phía trên cho biết thư mục đang mở. Nhấn vào một phần của đường dẫn để quay lại thư mục đó, hoặc nhấn **Lên một cấp**.
-- Nhấn vào tên thư mục để mở. Nhấn vào tên tệp văn bản để sửa.
-- Ô **Lọc theo tên** ẩn các mục không khớp với chữ bạn nhập.
-- Nhấn tiêu đề cột **Tên**, **Dung lượng** hoặc **Sửa lúc** để sắp xếp.
+- The path bar at the top shows the open directory. Click part of the path to go back to it, or click **Up one level**.
+- Click a directory name to open it. Click a text file name to edit it.
+- **Filter by name** hides entries that don't match what you type.
+- Click the **Name**, **Size** or **Modified** column header to sort.
 
-Mỗi thư mục hiển thị tối đa 5.000 mục. Nếu nhiều hơn, panel báo và bạn dùng [Terminal](/websites/terminal/) hoặc SFTP để xem hết.
+Each directory shows up to 5,000 entries. If there are more, the panel says so; use the [Terminal](/websites/terminal/) or SFTP to see them all.
 
-## Tạo và tải lên
+## Creating and uploading
 
-- **Tệp mới** và **Thư mục mới** tạo mục trong thư mục đang mở.
-- **Tải lên** mở hộp chọn tệp. Bạn cũng có thể kéo thả tệp vào trang. Thanh tiến trình hiện trong lúc tải. Đánh dấu **Ghi đè tệp trùng tên** nếu muốn thay tệp đã có.
+- **New file** and **New directory** create an entry in the open directory.
+- **Upload** opens a file picker. You can also drag files onto the page. A progress bar shows while uploading. Tick **Overwrite existing files** to replace files with the same name.
 
-Mỗi lần tải lên tối đa 1 GB.
+Each upload can be up to 1 GB.
 
-## Chọn nhiều mục
+## Selecting several entries
 
-Đánh dấu ô bên trái từng dòng, hoặc ô ở tiêu đề bảng để chọn tất cả. Khi có mục được chọn, một thanh công cụ hiện ra với **Cắt**, **Sao chép**, **Nén mục đã chọn**, **Đổi quyền** và **Xóa**. Nhấn **Bỏ chọn** để huỷ.
+Tick the box at the left of each row, or the box in the table header to select all. When entries are selected, a toolbar appears with **Cut**, **Copy**, **Compress selected**, **Change permissions** and **Delete**. Click **Clear selection** to cancel.
 
-## Menu chuột phải
+## Right-click menu
 
-Nhấn chuột phải vào một mục để mở menu. Nội dung menu thay đổi theo loại mục: tệp có **Tải về** (tệp văn bản có thêm **Sửa**, tệp zip có thêm **Giải nén**), thư mục có **Mở**. Nhấn chuột phải vào vùng trống để có **Tải lên**, **Tệp mới**, **Thư mục mới**, **Làm mới** và **Dán**.
+Right-click an entry to open its menu. The menu depends on the entry: files have **Download** (text files also have **Edit**, ZIP files also have **Extract**), directories have **Open**. Right-click an empty area for **Upload**, **New file**, **New directory**, **Refresh** and **Paste**.
 
-![Menu chuột phải trên tệp index.html](../../../assets/screenshots/vi/site-files-menu.png)
+![Right-click menu on index.html](../../../assets/screenshots/en/site-files-menu.png)
 
-## Cắt, sao chép và dán
+## Cut, copy and paste
 
-1. Chọn một hoặc nhiều mục, rồi chọn **Cắt** hoặc **Sao chép** (trên thanh công cụ, trong menu chuột phải hoặc bằng phím tắt).
-2. Mở thư mục đích. Thanh phía trên bảng cho biết số mục đang chờ dán.
-3. Nhấn **Dán N mục vào đây**, hoặc nhấn chuột phải vào một thư mục rồi chọn **Dán** để dán vào thư mục đó.
+1. Select one or more entries, then choose **Cut** or **Copy** (from the toolbar, the right-click menu or a shortcut).
+2. Open the target directory. A bar above the table shows how many entries are waiting to be pasted.
+3. Click **Paste N entries here**, or right-click a directory and choose **Paste** to paste into it.
 
-![Thanh chờ dán và menu chuột phải trên một thư mục](../../../assets/screenshots/vi/site-files-paste.png)
+![The paste bar and the right-click menu on a directory](../../../assets/screenshots/en/site-files-paste.png)
 
-**Cắt** chuyển mục sang chỗ mới, **Sao chép** tạo bản sao. Nhấn **Huỷ** trên thanh chờ dán để bỏ. Danh sách chờ dán chỉ giữ trong thẻ trình duyệt đang mở và chỉ dùng được trong cùng website.
+**Cut** moves the entries, **Copy** makes copies. Click **Cancel** on the paste bar to drop them. The waiting list lives only in the open browser tab and works only within the same website.
 
-Không dán được một thư mục vào chính nó hoặc vào thư mục con của nó. Nếu có lỗi giữa chừng, panel báo số tệp và thư mục đã xong trước khi lỗi.
+A directory cannot be pasted into itself or into one of its subdirectories. If an error happens partway, the panel reports how many files and directories it processed before the error.
 
-## Sửa tệp
+## Editing files
 
-Chọn **Sửa** để mở tệp trong trình soạn thảo có tô màu cú pháp. Nhấn **Ctrl+S** để lưu. Panel chỉ mở được tệp văn bản dưới 2 MB.
+Choose **Edit** to open the file in an editor with syntax highlighting. Press **Ctrl+S** to save. The panel only opens text files under 2 MB.
 
-Nếu tệp bị thay đổi ở nơi khác sau khi bạn mở, panel không ghi đè ngay mà báo cho bạn. Nội dung bạn đang sửa vẫn còn trên trang, nhấn lưu lần nữa để ghi đè.
+If the file was changed elsewhere after you opened it, the panel does not overwrite it straight away and tells you. Your edits stay on the page; save again to overwrite.
 
-## Nén và giải nén
+## Compressing and extracting
 
-- **Nén** (hoặc **Nén mục đã chọn**) tạo một tệp zip trong thư mục đang mở. Bạn đặt tên cho tệp zip.
-- **Giải nén** bung tệp zip vào thư mục đang mở. Đánh dấu **Ghi đè khi giải nén** nếu muốn thay tệp đã có.
+- **Compress** (or **Compress selected**) creates a ZIP file in the open directory. You choose its name.
+- **Extract** unpacks a ZIP file into the open directory. Tick **Overwrite when extracting** to replace existing files.
 
-Panel bỏ qua liên kết và tệp đặc biệt trong zip, và từ chối tệp zip ghi ra ngoài thư mục đích.
+The panel skips links and special files inside a ZIP, and refuses ZIP files that would write outside the target directory.
 
-## Đổi quyền
+## Changing permissions
 
-**Đổi quyền** mở hộp thoại với chín ô (Đọc, Ghi, Chạy / vào cho Chủ sở hữu, Nhóm, Người khác) hoặc ô nhập dạng số như `644`. Với thư mục, bạn có thể áp dụng cho cả những gì bên trong, chọn chỉ tệp, chỉ thư mục hoặc cả hai. Giá trị thường dùng: tệp `644`, thư mục `755`.
+**Change permissions** opens a dialog with nine boxes (read, write and execute permissions for the owner, group and others) or an octal field such as `644`. For directories you can apply the change to their contents recursively, choosing files only, directories only or both. Common values: files `644`, directories `755`.
 
-Nếu tài khoản website không thuộc nhóm của thư mục, hệ thống có thể gỡ bit setgid khi đổi quyền. Panel báo khi điều đó xảy ra.
+If the website account is not in a directory's group, the system may remove its setgid bit when permissions change. The panel tells you when this happens.
 
-## Phím tắt
+## Keyboard shortcuts
 
-Phím tắt chỉ có tác dụng khi bạn không gõ trong ô nhập nào.
+Shortcuts work only when you are not typing in a field.
 
-| Phím | Việc |
+| Key | Action |
 |---|---|
-| **F2** | Đổi tên mục đang chọn |
-| **Delete** | Xóa các mục đang chọn |
-| **Ctrl+X** | Cắt |
-| **Ctrl+C** | Sao chép (khi không bôi đen chữ trên trang) |
-| **Ctrl+V** | Dán vào thư mục đang mở |
-| **Esc** | Đóng menu, bỏ chọn |
+| **F2** | Rename the selected entry |
+| **Delete** | Delete the selected entries |
+| **Ctrl+X** | Cut |
+| **Ctrl+C** | Copy (when no text is selected on the page) |
+| **Ctrl+V** | Paste into the open directory |
+| **Esc** | Close the menu, clear the selection |
 
 :::caution
-Xóa không hoàn tác được. Thư mục bị xóa cùng toàn bộ nội dung bên trong. Hãy [sao lưu](/websites/backups/) trước khi xóa thứ quan trọng.
+Deleting cannot be undone. A deleted directory goes with everything in it. Take a [backup](/websites/backups/) before deleting anything important.
 :::

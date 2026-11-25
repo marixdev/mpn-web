@@ -1,30 +1,30 @@
 ---
-title: Đăng nhập
-description: Đăng nhập vào panel, kể cả khi dùng xác thực hai lớp.
+title: Signing in
+description: Sign in to the panel, including with two-factor authentication.
 ---
 
-Sau khi đã có [tài khoản](/setup/), mở `https://<ip-vps>:2610/login`.
+Once you have an [account](/setup/), open `https://<vps-ip>:2610/login`.
 
-![Trang đăng nhập với form tên đăng nhập và mật khẩu](../../assets/screenshots/vi/login.png)
+![Login page with username and password fields](../../assets/screenshots/en/login.png)
 
-## Đăng nhập thường
+## Regular sign-in
 
-Nhập tên đăng nhập và mật khẩu, nhấn **Đăng nhập**.
+Enter your username and password, then click **Sign in**.
 
-Nếu sai quá nhiều lần, panel tạm khóa địa chỉ IP của bạn trong vài chục giây — đây là cơ chế chống dò mật khẩu tích hợp sẵn, không cần cài fail2ban riêng cho trang đăng nhập (dù fail2ban vẫn được dùng ở [trang Bảo mật](/security/) cho SSH).
+After too many failed attempts, the panel temporarily blocks sign-in attempts from your IP address for a few dozen seconds — a built-in guard against password guessing, with no need for a separate fail2ban jail on the login page itself (fail2ban is still used on the [Security page](/security/) for SSH).
 
-## Đăng nhập với xác thực hai lớp (2FA)
+## Signing in with two-factor authentication (2FA)
 
-Nếu đã bật 2FA ở [Cài đặt tài khoản](/account-settings/), sau khi nhập đúng mật khẩu, panel hiện thêm bước nhập mã 6 chữ số từ ứng dụng xác thực (Google Authenticator, Authy...).
+If you've enabled 2FA in [Account settings](/account-settings/), after entering the correct password the panel shows an extra step asking for the 6-digit code from your authenticator app (Google Authenticator, Authy...).
 
-Bước này có thời hạn: nếu chờ quá lâu hoặc nhập sai nhiều lần, phiên đăng nhập hết hạn và bạn phải nhập lại mật khẩu từ đầu.
+This step has a time limit: wait too long or enter the wrong code too many times, and the sign-in session expires — you'll have to enter your password again from the start.
 
-## Quên mật khẩu
+## Forgot password
 
-Mini Panel không có chức năng "quên mật khẩu" qua email, vì panel không bắt buộc có máy chủ email. Để đặt lại mật khẩu khi bị khóa ngoài, đăng nhập SSH vào VPS với quyền root và chạy:
+Mini Panel has no "forgot password" email flow, since the panel doesn't require a mail server. To reset your password if you're locked out, SSH into the VPS as root and run:
 
 ```bash
 mpn web passwd
 ```
 
-Lệnh này hỏi tên đăng nhập và mật khẩu mới trực tiếp trên terminal, ghi đè tài khoản cũ.
+This prompts for a username and new password directly in the terminal, overwriting the existing account.

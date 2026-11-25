@@ -1,78 +1,84 @@
 ---
-title: Bảo mật
-description: Chứng chỉ SSL của panel, tường lửa ứng dụng web ModSecurity với bộ luật OWASP và fail2ban.
+title: Security
+description: The panel's own SSL certificate, ModSecurity web application firewall with the OWASP rules, fail2ban, and visitor addresses behind Cloudflare.
 ---
 
-![Trang Bảo mật](../../../assets/screenshots/vi/security.png)
+![The Security page](../../../assets/screenshots/en/security.png)
 
-Trang **Bảo mật** gồm ba phần: chứng chỉ SSL của chính panel, chặn tấn công vào website (ModSecurity với bộ luật OWASP) và tự khoá địa chỉ đoán mật khẩu (fail2ban).
+The **Security** page has three parts: the SSL certificate of the panel itself, blocking attacks on websites (ModSecurity with the OWASP rules) and automatically banning addresses that guess passwords (fail2ban).
 
-## Chứng chỉ SSL của panel
+## Panel SSL certificate
 
-Thẻ đầu trang cho biết panel đang dùng chứng chỉ nào. Mới cài, panel dùng chứng chỉ **tự ký**, nên trình duyệt báo không an toàn khi bạn vào bằng địa chỉ IP. Cấp chứng chỉ cho một tên miền để hết cảnh báo.
+The first card shows which certificate the panel uses. A new install uses a **self-signed** certificate, so browsers warn that the connection is not secure when you open the panel by IP address. Issue a certificate for a domain to remove the warning.
 
-Panel (cổng 2610) và phpMyAdmin (cổng 2611) dùng chung một chứng chỉ, nên cấp một lần là cả hai cổng đều hết cảnh báo.
+The panel (port 2610) and phpMyAdmin (port 2611) share one certificate, so issuing it once removes the warning on both ports.
 
-| Nguồn | Ý nghĩa |
+| Source | Meaning |
 |---|---|
-| **Tự ký** | Mặc định. Trình duyệt cảnh báo, chỉ nên dùng khi chưa có tên miền |
-| **Let's Encrypt** | Miễn phí, tự gia hạn trước khi hết hạn 30 ngày (cùng bộ hẹn giờ với chứng chỉ của các website) |
-| **Chứng chỉ riêng** | Chứng chỉ bạn đã mua hoặc lấy từ nơi khác. Không tự gia hạn |
+| **Self-signed** | The default. Browsers warn; use it only until you have a domain |
+| **Let's Encrypt** | Free, renewed automatically 30 days before expiry (with the same timer as website certificates) |
+| **Custom certificate** | A certificate you bought or got elsewhere. It does not renew automatically |
 
-Khi đã có chứng chỉ, thẻ hiển thị tên miền, nguồn chứng chỉ và các địa chỉ truy cập. Cảnh báo xuất hiện nếu chứng chỉ **không phủ** tên miền đang dùng.
+Once a certificate is installed, the card shows the domain, the source and the access addresses. A warning appears if the certificate **does not cover** the domain in use.
 
-### Cấp bằng Let's Encrypt
+### Issue with Let's Encrypt
 
-1. Chọn một tên miền riêng cho panel, ví dụ `panel.example.com`. Không dùng tên của một website, panel sẽ từ chối.
-2. Trỏ bản ghi **A** của tên miền về địa chỉ IP của máy chủ. Thẻ hiển thị sẵn IP cần dùng.
-3. Mở cổng 80 ra Internet, kể cả trong tường lửa của nhà cung cấp VPS.
-4. Nhập tên miền rồi nhấn **Cấp chứng chỉ**.
+1. Pick a separate domain for the panel, for example `panel.example.com`. Do not use the name of a website, the panel refuses it.
+2. Point the domain's **A** record to the server's IP address. The card shows the IP to use.
+3. Open port 80 to the Internet, including in your VPS provider's firewall.
+4. Enter the domain and click **Issue certificate**.
 
-Panel kiểm tra DNS trước. Nếu tên miền chưa trỏ về máy chủ, panel báo lỗi thay vì gửi yêu cầu để bị từ chối. Khi xác nhận, panel mở một khối Nginx ở cổng 80 chỉ dành cho tên miền của panel, phản hồi yêu cầu xác thực của Let's Encrypt và chuyển các yêu cầu khác sang cổng của panel. Trong mục này, Mini Panel chỉ hỗ trợ cấp chứng chỉ cho tên miền.
+The panel checks DNS first. If the domain does not point to the server yet, it reports the problem instead of sending a request that would be rejected. For verification, the panel opens an Nginx server block on port 80 for the panel's domain only. It answers the Let's Encrypt challenge and sends other requests to the panel's port. This panel workflow issues certificates for domain names only.
 
-### Dán chứng chỉ riêng
+### Paste a custom certificate
 
-Điền tên miền, rồi ba ô **Chứng chỉ**, **Khoá riêng** và **Chuỗi trung gian** (tuỳ chọn) giống như ở tab [SSL của website](/websites/ssl/). Chứng chỉ phải phủ đúng tên miền ở trên. Với chứng chỉ gốc của Cloudflare hoặc CA riêng, tick ô cài dù chuỗi không được trình duyệt tin cậy.
+Enter the domain, then the **Certificate**, **Private key** and optional **Intermediate chain** fields, the same as on a [website's SSL tab](/websites/ssl/). The certificate must cover the domain above. For a Cloudflare origin certificate or a private CA, tick the option to install even though browsers do not trust the chain.
 
 :::caution
-Chứng chỉ riêng không tự gia hạn. Hãy dán bản mới trước khi hết hạn.
+A custom certificate does not renew automatically. Paste a new one before it expires.
 :::
 
-### Địa chỉ truy cập
+### Access addresses
 
-Sau khi có chứng chỉ khớp tên, thẻ liệt kê các địa chỉ dùng được:
+Once a certificate matches the domain, the card lists the addresses that work:
 
-- Panel: `https://tên-miền:2610`, phpMyAdmin: `https://tên-miền:2611`.
-- Khi chứng chỉ là Let's Encrypt hoặc chứng chỉ riêng khớp tên, Nginx còn phục vụ tên miền ở cổng 443: panel ở `https://tên-miền`, phpMyAdmin ở `https://tên-miền/pma/`. Vào bằng IP thì vẫn dùng hai cổng trên.
+- Panel: `https://domain:2610`, phpMyAdmin: `https://domain:2611`.
+- With a Let's Encrypt or custom certificate that matches the name, Nginx also serves the domain on port 443: the panel at `https://domain` and phpMyAdmin at `https://domain/pma/`. Opening the panel by IP still uses the two ports above.
 
 :::note
-Phiên đăng nhập gắn với địa chỉ nó được tạo. Sau khi đổi chứng chỉ, hãy mở panel bằng tên miền mới và đăng nhập lại.
+A sign-in session is tied to the address it was created on. After changing the certificate, open the panel using the new domain and sign in again.
 :::
 
-### Quay về chứng chỉ tự ký
+### Return to self-signed
 
-Mở mục **Quay về chứng chỉ tự ký** rồi nhấn **Dùng chứng chỉ tự ký**. Panel không trả lời bằng tên miền đó nữa, chỉ còn truy cập được bằng địa chỉ IP với chứng chỉ tự ký.
+Open **Return to self-signed certificate** and click **Use self-signed certificate**. The panel stops responding on that domain and is reachable only by IP address with the self-signed certificate.
 
-## Tường lửa ứng dụng web
+## Web application firewall
 
-Kiểm tra từng yêu cầu gửi tới website để chặn SQL injection, XSS, đọc tệp trái phép, chạy lệnh từ xa và công cụ dò quét. Áp dụng cho mọi website; panel và phpMyAdmin được miễn.
+It inspects every request sent to a website to block SQL injection, XSS, unauthorized file reads, remote command execution and scanners. It applies to every website. The panel and phpMyAdmin are exempt.
 
-| Chế độ | Ý nghĩa |
+| Mode | Meaning |
 |---|---|
-| **Tắt** | Không kiểm tra gì, chưa cài gói nào |
-| **Chỉ ghi nhận** | Ghi lại yêu cầu bộ luật sẽ chặn nhưng vẫn cho đi qua |
-| **Chặn** | Chặn yêu cầu vi phạm và trả lỗi 403 |
+| **Off** | No inspection, no package installed |
+| **Detect only** | Logs requests the rules would block, but lets them through |
+| **Block** | Blocks violating requests and returns 403 |
 
 :::tip
-Chạy **Chỉ ghi nhận** vài ngày trước khi chuyển sang **Chặn**, để xem có chặn nhầm plugin hoặc mã tự viết không.
+Run **Detect only** for a few days before switching to **Block**, to see whether any plugin or custom code gets blocked by mistake.
 :::
 
-Lần đầu, panel cài `libnginx-mod-http-modsecurity` và `modsecurity-crs`, bộ luật tốn khoảng 30 đến 60 MB RAM. Yêu cầu bắt được nằm trong `/var/log/mpn/modsec_audit.log` (giữ 7 ngày). Yêu cầu bị chặn thật còn ghi vào `/var/log/mpn/sites/<website>/error.log`.
+The first time, the panel installs `libnginx-mod-http-modsecurity` and `modsecurity-crs`. The rule set uses about 30 to 60 MB of RAM. Caught requests go to `/var/log/mpn/modsec_audit.log` (kept 7 days). Requests actually blocked are also written to `/var/log/mpn/sites/<website>/error.log`.
+
+## Visitor addresses behind Cloudflare
+
+When websites are proxied by Cloudflare, Nginx sees only Cloudflare's addresses. Turn on the **Visitor addresses behind Cloudflare** card so logs, fail2ban and the firewall see the visitor's real address. From a terminal: `mpn security cloudflare -on -apply`.
+
+Nginx takes the address from the `CF-Connecting-IP` header only on connections that come from Cloudflare's published networks; the header sent by anybody else is ignored. Off by default.
 
 ## fail2ban
 
-Tự chặn địa chỉ IP sau nhiều lần đăng nhập SSH hoặc panel sai, và sau nhiều yêu cầu bị bộ luật OWASP chặn. Địa chỉ bị khoá 1 giờ.
+It bans an IP address after repeated wrong SSH or panel logins, and after many requests blocked by the OWASP rules. A ban lasts 1 hour.
 
-- **Địa chỉ không bao giờ bị chặn**: mỗi dòng một IP hoặc một mạng. IP hiện tại của bạn luôn được thêm khi bật.
-- **Các jail**: SSH, Đăng nhập panel, Bị bộ luật OWASP chặn. Bảng cho biết số lần sai, số địa chỉ đang bị chặn và tổng đã chặn.
-- **Bỏ chặn**: gỡ chặn ngay một địa chỉ.
+- **Addresses never blocked**: one IP or network per line. Your current IP is always added when you turn it on.
+- **Jails**: SSH, Panel login, Blocked by OWASP rules. The table shows failures, currently banned addresses and total banned.
+- **Unban**: lifts the ban on an address immediately.

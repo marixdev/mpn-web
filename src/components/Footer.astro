@@ -2,6 +2,7 @@
 // Starlight's footer plus two things every page needs: a floating link to the Discord server, and a script that
 // remembers the language a visitor picks, so the server stops choosing one for them by their IP address.
 import Default from '@astrojs/starlight/components/Footer.astro';
+import Analytics from './Analytics.astro';
 
 const DISCORD = 'https://discord.gg/QCzpvyYpKc';
 const labels: Record<string, string> = {
@@ -10,9 +11,23 @@ const labels: Record<string, string> = {
 	'zh-CN': '加入 Discord',
 };
 const label = labels[Astro.locals.starlightRoute.lang] ?? labels.en;
+
+// The servers the panel is built and tested on are given by DataPacket.
+const SPONSOR = 'https://www.datapacket.net/';
+const sponsorLabels: Record<string, string> = {
+	vi: 'Máy chủ VPS do nhà tài trợ cung cấp:',
+	en: 'VPS sponsored by',
+	'zh-CN': 'VPS 赞助商：',
+};
+const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorLabels.en;
 ---
 
 <Default><slot /></Default>
+<p class="sponsor">
+	<span>{sponsorLabel}</span>
+	<a href={SPONSOR} target="_blank" rel="sponsored noopener">DataPacket</a>
+</p>
+<Analytics />
 
 <a class="discord-fab" href={DISCORD} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
 	<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
@@ -33,12 +48,31 @@ const label = labels[Astro.locals.starlightRoute.lang] ?? labels.en;
 		const select = event.target;
 		if (!(select instanceof HTMLSelectElement) || !select.closest('starlight-lang-select')) return;
 		const path = new URL(select.value, location.href).pathname;
-		const lang = path.startsWith('/en/') ? 'en' : path.startsWith('/zh/') ? 'zh' : 'vi';
+		const lang = path.startsWith('/vi/') ? 'vi' : path.startsWith('/zh/') ? 'zh' : 'en';
 		document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax; Secure`;
 	});
 </script>
 
 <style>
+	.sponsor {
+		display: flex;
+		justify-content: center;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 1.5rem 0 0;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+	}
+	.sponsor a {
+		color: var(--sl-color-text);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.sponsor a:hover {
+		color: var(--sl-color-text-accent);
+	}
 	.discord-fab {
 		position: fixed;
 		right: 1rem;

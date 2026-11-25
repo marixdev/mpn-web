@@ -1,32 +1,32 @@
 ---
-title: Cơ sở dữ liệu
-description: Tạo, đổi mật khẩu, xoá cơ sở dữ liệu và mở phpMyAdmin.
+title: Databases
+description: Create and delete databases, change database passwords, and open phpMyAdmin.
 ---
 
-Tab **Cơ sở dữ liệu** quản lý các cơ sở dữ liệu của website. Mỗi cơ sở dữ liệu có một người dùng riêng, chỉ truy cập được chính nó.
+The **Databases** tab manages a website's databases. Each database has its own user, which can access only that database.
 
-## Danh sách
+## List
 
-Bảng liệt kê **Cơ sở dữ liệu và người dùng** (cùng một tên) kèm các thao tác **phpMyAdmin**, **Đổi mật khẩu** và **Xoá**.
+The table lists each **Database and user** (they share one name) with the actions **phpMyAdmin**, **Change password** and **Delete**.
 
-## Thêm cơ sở dữ liệu
+## Adding a database
 
-Ô **Tên (tuỳ chọn)**:
+The **Name (optional)** field:
 
-- Để trống: dùng tên website, dấu `-` đổi thành `_`.
-- Gõ phần đuôi, ví dụ `shop`: thành `<tên-website>_shop`.
-- Chỉ dùng chữ thường a-z, số và dấu gạch dưới. Tên tối đa 32 ký tự, đã gồm phần tiền tố website.
+- Blank: uses the website name, with `-` changed to `_`.
+- A suffix such as `shop`: becomes `<website-name>_shop`.
+- Only lowercase a-z, digits and underscores. The name is at most 32 characters, including the website prefix.
 
-Nhấn **Thêm cơ sở dữ liệu**. Mật khẩu hiện **một lần** ngay sau khi tạo. Hệ thống không lưu mật khẩu, hãy lưu lại.
+Click **Add database**. The password is shown **once**, right after creation. The system does not store it, so save it.
 
-## Đổi mật khẩu
+## Changing the password
 
-Mật khẩu hiện tại ngừng hoạt động ngay. Tệp cấu hình của website (`wp-config.php`, `.env`...) phải cập nhật mật khẩu mới. Mật khẩu mới cũng chỉ hiện một lần.
+The current password stops working immediately. The website's config file (`wp-config.php`, `.env`...) must be updated with the new one. The new password is also shown only once.
 
-## Xoá
+## Deleting
 
-Xoá cơ sở dữ liệu cùng toàn bộ dữ liệu và người dùng của nó, **không hoàn tác được**. Hãy [sao lưu](/websites/backups/) trước nếu dữ liệu quan trọng.
+This deletes the database with all its data and its user, and **cannot be undone**. [Back up](/websites/backups/) first if the data matters.
 
 ## phpMyAdmin
 
-Nhấn **phpMyAdmin** để mở phiên quản trị trong tab mới. Lượt đăng nhập dùng một tài khoản tạm chỉ có quyền trên cơ sở dữ liệu đó, tự hết hạn sau 30 phút hoặc khi bạn đăng xuất khỏi phpMyAdmin. Mật khẩu thật của cơ sở dữ liệu không bị đụng tới và không được lưu ở đâu.
+Click **phpMyAdmin** to open an admin session in a new tab. The sign-in uses a temporary account with rights on that database only, which expires after 30 minutes or when you log out of phpMyAdmin. The database's real password is untouched and stored nowhere.

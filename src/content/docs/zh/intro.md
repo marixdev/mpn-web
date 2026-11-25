@@ -11,7 +11,7 @@ Mini Panel（`mpn`）是一个用 Go 编写的网站服务器管理面板，以�
 - **数据库**：MariaDB 或 MySQL，每个数据库都有专属用户。
 - **邮箱**：Postfix + Dovecot + OpenDKIM，每个域名可配置网页邮箱。
 - **SSL**：Let's Encrypt 证书自动续期，或使用您自己的证书。
-- **备份**：每晚自动备份，保留最近 7 份，并可同步到 Google Drive。
+- **备份**：每晚自动备份，保留最近 7 份，可复制到 Google Drive、S3、Backblaze B2、SFTP、WebDAV 或 FTP。
 - **防火墙**：基于 nftables，默认规则会保留 SSH 和面板端口。
 - **安全**：ModSecurity + OWASP CRS，通过 fail2ban 防止密码猜测攻击。
 - **监控**：实时查看 CPU、内存、磁盘和网络。

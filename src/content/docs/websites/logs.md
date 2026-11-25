@@ -1,30 +1,30 @@
 ---
-title: Nhật ký
-description: Xem và tìm kiếm nhật ký truy cập, lỗi và ứng dụng của website.
+title: Logs
+description: View and search a website's access, error and application logs.
 ---
 
-Tab **Nhật ký** hiển thị những dòng cuối cùng của nhật ký website, dòng mới nhất nằm cuối. Tab chỉ đọc, không sửa hay xoá được gì.
+The **Logs** tab shows the last lines of the website's logs, newest at the bottom. It is read-only: nothing can be edited or deleted here.
 
-## Các loại nhật ký
+## Log types
 
-Chọn loại ở góc trên bên phải:
+Pick one at the top right:
 
-- **Truy cập**: ghi từng yêu cầu gửi đến website.
-- **Lỗi**: lỗi của nginx.
-- **Ứng dụng**: chỉ có với website Node.js và Python, lấy từ dịch vụ systemd của website.
+- **Access**: every request sent to the website.
+- **Error**: Nginx errors.
+- **Application**: only for Node.js and Python websites, read from the website's systemd service.
 
-## Tìm kiếm và số dòng
+## Search and line count
 
-- Ô **Tìm kiếm** lọc các dòng chứa chuỗi bạn nhập (tối đa 100 ký tự).
-- Ô **Số dòng** chọn số dòng cuối cần hiển thị.
-- Nhấn **Hiển thị** để áp dụng.
+- **Search** filters the lines containing the text you enter (up to 100 characters).
+- **Lines** sets how many of the last lines to show.
+- Click **Show** to apply.
 
-Phía trên khung nhật ký có đường dẫn tệp, dung lượng, số dòng khớp và nhãn **Đã cắt bớt** nếu kết quả quá dài. Nếu tệp chưa tồn tại, panel báo rõ đường dẫn đang tìm.
+Above the log box you see the file path, its size, the number of matching lines, and a **Truncated** badge when the result is too long. If the file does not exist yet, the panel shows the path it looked for.
 
-## Xoay vòng
+## Log rotation
 
-Nhật ký cũ được xoay vòng hằng ngày và giữ 14 bản.
+Old logs are rotated daily and 14 copies are kept.
 
 :::tip
-Khi website trả lỗi 500 hoặc 502, mở nhật ký **Lỗi** trước, sau đó là **Ứng dụng** (với Node.js, Python) để thấy nguyên nhân.
+When a website returns a 500 or 502 error, open the **Error** log first, then **Application** (for Node.js and Python) to find the cause.
 :::

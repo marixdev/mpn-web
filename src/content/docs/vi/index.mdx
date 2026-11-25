@@ -1,0 +1,186 @@
+---
+title: Mini Panel
+description: Bảng điều khiển VPS gọn nhẹ viết bằng Go, giúp bạn quản lý website, cơ sở dữ liệu và email.
+template: splash
+hero:
+  title: Bảng điều khiển VPS <em>gói trong một tệp</em>
+  tagline: Chạy website, cơ sở dữ liệu, email và SSL từ một bảng điều khiển gọn nhẹ viết bằng Go. Một tệp thực thi, không cần container, bản thân panel không cần PHP.
+  actions:
+    - text: Cài đặt ngay
+      link: /vi/install/
+      variant: primary
+    - text: Dùng thử bản demo
+      link: https://demo.mpanel.biz
+      variant: secondary
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="lp not-content">
+
+<ul class="lp-facts">
+	<li><strong>1 tệp</strong><span>Tệp thực thi duy nhất</span></li>
+	<li><strong>1 GB</strong><span>RAM tối thiểu</span></li>
+	<li><strong>1 lệnh</strong><span>Để cài đặt</span></li>
+	<li><strong>x86_64 / arm64</strong><span>Kiến trúc CPU hỗ trợ</span></li>
+</ul>
+
+<section class="lp-section" aria-labelledby="lp-features">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// tính năng</span>
+		<h2 id="lp-features">Đủ mọi thứ một máy chủ nhỏ cần</h2>
+		<p>Cấu hình HTTPS, quản lý cơ sở dữ liệu và email, sao lưu website và theo dõi máy chủ ngay trong panel.</p>
+	</div>
+	<div class="lp-features">
+		<a class="lp-feature" href="/vi/websites/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Website</h3>
+			<p>PHP, Node.js, Python, website tĩnh hoặc reverse proxy, mỗi website có cron, nhật ký và terminal riêng.</p>
+		</a>
+		<a class="lp-feature" href="/vi/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Cơ sở dữ liệu</h3>
+			<p>MariaDB hoặc MySQL. Mỗi cơ sở dữ liệu có một tài khoản riêng.</p>
+		</a>
+		<a class="lp-feature" href="/vi/websites/ssl/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SSL</h3>
+			<p>Chứng chỉ Let’s Encrypt tự động gia hạn, hoặc cài chứng chỉ riêng.</p>
+		</a>
+		<a class="lp-feature" href="/vi/email/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Email</h3>
+			<p>Email theo tên miền với Postfix, Dovecot và OpenDKIM, kèm webmail.</p>
+		</a>
+		<a class="lp-feature" href="/vi/websites/backups/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Sao lưu</h3>
+			<p>Sao lưu tự động mỗi đêm, giữ 7 bản gần nhất, chép ra Google Drive, S3, B2, SFTP, WebDAV hoặc FTP.</p>
+		</a>
+		<a class="lp-feature" href="/vi/firewall/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Tường lửa</h3>
+			<p>Quản lý cổng và chặn IP bằng nftables. Mặc định giữ mở cổng SSH và cổng panel.</p>
+		</a>
+		<a class="lp-feature" href="/vi/security/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Bảo mật</h3>
+			<p>ModSecurity với bộ quy tắc OWASP CRS lọc yêu cầu web. Fail2ban hạn chế dò mật khẩu.</p>
+		</a>
+		<a class="lp-feature" href="/vi/monitor/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Giám sát</h3>
+			<p>CPU, RAM, ổ đĩa và lưu lượng mạng theo thời gian thực.</p>
+		</a>
+	</div>
+</section>
+
+<section class="lp-section lp-shots" aria-labelledby="lp-shots">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// giao diện</span>
+		<h2 id="lp-shots">Xem bên trong panel</h2>
+		<p>Chọn một trang để xem ảnh giao diện.</p>
+	</div>
+	<Tabs>
+		<TabItem label="Website">
+			![Trang danh sách Website](../../../assets/screenshots/vi/websites.png)
+		</TabItem>
+		<TabItem label="Email">
+			![Trang Email](../../../assets/screenshots/vi/email.png)
+		</TabItem>
+		<TabItem label="Giám sát">
+			![Trang Giám sát](../../../assets/screenshots/vi/monitor.png)
+		</TabItem>
+		<TabItem label="Tường lửa">
+			![Trang Tường lửa](../../../assets/screenshots/vi/firewall.png)
+		</TabItem>
+		<TabItem label="Bảo mật">
+			![Trang Bảo mật](../../../assets/screenshots/vi/security.png)
+		</TabItem>
+	</Tabs>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-arch">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// kiến trúc</span>
+		<h2 id="lp-arch">Giao diện web không bao giờ chạy với quyền root</h2>
+		<p>Mini Panel chạy thành hai tiến trình riêng. Tiến trình bạn truy cập từ trình duyệt chỉ có quyền hạn chế; tiến trình có quyền root chỉ nhận yêu cầu từ nó.</p>
+	</div>
+	<ol class="lp-flow">
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>trình duyệt</span>
+			<h3>Bạn</h3>
+			<p>Mở panel qua HTTPS ở cổng 2610.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">HTTPS</li>
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>không có quyền root</span>
+			<h3>mpn-web</h3>
+			<p>Phục vụ giao diện web với quyền hạn chế.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">yêu cầu</li>
+		<li class="lp-node is-root">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/></svg>root</span>
+			<h3>mpn-root</h3>
+			<p>Tạo website, cài dịch vụ và thực hiện các thao tác khác cần quyền root.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-steps">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// bắt đầu</span>
+		<h2 id="lp-steps">Từ VPS trống đến website đầu tiên</h2>
+	</div>
+	<ol class="lp-steps">
+		<li>
+			<h3>Cài đặt</h3>
+			<p>Chạy lệnh cài đặt với quyền root. Lệnh này cài cả hai dịch vụ và một chứng chỉ tự ký.</p>
+		</li>
+		<li>
+			<h3>Tạo tài khoản quản trị</h3>
+			<p>Mở liên kết thiết lập mà bộ cài in ra và tạo tài khoản của bạn.</p>
+		</li>
+		<li>
+			<h3>Cài thứ bạn cần</h3>
+			<p>Cài PHP, Node.js hoặc cơ sở dữ liệu ở trang Dịch vụ, rồi thêm website.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-reqs">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// tương thích</span>
+		<h2 id="lp-reqs">Yêu cầu hệ thống</h2>
+	</div>
+	<div class="lp-reqs">
+		<div>
+			<h3>Hệ điều hành</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
+			</ul>
+		</div>
+		<div>
+			<h3>Máy chủ</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 hoặc arm64</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Từ 1 GB RAM</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Quyền root</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="lp-cta" aria-labelledby="lp-cta">
+	<h2 id="lp-cta">Sẵn sàng cài đặt máy chủ?</h2>
+	<p>Làm theo hướng dẫn cài đặt, hoặc dùng thử mọi trang của panel trong bản demo trước. Không cần máy chủ.</p>
+	<div class="lp-actions">
+		<a class="lp-btn lp-btn-primary" href="/vi/install/">Cài đặt ngay<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">Dùng thử bản demo</a>
+		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
+	</div>
+</section>
+
+</div>

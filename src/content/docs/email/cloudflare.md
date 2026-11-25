@@ -1,33 +1,33 @@
 ---
-title: Thêm DNS qua Cloudflare
-description: Để panel thêm giúp các bản ghi DNS của tên miền thư vào Cloudflare.
+title: Adding DNS through Cloudflare
+description: Let the panel add a mail domain's DNS records to Cloudflare for you.
 ---
 
-Nếu tên miền thư dùng máy chủ tên của Cloudflare, panel có thể thêm giúp các bản ghi DNS (MX, SPF, DKIM, DMARC) để bạn không phải sao chép tay. Nút **Thêm DNS qua Cloudflare** nằm cạnh tên miền ở trang [Email](/email/) hoặc thẻ Email của website.
+If the mail domain uses Cloudflare's name servers, the panel can add the DNS records (MX, SPF, DKIM, DMARC) for you, so you do not copy them by hand. The **Add DNS through Cloudflare** button sits next to the domain on the [Email](/email/) page or the website's Email tab.
 
-## Tạo API token
+## Create an API token
 
-1. Vào trang tạo API token của Cloudflare.
-2. Chọn **Create Token**, dùng mẫu **Edit zone DNS**.
-3. Ở **Zone Resources**, chọn đúng zone của tên miền. Quyền cần có: **Zone · DNS · Edit** và **Zone · Zone · Read**.
-4. Tạo token, sao chép và dán vào ô **API token** của panel, rồi nhấn **Thêm bản ghi**.
+1. Open Cloudflare's API token page.
+2. Choose **Create Token** and use the **Edit zone DNS** template.
+3. Under **Zone Resources**, select the domain's zone. Required permissions: **Zone · DNS · Edit** and **Zone · Zone · Read**.
+4. Create the token, copy it, paste it into the panel's **API token** field and click **Add records**.
 
-Token chỉ dùng cho lần này và **không được lưu** trên máy chủ. Dùng xong nên xoá token trong Cloudflare.
+The token is used for this one run and is **not stored** on the server. Delete the token in Cloudflare afterwards.
 
-## Kết quả từng bản ghi
+## Result for each record
 
-- **Đã thêm**
-- **Đã có sẵn**: giữ nguyên.
-- **Khác với bản ghi đang có**: có bản ghi khác đứng ở chỗ này; panel không ghi đè hay xoá. Kiểm tra và sửa tay trong Cloudflare nếu muốn đổi.
-- **Lỗi**
+- **Added**
+- **Already exists**: left as is.
+- **Differs from the existing record**: another record sits in this spot, and the panel neither overwrites nor deletes it. Check and edit it in Cloudflare if you want to change it.
+- **Error**
 
-Nếu tên máy chủ thư chưa có bản ghi A và máy có IP công khai, panel thêm cả bản ghi A **không qua proxy** của Cloudflare, vì thư không đi qua proxy.
+If the mail server name has no A record and the machine has a public IP, the panel also adds an A record **without Cloudflare's proxy**, since mail does not go through the proxy.
 
-## Lỗi thường gặp
+## Common errors
 
-| Thông báo | Cách xử lý |
+| Message | What to do |
 |---|---|
-| Cloudflare không chấp nhận token | Kiểm tra lại token đã sao chép đủ |
-| Token không đủ quyền | Cần Zone · DNS · Edit và Zone · Zone · Read |
-| Không thấy zone nào của tên miền | Chọn đúng zone khi tạo token |
-| Cloudflare giới hạn số yêu cầu | Thử lại sau một phút |
+| Cloudflare rejected the token | Check that the whole token was copied |
+| Token lacks permission | Needs Zone · DNS · Edit and Zone · Zone · Read |
+| No zone found for this domain | Select the right zone when creating the token |
+| Cloudflare is rate limiting | Retry after a minute |

@@ -1,32 +1,36 @@
 ---
-title: Cài đặt tài khoản
-description: Đổi mật khẩu quản trị và bật xác thực hai bước (2FA).
+title: Account settings
+description: Change the admin password and turn on two-factor authentication (2FA).
 ---
 
-![Trang Cài đặt tài khoản](../../assets/screenshots/vi/settings.png)
+![The account settings page](../../assets/screenshots/en/settings.png)
 
-Mở menu **Tài khoản** ở góc trên, chọn **Cài đặt**. Trang này quản lý mật khẩu và xác thực hai bước của tài khoản quản trị.
+Open the **Account** menu at the top and choose **Settings**. This page manages the admin account's password and two-factor authentication.
 
-## Đổi mật khẩu
+## Changing the password
 
-Nhập **Mật khẩu hiện tại**, **Mật khẩu mới** hai lần rồi nhấn **Đổi mật khẩu**. Mật khẩu mới phải khác mật khẩu hiện tại và dài từ mức tối thiểu hiển thị trên trang đến 256 ký tự. Sau khi đổi, các trình duyệt khác đang đăng nhập bằng mật khẩu cũ bị đăng xuất.
+Enter the **Current password**, then the **New password** twice and click **Change password**. The new password must differ from the current one and be between the minimum length shown on the page and 256 characters. After the change, other browsers signed in with the old password are signed out.
 
-## Xác thực hai bước (2FA)
+## Two-factor authentication (2FA)
 
-Ngoài mật khẩu, đăng nhập còn cần mã 6 số từ ứng dụng xác thực trên điện thoại như Google Authenticator, Microsoft Authenticator hoặc Authy.
+Besides the password, signing in also needs a 6-digit code from an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or Authy.
 
-### Bật 2FA
+### Turning on 2FA
 
-1. Nhấn **Bật 2FA**.
-2. Quét mã QR bằng ứng dụng xác thực, hoặc nhập **Khoá nhập tay** vào ứng dụng.
-3. Nhập mã 6 số đang hiện và nhấn **Xác nhận và bật**.
+1. Click **Enable 2FA**.
+2. Scan the QR code with the authenticator app, or enter the **Manual key** into the app.
+3. Enter the 6-digit code now shown and click **Confirm and enable**.
 
-Từ lần đăng nhập sau, sau khi nhập đúng mật khẩu, panel hỏi mã 6 số. Nhập sai quá nhiều lần thì phải đăng nhập lại từ đầu.
+The next time you sign in, enter your password followed by the six-digit code. After too many wrong attempts you must sign in again from the start.
 
-### Tắt 2FA
+### Turning off 2FA
 
-Cần cả mật khẩu và mã hiện tại, để người khác lấy được phiên đăng nhập của bạn cũng không tắt được.
+This needs both the password and the current code, so someone who gets hold of your session still cannot turn it off.
 
-### Mất ứng dụng xác thực
+### Recovering access without your authenticator
 
-Đăng nhập vào máy chủ bằng SSH rồi chạy lệnh được hiển thị ở trang Cài đặt để tắt 2FA, sau đó đăng nhập chỉ bằng mật khẩu.
+Sign in to the server over SSH and run the command shown on the Settings page to turn 2FA off, then sign in with the password only.
+
+## Updating the panel
+
+Updating has its own page: click **Update** in the main menu. It shows the running version. Click **Check for updates**; when a new release is out, click **Update**. See [Installation › Updating](/install/#updating) for how the panel checks the signature and goes back to the old program.

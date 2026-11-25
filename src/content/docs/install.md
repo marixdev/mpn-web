@@ -1,49 +1,49 @@
 ---
-title: Cài đặt
-description: Cài Mini Panel lên VPS của bạn bằng một lệnh.
+title: Installation
+description: Install Mini Panel on your VPS with one command.
 ---
 
-## Yêu cầu
+## Requirements
 
-- VPS chạy Debian 12/13, Ubuntu 22.04/24.04/26.04, hoặc AlmaLinux, Rocky Linux, CentOS Stream 9/10; kiến trúc x86_64 hoặc arm64 (aarch64).
-- Tối thiểu 1 GB RAM.
-- Quyền root (hoặc `sudo`).
-- Một địa chỉ IP công khai; tên miền là tùy chọn, có thể thêm sau.
+- A VPS running Debian 12/13, Ubuntu 22.04/24.04/26.04, or AlmaLinux, Rocky Linux, CentOS Stream 9/10; x86_64 or arm64 (aarch64) architecture.
+- At least 1 GB RAM.
+- Root access (or `sudo`).
+- A public IP address; a domain name is optional and can be added later.
 
-## Cài đặt
+## Installing
 
-Đăng nhập vào VPS bằng SSH với quyền root, rồi chạy:
+SSH into the VPS as root, then run:
 
 ```bash
 curl -fsSL https://mpanel.biz/install.sh | sh
 ```
 
-Bộ cài sẽ:
+The installer will:
 
-1. Kiểm tra hệ điều hành và kiến trúc, dừng lại nếu không được hỗ trợ.
-2. Tải chương trình `mpn` từ [bản phát hành mới nhất trên GitHub](https://github.com/marixdev/mini-panel/releases/latest) và so mã SHA-256 với tệp `SHA256SUMS`. Nếu không khớp thì dừng và không cài gì.
-3. Cài Nginx 1.28.3 (phiên bản cố định từ nginx.org) cùng mô-đun pagespeed. Mô-đun ModSecurity được build cho đúng bản Nginx này và chỉ cài khi bạn bật tường lửa ứng dụng web trong tab [Bảo mật](/security/), vì nó tốn thêm RAM.
-4. Cài panel thành hai dịch vụ: `mpn-web` (không có quyền root) và `mpn-root` (helper có quyền root), cùng chứng chỉ TLS tự ký để panel chạy HTTPS ngay từ đầu.
-5. In ra hướng dẫn và địa chỉ để mở panel, dạng `https://<ip-của-bạn>:2610/setup`.
+1. Check the operating system and architecture, and stop if they aren't supported.
+2. Download the `mpn` program from the [latest GitHub release](https://github.com/marixdev/mini-panel/releases/latest) and compare its SHA-256 with the `SHA256SUMS` file. If they don't match, it stops and installs nothing.
+3. Install Nginx 1.30.7 (a pinned version from nginx.org) with the pagespeed module. The ModSecurity module, built for this exact Nginx, is installed only when you turn on the web application firewall on the [Security](/security/) tab, because it uses more RAM.
+4. Install the panel as two services, `mpn-web` (unprivileged, listening on a Unix socket only Nginx can open) and `mpn-root` (the privileged helper), with a self-signed TLS certificate so the panel serves HTTPS from the start.
+5. Print instructions and the **setup link**, in the form `https://<your-ip>:2610/setup?t=…`. The link carries a one-time key for creating the administrator account.
 
-Quá trình cài mất vài phút tùy tốc độ mạng.
+Installation takes a few minutes depending on network speed.
 
-Bộ cài **không** cài PHP, Node.js hay cơ sở dữ liệu. Bạn chọn những gì website cần ở trang [Dịch vụ](/services/) sau khi đăng nhập: PHP 7.0 đến 8.5, Node.js 18 đến 24, MariaDB hoặc MySQL, phpMyAdmin.
+The installer does **not** install PHP, Node.js or a database. Pick what your websites need on the [Services](/services/) page after signing in: PHP 7.0 to 8.5, Node.js 18 to 24, MariaDB or MySQL, phpMyAdmin.
 
-### Tùy chọn
+### Options
 
-| Biến | Ý nghĩa |
+| Variable | Meaning |
 |---|---|
-| `MPN_VERSION` | Cài một bản cố định, ví dụ `1.0.0`. Mặc định là bản mới nhất. |
-| `MPN_PANEL_PORT` | Cổng HTTPS của panel. Mặc định `2610`. |
+| `MPN_VERSION` | Install a fixed release, such as `1.0.0`. The default is the latest release. |
+| `MPN_PANEL_PORT` | HTTPS port of the panel. The default is `2610`. |
 
-Ví dụ:
+Example:
 
 ```bash
 curl -fsSL https://mpanel.biz/install.sh | MPN_VERSION=1.0.0 sh
 ```
 
-Muốn xem trước tệp cài đặt thì tải về rồi chạy:
+To read the installer before running it:
 
 ```bash
 curl -fsSLO https://mpanel.biz/install.sh
@@ -51,29 +51,37 @@ less install.sh
 sh install.sh
 ```
 
-## AlmaLinux, Rocky Linux và CentOS Stream
+## AlmaLinux, Rocky Linux and CentOS Stream
 
-Trên các hệ này, Mini Panel làm thêm vài việc so với Debian và Ubuntu:
+On these systems Mini Panel does a few things differently from Debian and Ubuntu:
 
-- Nginx 1.28.3 lấy từ kho nginx.org và được khoá phiên bản bằng `dnf versionlock`, để `dnf upgrade` không thay nó.
-- PHP 7.4 trở lên lấy từ kho Remi (cần EPEL, bộ cài tự bật). PHP 7.0 đến 7.3 và mô-đun ModSecurity do dự án tự build, có kiểm mã SHA-256.
-- MariaDB lấy từ rpm.mariadb.org, MySQL từ repo.mysql.com. Trên bản 10 chỉ có MySQL 8.4, vì repo.mysql.com không phát hành MySQL 8.0 cho hệ này.
-- **SELinux vẫn bật.** Panel tự gán nhãn cho thư mục website, log, socket PHP-FPM và cổng của panel, nên bạn không cần tắt SELinux.
-- **firewalld bị tắt.** Panel quản lý tường lửa bằng nftables ở trang [Tường lửa](/firewall/).
-- PHP 7.0 đến 7.3 trên bản 10 không có tiện ích `intl`.
+- Nginx 1.30.7 comes from the nginx.org repository and is locked with `dnf versionlock`, so `dnf upgrade` leaves it alone.
+- PHP 7.4 and newer come from the Remi repository (it needs EPEL, which the installer turns on). PHP 7.0 to 7.3 and the ModSecurity module are built by the project and checked by SHA-256.
+- MariaDB comes from rpm.mariadb.org and MySQL from repo.mysql.com. Version 10 has MySQL 8.4 only, because repo.mysql.com does not publish MySQL 8.0 for it.
+- **SELinux stays on.** The panel labels the website folders, the logs, the PHP-FPM sockets and its own ports, so there is no need to turn SELinux off.
+- **firewalld is turned off.** The panel manages the firewall with nftables on the [Firewall](/firewall/) page.
+- PHP 7.0 to 7.3 on version 10 have no `intl` extension.
 
-## Sau khi cài
+## After installing
 
-1. Mở `https://<ip-của-bạn>:2610/setup` và tạo tài khoản quản trị. Xem [Thiết lập lần đầu](/setup/).
-2. Vào trang [Dịch vụ](/services/) để cài PHP, Node.js và cơ sở dữ liệu theo nhu cầu.
-3. [Thêm website](/websites/add/), trỏ tên miền về IP của máy chủ rồi bật [SSL](/websites/ssl/).
+1. Open the setup link the installer printed and create the administrator account. See [First-run setup](/setup/).
+2. Go to the [Services](/services/) page to install PHP, Node.js and a database as you need.
+3. [Add a website](/websites/add/), point its domain at the server's IP, then turn on [SSL](/websites/ssl/).
 
-Nếu nhà cung cấp VPS có tường lửa riêng, hãy mở các cổng TCP 80, 443 và cổng panel (mặc định là 2610).
+If your VPS provider has its own firewall, open TCP ports 80 and 443 and the panel port (2610 by default).
 
 :::caution
-Bộ cài **không** tạo sẵn tài khoản quản trị. Khi chưa có tài khoản, bất kỳ ai mở được địa chỉ panel trước bạn có thể tạo tài khoản quản trị đó. Hãy mở panel và tạo tài khoản **ngay** sau khi bộ cài chạy xong.
+The installer does **not** create an administrator account. The setup page opens only with the link that carries the key, so someone who knows the panel address still cannot create the account. Keep the link to yourself and create the account right away. If you lose it, sign in over SSH and run `mpn web setup-link`.
 :::
 
-## Cập nhật
+## Updating
 
-Chạy lại lệnh cài đặt. Bộ cài tải bản mới nhất và cài đè chương trình `mpn`; website, cơ sở dữ liệu và tài khoản quản trị được giữ nguyên.
+From 1.2.0 you update inside the panel: click **Update** in the main menu, then click **Check for updates** and then **Update**. From a terminal, run:
+
+```bash
+mpn update -apply
+```
+
+The panel installs a release only when its signature matches the key built into the program, so a file altered on the way is refused. The running program is kept as `/usr/local/bin/mpn.prev` and put back if the panel does not answer after the update. The panel restarts during the update; reload the page after about a minute.
+
+A server on 1.1.x or older does not have this command yet: run the install command once more. The installer downloads the latest release, replaces the `mpn` and `mpn-cloud` programs and runs `mpn panel migrate` to bring the configuration up to date. Websites, databases and the administrator account are kept.

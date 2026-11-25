@@ -1,45 +1,45 @@
 ---
-title: Thêm website
-description: Tạo một website mới, chọn loại và cấu hình cơ bản.
+title: Adding a website
+description: Create a new website, choose its type and basic settings.
 ---
 
-Từ trang [Website](/websites/), cuộn xuống form **Thêm website** ở cuối trang, hoặc vào trực tiếp `/sites/new`.
+From the [Websites](/websites/) page, scroll to the **Add website** form at the bottom, or go directly to `/sites/new`.
 
-![Form thêm website mới với các trường tên, loại, tên miền](../../../assets/screenshots/vi/sites-new.png)
+![Add website form with name, type and domain fields](../../../assets/screenshots/en/sites-new.png)
 
-## Các trường cần điền
+## Fields to fill in
 
-- **Tên**: chữ thường, số và dấu gạch ngang, tối đa 31 ký tự. Đây cũng sẽ là tên tài khoản hệ thống (SSH/SFTP) và tên thư mục home.
-- **Loại**: PHP, Node.js, Python, Static hoặc Reverse proxy — xem chi tiết từng loại ở [Tổng quan Website](/websites/).
-- **Tên miền**: một tên miền, ví dụ `example.com`. Cấu hình `www` và các tên miền phụ thực hiện sau trong tab Tổng quan.
-- Các trường riêng theo loại:
-  - **PHP**: phiên bản PHP (chỉ hiện các phiên bản đã cài qua [Dịch vụ](/services/)).
-  - **Node.js**: phiên bản Node.js, tệp khởi động (ví dụ `server.js`).
-  - **Python**: phiên bản Python, tệp khởi động hoặc module (`-m myapp`).
-  - **Reverse proxy**: địa chỉ đích (HTTP hoặc HTTPS) để chuyển tiếp request.
+- **Name**: lowercase letters, numbers and hyphens, up to 31 characters. This also becomes the system account name (SSH/SFTP) and the home directory name.
+- **Type**: PHP, Node.js, Python, Static or Reverse proxy — see each type's details in [Websites overview](/websites/).
+- **Domain**: one domain, e.g. `example.com`. Configure `www` and extra domains afterwards in the Overview tab.
+- Type-specific fields:
+  - **PHP**: PHP version (only versions already installed via [Services](/services/) are listed).
+  - **Node.js**: Node.js version, entry file (e.g. `server.js`).
+  - **Python**: Python version, entry file or module (`-m myapp`).
+  - **Reverse proxy**: upstream address (HTTP or HTTPS) to forward requests to.
 
-## Tài khoản SSH/SFTP
+## SSH/SFTP account
 
-Mỗi website có một tài khoản hệ thống riêng. Mật khẩu có thể để trống để panel tự sinh ngẫu nhiên, hoặc nhập tay (12–64 ký tự, không khoảng trắng/ngoặc kép/backtick).
+Each website gets its own system account. Leave the password blank to let the panel generate one randomly, or type your own (12–64 characters, no whitespace, quotes or backticks).
 
 :::caution
-Mật khẩu chỉ hiện **một lần duy nhất** trên trang kết quả ngay sau khi tạo. Panel không lưu lại mật khẩu ở đâu — hãy sao chép và lưu lại ngay.
+The password appears **only once**, on the result page right after creation. The panel never stores it anywhere — copy and save it immediately.
 :::
 
-## Sau khi tạo
+## After creating
 
-Nhấn **Tạo và áp dụng**. Panel sẽ:
+Click **Create and apply**. The panel will:
 
-1. Tạo tài khoản hệ thống (nếu chưa có).
-2. Tạo thư mục home và thư mục web (`htdocs` hoặc thư mục bạn chỉ định).
-3. Sinh cấu hình Nginx và áp dụng ngay (`nginx -t` trước khi reload).
-4. Với PHP: cấp sẵn pool PHP-FPM riêng cho website.
-5. Với Node.js/Python: tạo service systemd riêng, tự khởi động cùng máy chủ.
+1. Create the system account (if it doesn't exist yet).
+2. Create the home directory and web directory (`htdocs`, or the directory you specified).
+3. Generate the Nginx configuration and apply it right away (`nginx -t` runs before reloading).
+4. For PHP: provision a dedicated PHP-FPM pool for the website.
+5. For Node.js/Python: create a dedicated systemd service that starts automatically with the server.
 
-Nếu có lỗi (ví dụ tên đã tồn tại, phiên bản PHP chưa cài), panel báo lỗi ngay trên form, không tạo gì cả.
+If something's wrong (e.g. the name is already taken, or the PHP version isn't installed), the panel reports the error right on the form and creates nothing.
 
-## Bước tiếp theo
+## Next steps
 
-- Mở website vừa tạo để xem [Tab Tổng quan](/websites/overview-tab/).
-- Nếu là website PHP, có thể cài sẵn WordPress hoặc một framework PHP ngay từ tab Tổng quan — xem [WordPress](/websites/wordpress/).
-- Thêm [SSL](/websites/ssl/) nếu tên miền đã chỉ DNS về máy chủ này.
+- Open the new website to see its [Overview tab](/websites/overview-tab/).
+- For PHP websites, you can install WordPress or a PHP framework right from the Overview tab — see [WordPress](/websites/wordpress/).
+- Add [SSL](/websites/ssl/) once the domain's DNS points to this server.

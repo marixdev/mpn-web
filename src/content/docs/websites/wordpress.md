@@ -1,33 +1,46 @@
 ---
-title: WordPress và mã nguồn
-description: Cài WordPress hoặc framework PHP, quản lý plugin, giao diện và cập nhật.
+title: WordPress and PHP applications
+description: Install WordPress or a PHP framework, manage plugins, themes and updates.
 ---
 
-## Cài mã nguồn
+## Installing an application
 
-Với website PHP, khi tạo mới ([Thêm website](/websites/add/)) hoặc sau đó ở tab Tổng quan, bạn có thể chọn mã nguồn để panel tải về và cấu hình sẵn:
+For a PHP website, either when creating it ([Adding a website](/websites/add/)) or later from the Overview tab, you can choose an application for the panel to download and configure:
 
-| Mã nguồn | Thư mục gốc | Ghi chú |
+| Code | Document root | Notes |
 |---|---|---|
-| **WordPress** | `htdocs` | Có thêm tab **WordPress** để quản lý |
-| **Laravel** | `public` | Tạo sẵn `.env` và cơ sở dữ liệu |
-| **CodeIgniter 4** | `public` | Tạo sẵn `.env` và cơ sở dữ liệu |
+| **WordPress** | `htdocs` | Adds a **WordPress** tab for management |
+| **Laravel** | `public` | Creates `.env` and a database |
+| **CodeIgniter 4** | `public` | Creates `.env` and a database |
 | **CakePHP** | `webroot` | |
-| **Yii 2** | `web` | Chạy ở chế độ sản xuất |
+| **Yii 2** | `web` | Runs in production mode |
+| **phpBB** | `htdocs` | Forum. Creates a database; you finish in phpBB's installer (see below) |
 
-Mỗi mã nguồn có yêu cầu phiên bản PHP tối thiểu; nếu website dùng PHP cũ hơn, panel báo và bạn đổi phiên bản ở tab Tổng quan.
+Each one needs a minimum PHP version. If the website uses an older PHP, the panel says so and you change the version in the Overview tab.
 
-- Thư mục web phải **đang trống**. Panel không ghi đè tệp của bạn.
-- Mã nguồn được tải về từ nguồn chính thức và kiểm tra mã checksum.
-- Với WordPress, nhập tiêu đề, tên quản trị, email và ngôn ngữ. Mật khẩu quản trị được tạo ngẫu nhiên và hiện **một lần** ở trang kết quả. Việc cài đặt mất khoảng một đến vài phút.
-- Nếu cài lỗi, panel dọn phần đã tải, website vẫn còn và bạn thử lại ở tab Tổng quan.
+- The web directory must be **empty**. The panel never overwrites your files.
+- Code is downloaded from its official source and verified by checksum.
+- For WordPress, enter the title, admin name, email and language. The admin password is generated randomly and shown **once** on the result page. Installation takes one to a few minutes.
+- If installation fails, the panel cleans up what it downloaded, the website remains, and you can retry from the Overview tab.
 
-Chọn "Trống, tôi tự đưa mã lên" nếu muốn tự tải mã bằng SFTP hoặc tab Tệp.
+Choose "Empty, I'll upload my own code" to upload code yourself over SFTP or the Files tab.
 
-## Tab WordPress
+## phpBB
 
-Chỉ có với website cài WordPress bằng panel. Panel chạy WP-CLI bằng chính tài khoản của website, nên tệp luôn thuộc đúng chủ sở hữu. Nên [sao lưu](/websites/backups/) trước khi cập nhật.
+The panel downloads phpBB 3.3.19 from phpbb.com, checks its SHA-256, creates a database and writes an nginx configuration made for phpBB: pretty URLs through `app.php`, PATH_INFO, and the folders `config`, `cache`, `files`, `includes`, `store` and `vendor` refused to visitors.
 
-- **Phiên bản**, địa chỉ và liên kết **Mở wp-admin**. Nếu có bản mới, nút **Cập nhật lên x.y.z**.
-- **Cài plugin hoặc giao diện**: tìm trên wordpress.org rồi nhấn **Cài đặt**, hoặc nhập tên gói (slug), ví dụ `contact-form-7`. Chỉ cài từ wordpress.org.
-- **Plugin** và **Giao diện** đã cài: xem phiên bản, trạng thái, và **Bật / Tắt / Cập nhật / Xoá**. Xoá gỡ luôn tệp của mục đó.
+phpBB sets itself up in its own installer, so the panel stops one step earlier than for WordPress:
+
+1. The result page shows the database name, user and password. Save them.
+2. Open `http://your-domain/install/`. At the database step choose **MySQL with MySQLi**, server `localhost`, port empty, and the name, user and password from the result page.
+3. Finish the installer and create the administrator.
+
+Within a minute of the administrator being made, the panel removes the `/install/` location from nginx and deletes the `install` folder. Until then the Overview tab shows a link to the installer.
+
+## WordPress tab
+
+Available only for websites where the panel installed WordPress. The panel runs WP-CLI as the website's own account, so files always keep the right owner. [Back up](/websites/backups/) before updating.
+
+- **Version**, address and an **Open wp-admin** link. When a newer release exists, an **Update to x.y.z** button appears.
+- **Install a plugin or theme**: search wordpress.org and click **Install**, or enter a package name (slug) such as `contact-form-7`. Installs only from wordpress.org.
+- Installed **Plugins** and **Themes**: see version and status, and **Activate / Deactivate / Update / Delete**. Deleting also removes the item's files.

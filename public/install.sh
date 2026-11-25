@@ -70,6 +70,16 @@ got=$(sha256sum "$TMP/mpn" | cut -d' ' -f1)
 [ -n "$want" ] || die "SHA256SUMS has no entry for mpn_linux_$ARCH"
 [ "$want" = "$got" ] || die "checksum mismatch for mpn_linux_$ARCH (expected $want, got $got); nothing was installed"
 chmod 0755 "$TMP/mpn"
+# From 1.2.0 the copy to off-site storage is a second program, mpn-cloud (mpn with rclone). An older release has none.
+HAVE_CLOUD=0
+if awk -v f="mpn-cloud_linux_$ARCH" '$2 == f { found = 1 } END { exit !found }' "$TMP/SHA256SUMS"; then
+  curl -fsSL --proto '=https' --retry 3 -o "$TMP/mpn-cloud" "$BASE/mpn-cloud_linux_$ARCH"
+  want=$(awk -v f="mpn-cloud_linux_$ARCH" '$2 == f { print $1 }' "$TMP/SHA256SUMS")
+  got=$(sha256sum "$TMP/mpn-cloud" | cut -d' ' -f1)
+  [ "$want" = "$got" ] || die "checksum mismatch for mpn-cloud_linux_$ARCH (expected $want, got $got); nothing was installed"
+  chmod 0755 "$TMP/mpn-cloud"
+  HAVE_CLOUD=1
+fi
 say "Mini Panel $("$TMP/mpn" version), checksum OK"
 
 if [ -x /usr/local/bin/mpn ] && [ -f /etc/systemd/system/mpn-web.service ]; then
@@ -77,16 +87,26 @@ if [ -x /usr/local/bin/mpn ] && [ -f /etc/systemd/system/mpn-web.service ]; then
   # (the phpMyAdmin port in mpn-web.service, for one).
   say "Mini Panel is already installed ($(/usr/local/bin/mpn version)); updating the program"
   install -m 0755 "$TMP/mpn" /usr/local/bin/mpn
+  [ "$HAVE_CLOUD" = 1 ] && install -m 0755 "$TMP/mpn-cloud" /usr/local/bin/mpn-cloud
   systemctl restart mpn-root mpn-web
+  # Bring the files a first install writes up to date (from 1.2.0: the panel on its socket). An older program has no such
+  # command and answers with its usage (exit 2); anything else that fails stops here.
+  rc=0
+  /usr/local/bin/mpn panel migrate -apply || rc=$?
+  [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ] || die "mpn panel migrate failed; the program was updated, run it again once the cause is fixed"
   say "Updated to $(/usr/local/bin/mpn version)"
   exit 0
 fi
 
 say "Installing nginx, its modules and the panel (this takes a few minutes)"
+[ "$HAVE_CLOUD" = 1 ] && install -m 0755 "$TMP/mpn-cloud" /usr/local/bin/mpn-cloud
 "$TMP/mpn" plan -engine none -panel -panel-port "$MPN_PORT" -apply
 
 IP=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{ for (i = 1; i < NF; i++) if ($i == "src") { print $(i + 1); exit } }')
 [ -n "$IP" ] || IP="<server-ip>"
+# The setup page opens only with the key in this link (from 1.2.0). An older program has no setup-link command.
+SETUP=$(/usr/local/bin/mpn web setup-link -quiet 2>/dev/null || true)
+[ -n "$SETUP" ] || SETUP="https://$IP:$MPN_PORT/setup"
 
 cat <<EOF
 
@@ -94,10 +114,11 @@ cat <<EOF
 
   1. Open the panel now and create the administrator account:
 
-       https://$IP:$MPN_PORT/setup
+       $SETUP
 
      The certificate is self-signed for now, so the browser shows a warning; continue to the page.
-     Do this right away: until an account exists, whoever opens /setup first creates it.
+     Keep this link to yourself: it opens the setup page until the account exists.
+     Lost it? Run: mpn web setup-link
 
   2. Install what your websites need on the Services page:
      PHP (7.0 to 8.5), Node.js (18 to 24), MariaDB or MySQL, phpMyAdmin.
@@ -120,9 +141,10 @@ cat <<EOF
 
   Đã cài xong Mini Panel.
 
-  1. Mở panel ngay và tạo tài khoản quản trị: https://$IP:$MPN_PORT/setup
+  1. Mở panel ngay và tạo tài khoản quản trị: $SETUP
      (chứng chỉ đang là tự ký nên trình duyệt sẽ cảnh báo, cứ tiếp tục vào trang).
-     Làm ngay: khi chưa có tài khoản, ai mở /setup trước sẽ là người tạo.
+     Giữ liên kết này cho riêng bạn: nó mở trang thiết lập cho tới khi có tài khoản.
+     Mất liên kết? Chạy: mpn web setup-link
   2. Cài PHP, Node.js, MariaDB/MySQL, phpMyAdmin theo nhu cầu ở trang Dịch vụ.
   3. Thêm website, trỏ tên miền về $IP rồi bật SSL.
 

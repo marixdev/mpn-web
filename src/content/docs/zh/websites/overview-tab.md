@@ -24,13 +24,14 @@ description: 网站的状态、PHP/Node.js/Python 设置及各项选项。
 
 - **Node.js 版本**
 - **入口文件**：相对于网站根目录的路径，例如 `server.js` 或 `dist/index.js`。
-- **应用端口**：Nginx 将请求转发到此端口。应用必须监听该端口（通过 `PORT` 环境变量）。
+- **应用端口**：留空时应用监听 Unix 套接字 `/run/mpn-app/<网站>/app.sock`，只有 Nginx 能连接（1.2.0 起新网站的默认方式）。路径在 `SOCKET` 环境变量中，`PORT` 也是同一路径，因此 Node.js 的 `server.listen(process.env.PORT)` 仍可正常工作。填写端口号时，应用在 `127.0.0.1` 上监听 `PORT` 端口。在 AlmaLinux、Rocky Linux 和 CentOS Stream 上应用始终使用端口。
 - **最大内存（MB）**：超出此限制的应用会被自动停止并重新启动。
 
 ### Python
 
 - **Python 版本**
 - **入口文件**：一个路径，或 `-m module_name`。应用在网站自身的虚拟环境（`~/venv`）中运行。
+- **应用端口**：与 Node.js 相同，留空即使用 Unix 套接字。Python 应用从 `SOCKET` 读取路径，例如 `gunicorn --bind unix:$SOCKET app:app`。
 
 ### 反向代理
 

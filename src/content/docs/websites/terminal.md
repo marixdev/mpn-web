@@ -1,20 +1,22 @@
 ---
 title: Terminal
-description: Dòng lệnh ngay trong trình duyệt, đăng nhập bằng tài khoản của website.
+description: A command line in the browser, signed in as the website's own account.
 ---
 
-Tab **Terminal** mở một phiên dòng lệnh trong trình duyệt, đăng nhập bằng chính tài khoản hệ thống của website. Phiên chỉ có quyền của tài khoản đó, không chạm được vào website khác.
+The **Terminal** tab opens a command-line session in the browser, signed in as the website's own system account. The session has only that account's permissions and cannot touch other websites.
 
-Bảng điều khiển không lưu gì bạn gõ hay thấy trong terminal.
+The panel does not store anything you type or see in the terminal.
 
-## Điều kiện
+## Requirements
 
-Terminal cần bật đăng nhập SSH/SFTP cho website, xem [SSH/SFTP](/websites/ssh/). Nếu đang tắt, tab hiện thông báo kèm liên kết về Tổng quan để bật.
+The terminal needs SSH/SFTP login enabled for the website, see [SSH/SFTP](/websites/ssh/). If it is off, the tab shows a notice with a link to the Overview where you can turn it on.
 
-## Trạng thái phiên
+## Session states
 
-- **Đang kết nối…** rồi **Đã kết nối**.
-- **Phiên đã kết thúc**: bạn gõ `exit` hoặc phiên bị đóng.
-- **Không kết nối được**: thường do khoá của bảng điều khiển hỏng. Mở mục SSH/SFTP trong tab Tổng quan và nhấn **Khôi phục khoá**.
+- **Connecting…** then **Connected**.
+- **Session ended**: you typed `exit` or the session was closed.
+- **Could not connect**: usually the panel's key is broken. Open the SSH/SFTP card in Overview in Overview and click **Restore key**.
 
-Số terminal mở cùng lúc có giới hạn. Nếu báo "quá nhiều terminal", đóng bớt phiên cũ rồi thử lại.
+The terminal and the file manager connect over SSH to the server itself, on the port sshd listens on. A port other than 22, set by your provider or changed in [Firewall › Service ports](/firewall/#service-ports), is found automatically.
+
+The number of terminals open at once is limited. If the panel reports too many terminals, close older sessions and try again.

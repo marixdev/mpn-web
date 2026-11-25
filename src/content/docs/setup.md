@@ -1,29 +1,33 @@
 ---
-title: Thiết lập lần đầu
-description: Tạo tài khoản quản trị đầu tiên cho panel.
+title: First-run setup
+description: Create the first administrator account for the panel.
 ---
 
+After [installing](/install/), open the **setup link** the installer printed, in the form `https://<vps-ip>:2610/setup?t=…`. The link carries a one-time key. Opened without the key, `/setup` says it is locked, so someone who knows the panel address cannot create the account.
 
+If you lost the link, sign in to the server over SSH and run the command below to print it again. The SSH login message also shows it until the account exists.
 
-Sau khi [cài đặt](/install/) xong, mở địa chỉ panel (`https://<ip-vps>:2610`). Vì chưa có tài khoản nào, panel tự chuyển bạn tới trang `/setup`.
+```bash
+mpn web setup-link
+```
 
-![Trang thiết lập lần đầu, với form tạo tên đăng nhập và mật khẩu quản trị](../../assets/screenshots/vi/setup.png)
+![First-run setup page with the form to create the administrator username and password](../../assets/screenshots/en/setup.png)
 
-## Tạo tài khoản
+## Creating the account
 
-Điền vào form:
+Fill in the form:
 
-- **Tên đăng nhập**: chỉ gồm chữ thường, số và dấu gạch ngang/dưới, bắt đầu bằng chữ cái.
-- **Mật khẩu**: ít nhất 12 ký tự. Có thể dùng cả một câu làm mật khẩu (passphrase), ví dụ `con-meo-den-nhay-qua-hang-rao`.
-- **Nhập lại mật khẩu**: phải khớp với mật khẩu trên.
+- **Username**: lowercase letters, numbers and hyphens/underscores only, starting with a letter.
+- **Password**: at least 12 characters. A passphrase works well, e.g. `purple-horse-jumps-the-fence`.
+- **Confirm password**: must match the password above.
 
-Nhấn **Tạo tài khoản và đăng nhập**. Panel lưu tài khoản vào `/var/lib/mpn-web/account.json` (do panel trực tiếp quản lý, không qua root helper) và đưa bạn vào thẳng trang chính.
+Click **Create account and sign in**. The panel saves the account to `/var/lib/mpn-web/account.json` (managed directly by the panel without the root helper) and takes you straight to the main page.
 
-:::caution[Chỉ có một tài khoản]
-Mini Panel hỗ trợ một tài khoản quản trị và không có phân quyền theo người dùng. Bật [xác thực hai bước](/account-settings/) để bảo vệ tài khoản.
+:::caution[Only one account]
+Mini Panel supports one administrator account and has no per-user roles. Protect the account with [two-factor authentication](/account-settings/).
 :::
 
-## Sau khi tạo tài khoản
+## After creating the account
 
-- Trang `/setup` không còn hiển thị nữa; truy cập panel từ nay dùng trang [đăng nhập](/login/) thường.
-- Bạn nên bật [xác thực hai lớp (2FA)](/account-settings/) ngay, đặc biệt nếu panel mở trên địa chỉ IP công khai không có tường lửa giới hạn nguồn truy cập.
+- The setup key is deleted and `/setup` no longer opens; from now on you sign in through the regular [login page](/login/).
+- You should enable [two-factor authentication (2FA)](/account-settings/) right away, especially if the panel is exposed on a public IP without firewall restrictions on who can reach it.

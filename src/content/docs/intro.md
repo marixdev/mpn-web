@@ -1,37 +1,37 @@
 ---
-title: Giới thiệu
-description: Mini Panel là gì và dành cho ai.
+title: Introduction
+description: What Mini Panel is and who it's for.
 ---
 
-Mini Panel (`mpn`) là panel quản trị máy chủ web, viết bằng Go, chạy dưới dạng một binary duy nhất. Thiết kế cho VPS cấu hình thấp (từ 1 GB RAM), không cần container hay môi trường chạy Go cài riêng.
+Mini Panel (`mpn`) is a web server admin panel written in Go, shipped as a single binary. It's built for low-spec VPS machines (starting at 1 GB RAM), without requiring containers or a separate Go runtime.
 
-## Mini Panel quản lý gì
+## What Mini Panel manages
 
-- **Website**: PHP, Node.js, Python, static, reverse proxy — mỗi loại một tab cấu hình riêng.
-- **Cơ sở dữ liệu**: MariaDB hoặc MySQL, mỗi cơ sở dữ liệu có một tài khoản riêng.
-- **Email**: Postfix + Dovecot + OpenDKIM, webmail riêng theo từng tên miền.
-- **SSL**: Let's Encrypt tự động gia hạn, hoặc chứng chỉ tự đưa lên.
-- **Sao lưu**: tự động mỗi đêm, giữ 7 bản gần nhất, đồng bộ lên Google Drive.
-- **Tường lửa**: dựa trên nftables, giữ mở các cổng SSH và panel trong quy tắc mặc định.
-- **Bảo mật**: ModSecurity + OWASP CRS, fail2ban chặn dò mật khẩu.
-- **Giám sát**: CPU, RAM, ổ đĩa và mạng theo thời gian thực.
+- **Websites**: PHP, Node.js, Python, static, reverse proxy — each type has its own settings tab.
+- **Databases**: MariaDB or MySQL, each database with its own dedicated user.
+- **Email**: Postfix + Dovecot + OpenDKIM, with per-domain webmail.
+- **SSL**: Let's Encrypt with automatic renewal, or your own certificate.
+- **Backups**: nightly automatic backups, latest 7 kept, copied off-site to Google Drive, S3, Backblaze B2, SFTP, WebDAV or FTP.
+- **Firewall**: uses nftables and keeps the SSH and panel ports open in its default rules.
+- **Security**: ModSecurity + OWASP CRS, fail2ban against password guessing.
+- **Monitoring**: CPU, memory, disk and network in real time.
 
-## Mini Panel sinh ra để làm gì
+## What Mini Panel is for
 
-Mini Panel dành cho người tự quản một hoặc vài VPS nhỏ và muốn chạy website, cơ sở dữ liệu, email trên đó mà không phải gõ lệnh cho từng việc. Panel lo các việc lặp lại hằng ngày: tạo website, cấp SSL, sao lưu, mở cổng tường lửa, xem nhật ký.
+Mini Panel is for people who run one or a few small VPS machines themselves and want to host websites, databases and email on them without typing commands for every task. The panel handles the everyday work: creating websites, issuing SSL certificates, backups, opening firewall ports and reading logs.
 
-Mini Panel được thiết kế để dùng ít tài nguyên. Bản thân panel không cần MySQL hay PHP để chạy. VPS cần tối thiểu 1 GB RAM để cài đặt. Lượng RAM cần khi vận hành phụ thuộc vào các website và dịch vụ bạn bật.
+Mini Panel is designed to use little memory. The panel itself needs neither MySQL nor PHP. Installation requires a VPS with at least 1 GB of RAM. Actual memory needs depend on the websites and services you run.
 
-## Kiến trúc tổng quan
+## Architecture overview
 
-Panel gồm hai phần tách biệt:
+The panel is split into two separate parts:
 
-1. **`mpn-web`** — chạy không có quyền root, chỉ phục vụ giao diện HTTP(S).
-2. **`mpn-root`** (helper) — chạy với quyền root, thực thi các lệnh hệ thống thật (tạo website, cài dịch vụ...).
+1. **`mpn-web`** — runs without root privileges, serves the HTTP(S) interface only.
+2. **`mpn-root`** (helper) — runs as root, executes the real system commands (creating websites, installing services...).
 
-Khi cần thực hiện thao tác hệ thống có quyền root, giao diện web gửi `ctl.Request` tới tiến trình trợ giúp. Việc tách quyền giúp giảm bề mặt tấn công của tiến trình web.
+For privileged system operations, the web interface sends a `ctl.Request` to the root helper. Separating privileges reduces the web process’s attack surface.
 
-## Bước tiếp theo
+## Next steps
 
-- [Cài đặt](/install/) trên VPS của bạn.
-- [Thiết lập lần đầu](/setup/) để tạo tài khoản quản trị.
+- [Install](/install/) on your VPS.
+- [First-run setup](/setup/) to create the administrator account.

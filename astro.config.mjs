@@ -1,7 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { readdirSync } from 'node:fs';
+import sitemap from '@astrojs/sitemap';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,13 +55,41 @@ function legacyEnglishRedirects() {
 	return redirects;
 }
 
+// lastModified gives the sitemap the date of the last commit that changed the page's source file, so search engines
+// re-read only pages that changed. A page without a source file (or outside git) gets no date.
+function lastModified(url) {
+	const path = new URL(url).pathname.replace(/^\/|\/$/g, '');
+	const docs = fileURLToPath(new URL('./src/content/docs/', import.meta.url));
+	for (const f of [`${path}.md`, `${path}.mdx`, `${path}/index.md`, `${path}/index.mdx`, path ? '' : 'index.mdx']) {
+		if (!f || !existsSync(join(docs, f))) continue;
+		try {
+			const d = execFileSync('git', ['log', '-1', '--format=%cI', '--', join(docs, f)], { encoding: 'utf8' }).trim();
+			return d ? new Date(d) : undefined;
+		} catch {
+			return undefined;
+		}
+	}
+	return undefined;
+}
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://mpanel.biz',
 	redirects: legacyEnglishRedirects(),
 	integrations: [
+		// Starlight adds this integration with the same i18n settings when it is missing; it is listed here only to add
+		// last-modified dates. The old /en/ redirect pages are left out.
+		sitemap({
+			i18n: { defaultLocale: 'root', locales: { root: 'en', vi: 'vi', zh: 'zh-CN' } },
+			filter: (page) => !/^https:\/\/mpanel\.biz\/en(\/|$)/.test(page),
+			serialize(item) {
+				const lastmod = lastModified(item.url);
+				return lastmod ? { ...item, lastmod: lastmod.toISOString() } : item;
+			},
+		}),
 		starlight({
 			title: 'Mini Panel',
+			routeMiddleware: './src/routeData.ts',
 			logo: { src: './src/assets/logo.svg', alt: 'Mini Panel' },
 			customCss: ['./src/styles/landing.css'],
 			components: { Footer: './src/components/Footer.astro', Hero: './src/components/Hero.astro' },

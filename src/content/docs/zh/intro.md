@@ -1,6 +1,6 @@
 ---
 title: 简介
-description: Mini Panel 是什么，适合哪些用户。
+description: "Mini Panel 是一款单文件的轻量级 VPS 控制面板，用 Go 编写，可管理网站、数据库、邮件、SSL 和备份。"
 ---
 
 Mini Panel（`mpn`）是一个用 Go 编写的网站服务器管理面板，以单个二进制文件发布。它专为低配 VPS 设计（最低 1 GB 内存），无需容器，也无需另行安装 Go 运行环境。

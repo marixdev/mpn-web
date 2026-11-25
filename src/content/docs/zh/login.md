@@ -1,6 +1,6 @@
 ---
 title: 登录
-description: 登录面板，包括使用双因素认证登录。
+description: "登录 Mini Panel 面板，包括使用双因素认证（2FA）登录以及忘记密码时的处理方法。"
 ---
 
 创建[账户](/zh/setup/)后，打开 `https://<vps-ip>:2610/login`。

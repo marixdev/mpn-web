@@ -1,6 +1,6 @@
 ---
 title: vHost tuỳ chỉnh
-description: Xem và tự sửa cấu hình Nginx của một website.
+description: "Xem và tự sửa cấu hình Nginx của một website, biết giới hạn của cấu hình viết tay và cách trả về mặc định."
 ---
 
 Tab **vHost** hiển thị toàn bộ cấu hình Nginx của website và cho phép bạn tự viết lại khi cần quy tắc rewrite, header hoặc location đặc biệt.

@@ -1,6 +1,6 @@
 ---
 title: Thiết lập lần đầu
-description: Tạo tài khoản quản trị đầu tiên cho panel.
+description: "Mở liên kết thiết lập mà trình cài đặt in ra và tạo tài khoản quản trị đầu tiên cho Mini Panel."
 ---
 
 

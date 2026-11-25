@@ -1,6 +1,6 @@
 ---
 title: Cron
-description: Đặt lịch chạy lệnh định kỳ cho website.
+description: "Đặt lịch chạy lệnh định kỳ cho website bằng cron, chạy dưới tài khoản Linux riêng của website đó."
 ---
 
 Tab **Cron** quản lý các công việc định kỳ của website. Mỗi công việc chạy bằng chính tài khoản hệ thống của website, nên không đụng được vào tệp của website khác.

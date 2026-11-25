@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: What Mini Panel is and who it's for.
+description: "What Mini Panel is: a lightweight VPS control panel in one Go binary for websites, databases, email, SSL and backups."
 ---
 
 Mini Panel (`mpn`) is a web server admin panel written in Go, shipped as a single binary. It's built for low-spec VPS machines (starting at 1 GB RAM), without requiring containers or a separate Go runtime.

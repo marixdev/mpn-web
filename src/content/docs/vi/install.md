@@ -1,6 +1,6 @@
 ---
 title: Cài đặt
-description: Cài Mini Panel lên VPS của bạn bằng một lệnh.
+description: "Cài Mini Panel lên VPS Debian, Ubuntu, AlmaLinux hoặc Rocky Linux chỉ bằng một lệnh, và cập nhật khi có bản mới."
 ---
 
 ## Yêu cầu

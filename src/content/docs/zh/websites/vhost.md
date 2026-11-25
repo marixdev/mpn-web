@@ -1,6 +1,6 @@
 ---
 title: 自定义 vHost
-description: 手动查看和编辑网站的 Nginx 配置。
+description: "手动查看和编辑网站的 Nginx 配置，了解手写配置的限制以及如何恢复默认配置。"
 ---
 
 **vHost** 标签页显示网站完整的 Nginx 配置。当您需要重写规则、响应头或特殊 location 时，可以在此重写配置。

@@ -1,6 +1,6 @@
 ---
 title: Giới thiệu
-description: Mini Panel là gì và dành cho ai.
+description: "Mini Panel là bảng điều khiển VPS gọn nhẹ trong một tệp Go, quản lý website, cơ sở dữ liệu, email, SSL và sao lưu."
 ---
 
 Mini Panel (`mpn`) là panel quản trị máy chủ web, viết bằng Go, chạy dưới dạng một binary duy nhất. Thiết kế cho VPS cấu hình thấp (từ 1 GB RAM), không cần container hay môi trường chạy Go cài riêng.

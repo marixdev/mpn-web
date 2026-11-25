@@ -1,6 +1,6 @@
 ---
 title: Cron
-description: Schedule recurring commands for a website.
+description: "Schedule recurring commands for a website with cron jobs that run under the site’s own Linux account."
 ---
 
 The **Cron** tab manages a website's scheduled jobs. Each job runs as the website's own system account, so it cannot touch another website's files.

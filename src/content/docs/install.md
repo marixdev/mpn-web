@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install Mini Panel on your VPS with one command.
+description: "Install Mini Panel on a Debian, Ubuntu, AlmaLinux or Rocky Linux VPS with one command, then update it in place."
 ---
 
 ## Requirements

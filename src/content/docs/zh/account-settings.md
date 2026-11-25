@@ -1,6 +1,6 @@
 ---
 title: 账户设置
-description: 修改管理员密码，并开启双因素认证（2FA）。
+description: "修改 Mini Panel 管理员密码，开启或关闭双因素认证（2FA），并在丢失验证器时恢复访问。"
 ---
 
 ![账户设置页面](../../../assets/screenshots/zh/settings.png)

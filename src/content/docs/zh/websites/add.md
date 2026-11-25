@@ -1,6 +1,6 @@
 ---
 title: 添加网站
-description: 创建新网站，选择其类型和基本设置。
+description: "在 Mini Panel 中创建新网站：选择 PHP、Node.js、Python、静态或反向代理类型并填写基本设置。"
 ---
 
 在[网站](/zh/websites/)页面底部找到**添加网站**表单并向下滚动，或直接访问 `/sites/new`。

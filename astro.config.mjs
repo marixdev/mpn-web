@@ -72,7 +72,7 @@ export default defineConfig({
 			},
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/marixdev/mini-panel' },
-				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/QCzpvyYpKc' },
+				{ icon: 'telegram', label: 'Telegram', href: 'https://t.me/minipanelbiz' },
 			],
 			sidebar: [
 				{ label: 'Getting started', translations: { vi: 'Bắt đầu', 'zh-CN': '入门' }, items: [

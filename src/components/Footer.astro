@@ -1,21 +1,21 @@
 ---
-// Starlight's footer plus two things every page needs: a floating link to the Discord server, and a script that
+// Starlight's footer plus two things every page needs: a floating link to the Telegram group, and a script that
 // remembers the language a visitor picks, so the server stops choosing one for them by their IP address.
 import Default from '@astrojs/starlight/components/Footer.astro';
 import Analytics from './Analytics.astro';
 
-const DISCORD = 'https://discord.gg/QCzpvyYpKc';
+const TELEGRAM = 'https://t.me/minipanelbiz';
 const labels: Record<string, string> = {
-	vi: 'Tham gia Discord',
-	en: 'Join our Discord',
-	'zh-CN': '加入 Discord',
+	vi: 'Tham gia nhóm Telegram',
+	en: 'Join us on Telegram',
+	'zh-CN': '加入 Telegram 群组',
 };
 const label = labels[Astro.locals.starlightRoute.lang] ?? labels.en;
 
 // The servers the panel is built and tested on are given by DataPacket.
 const SPONSOR = 'https://www.datapacket.net/';
 const sponsorLabels: Record<string, string> = {
-	vi: 'Máy chủ VPS do nhà tài trợ cung cấp:',
+	vi: 'VPS được tài trợ bởi',
 	en: 'VPS sponsored by',
 	'zh-CN': 'VPS 赞助商：',
 };
@@ -29,17 +29,17 @@ const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorL
 </p>
 <Analytics />
 
-<a class="discord-fab" href={DISCORD} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+<a class="community-fab" href={TELEGRAM} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
 	<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
-		<path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.07 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z" />
+		<path d="M21.94 4.3a1.1 1.1 0 0 0-1.5-1.21L2.62 10.15c-.9.36-.89 1.64.02 1.98l4.5 1.67 1.74 5.5c.22.7 1.1.92 1.62.4l2.55-2.5 4.43 3.27c.62.46 1.5.12 1.66-.63L21.94 4.3ZM9.75 14.2l-.6 3.2-1.1-3.5 9.4-7.04-7.7 7.34Z" />
 	</svg>
-	<span class="discord-fab-label">{label}</span>
+	<span class="community-fab-label">{label}</span>
 </a>
 
 <script>
 	// The footer sits inside Starlight's main pane, which is its own stacking context, so on wide docs pages the fixed
 	// table of contents on the right covers the button and takes its clicks. Moving the button to <body> puts it above.
-	const fab = document.querySelector('.discord-fab');
+	const fab = document.querySelector('.community-fab');
 	if (fab && fab.parentElement !== document.body) document.body.append(fab);
 
 	// A visitor without a "lang" cookie is sent to the language of their country once (see astro.config.mjs). Once they
@@ -73,7 +73,7 @@ const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorL
 	.sponsor a:hover {
 		color: var(--sl-color-text-accent);
 	}
-	.discord-fab {
+	.community-fab {
 		position: fixed;
 		right: 1rem;
 		bottom: 1rem;
@@ -83,7 +83,7 @@ const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorL
 		gap: 0.5rem;
 		padding: 0.75rem;
 		border-radius: 999px;
-		background: #5865f2;
+		background: #229ed9;
 		color: #fff;
 		text-decoration: none;
 		font-weight: 600;
@@ -91,28 +91,28 @@ const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorL
 		box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
 		transition: transform 0.15s ease, background-color 0.15s ease;
 	}
-	.discord-fab:hover {
-		background: #4752c4;
+	.community-fab:hover {
+		background: #1b82b4;
 		color: #fff;
 		transform: translateY(-2px);
 	}
-	.discord-fab:focus-visible {
+	.community-fab:focus-visible {
 		outline: 2px solid var(--sl-color-text-accent);
 		outline-offset: 3px;
 	}
-	.discord-fab-label {
+	.community-fab-label {
 		display: none;
 	}
 	@media (min-width: 50em) {
-		.discord-fab {
+		.community-fab {
 			padding: 0.65rem 1rem;
 		}
-		.discord-fab-label {
+		.community-fab-label {
 			display: inline;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.discord-fab {
+		.community-fab {
 			transition: none;
 		}
 	}

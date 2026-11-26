@@ -123,6 +123,7 @@ export default defineConfig({
 					{ label: 'SSL', translations: { vi: 'SSL', 'zh-CN': 'SSL' }, slug: 'websites/ssl' },
 					{ label: 'Custom vHost', translations: { vi: 'vHost tùy chỉnh', 'zh-CN': '自定义 vHost' }, slug: 'websites/vhost' },
 					{ label: 'Cron', translations: { vi: 'Cron', 'zh-CN': '计划任务' }, slug: 'websites/cron' },
+					{ label: 'Background services', translations: { vi: 'Dịch vụ nền', 'zh-CN': '后台服务' }, slug: 'websites/background' },
 					{ label: 'Logs', translations: { vi: 'Nhật ký', 'zh-CN': '日志' }, slug: 'websites/logs' },
 					{ label: 'Terminal', translations: { vi: 'Terminal', 'zh-CN': '终端' }, slug: 'websites/terminal' },
 					{ label: 'WordPress', translations: { vi: 'WordPress', 'zh-CN': 'WordPress' }, slug: 'websites/wordpress' },
@@ -148,6 +149,7 @@ export default defineConfig({
 				] },
 				{ label: 'Account settings', translations: { vi: 'Cài đặt tài khoản', 'zh-CN': '账户设置' }, items: [
 					{ label: 'Password & 2FA', translations: { vi: 'Mật khẩu & 2FA', 'zh-CN': '密码与 2FA' }, slug: 'account-settings' },
+					{ label: 'Users', translations: { vi: 'Người dùng', 'zh-CN': '用户' }, slug: 'users' },
 				] },
 			],
 		}),

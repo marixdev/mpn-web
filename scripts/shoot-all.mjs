@@ -1,11 +1,16 @@
+// Screenshots of every panel page used in the docs, in each language.
+// MPN_BASE=https://host:2610 MPN_USER=... MPN_PASS=... [MPN_SITE=a-com] [MPN_SHOW_NAME=admin] [MPN_LANGS=vi,en,zh] node scripts/shoot-all.mjs
+// The signed-in user's name is replaced in the page by MPN_SHOW_NAME before each shot, so real account names stay out of
+// the docs. A page that does not answer 200 at the address asked for is skipped, so it never overwrites a good image.
 import puppeteer from 'puppeteer-core';
 import { fileURLToPath } from 'url';
 import { mkdirSync } from 'fs';
 
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME = process.env.CHROME ?? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const BASE = process.env.MPN_BASE ?? 'http://127.0.0.1:8790';
 const ROOT = fileURLToPath(new URL('../src/assets/screenshots/', import.meta.url));
-const SITE = 'demo-com';
+const SITE = process.env.MPN_SITE ?? 'demo-com';
+const SHOW = process.env.MPN_SHOW_NAME ?? 'admin';
 
 const pages = [
   ['/sites/new', 'sites-new'],
@@ -17,12 +22,17 @@ const pages = [
   ['/email', 'email'],
   ['/email/cf', 'email-cf'],
   ['/settings', 'settings'],
+  ['/users', 'users'],
+  ['/activity', 'activity'],
+  ['/notify', 'notify'],
+  ['/update', 'update'],
   [`/sites/${SITE}`, 'site-overview'],
   [`/sites/${SITE}/databases`, 'site-databases'],
   [`/sites/${SITE}/email`, 'site-email'],
   [`/sites/${SITE}/ssl`, 'site-ssl'],
   [`/sites/${SITE}/backups`, 'site-backups'],
   [`/sites/${SITE}/cron`, 'site-cron'],
+  [`/sites/${SITE}/background`, 'site-background'],
   [`/sites/${SITE}/logs`, 'site-logs'],
   [`/sites/${SITE}/vhost`, 'site-vhost'],
   [`/sites/${SITE}/wordpress`, 'site-wordpress'],
@@ -33,12 +43,31 @@ const pages = [
 const browser = await puppeteer.launch({
   executablePath: CHROME,
   headless: true,
-  args: ['--no-sandbox', '--window-size=1440,900'],
+  acceptInsecureCerts: true, // the panel uses a self-signed certificate
+  args: ['--no-sandbox', '--window-size=1440,900', '--ignore-certificate-errors'],
   defaultViewport: { width: 1440, height: 900 },
 });
 
+// Replaces the user name wherever it appears as a whole word in the page's text, titles and form values.
+const rename = (page) =>
+  page.evaluate((from, to) => {
+    const re = new RegExp(`\\b${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g');
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) if (re.test(walk.currentNode.nodeValue)) walk.currentNode.nodeValue = walk.currentNode.nodeValue.replace(re, to);
+    for (const el of document.querySelectorAll('[title], [aria-label], input[value]')) {
+      for (const a of ['title', 'aria-label', 'value']) {
+        const v = el.getAttribute(a);
+        if (v && re.test(v)) el.setAttribute(a, v.replace(re, to));
+      }
+    }
+    // The avatar shows the first letter of the name.
+    for (const el of document.querySelectorAll('header *')) {
+      if (el.children.length === 0 && el.textContent.trim() === from[0].toUpperCase()) el.textContent = to[0].toUpperCase();
+    }
+  }, process.env.MPN_USER, SHOW);
+
 try {
-  for (const lang of (process.env.MPN_LANGS ?? 'vi,en').split(',')) {
+  for (const lang of (process.env.MPN_LANGS ?? 'vi,en,zh').split(',')) {
     const out = ROOT + lang + '/';
     mkdirSync(out, { recursive: true });
     const ctx = await browser.createBrowserContext();
@@ -47,9 +76,15 @@ try {
 
     const shoot = async (path, name) => {
       const res = await page.goto(BASE + path, { waitUntil: 'networkidle2', timeout: 30000 });
+      const at = page.url().replace(BASE, '');
+      if (res?.status() !== 200 || at.split('?')[0] !== path) {
+        console.log(lang, name, res?.status(), at, 'SKIPPED');
+        return;
+      }
       await new Promise((r) => setTimeout(r, 500));
+      await rename(page);
       await page.screenshot({ path: out + name + '.png', fullPage: true });
-      console.log(lang, name, res?.status(), page.url().replace(BASE, ''));
+      console.log(lang, name, res.status(), at);
     };
 
     await shoot('/login', 'login');
@@ -59,6 +94,7 @@ try {
       page.waitForNavigation({ waitUntil: 'networkidle2' }),
       page.click('button[type=submit]'),
     ]);
+    if (page.url().includes('/login')) throw new Error('login failed');
     for (const [path, name] of pages) await shoot(path, name);
     await ctx.close();
   }

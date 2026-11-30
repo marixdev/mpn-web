@@ -21,7 +21,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 安装程序将执行以下操作：
 
 1. 检查操作系统和架构，如果不受支持则停止。
-2. 从[最新 GitHub 发布版](https://github.com/marixdev/mini-panel/releases/latest)下载 `mpn` 程序，并将其 SHA-256 与 `SHA256SUMS` 文件比对。如果不一致，则停止安装，不做任何更改。
+2. 从[最新 GitHub 发布版](https://github.com/marixdev/mini-panel/releases/latest)下载 `mpn` 程序，并进行校验。只有用发布密钥验证了 `SHA256SUMS` 的 minisign 签名后才信任它（使用 `openssl`，不会额外下载任何内容），然后程序的 SHA-256 必须与之一致。签名缺失或错误，或不一致，安装程序都会停止，不安装任何内容。
 3. 安装带有 pagespeed 模块的 Nginx 1.30.7（来自 nginx.org 的固定版本）。ModSecurity 模块是为该 Nginx 版本专门编译的，只有在您于 [安全](/zh/security/) 标签页中开启Web 应用防火墙时才会安装，因为它会占用更多内存。
 4. 将面板安装为两个服务：`mpn-web`（非特权，监听只有 Nginx 能打开的 Unix 套接字）和 `mpn-root`（特权辅助程序）。同时生成自签名 TLS 证书，使面板从一开始就通过 HTTPS 提供服务。
 5. 输出说明和**设置链接**，格式为 `https://<your-ip>:2610/setup?t=…`。该链接带有用于创建管理员账户的一次性密钥。
@@ -50,6 +50,14 @@ curl -fsSLO https://mpanel.biz/install.sh
 less install.sh
 sh install.sh
 ```
+
+安装程序不会安装无法验证的程序。如需自行验证签名，请从发布版下载 `SHA256SUMS` 和 `SHA256SUMS.minisig`，然后用发布密钥运行 [minisign](https://jedisct1.github.io/minisign/)：
+
+```bash
+minisign -Vm SHA256SUMS -P RWR/zqnM9qPM+hqG8NyZykVj+a3YkFsV4sFO2zhtHGAcaTPA145/bH07
+```
+
+有效签名的 trusted comment 形如 `mpn <版本>`。该密钥与 `mpn update` 使用的相同。
 
 ## AlmaLinux、Rocky Linux 与 CentOS Stream
 

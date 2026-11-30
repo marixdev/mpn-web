@@ -21,7 +21,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 Bộ cài sẽ:
 
 1. Kiểm tra hệ điều hành và kiến trúc, dừng lại nếu không được hỗ trợ.
-2. Tải chương trình `mpn` từ [bản phát hành mới nhất trên GitHub](https://github.com/marixdev/mini-panel/releases/latest) và so mã SHA-256 với tệp `SHA256SUMS`. Nếu không khớp thì dừng và không cài gì.
+2. Tải chương trình `mpn` từ [bản phát hành mới nhất trên GitHub](https://github.com/marixdev/mini-panel/releases/latest) rồi kiểm tra. `SHA256SUMS` chỉ được tin sau khi chữ ký minisign của nó được xác minh bằng khóa phát hành (dùng `openssl`, không tải thêm gì), sau đó chương trình phải khớp mã SHA-256. Thiếu hoặc sai chữ ký, hoặc không khớp, thì bộ cài dừng và không cài gì.
 3. Cài Nginx 1.30.7 (phiên bản cố định từ nginx.org) cùng mô-đun pagespeed. Mô-đun ModSecurity được build cho đúng bản Nginx này và chỉ cài khi bạn bật tường lửa ứng dụng web trong tab [Bảo mật](/vi/security/), vì nó tốn thêm RAM.
 4. Cài panel thành hai dịch vụ: `mpn-web` (không có quyền root, nghe trên socket Unix mà chỉ Nginx mở được) và `mpn-root` (helper có quyền root), cùng chứng chỉ TLS tự ký để panel chạy HTTPS ngay từ đầu.
 5. In ra hướng dẫn và **liên kết thiết lập**, dạng `https://<ip-của-bạn>:2610/setup?t=…`. Liên kết có khoá dùng một lần để tạo tài khoản quản trị.
@@ -50,6 +50,14 @@ curl -fsSLO https://mpanel.biz/install.sh
 less install.sh
 sh install.sh
 ```
+
+Bộ cài không cài chương trình mà nó không xác minh được. Muốn tự kiểm tra chữ ký, tải `SHA256SUMS` và `SHA256SUMS.minisig` từ bản phát hành rồi chạy [minisign](https://jedisct1.github.io/minisign/) với khóa phát hành:
+
+```bash
+minisign -Vm SHA256SUMS -P RWR/zqnM9qPM+hqG8NyZykVj+a3YkFsV4sFO2zhtHGAcaTPA145/bH07
+```
+
+Chữ ký đúng có trusted comment dạng `mpn <phiên bản>`. Khóa này cũng là khóa mà `mpn update` dùng.
 
 ## AlmaLinux, Rocky Linux và CentOS Stream
 

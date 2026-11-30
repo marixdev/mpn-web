@@ -19,6 +19,16 @@ description: 每晚备份和立即备份、设置保留份数、恢复，以及�
 
 通过 SSH：`mpn backup keep -site 名称 -n 3 -apply`（不带 `-n` 则显示当前数量）。
 
+## 保留在本服务器
+
+网站开启[异地备份](#异地备份)后，该卡片还有**保留在本服务器**，范围从 0 到上面的数量。超出此数量的备份会从服务器删除，但只有在确认每一份在存储中的副本完整之后才删除；无法确认的备份会保留。存储中仍保留完整数量。
+
+- 保存该数字会立即启动一次复制，旧备份几分钟内就会被删除，不必等到次日夜里。页面不会自动刷新，请重新加载。
+- 0 表示备份在服务器上的停留时间不超过一次复制所需的时间。复制失败的备份会留在服务器上。
+- 如果已有一次复制在运行，数字仍会保存，旧备份在下一次复制后删除。
+
+通过 SSH：`mpn backup local -site 名称 -n 2 -apply`（不带 `-n` 则显示当前数量）。仅适用于已开启异地复制的网站。
+
 ## 备份列表
 
 每一行显示**时间**、**状态**（完整 / 不完整 / 无法读取）、**内容**（文件、数据库）和**大小**。
@@ -55,7 +65,7 @@ description: 每晚备份和立即备份、设置保留份数、恢复，以及�
 
 之后是 rclone 支持的其他存储。它们的输入框是 rclone 自己的选项，为英文。
 
-- **通过浏览器登录**（需要令牌，见[下文](#用-rclone-authorize-获取令牌)）：Microsoft OneDrive、Dropbox、Box、pCloud、Yandex Disk、Zoho、Jottacloud、Infomaniak kDrive、HiDrive、Huawei Drive、Citrix ShareFile、Put.io、premiumize.me、Google Cloud Storage。
+- **通过浏览器登录**（见[登录存储服务](#登录存储服务)）：Microsoft OneDrive、Dropbox、Box、pCloud、Yandex Disk、Zoho、Jottacloud、Infomaniak kDrive、HiDrive、Huawei Drive、Citrix ShareFile、Put.io、premiumize.me、Google Cloud Storage。
 - **使用密钥、账户或地址**：Microsoft Azure Blob Storage、Microsoft Azure Files、Oracle Cloud Object Storage、OpenStack Swift（OVH、Rackspace、Memset、Blomp）、QingStor（青云）、Akamai NetStorage、Storj、Sia、Mega、Proton Drive、iCloud Drive、Internxt、Koofr（及 Digi Storage）、Mail.ru Cloud、OpenDrive、PikPak、Pixeldrain、Linkbox、1Fichier、Gofile、Uloz.to、FileLu、Filen、Files.com、Enterprise File Fabric、Quatrix、Seafile、SugarSync、Internet Archive、Cloudinary、ImageKit、Drime、dosya.dev、Shade、SMB / CIFS（Windows 共享、NAS）、Hadoop HDFS。
 
 ### 连接
@@ -65,6 +75,18 @@ description: 每晚备份和立即备份、设置保留份数、恢复，以及�
 3. 对每个网站，点击**开启异地复制**。也可以点击**立即复制**，在后台运行一次复制。
 
 备份保存在 `mpn-backups/<网站>/<时间>/` 下。存储中保留的份数与该网站的[保留的备份数量](#保留的备份数量)相同，较旧的副本会被自动删除。中断的复制会在下次继续完成缺少的部分。
+
+### 登录存储服务
+
+对于通过浏览器登录的存储（Google Drive、OneDrive、Dropbox、Box、pCloud 以及上面列表中的其他存储），选择它并点击**登录 …**。无需在你的电脑上安装任何东西。
+
+1. 点击面板显示的链接并允许访问。
+2. 存储服务会显示一个代码，或者浏览器显示一个无法访问的页面（`localhost:53682`）。这是正常的。复制该代码，或复制地址栏中的完整地址。
+3. 粘贴到面板中并点击**连接**。面板会用一个小文件测试存储。
+
+登录可在面板显示的时间之前完成，也可以取消。**使用自己的应用**可填入自己的 client ID 和 secret。不使用时，登录会用 rclone 的应用，所有 rclone 用户共用它，服务商可能会限速。
+
+如果某个存储用这种方式不行，请按下文在自己的电脑上生成令牌后粘贴。
 
 ### 用 rclone authorize 获取令牌
 

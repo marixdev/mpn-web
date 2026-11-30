@@ -3,6 +3,9 @@
 #
 #   curl -fsSL https://mpanel.biz/install.sh | sh
 #
+# The program is installed only when SHA256SUMS of the release is signed with the release key (minisign, checked with openssl)
+# and the program matches it. Without a valid signature nothing is installed.
+#
 # Installs nginx 1.28.3 with the pagespeed module and the panel itself (ModSecurity is added when it is switched on). PHP, Node.js and the database are not installed here:
 # pick the ones you want later on the Services page of the panel.
 #
@@ -40,16 +43,48 @@ case "${ID:-}:${VERSION_ID:-}" in
 esac
 case "$MPN_PORT" in ''|*[!0-9]*) die "MPN_PANEL_PORT must be a number" ;; esac
 
-if ! command -v curl >/dev/null 2>&1 || ! command -v sha256sum >/dev/null 2>&1; then
-  say "Installing curl"
+if ! command -v curl >/dev/null 2>&1 || ! command -v sha256sum >/dev/null 2>&1 || ! command -v openssl >/dev/null 2>&1; then
+  say "Installing curl and openssl"
   if [ "$MPN_FAMILY" = el ]; then
     # The images ship curl-minimal, which gives the curl command; asking for curl would conflict with it.
-    dnf -y -q install ca-certificates coreutils || die "dnf could not install coreutils"
+    dnf -y -q install ca-certificates coreutils openssl || die "dnf could not install coreutils and openssl"
   else
     DEBIAN_FRONTEND=noninteractive apt-get update -qq
-    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates coreutils
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates coreutils openssl
   fi
 fi
+
+# RELEASE_KEY is the minisign public key the releases are signed with, the same as ReleaseKey in internal/update/update.go
+# (a test checks that they match). SHA256SUMS is trusted only once its signature is checked with this key, so a changed
+# download is refused even when it comes with a matching SHA256SUMS.
+RELEASE_KEY="RWR/zqnM9qPM+hqG8NyZykVj+a3YkFsV4sFO2zhtHGAcaTPA145/bH07"
+
+# verify_minisig FILE SIG checks a minisign signature (the hashed kind, "ED") with openssl, which comes signed from the
+# distribution, so nothing downloaded is run to check the download. The file's BLAKE2b-512 hash is signed with Ed25519, and
+# so is the signature followed by the trusted comment. It prints the trusted comment.
+verify_minisig() {
+  d=$(mktemp -d "$TMP/sig.XXXXXX")
+  # The public key as an Ed25519 SubjectPublicKeyInfo: the fixed DER header, then the 32 bytes of the key.
+  printf '%s' "$RELEASE_KEY" | base64 -d > "$d/pub.bin" 2>/dev/null || die "the release key is damaged"
+  [ "$(wc -c < "$d/pub.bin")" -eq 42 ] || die "the release key is damaged"
+  { printf '\060\052\060\005\006\003\053\145\160\003\041\000'; tail -c 32 "$d/pub.bin"; } > "$d/pub.der"
+  openssl pkey -pubin -inform DER -in "$d/pub.der" -out "$d/pub.pem" 2>/dev/null || die "openssl cannot read an Ed25519 key"
+  [ "$(sed -n 's/^untrusted comment:.*/x/p' "$2" | head -1)" = x ] || return 1
+  sed -n 2p "$2" | base64 -d > "$d/sig.bin" 2>/dev/null || return 1
+  [ "$(wc -c < "$d/sig.bin")" -eq 74 ] || return 1
+  [ "$(head -c 2 "$d/sig.bin")" = ED ] || return 1
+  [ "$(head -c 10 "$d/sig.bin" | tail -c 8 | od -An -tx1 | tr -d ' \n')" = "$(head -c 10 "$d/pub.bin" | tail -c 8 | od -An -tx1 | tr -d ' \n')" ] || return 1
+  tail -c 64 "$d/sig.bin" > "$d/sig"
+  openssl dgst -blake2b512 -binary "$1" > "$d/hash" || return 1
+  openssl pkeyutl -verify -pubin -inkey "$d/pub.pem" -rawin -in "$d/hash" -sigfile "$d/sig" >/dev/null 2>&1 || return 1
+  tc=$(sed -n 3p "$2" | sed -n 's/^trusted comment: //p')
+  [ -n "$tc" ] || return 1
+  sed -n 4p "$2" | base64 -d > "$d/global" 2>/dev/null || return 1
+  [ "$(wc -c < "$d/global")" -eq 64 ] || return 1
+  { cat "$d/sig"; printf '%s' "$tc"; } > "$d/signed"
+  openssl pkeyutl -verify -pubin -inkey "$d/pub.pem" -rawin -in "$d/signed" -sigfile "$d/global" >/dev/null 2>&1 || return 1
+  printf '%s\n' "$tc"
+}
 
 case "$MPN_WANT" in ''|v[0-9]*|[0-9]*) ;; *) die "MPN_VERSION must look like 1.0.0" ;; esac
 case "$MPN_WANT" in *[!0-9A-Za-z.v-]*) die "MPN_VERSION must look like 1.0.0" ;; esac
@@ -65,6 +100,16 @@ trap 'rm -rf "$TMP"' EXIT INT TERM
 say "Downloading Mini Panel ($ARCH)"
 curl -fsSL --proto '=https' --retry 3 -o "$TMP/mpn" "$BASE/mpn_linux_$ARCH"
 curl -fsSL --proto '=https' --retry 3 -o "$TMP/SHA256SUMS" "$BASE/SHA256SUMS"
+# Releases before 1.2.0 are not signed; this installer installs signed releases only.
+curl -fsSL --proto '=https' --retry 3 -o "$TMP/SHA256SUMS.minisig" "$BASE/SHA256SUMS.minisig" \
+  || die "the release has no signature (SHA256SUMS.minisig); nothing was installed"
+tc=$(verify_minisig "$TMP/SHA256SUMS" "$TMP/SHA256SUMS.minisig") \
+  || die "SHA256SUMS is not signed with the release key; nothing was installed"
+case "$tc" in "mpn "[0-9]*) ;; *) die "the signature does not name a version of mpn ($tc); nothing was installed" ;; esac
+SIGNED_VERSION=${tc#mpn }
+if [ -n "$MPN_WANT" ] && [ "$SIGNED_VERSION" != "${MPN_WANT#v}" ]; then
+  die "the signature is for $SIGNED_VERSION, not ${MPN_WANT#v}; nothing was installed"
+fi
 want=$(awk -v f="mpn_linux_$ARCH" '$2 == f { print $1 }' "$TMP/SHA256SUMS")
 got=$(sha256sum "$TMP/mpn" | cut -d' ' -f1)
 [ -n "$want" ] || die "SHA256SUMS has no entry for mpn_linux_$ARCH"
@@ -80,7 +125,8 @@ if awk -v f="mpn-cloud_linux_$ARCH" '$2 == f { found = 1 } END { exit !found }' 
   chmod 0755 "$TMP/mpn-cloud"
   HAVE_CLOUD=1
 fi
-say "Mini Panel $("$TMP/mpn" version), checksum OK"
+[ "$("$TMP/mpn" version)" = "$SIGNED_VERSION" ] || die "the program says it is $("$TMP/mpn" version), the signature is for $SIGNED_VERSION; nothing was installed"
+say "Mini Panel $SIGNED_VERSION, signature and checksum OK"
 
 if [ -x /usr/local/bin/mpn ] && [ -f /etc/systemd/system/mpn-web.service ]; then
   # Already installed: replace the program only. Running the whole plan again would rewrite settings chosen since

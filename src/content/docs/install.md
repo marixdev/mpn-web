@@ -21,7 +21,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 The installer will:
 
 1. Check the operating system and architecture, and stop if they aren't supported.
-2. Download the `mpn` program from the [latest GitHub release](https://github.com/marixdev/mini-panel/releases/latest) and compare its SHA-256 with the `SHA256SUMS` file. If they don't match, it stops and installs nothing.
+2. Download the `mpn` program from the [latest GitHub release](https://github.com/marixdev/mini-panel/releases/latest) and check it. `SHA256SUMS` is trusted only after its minisign signature is verified with the release key (using `openssl`, nothing extra is downloaded), then the program must match its SHA-256. A missing or wrong signature, or a mismatch, stops the installer and installs nothing.
 3. Install Nginx 1.30.7 (a pinned version from nginx.org) with the pagespeed module. The ModSecurity module, built for this exact Nginx, is installed only when you turn on the web application firewall on the [Security](/security/) tab, because it uses more RAM.
 4. Install the panel as two services, `mpn-web` (unprivileged, listening on a Unix socket only Nginx can open) and `mpn-root` (the privileged helper), with a self-signed TLS certificate so the panel serves HTTPS from the start.
 5. Print instructions and the **setup link**, in the form `https://<your-ip>:2610/setup?t=…`. The link carries a one-time key for creating the administrator account.
@@ -50,6 +50,14 @@ curl -fsSLO https://mpanel.biz/install.sh
 less install.sh
 sh install.sh
 ```
+
+The installer does not install a program it cannot verify. To check the signature yourself, download `SHA256SUMS` and `SHA256SUMS.minisig` from the release and run [minisign](https://jedisct1.github.io/minisign/) with the release key:
+
+```bash
+minisign -Vm SHA256SUMS -P RWR/zqnM9qPM+hqG8NyZykVj+a3YkFsV4sFO2zhtHGAcaTPA145/bH07
+```
+
+The trusted comment of a good signature reads `mpn <version>`. This key is the same one `mpn update` uses.
 
 ## AlmaLinux, Rocky Linux and CentOS Stream
 

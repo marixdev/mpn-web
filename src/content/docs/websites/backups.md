@@ -19,6 +19,16 @@ The **Backups to keep** card sets how many of the newest backups of the website 
 
 Over SSH: `mpn backup keep -site NAME -n 3 -apply` (without `-n`, it shows the current number).
 
+## Kept on this server
+
+When [off-site backup](#off-site-backup) is on for a website, the card also has **Kept on this server**, from 0 up to the number above. Backups beyond it are deleted from the server, but only after the copy of each one in the storage is checked in full; a backup that cannot be checked stays. The storage still keeps the full number.
+
+- Saving the number starts a copy at once, so the older backups go within a few minutes and not at the next night. The page does not refresh by itself: reload it.
+- 0 keeps none on the server for longer than a copy takes. A backup whose copy failed stays on the server.
+- If a copy is already running, the number is saved and the older backups go after the next copy.
+
+Over SSH: `mpn backup local -site NAME -n 2 -apply` (without `-n`, it shows the current number). It works only for a website with off-site copying on.
+
 ## Backup list
 
 Each row shows **Time**, **State** (Complete / Incomplete / Unreadable), **Content** (Files, DB) and **Size**.
@@ -55,7 +65,7 @@ The **Choose the storage** list has a search box. It offers:
 
 The list then has the other storage rclone supports. Their fields are rclone's own options, in English.
 
-- **Sign in through a browser** (need a token, see [below](#getting-a-token-with-rclone-authorize)): Microsoft OneDrive, Dropbox, Box, pCloud, Yandex Disk, Zoho, Jottacloud, Infomaniak kDrive, HiDrive, Huawei Drive, Citrix ShareFile, Put.io, premiumize.me, Google Cloud Storage.
+- **Sign in through a browser** (see [Signing in to a storage](#signing-in-to-a-storage)): Microsoft OneDrive, Dropbox, Box, pCloud, Yandex Disk, Zoho, Jottacloud, Infomaniak kDrive, HiDrive, Huawei Drive, Citrix ShareFile, Put.io, premiumize.me, Google Cloud Storage.
 - **Keys, account or address**: Microsoft Azure Blob Storage, Microsoft Azure Files, Oracle Cloud Object Storage, OpenStack Swift (OVH, Rackspace, Memset, Blomp), QingStor, Akamai NetStorage, Storj, Sia, Mega, Proton Drive, iCloud Drive, Internxt, Koofr (and Digi Storage), Mail.ru Cloud, OpenDrive, PikPak, Pixeldrain, Linkbox, 1Fichier, Gofile, Uloz.to, FileLu, Filen, Files.com, Enterprise File Fabric, Quatrix, Seafile, SugarSync, Internet Archive, Cloudinary, ImageKit, Drime, dosya.dev, Shade, SMB / CIFS (Windows share, NAS), Hadoop HDFS.
 
 ### Connecting
@@ -66,9 +76,21 @@ The list then has the other storage rclone supports. Their fields are rclone's o
 
 Backups are stored under `mpn-backups/<website>/<time>/`. The storage keeps as many copies as the website's [Backups to keep](#backups-to-keep) and removes older ones. A copy that is cut off continues with what is missing next time.
 
+### Signing in to a storage
+
+For storage that signs in through a browser (Google Drive, OneDrive, Dropbox, Box, pCloud and the others in the list above), choose it and click **Sign in to …**. Nothing has to be installed on your computer.
+
+1. Click the link the panel shows and allow access.
+2. The storage then shows a code, or the browser shows a page that cannot be reached (`localhost:53682`). That is expected. Copy the code, or the whole address from the address bar.
+3. Paste it into the panel and click **Connect**. The panel tests the storage with a small file.
+
+A sign-in can be finished until the time the panel shows, and can be cancelled. **Use your own app** takes your own client ID and secret. Without it the sign-in uses the app of rclone, which every rclone user shares and which the provider may slow down.
+
+If this does not work for a storage, make a token on your own computer as described below and paste it.
+
 ### Getting a token with rclone authorize
 
-The panel runs on a server without a browser. Storage that signs in through a browser (Google Drive with a token, OneDrive, Dropbox, Box, pCloud…) needs a token made on your own computer with [rclone](https://rclone.org/downloads/). Nothing has to be installed on the server.
+The sign-in above is enough for most people. Use a token when you prefer it, or when the sign-in does not work. Storage that signs in through a browser (Google Drive with a token, OneDrive, Dropbox, Box, pCloud…) needs a token made on your own computer with [rclone](https://rclone.org/downloads/). Nothing has to be installed on the server.
 
 The commands below use `drive` (Google Drive). For other storage, put its type instead:
 

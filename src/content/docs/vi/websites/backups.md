@@ -19,6 +19,16 @@ Thẻ **Số bản sao lưu giữ lại** chọn số bản mới nhất của w
 
 Qua SSH: `mpn backup keep -site TÊN -n 3 -apply` (bỏ `-n` để xem số hiện tại).
 
+## Giữ trên máy chủ
+
+Khi [sao lưu ra ngoài máy chủ](#sao-lưu-ra-ngoài-máy-chủ) đã bật cho website, thẻ này có thêm ô **Giữ trên máy chủ**, từ 0 đến số bản ở trên. Các bản vượt quá số này bị xoá khỏi máy chủ, nhưng chỉ sau khi bản sao của từng bản trên nơi lưu trữ được kiểm tra đủ; bản nào không kiểm tra được thì được giữ lại. Nơi lưu trữ vẫn giữ đủ số bản.
+
+- Lưu số này sẽ chạy ngay một lần sao chép, nên các bản cũ mất trong vài phút, không phải chờ đêm sau. Trang không tự làm mới: hãy tải lại.
+- 0 nghĩa là không giữ bản nào trên máy chủ lâu hơn thời gian sao chép. Bản nào sao chép lỗi thì vẫn ở lại máy chủ.
+- Nếu một lần sao chép đang chạy, số vẫn được lưu và các bản cũ mất sau lần sao chép kế tiếp.
+
+Qua SSH: `mpn backup local -site TÊN -n 2 -apply` (bỏ `-n` để xem số hiện tại). Chỉ dùng được cho website đã bật sao chép ra ngoài.
+
 ## Danh sách bản sao lưu
 
 Mỗi dòng gồm **Thời điểm**, **Trạng thái** (Hoàn tất / Dở dang / Không đọc được), **Nội dung** (Tệp, CSDL) và **Dung lượng**.
@@ -55,7 +65,7 @@ Danh sách **Chọn nơi lưu trữ** có ô tìm kiếm, gồm:
 
 Tiếp theo là các nơi lưu trữ khác mà rclone hỗ trợ. Các ô của chúng là tuỳ chọn của chính rclone, bằng tiếng Anh.
 
-- **Đăng nhập qua trình duyệt** (cần token, xem [bên dưới](#lấy-token-bằng-rclone-authorize)): Microsoft OneDrive, Dropbox, Box, pCloud, Yandex Disk, Zoho, Jottacloud, Infomaniak kDrive, HiDrive, Huawei Drive, Citrix ShareFile, Put.io, premiumize.me, Google Cloud Storage.
+- **Đăng nhập qua trình duyệt** (xem [Đăng nhập nơi lưu trữ](#đăng-nhập-nơi-lưu-trữ)): Microsoft OneDrive, Dropbox, Box, pCloud, Yandex Disk, Zoho, Jottacloud, Infomaniak kDrive, HiDrive, Huawei Drive, Citrix ShareFile, Put.io, premiumize.me, Google Cloud Storage.
 - **Dùng khoá, tài khoản hoặc địa chỉ**: Microsoft Azure Blob Storage, Microsoft Azure Files, Oracle Cloud Object Storage, OpenStack Swift (OVH, Rackspace, Memset, Blomp), QingStor, Akamai NetStorage, Storj, Sia, Mega, Proton Drive, iCloud Drive, Internxt, Koofr (và Digi Storage), Mail.ru Cloud, OpenDrive, PikPak, Pixeldrain, Linkbox, 1Fichier, Gofile, Uloz.to, FileLu, Filen, Files.com, Enterprise File Fabric, Quatrix, Seafile, SugarSync, Internet Archive, Cloudinary, ImageKit, Drime, dosya.dev, Shade, SMB / CIFS (thư mục chia sẻ Windows, NAS), Hadoop HDFS.
 
 ### Kết nối
@@ -65,6 +75,18 @@ Tiếp theo là các nơi lưu trữ khác mà rclone hỗ trợ. Các ô của 
 3. Với từng website, nhấn **Bật chép ra ngoài**. Có thể nhấn **Chép ngay** để chạy nền một lần.
 
 Bản sao lưu nằm trong thư mục `mpn-backups/<website>/<thời điểm>/`. Nơi lưu trữ giữ số bản bằng [Số bản sao lưu giữ lại](#số-bản-sao-lưu-giữ-lại) của website, bản cũ hơn tự bị xoá. Một lần chép bị ngắt sẽ tiếp tục phần còn thiếu ở lần sau.
+
+### Đăng nhập nơi lưu trữ
+
+Với nơi lưu trữ đăng nhập qua trình duyệt (Google Drive, OneDrive, Dropbox, Box, pCloud và các nơi khác trong danh sách trên), chọn nơi đó rồi nhấn **Đăng nhập …**. Không cần cài gì trên máy tính của bạn.
+
+1. Nhấn liên kết mà panel hiện ra và cho phép truy cập.
+2. Nơi lưu trữ sẽ hiện một mã, hoặc trình duyệt hiện một trang không truy cập được (`localhost:53682`). Đó là bình thường. Sao chép mã đó, hoặc toàn bộ địa chỉ trên thanh địa chỉ.
+3. Dán vào panel rồi nhấn **Kết nối**. Panel kiểm tra nơi lưu trữ bằng một tệp nhỏ.
+
+Lần đăng nhập có thể hoàn tất đến thời điểm panel hiện ra, và có thể hủy. **Dùng app riêng** nhận client ID và secret của bạn. Không dùng thì lần đăng nhập dùng app của rclone, mà mọi người dùng rclone cùng dùng chung và nhà cung cấp có thể làm chậm.
+
+Nếu cách này không chạy với một nơi lưu trữ nào đó, hãy tạo token trên máy tính của bạn như hướng dẫn bên dưới rồi dán vào.
 
 ### Lấy token bằng rclone authorize
 

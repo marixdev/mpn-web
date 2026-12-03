@@ -388,6 +388,42 @@
 	color: var(--lp-text);
 }
 
+/* GitHub support link stays below the primary actions. */
+.lp-star {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	margin-top: 1.125rem !important;
+	padding: 0.5rem 0.875rem;
+	border: 1px solid var(--lp-border-strong);
+	border-radius: var(--lp-radius-sm);
+	background: var(--lp-surface);
+	color: var(--lp-muted);
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.4;
+	text-decoration: none;
+	transition: border-color 0.18s var(--lp-ease), color 0.18s var(--lp-ease);
+}
+.lp-star:hover {
+	border-color: var(--lp-accent);
+	color: var(--lp-text);
+}
+.lp-star svg {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	fill: none;
+	stroke: #9a6700;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+:root[data-theme='dark'] .lp-star svg {
+	stroke: #e3b341;
+}
+
 /* Screenshot in a browser window */
 .lp-window {
 	margin: 0;

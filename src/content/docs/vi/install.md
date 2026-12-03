@@ -30,6 +30,23 @@ Quá trình cài mất vài phút tùy tốc độ mạng.
 
 Bộ cài **không** cài PHP, Node.js hay cơ sở dữ liệu. Bạn chọn những gì website cần ở trang [Dịch vụ](/vi/services/) sau khi đăng nhập: PHP 7.0 đến 8.5, Node.js 18 đến 24, MariaDB hoặc MySQL, phpMyAdmin.
 
+<span id="installation-statistics"></span>
+
+## Thống kê lượt cài đặt
+
+Khi **cài mới hoàn tất và liên kết thiết lập tài khoản đã được in ra**, `install.sh` tự động gửi một báo cáo nhỏ qua HTTPS tới `https://mpanel.biz/api/installations`. Không có thiết lập bật/tắt. Tải bộ cài, cài lỗi trước bước này, cập nhật hoặc chạy lại trên máy đã có panel không tạo thêm báo cáo cài mới. Bộ cài in thông báo trước khi gửi.
+
+Báo cáo chỉ gồm mã nhận diện một chiều dành riêng cho Mini Panel, loại nguồn tạo mã (`hardware`, `machine` hoặc `random`) và phiên bản panel vừa cài. Không gửi liên kết/khóa đăng ký, thông tin đăng nhập, hostname, tên miền, mã nguồn website hoặc nội dung database. UUID phần cứng và `/etc/machine-id` nguyên gốc không được gửi đi. Máy chủ nhận ghi thêm thời điểm tiếp nhận báo cáo.
+
+Để chống trùng, bộ cài ưu tiên UUID máy ảo hợp lệ; nếu không có thì tạo mã dành riêng cho Mini Panel từ `/etc/machine-id`; cuối cùng mới dùng mã ngẫu nhiên. Mã được lưu tại `/var/lib/mpn/install-statistics/`, chỉ root được truy cập. Cùng một mã chỉ được tính một lần dù đổi IP. Các mã khác nhau vẫn có thể được tính từ cùng IP để không loại nhầm VPS dùng chung hoặc được cấp lại địa chỉ.
+
+**Đây là số lượt cài được ghi nhận ước tính, không phải số người dùng hay số máy chủ duy nhất được bảo đảm chính xác.** UUID có thể được giữ qua lần cài lại hệ điều hành, tùy nhà cung cấp. Cài lại hoặc nhân bản hệ điều hành có thể làm thay đổi hoặc trùng mã; bộ cài không thể xác định chắc chắn việc VPS đổi chủ. Báo cáo cũng không chứng minh một lần cài thật, nên vẫn có thể bị cố tình làm sai số liệu. Chỉ bắt đầu đếm từ khi tính năng được triển khai, không cộng bù các lần cài trước đó.
+
+API nhìn thấy IP của kết nối. Để hạn chế spam, hệ thống tạm lưu HMAC của địa chỉ với khóa bí mật trên server (IPv6 được gom theo /64), không lưu IP nguyên dạng; đây vẫn là một mã dẫn xuất để đối chiếu. Các nhóm giới hạn hết hạn sau 48 giờ và được dịch vụ dọn định kỳ. Endpoint thống kê không ghi access log hoặc nội dung yêu cầu; nhà cung cấp hạ tầng như Cloudflare có thể xử lý thông tin kết nối riêng. Hiện giới hạn tối đa 60 mã mới mỗi mạng nguồn mỗi giờ và 3.000 mã mới toàn hệ thống mỗi ngày UTC. Báo cáo lỗi hoặc vượt giới hạn không được cộng.
+
+Yêu cầu mạng chờ tối đa ba giây. API lỗi hoặc từ chối báo cáo không làm gián đoạn cài đặt; liên kết thiết lập vẫn dùng bình thường. Không có báo cáo định kỳ, dịch vụ chạy nền hay tự động gửi lại. Bộ đếm không cài thêm database lên VPS của người dùng. Trên máy chủ dự án, API lưu dữ liệu trong database MySQL riêng. Landing page hiển thị tổng đã ghi nhận, có thể cache tối đa năm phút và ẩn nếu không lấy được dữ liệu.
+
+
 ### Tùy chọn
 
 | Biến | Ý nghĩa |

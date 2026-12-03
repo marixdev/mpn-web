@@ -1042,3 +1042,18 @@
 		transform: none !important;
 	}
 }
+
+/* Statistics are a quiet link to the installer's disclosure, below GitHub Star. */
+.lp-install-count {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin-top: 0.75rem !important;
+	color: var(--lp-muted);
+	font-size: 0.875rem;
+	line-height: 1.5;
+	text-decoration: none;
+}
+.lp-install-count[hidden] { display: none; }
+.lp-install-count:hover { text-decoration: underline; }
+.lp-install-count strong { color: var(--lp-text); font-variant-numeric: tabular-nums; }

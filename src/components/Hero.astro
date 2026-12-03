@@ -13,7 +13,7 @@ const lang = Astro.locals.starlightRoute.lang;
 const base = lang === 'vi' ? '/vi' : lang === 'zh-CN' ? '/zh' : '';
 const dir = lang === 'en' ? 'en' : lang === 'zh-CN' ? 'zh' : 'vi';
 
-const text: Record<string, { label: string; news: string; copy: string; copied: string; note: string; shot: string; star: string }> = {
+const text: Record<string, { label: string; news: string; copy: string; copied: string; note: string; shot: string; star: string; installs: string }> = {
 	vi: {
 		label: 'Xem thay đổi của bản',
 		news: 'Có gì mới',
@@ -22,6 +22,7 @@ const text: Record<string, { label: string; news: string; copy: string; copied: 
 		note: 'Chạy với quyền root, rồi mở liên kết thiết lập mà bộ cài in ra để tạo tài khoản quản trị.',
 		shot: 'Trang Giám sát của Mini Panel',
 		star: 'Star trên GitHub',
+		installs: 'Lượt cài đặt được ghi nhận:',
 	},
 	en: {
 		label: 'See what changed in',
@@ -31,6 +32,7 @@ const text: Record<string, { label: string; news: string; copy: string; copied: 
 		note: 'Run as root, then open the setup link the installer prints to create an administrator account.',
 		shot: 'The Monitoring page of Mini Panel',
 		star: 'Star on GitHub',
+		installs: 'Recorded installations:',
 	},
 	'zh-CN': {
 		label: '查看更新内容：',
@@ -40,6 +42,7 @@ const text: Record<string, { label: string; news: string; copy: string; copied: 
 		note: '以 root 身份运行，然后打开安装程序输出的设置链接，创建管理员账户。',
 		shot: 'Mini Panel 的监控页面',
 		star: '在 GitHub 上点 Star',
+		installs: '已记录的安装次数：',
 	},
 };
 const t = text[lang] ?? text.en;
@@ -92,6 +95,9 @@ const command = 'curl -fsSL https://mpanel.biz/install.sh | sh';
 		<a class="lp-star" href="https://github.com/marixdev/mini-panel" target="_blank" rel="noopener noreferrer">
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.78 5.63L21 9.54l-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.91L12 3Z" /></svg>
 			<span>{t.star}</span>
+		</a>
+		<a class="lp-install-count" data-install-count href={`${base}/install/#installation-statistics`} hidden>
+			<span>{t.installs}</span> <strong data-install-total></strong>
 		</a>
 	</div>
 
@@ -164,5 +170,25 @@ const command = 'curl -fsSL https://mpanel.biz/install.sh | sh';
 				})
 				.catch(() => {});
 		}
+	}
+</script>
+
+<script>
+	const installCount = document.querySelector<HTMLElement>('[data-install-count]');
+	if (installCount) {
+		const controller = new AbortController();
+		const timeout = setTimeout(() => controller.abort(), 2500);
+		fetch('/api/installations/count', { signal: controller.signal, credentials: 'omit' })
+			.then((response) => {
+				if (!response.ok) throw new Error('Statistics unavailable');
+				return response.json();
+			})
+			.then((data) => {
+				if (!Number.isSafeInteger(data.count) || data.count < 0) return;
+				installCount.querySelector('[data-install-total]')!.textContent = new Intl.NumberFormat(document.documentElement.lang).format(data.count);
+				installCount.hidden = false;
+			})
+			.catch(() => { /* Keep the line hidden instead of showing a fabricated zero. */ })
+			.finally(() => clearTimeout(timeout));
 	}
 </script>

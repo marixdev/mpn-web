@@ -76,7 +76,9 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 staging="/home/mpanelweb/.htdocs-stats-$stamp"
 install -d -m 0755 -o mpanelweb -g mpanelweb "$staging"
 runuser -u mpanelweb -- python3 - website.zip "$staging" <<'PYWEB'
-import pathlib,sys,zipfile
+import os,pathlib,sys,zipfile
+# The parent shell uses 077 for database secrets; public static output needs nginx read access.
+os.umask(0o022)
 with zipfile.ZipFile(sys.argv[1]) as z:
  for n in z.namelist():
   p=pathlib.PurePosixPath(n)

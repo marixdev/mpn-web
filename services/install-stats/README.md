@@ -58,7 +58,10 @@ routes execute PHP. No framework, Composer dependency or additional daemon.
    corruption; they do not authenticate an untrusted bundle. Inspect the code and
    obtain it through the authenticated project repository/file manager.
 
-Nginx disables access/error logging on these two routes. PHP disables error
+The FastCGI directives are inlined in both routes because Mini Panel forbids custom
+include paths in hand-written vHosts. Only the standard `include fastcgi_params;`
+is used. Nginx disables access logging and restricts error logging to critical
+errors in the site's own log directory on these two routes. PHP disables error
 output and request error logging and returns generic errors. Existing CDN/global
 infrastructure logs are outside this service's retention policy. Do not enable
 database general-query logging for these tables. Back up the statistics database

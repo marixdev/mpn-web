@@ -53,9 +53,6 @@ PY
 if ! "$client" --batch < "$sql" 2> "$err"; then echo 'Could not provision statistics database account; inspect locally as root.' >&2; exit 1; fi
 chown root:mpanelweb /home/mpanelweb/.install-stats/config.json
 chmod 0640 /home/mpanelweb/.install-stats/config.json
-install -d -m 0755 /etc/nginx/snippets
-sed "s|/run/php/mpanel.sock|/run/php/$site_name.sock|" nginx-fastcgi.conf > /etc/nginx/snippets/mpn-install-stats-fastcgi.conf
-chmod 0644 /etc/nginx/snippets/mpn-install-stats-fastcgi.conf
 # The recreated PHP website owns its pool. Use the panel's supported settings.
 mpn site set -name "$site_name" -ini memory_limit=32M -ini max_execution_time=5 -ini display_errors=Off -apply
 echo '17 * * * * mpanelweb /usr/bin/php8.5 /home/mpanelweb/.install-stats/api.php --cleanup >/dev/null 2>&1' > /etc/cron.d/mpn-install-stats

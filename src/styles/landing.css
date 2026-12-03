@@ -77,6 +77,44 @@
 }
 
 /* ---------- Page frame ---------- */
+/* Splash pages have no mobile sidebar: keep their existing language selector reachable in the header. */
+@media screen and (width < 50rem) {
+	[data-has-hero] header.header .right-group {
+		display: flex;
+		flex-shrink: 0;
+		gap: 0;
+	}
+	[data-has-hero] header.header .right-group > :not(starlight-lang-select) {
+		display: none;
+	}
+	[data-has-hero] header.header > .header {
+		gap: 0.5rem;
+	}
+	[data-has-hero] header.header starlight-lang-select select {
+		min-height: 44px;
+		font-size: 0.875rem;
+	}
+}
+/* Use the translate icon as the native select's trigger when space is tight. Its accessible label and options remain. */
+@media screen and (width < 24rem) {
+	[data-has-hero] header.header starlight-lang-select select {
+		width: 44px;
+		margin-inline: 0;
+		padding-inline: 0;
+		color: transparent;
+	}
+	[data-has-hero] header.header starlight-lang-select .label-icon {
+		inset-inline-start: 12px;
+		font-size: 20px;
+	}
+	[data-has-hero] header.header starlight-lang-select .caret {
+		display: none;
+	}
+	[data-has-hero] header.header starlight-lang-select option {
+		color: var(--sl-color-gray-1);
+	}
+}
+
 [data-has-hero] body {
 	background-color: var(--lp-bg);
 }

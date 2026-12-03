@@ -34,23 +34,24 @@ routes execute PHP. No framework, Composer dependency or additional daemon.
 ## VPS deployment
 
 1. Back up the existing website and vHost. Recreate `mpanel.biz` as PHP 8.5 using
-   account `mpanel` (new site ID normally `mpanel-biz`), restore the static output and reissue TLS. Install MySQL
+   account `mpanelweb` (new site ID normally `mpanel-biz`), restore the static output and reissue TLS. Install MySQL
    through the panel Services tab first. Do not change the rest of the VPS services.
 2. Upload a reviewed deployment bundle OUTSIDE htdocs, e.g.
-   `/home/mpanel/install-stats-deploy/`. It contains api.php, schema.sql,
-   nginx-fastcgi.conf, nginx-location.conf, setup-server.sh and SHA256SUMS.
+   `/home/mpanelweb/install-stats-deploy/`. It contains api.php, schema.sql,
+   nginx-fastcgi.conf, nginx-location.conf, vhost.conf, website.zip, setup-server.sh and SHA256SUMS.
 3. Run `MPN_STATS_SITE=mpanel-biz sh setup-server.sh` as root from that directory. The script checks its
    bundle hashes, creates a dedicated MySQL database/user with per-table grants,
    generates passwords and HMAC key locally (never in argv/logs), installs
-   private files at `/home/mpanel/.install-stats/`, configures the PHP site through
+   private files at `/home/mpanelweb/.install-stats/`, configures the PHP site through
    `mpn site set` and the custom vHost through `mpn site vhost`. No manual edits
    to the panel's SQLite database. The password is not rotated on subsequent runs.
 4. The custom vHost's HTTP block must redirect to HTTPS; its TLS block must keep
-   the `/.well-known/acme-challenge/` exception and use `/home/mpanel/htdocs`.
-   The script saves the old vHost in `/var/backups/mpn-install-stats/`, inserts
-   the two API locations, and lets `mpn` test/reload nginx with rollback on failure.
-5. Verify `/api/installations/count` returns HTTP 200 JSON with `count: 0`. Only
-   then publish the updated installer, three-language docs and landing page.
+   the `/.well-known/acme-challenge/` exception and use `/home/mpanelweb/htdocs`.
+   The script saves the old vHost in `/var/backups/mpn-install-stats/`, applies
+   the reviewed vhost.conf using the new account/root and certificate directory,
+   and lets `mpn` test/reload nginx with rollback on failure.
+5. The script verifies `/api/installations/count` returns HTTP 200 JSON before
+   publishing website.zip (the updated installer, three-language docs and landing page).
    Do not POST fake production events just to see the number move. Use a disposable
    MySQL test database and tests.php for functional checks instead.
 6. Ensure a new `SHA256SUMS` covers any later change to the bundle. Hashes detect
@@ -84,7 +85,18 @@ integration suite plus the Astro build. No production secrets are needed.
 
 ## Rollback
 
-Use the backup's vhost.conf with `mpn site vhost -name mpanel -stdin -apply`,
+Use the backup's vhost.conf with `mpn site vhost -name mpanel-biz -stdin -apply`,
 restore the previous static build/install.sh and remove the statistics cron.
 Keep the statistics database/private config until deciding whether to retire
 the feature. No installer update is necessary on users' machines.
+
+During the actual migration the old account was retained and the replacement
+PHP site uses account `mpanelweb`, site ID `mpanel-biz`. The original files remain
+in `/home/mpanel/htdocs` and the full backup is
+`/var/backups/mpn/mpanel/20261203-122313`. The first attempt at LE validation
+failed behind the Cloudflare proxy while the new site had no trusted origin TLS.
+The setup script can import the previous certificate through `mpn site ssl-custom`
+AFTER checking its hostname and expiry, then requests a newly managed LE certificate.
+If reissuance fails, the imported certificate remains valid but is marked custom
+and needs DNS-validation setup before expiry; do not claim automatic renewal then.
+The script never prints the private key or Cloudflare token.

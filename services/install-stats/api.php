@@ -125,7 +125,7 @@ function stats_handle(PDO $db, array $config, array $server, string $raw): array
 if (!defined('MPN_STATS_TEST')) {
     ini_set('display_errors', '0'); ini_set('log_errors', '0');
     try {
-        $config = json_decode((string)file_get_contents('/home/mpanel/.install-stats/config.json'), true, 8, JSON_THROW_ON_ERROR);
+        $config = json_decode((string)file_get_contents(__DIR__.'/config.json'), true, 8, JSON_THROW_ON_ERROR);
         if (!is_array($config) || strlen($config['secret'] ?? '') < 32) { throw new RuntimeException('Invalid configuration'); }
         $db = stats_db($config);
         if (PHP_SAPI === 'cli') {

@@ -36,7 +36,7 @@ The installer does **not** install PHP, Node.js or a database. Pick what your we
 
 When a **fresh installation finishes and the setup link is printed**, `install.sh` automatically sends one small HTTPS report to `https://mpanel.biz/api/installations`. There is no on/off setting. Downloading the installer, an installation that fails before this step, an update, or rerunning it on an existing installation does not add a new report. The installer prints a notice before sending it.
 
-The report contains only an application-specific, one-way identifier, its source category (`hardware`, `machine` or `random`), and the installed Mini Panel version. It does not include the setup link/key, administrator credentials, hostname, hosted domains, website files or database contents. It does not send the raw hardware UUID or `/etc/machine-id`. The receiver also records the receipt time.
+The report contains only an application-specific, one-way identifier, its source category (`hardware`, `machine` or `random`), the installed Mini Panel version, and a provider label detected from local hints (or `unknown`). It does not include the setup link/key, administrator credentials, hostname, hosted domains, website files or database contents. It does not send the raw hardware UUID or `/etc/machine-id`. The receiver also records the receipt time.
 
 For deduplication, the installer prefers a valid virtual-machine UUID, otherwise derives an application-specific identifier from `/etc/machine-id`, otherwise creates a random identifier. It saves the chosen identifier locally in `/var/lib/mpn/install-statistics/`, with access restricted to root. The same identifier is counted once, even if the IP changes. Different identifiers may be counted from the same IP, allowing for reassigned and shared addresses.
 
@@ -46,6 +46,12 @@ The endpoint sees the connection's IP address. To reduce abuse, it temporarily s
 
 The request waits at most three seconds. If the endpoint is unavailable or rejects the report, installation still succeeds and the setup link remains usable. There is no recurring telemetry, background service or automatic reporting retry. No database is installed on the user's VPS for this counter. On the project server, the statistics API stores the records in its own MySQL database. The landing page displays the recorded total, which may be cached for up to five minutes, and hides it if unavailable.
 
+
+### VPS provider statistics
+
+The same report also includes a normalized VPS platform/provider label, such as `hetzner` or `digitalocean`. Detection reads only existing local cloud-init and DMI hints; it does not contact metadata endpoints, perform an IP lookup, install cloud-init or send the raw hints. Generic names such as QEMU, KVM, Hyper-V, OpenStack or NoCloud are not treated as providers. If there is no supported, specific hint, the value is `unknown`.
+
+This is best-effort platform detection, not verified billing-provider identification: a reseller may use another company's infrastructure. Older reports with no provider are stored as `unknown`; provider names are never invented for them. Provider rankings use recorded reports only, including an unknown category. Historical traffic and test fixtures are not inserted as real installations or provider records.
 
 ### Options
 

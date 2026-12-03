@@ -2,7 +2,9 @@ CREATE TABLE IF NOT EXISTS installations (
  installation_id CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
  identity_kind ENUM('hardware','machine','random') NOT NULL,
  version VARCHAR(32) CHARACTER SET ascii NOT NULL,
- created_at DATETIME NOT NULL
+ provider VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'unknown',
+ created_at DATETIME NOT NULL,
+ INDEX (provider)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS installation_totals (

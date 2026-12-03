@@ -36,7 +36,7 @@ Bộ cài **không** cài PHP, Node.js hay cơ sở dữ liệu. Bạn chọn nh
 
 Khi **cài mới hoàn tất và liên kết thiết lập tài khoản đã được in ra**, `install.sh` tự động gửi một báo cáo nhỏ qua HTTPS tới `https://mpanel.biz/api/installations`. Không có thiết lập bật/tắt. Tải bộ cài, cài lỗi trước bước này, cập nhật hoặc chạy lại trên máy đã có panel không tạo thêm báo cáo cài mới. Bộ cài in thông báo trước khi gửi.
 
-Báo cáo chỉ gồm mã nhận diện một chiều dành riêng cho Mini Panel, loại nguồn tạo mã (`hardware`, `machine` hoặc `random`) và phiên bản panel vừa cài. Không gửi liên kết/khóa đăng ký, thông tin đăng nhập, hostname, tên miền, mã nguồn website hoặc nội dung database. UUID phần cứng và `/etc/machine-id` nguyên gốc không được gửi đi. Máy chủ nhận ghi thêm thời điểm tiếp nhận báo cáo.
+Báo cáo chỉ gồm mã nhận diện một chiều dành riêng cho Mini Panel, loại nguồn tạo mã (`hardware`, `machine` hoặc `random`) phiên bản panel vừa cài và nhãn nhà cung cấp được nhận diện từ thông tin cục bộ (hoặc `unknown`). Không gửi liên kết/khóa đăng ký, thông tin đăng nhập, hostname, tên miền, mã nguồn website hoặc nội dung database. UUID phần cứng và `/etc/machine-id` nguyên gốc không được gửi đi. Máy chủ nhận ghi thêm thời điểm tiếp nhận báo cáo.
 
 Để chống trùng, bộ cài ưu tiên UUID máy ảo hợp lệ; nếu không có thì tạo mã dành riêng cho Mini Panel từ `/etc/machine-id`; cuối cùng mới dùng mã ngẫu nhiên. Mã được lưu tại `/var/lib/mpn/install-statistics/`, chỉ root được truy cập. Cùng một mã chỉ được tính một lần dù đổi IP. Các mã khác nhau vẫn có thể được tính từ cùng IP để không loại nhầm VPS dùng chung hoặc được cấp lại địa chỉ.
 
@@ -46,6 +46,12 @@ API nhìn thấy IP của kết nối. Để hạn chế spam, hệ thống tạ
 
 Yêu cầu mạng chờ tối đa ba giây. API lỗi hoặc từ chối báo cáo không làm gián đoạn cài đặt; liên kết thiết lập vẫn dùng bình thường. Không có báo cáo định kỳ, dịch vụ chạy nền hay tự động gửi lại. Bộ đếm không cài thêm database lên VPS của người dùng. Trên máy chủ dự án, API lưu dữ liệu trong database MySQL riêng. Landing page hiển thị tổng đã ghi nhận, có thể cache tối đa năm phút và ẩn nếu không lấy được dữ liệu.
 
+
+### Thống kê nhà cung cấp VPS
+
+Báo cáo còn có nhãn nền tảng/nhà cung cấp đã chuẩn hóa, ví dụ `hetzner` hoặc `digitalocean`. Bộ cài chỉ đọc dấu hiệu cloud-init và DMI có sẵn trên máy; không gọi dịch vụ metadata, tra cứu IP, cài thêm cloud-init hoặc gửi dữ liệu nhận diện nguyên gốc. Các tên chung như QEMU, KVM, Hyper-V, OpenStack hay NoCloud không được coi là tên nhà cung cấp. Không tìm được dấu hiệu cụ thể được hỗ trợ thì ghi `unknown`.
+
+Đây là nhận diện nền tảng gần đúng, không xác minh công ty thu tiền của người dùng: đại lý có thể dùng hạ tầng của công ty khác. Báo cáo cũ chưa có trường nhà cung cấp được ghi là `unknown`, không suy đoán hoặc tự điền tên. Bảng thống kê nhà cung cấp chỉ dùng báo cáo đã ghi nhận và giữ nhóm chưa xác định. Lượt truy cập trước đây và dữ liệu kiểm thử không được chèn thành lượt cài thật hoặc dữ liệu nhà cung cấp.
 
 ### Tùy chọn
 

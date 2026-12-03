@@ -3,18 +3,19 @@ declare(strict_types=1);
 define('MPN_STATS_TEST', true);
 require __DIR__.'/api.php';
 function check(bool $ok, string $message): void { if (!$ok) { throw new RuntimeException($message); } }
-function event(int $id): string { return json_encode(['installation_id'=>sprintf('%064x', $id),'identity_kind'=>'hardware','version'=>'1.2.6'], JSON_THROW_ON_ERROR); }
+function event(int $id): string { return json_encode(['installation_id'=>sprintf('%064x', $id),'identity_kind'=>'hardware','version'=>'1.2.6','provider'=>'digitalocean'], JSON_THROW_ON_ERROR); }
 $now = new DateTimeImmutable('2026-12-03T12:00:00Z'); $secret = str_repeat('s', 64);
 check(stats_source_ip(['MPN_STATS_PEER'=>'192.0.2.1','MPN_STATS_CF_IP'=>'198.51.100.1']) === '192.0.2.1', 'Spoofed Cloudflare header trusted');
 check(stats_source_ip(['MPN_STATS_PEER'=>'173.245.48.1','MPN_STATS_CF_IP'=>'198.51.100.1']) === '198.51.100.1', 'Cloudflare visitor not recognized');
 check(stats_ip('::ffff:192.0.2.1') === '192.0.2.1', 'Mapped IPv4 not normalized');
 check(stats_ip_key('2001:db8::1',$secret,$now) === stats_ip_key('2001:db8::2',$secret,$now), 'IPv6 /64 not grouped');
 check(stats_ip_key('192.0.2.1',$secret,$now) !== stats_ip_key('192.0.2.1',$secret,$now->modify('+1 day')), 'IP key did not rotate');
-foreach (['{}',event(0),event(1).'{}',str_replace('hardware','unknown',event(1)),str_replace('1.2.6','bad',event(1)),substr(event(1),0,-1).',"hostname":"private"}',str_repeat('x',1024)] as $bad) {
+foreach (['{}',event(0),event(1).'{}',str_replace('hardware','unknown',event(1)),str_replace('1.2.6','bad',event(1)),substr(event(1),0,-1).',"hostname":"private"}',str_replace('digitalocean','forged-provider',event(1)),str_repeat('x',1024)] as $bad) {
     try { stats_validate($bad); throw new RuntimeException('Invalid payload accepted'); } catch (InvalidArgumentException | JsonException $e) {}
 }
 check(stats_validate(event(1))['identity_kind'] === 'hardware', 'Valid report rejected');
-echo "Identifier, validation, trusted-proxy and IP privacy tests passed\n";
+check(stats_validate(str_replace(',"provider":"digitalocean"','',event(1)))['provider']==='unknown', 'Legacy event needs unknown provider');
+echo "Identifier, provider, validation, trusted-proxy and IP privacy tests passed\n";
 
 $dsn = getenv('MPN_STATS_TEST_DSN');
 if (!$dsn) { echo "MySQL integration tests skipped: set MPN_STATS_TEST_DSN to a disposable mpn_stats_test database\n"; exit(0); }
@@ -47,5 +48,6 @@ check((int)$db->query('SELECT COUNT(*) FROM installations')->fetchColumn() === (
 $s=$server;$s['HTTP_ORIGIN']='https://untrusted.example';[$status]=stats_handle($db,$config,$s,event(63));check($status===403,'Cross-origin browser report accepted');
 $s=$server;$s['REQUEST_METHOD']='GET';[$status]=stats_handle($db,$config,$s,'');check($status===405,'Wrong method accepted');
 $s=$server;$s['REQUEST_METHOD']='GET';$s['REQUEST_URI']='/api/installations/count';[$status,$headers,$body]=stats_handle($db,$config,$s,'');check($status===200&&is_int($body['count'])&&$headers['Cache-Control']==='public, max-age=300','Public count response invalid');
-$cols=$db->query('SHOW COLUMNS FROM installations')->fetchAll(PDO::FETCH_COLUMN);check($cols===['installation_id','identity_kind','version','created_at'],'Unexpected data retained');
+$cols=$db->query('SHOW COLUMNS FROM installations')->fetchAll(PDO::FETCH_COLUMN);check($cols===['installation_id','identity_kind','version','provider','created_at'],'Unexpected data retained');
+check((int)$db->query("SELECT COUNT(*) FROM installations WHERE provider='digitalocean'")->fetchColumn()===(int)$db->query('SELECT COUNT(*) FROM installations')->fetchColumn(),'Provider report lost accepted records');
 echo "MySQL integration: deduplication, concurrent inserts, shared/reassigned IPs, budgets and counter consistency passed\n";

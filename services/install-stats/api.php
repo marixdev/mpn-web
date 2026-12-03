@@ -44,10 +44,13 @@ function stats_validate(string $raw): array {
     if (strlen($raw) > 512) { throw new InvalidArgumentException('Invalid report'); }
     $data = json_decode($raw, true, 8, JSON_THROW_ON_ERROR);
     if (!is_array($data)) { throw new InvalidArgumentException('Invalid report'); }
+    // Pre-provider installers remain compatible without inventing a vendor.
+    if (!array_key_exists('provider', $data)) { $data['provider'] = 'unknown'; }
     $keys = array_keys($data); sort($keys);
-    if ($keys !== ['identity_kind', 'installation_id', 'version']) { throw new InvalidArgumentException('Invalid fields'); }
+    if ($keys !== ['identity_kind', 'installation_id', 'provider', 'version']) { throw new InvalidArgumentException('Invalid fields'); }
     if (!is_string($data['installation_id']) || !preg_match('/\A[0-9a-f]{64}\z/D', $data['installation_id']) || $data['installation_id'] === str_repeat('0', 64)) { throw new InvalidArgumentException('Invalid identifier'); }
     if (!in_array($data['identity_kind'], ['hardware', 'machine', 'random'], true)) { throw new InvalidArgumentException('Invalid kind'); }
+    if (!in_array($data['provider'], ['unknown','aws','azure','google-cloud','digitalocean','vultr','hetzner','linode','ovh','scaleway','upcloud','oracle-cloud','alibaba-cloud','tencent-cloud','exoscale','ibm-cloud','cloudsigma','contabo','netcup','hostinger','ionos','leaseweb','kamatera','racknerd','buyvm','datapacket'], true)) { throw new InvalidArgumentException('Invalid provider'); }
     if (!is_string($data['version']) || strlen($data['version']) > 32 || !preg_match('/\A[0-9]+\.[0-9]+\.[0-9]+(?:[-.][0-9A-Za-z.-]+)?\z/D', $data['version'])) { throw new InvalidArgumentException('Invalid version'); }
     return $data;
 }
@@ -86,8 +89,8 @@ function stats_record(PDO $db, array $data, string $ipHash, DateTimeImmutable $n
         }
         // Another request for this ID may have committed while we waited.
         if (stats_exists($db, $data['installation_id'])) { $db->rollBack(); return false; }
-        $q = $db->prepare('INSERT INTO installations (installation_id,identity_kind,version,created_at) VALUES (?,?,?,?)');
-        $q->execute([$data['installation_id'], $data['identity_kind'], $data['version'], $now->format('Y-m-d H:i:s')]);
+        $q = $db->prepare('INSERT INTO installations (installation_id,identity_kind,version,provider,created_at) VALUES (?,?,?,?,?)');
+        $q->execute([$data['installation_id'], $data['identity_kind'], $data['version'], $data['provider'], $now->format('Y-m-d H:i:s')]);
         $q = $db->prepare('UPDATE installation_limits SET hits=hits+1 WHERE bucket=?');
         foreach ($buckets as [$key]) { $q->execute([$key]); }
         $db->exec('UPDATE installation_totals SET total=total+1 WHERE id=1');

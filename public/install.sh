@@ -75,6 +75,62 @@ mpn_stats_identity() (
   printf '%s %s\n' "$stats_kind" "$stats_id"
 )
 
+# Read only bounded local hints. Never query metadata services, geolocate an IP,
+# or send raw DMI/cloud-init data. Generic hypervisors are not VPS providers.
+mpn_stats_provider() (
+  set -eu
+  stats_root=${1:-/}
+  stats_cloud=
+  if [ -r "$stats_root/run/cloud-init/cloud-id" ]; then
+    stats_cloud=$(dd if="$stats_root/run/cloud-init/cloud-id" bs=256 count=1 2>/dev/null | LC_ALL=C tr '[:upper:]' '[:lower:]' | tr -d '\r\n')
+  fi
+  case "$stats_cloud" in
+    aws|amazon) echo aws; exit 0 ;;
+    azure) echo azure; exit 0 ;;
+    gce|google|google-cloud) echo google-cloud; exit 0 ;;
+    digitalocean) echo digitalocean; exit 0 ;;
+    vultr|hetzner|scaleway|upcloud|exoscale|cloudsigma) echo "$stats_cloud"; exit 0 ;;
+    linode|akamai) echo linode; exit 0 ;;
+    oracle|oci) echo oracle-cloud; exit 0 ;;
+    aliyun|alibaba) echo alibaba-cloud; exit 0 ;;
+    tencent|tencentcloud) echo tencent-cloud; exit 0 ;;
+    ibmcloud|ibm) echo ibm-cloud; exit 0 ;;
+    ovh|ovhcloud) echo ovh; exit 0 ;;
+  esac
+  stats_vendor=
+  for stats_path in sys/class/dmi/id/sys_vendor sys/class/dmi/id/product_name; do
+    [ -r "$stats_root/$stats_path" ] || continue
+    stats_hint=$(dd if="$stats_root/$stats_path" bs=256 count=1 2>/dev/null | LC_ALL=C tr '[:upper:]' '[:lower:]' | tr '\000\r\n' '   ')
+    stats_vendor="$stats_vendor $stats_hint"
+  done
+  case "$stats_vendor" in
+    *'amazon ec2'*) echo aws ;;
+    *'google compute engine'*) echo google-cloud ;;
+    *'microsoft azure'*) echo azure ;;
+    *'digitalocean'*) echo digitalocean ;;
+    *'vultr'*) echo vultr ;;
+    *'hetzner'*) echo hetzner ;;
+    *'linode'*) echo linode ;;
+    *'ovh'*) echo ovh ;;
+    *'scaleway'*) echo scaleway ;;
+    *'upcloud'*) echo upcloud ;;
+    *'oraclecloud'*|*'oracle cloud'*) echo oracle-cloud ;;
+    *'alibaba cloud'*|*'alibaba ecs'*) echo alibaba-cloud ;;
+    *'tencent cloud'*) echo tencent-cloud ;;
+    *'exoscale'*) echo exoscale ;;
+    *'contabo'*) echo contabo ;;
+    *'netcup'*) echo netcup ;;
+    *'hostinger'*) echo hostinger ;;
+    *'ionos'*) echo ionos ;;
+    *'leaseweb'*) echo leaseweb ;;
+    *'kamatera'*) echo kamatera ;;
+    *'racknerd'*) echo racknerd ;;
+    *'buyvm'*) echo buyvm ;;
+    *'datapacket'*) echo datapacket ;;
+    *) echo unknown ;;
+  esac
+)
+
 mpn_stats_report() (
   set -eu
   stats_root=${1:-/}
@@ -88,10 +144,11 @@ mpn_stats_report() (
   stats_identity=$(mpn_stats_identity "$stats_root") || exit 1
   stats_kind=${stats_identity%% *}
   stats_id=${stats_identity#* }
+  stats_provider=$(mpn_stats_provider "$stats_root") || stats_provider=unknown
   # Each install makes at most one request; an outage never blocks setup.
   stats_code=$(curl -sS --proto '=https' --connect-timeout 1 --max-time 3 \
     -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' \
-    --data "{\"installation_id\":\"$stats_id\",\"identity_kind\":\"$stats_kind\",\"version\":\"$stats_version\"}" \
+    --data "{\"installation_id\":\"$stats_id\",\"identity_kind\":\"$stats_kind\",\"version\":\"$stats_version\",\"provider\":\"$stats_provider\"}" \
     https://mpanel.biz/api/installations) || exit 1
   case "$stats_code" in 200|201) (umask 077; : > "$stats_dir/recorded") ;; *) exit 1 ;; esac
 )
@@ -284,5 +341,5 @@ EOF
 
 # A fresh install has now completed and its setup link has been printed.
 # One best-effort request, no heartbeat, no background retry or optional services.
-printf '%s\n' 'Installation statistics: sending an application-scoped identifier and version to mpanel.biz (https://mpanel.biz/install/#installation-statistics).'
+printf '%s\n' 'Installation statistics: sending an application-scoped identifier, version and detected VPS provider to mpanel.biz (https://mpanel.biz/install/#installation-statistics).'
 mpn_stats_report / "$SIGNED_VERSION" "$MPN_STATS_EXISTING" >/dev/null 2>&1 || true

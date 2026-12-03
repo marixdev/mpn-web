@@ -13,7 +13,7 @@ routes execute PHP. No framework, Composer dependency or additional daemon.
 - MySQL primary key makes the identifier idempotent. Source IP is NOT a unique
   installation/owner key. Reassigned and shared IPs may produce multiple records.
 - POST body: exactly `installation_id` (64 hex), `identity_kind`
-  (`hardware|machine|random`), `version`; at most 512 bytes. No setup tokens,
+  (`hardware|machine|random`), `version`, `provider`; at most 512 bytes. No setup tokens,
   passwords, hostname, domains, system profile or website data.
 - IP used only for abuse budgets. nginx overwrites dedicated FastCGI params.
   The CF visitor header is trusted only for official CF peer ranges listed in
@@ -95,8 +95,21 @@ PHP site uses account `mpanelweb`, site ID `mpanel-biz`. The original files rema
 in `/home/mpanel/htdocs` and the full backup is
 `/var/backups/mpn/mpanel/20261203-122313`. The first attempt at LE validation
 failed behind the Cloudflare proxy while the new site had no trusted origin TLS.
-The setup script can import the previous certificate through `mpn site ssl-custom`
-AFTER checking its hostname and expiry, then requests a newly managed LE certificate.
-If reissuance fails, the imported certificate remains valid but is marked custom
-and needs DNS-validation setup before expiry; do not claim automatic renewal then.
-The script never prints the private key or Cloudflare token.
+Provision SSL through the panel's SSL tab before running setup-server.sh. The
+script checks SSL is enabled and does not import private keys, change certificates
+or contact a CA. After temporarily disabling the CF proxy, allow resolver caches
+to expire before retrying the panel's HTTP validation.
+
+## Provider labels
+
+`provider` is normalized using a bounded allowlist. The installer first reads the
+local `/run/cloud-init/cloud-id`, then bounded DMI vendor/product hints. It never
+queries metadata services, geolocates an IP or sends raw vendor strings. Generic
+EC2-compatible, NoCloud, OpenStack, Hyper-V, QEMU and KVM hints remain unknown.
+Missing provider in an older payload is normalized to unknown; unsupported labels
+are rejected. The migration adds provider=unknown to existing rows without
+inventing any vendor. A duplicate report does not overwrite its first provider.
+`provider-report.sql` is an administrator-only aggregation of recorded rows, with
+unknown retained. Detected platform may be an upstream hosting company rather
+than the seller a customer pays. No synthetic production installations or vendors
+are added; fixtures stay in the disposable test database.

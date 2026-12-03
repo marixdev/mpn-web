@@ -42,7 +42,8 @@ sys.exit(int(os.environ.get('STATS_EXIT','0')))
     assert run('mpn_stats_report',a,'1.2.6','1').returncode==0 and not requests.exists(), 'upgrade reported'
     assert run('mpn_stats_report',a,'1.2.6','0').returncode==0
     args=json.loads(requests.read_text().splitlines()[0]); body=json.loads(args[args.index('--data')+1])
-    assert sorted(body)==['identity_kind','installation_id','version']
+    assert sorted(body)==['identity_kind','installation_id','provider','version']
+    assert body['provider']=='unknown'
     assert args[args.index('--max-time')+1]=='3'
     assert run('mpn_stats_report',a,'1.2.6','0').returncode==0
     assert len(requests.read_text().splitlines())==1, 'local retry reported twice'
@@ -50,5 +51,26 @@ sys.exit(int(os.environ.get('STATS_EXIT','0')))
     assert not (fail/'var/lib/mpn/install-statistics/recorded').exists()
     denied=machine('denied');assert run('mpn_stats_report',denied,'1.2.6','0',STATS_STATUS='429').returncode!=0
     assert not (denied/'var/lib/mpn/install-statistics/recorded').exists()
+    def provider_fixture(name,cloud=None,vendor=None,product=None):
+        r=machine(name)
+        if cloud is not None:
+            p=r/'run/cloud-init/cloud-id';p.parent.mkdir(parents=True);p.write_text(cloud+'\n')
+        for filename,value in [('sys_vendor',vendor),('product_name',product)]:
+            if value is not None:
+                p=r/'sys/class/dmi/id'/filename;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(value+'\n')
+        return r
+    for name,cloud,vendor,product,want in [
+        ('do','digitalocean','QEMU','Standard PC','digitalocean'),
+        ('aws',None,'Amazon EC2','t3.micro','aws'),
+        ('gce',None,'Google','Google Compute Engine','google-cloud'),
+        ('hyperv',None,'Microsoft Corporation','Virtual Machine','unknown'),
+        ('ec2-compatible','ec2','QEMU','Standard PC','unknown'),
+        ('generic','nocloud','QEMU','KVM','unknown'),
+        ('vultr',None,'Vultr','VM','vultr'),
+        ('priority','hetzner','QEMU','VM','hetzner'),
+        ('bad-hint','some-untrusted-provider','QEMU','VM','unknown'),
+        ('missing',None,None,None,'unknown')]:
+        r=provider_fixture(name,cloud,vendor,product)
+        assert run('mpn_stats_provider',r).stdout.strip()==want, name
     assert (a/'var/lib/mpn/install-statistics/identity').stat().st_mode & 0o777==0o600
 print('Installer identity, reimage, update, privacy and failure tests passed')

@@ -13,30 +13,18 @@ php8.5 -r 'exit(extension_loaded("pdo_mysql") ? 0 : 1);' || { echo 'Install PHP 
 client=$(command -v mysql || command -v mariadb || true)
 [ -n "$client" ] || { echo 'Install MySQL in the panel Services tab first.' >&2; exit 1; }
 "$client" --batch --skip-column-names -e 'SELECT 1' >/dev/null
-# Reuse only the previous certificate for this exact hostname, after checking
-# its name and expiry. Import through mpn so the new site's SSL state is correct.
-if ! mpn site vhost -name "$site_name" | python3 -c 'import json,sys;sys.exit(0 if json.load(sys.stdin)["tls"] else 1)'; then
- old_cert=/etc/mpn/certs/mpanel/fullchain.pem
- old_key=/etc/mpn/certs/mpanel/privkey.pem
- [ -r "$old_cert" ] && [ -r "$old_key" ] || { echo 'Issue SSL for the new site in the panel before continuing.' >&2; exit 1; }
- openssl x509 -in "$old_cert" -noout -checkhost mpanel.biz >/dev/null
- openssl x509 -in "$old_cert" -noout -checkend 86400 >/dev/null
- python3 - "$old_cert" "$old_key" <<'PYSSL' | mpn site ssl-custom -name "$site_name" -apply
-import json,pathlib,sys
-print(json.dumps({'cert':pathlib.Path(sys.argv[1]).read_text(),'key':pathlib.Path(sys.argv[2]).read_text(),'chain':'','allow_untrusted':False}))
-PYSSL
-fi
-# Ask for a newly managed LE certificate after HTTPS works. A previously stored
-# Cloudflare token, if present, stays local and goes only to the panel on stdin.
-if [ -s /etc/mpn/certs/mpanel/cloudflare.token ]; then
- mpn site ssl -name "$site_name" -cf -apply < /etc/mpn/certs/mpanel/cloudflare.token || echo 'LE reissue failed; the imported valid certificate remains active.'
-else
- mpn site ssl -name "$site_name" -apply || echo 'LE reissue failed; the imported valid certificate remains active. Configure DNS validation in SSL before it expires.'
-fi
+# SSL is provisioned through the panel's SSL tab, not imported or changed here.
+mpn site vhost -name "$site_name" | python3 -c 'import json,sys;sys.exit(0 if json.load(sys.stdin)["tls"] else 1)' || { echo 'Enable SSL in the panel SSL tab first.' >&2; exit 1; }
 install -d -m 0750 -o root -g mpanelweb /home/mpanelweb/.install-stats
 install -m 0640 -o root -g mpanelweb api.php /home/mpanelweb/.install-stats/api.php
 "$client" --batch -e 'CREATE DATABASE IF NOT EXISTS mpn_install_stats CHARACTER SET ascii COLLATE ascii_bin'
 "$client" --batch mpn_install_stats < schema.sql
+# MySQL 8.4 does not support every MariaDB IF NOT EXISTS ALTER variant.
+# Existing rows receive unknown; no historical provider is guessed.
+provider_column=$("$client" --batch --skip-column-names -e "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='mpn_install_stats' AND table_name='installations' AND column_name='provider'")
+if [ "$provider_column" = 0 ]; then
+ "$client" --batch mpn_install_stats -e "ALTER TABLE installations ADD COLUMN provider VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'unknown' AFTER version, ADD INDEX provider (provider)"
+fi
 socket=$("$client" --batch --skip-column-names -e 'SELECT @@socket')
 export MPN_STATS_DB_SOCKET="$socket"
 python3 - <<'PY'

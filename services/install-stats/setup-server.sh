@@ -87,6 +87,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
 PYWEB
 mv /home/mpanelweb/htdocs "/home/mpanelweb/.htdocs-before-stats-$stamp"
 mv "$staging" /home/mpanelweb/htdocs
+python3 migrate-panel-layout.py
 echo 'Website, installer and three-language disclosures published.'
 echo 'The server-side counter starts with recorded reports; no historic installs were added.'
-echo 'Turn off the website SSH/SFTP access in the panel after verification.' 
+echo 'Turn off the website SSH/SFTP access in the panel after verification.'

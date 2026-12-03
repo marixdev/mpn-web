@@ -23,6 +23,36 @@ Users with the **Manage** or **Full** role on the website can add and change its
 
 ## Memory share
 
-All background services of all websites together may use at most 40% of the server's memory, so the database and the websites keep the rest. A service without a limit of its own gets a quarter of that share (the tab shows it as "(default)"), and never less than 32 MB. If the services together reach the share, systemd slows them down first and stops the ones that go over.
+All background services of all websites share one systemd slice, `mpn-bg.slice`. By default, its combined memory limit is 40% of the server's RAM. This is one limit across the server, not 40% per website or per service.
 
-Over SSH, as root: `mpn bg limit` shows the share, and `mpn bg limit -percent 30 -apply` changes it (10 to 90). Run `mpn bg sync -all` once after updating to 1.2.6 so that services written by an older version get the default.
+**MariaDB/MySQL, PHP-FPM, nginx, the panel and the main Node.js/Python web processes run outside this slice.** The 40% is an upper limit, not memory allocated in advance. The remaining 60% is not reserved or guaranteed for the other services. A 1 GB server can still run out of memory if the combined workload needs more than it has.
+
+A service with **Memory limit** set to `0` uses the server default: one quarter of the shared limit, with a minimum of 32 MB. The tab shows this as "(default)". An explicit per-service limit does not override the combined limit. Before the combined hard limit is reached, `MemoryHigh` applies memory pressure; if memory cannot be reclaimed at the hard limit, the kernel can terminate processes inside the slice. systemd may restart them according to the service's restart policy.
+
+Database buffer and connection settings, PHP-FPM's on-demand workers and its maximum child count are configured separately. These settings are not a hard limit on the total memory used by the database and PHP. Telegram alerts report problems; they do not enforce a memory limit or prevent an out-of-memory event.
+
+### Inspecting and changing the limit
+
+Over SSH, as root, show the current share:
+
+```sh
+mpn bg limit
+```
+
+For example, to lower the combined limit to 20% of the server's RAM:
+
+```sh
+mpn bg limit -percent 20 -apply
+```
+
+The accepted range is 10–90%. The example is not a validated recommendation for every 1 GB server. Choose the limit based on the memory needed by the operating system, websites, database and other services under a representative workload; a lower limit can stop a worker that needs more memory.
+
+### Updating existing services
+
+After updating to 1.2.6, regenerate services written by an older version so that they join the slice and receive the applicable limits:
+
+```sh
+mpn bg sync -all -apply
+```
+
+Without `-apply`, the command only prints the plan and changes nothing. Services with an explicit memory limit keep that setting and are also subject to the shared limit.

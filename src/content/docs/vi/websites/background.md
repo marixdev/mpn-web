@@ -23,6 +23,36 @@ Người dùng có vai trò **Quản lý** hoặc **Toàn quyền** trên websit
 
 ## Phần bộ nhớ
 
-Mọi dịch vụ nền của mọi website cộng lại dùng tối đa 40% bộ nhớ máy chủ, để cơ sở dữ liệu và các website còn phần còn lại. Dịch vụ không có giới hạn riêng được một phần tư của phần này (tab ghi là "(mặc định)"), và không bao giờ dưới 32 MB. Khi các dịch vụ cộng lại chạm phần này, systemd làm chậm chúng trước và dừng những dịch vụ vượt quá.
+Tất cả dịch vụ nền của mọi website dùng chung một nhóm systemd, `mpn-bg.slice`. Mặc định, tổng bộ nhớ của nhóm bị giới hạn ở 40% RAM máy chủ. Đây là một giới hạn chung cho cả máy chủ, không phải 40% cho từng website hay từng dịch vụ.
 
-Qua SSH, bằng root: `mpn bg limit` cho biết phần này, `mpn bg limit -percent 30 -apply` đổi nó (từ 10 đến 90). Sau khi cập nhật lên 1.2.6, chạy `mpn bg sync -all` một lần để các dịch vụ do bản cũ ghi nhận mặc định.
+**MariaDB/MySQL, PHP-FPM, nginx, panel và tiến trình web chính của website Node.js/Python nằm ngoài nhóm này.** 40% là trần sử dụng, không phải lượng RAM được cấp sẵn. 60% còn lại không được đặt trước hoặc bảo đảm dành cho các dịch vụ khác. VPS 1 GB vẫn có thể hết RAM nếu tổng nhu cầu của các tiến trình vượt khả năng máy chủ.
+
+Dịch vụ có **Giới hạn bộ nhớ** bằng `0` dùng mức mặc định: một phần tư giới hạn chung, tối thiểu 32 MB. Tab ghi mức này là "(mặc định)". Giới hạn riêng không cho phép dịch vụ vượt qua trần chung của nhóm. Trước khi chạm trần cứng, `MemoryHigh` gây áp lực thu hồi bộ nhớ; nếu không thu hồi đủ tại trần cứng, kernel có thể kết thúc tiến trình trong nhóm. systemd có thể khởi động lại theo chính sách của dịch vụ.
+
+Cấu hình buffer và số kết nối database, chế độ chạy theo yêu cầu của PHP-FPM và số worker tối đa được điều chỉnh riêng. Những thiết lập đó không phải trần RAM tổng của database và PHP. Thông báo Telegram giúp phát hiện sự cố, không thực thi giới hạn bộ nhớ hay ngăn máy chủ hết RAM.
+
+### Xem và thay đổi giới hạn
+
+Qua SSH, bằng root, xem tỷ lệ hiện tại:
+
+```sh
+mpn bg limit
+```
+
+Ví dụ, hạ giới hạn chung xuống 20% RAM máy chủ:
+
+```sh
+mpn bg limit -percent 20 -apply
+```
+
+Giá trị hợp lệ là 10–90%. Ví dụ này không phải mức khuyến nghị đã được kiểm chứng cho mọi VPS 1 GB. Chọn giới hạn dựa trên nhu cầu bộ nhớ của hệ điều hành, website, database và các dịch vụ khác khi chạy tải đại diện; giới hạn thấp hơn có thể khiến worker cần nhiều RAM bị dừng.
+
+### Cập nhật dịch vụ đã có
+
+Sau khi cập nhật lên 1.2.6, ghi lại các dịch vụ do phiên bản cũ tạo để chúng tham gia nhóm và nhận giới hạn tương ứng:
+
+```sh
+mpn bg sync -all -apply
+```
+
+Không có `-apply`, lệnh chỉ in kế hoạch và không thay đổi gì. Dịch vụ có giới hạn RAM riêng vẫn giữ thiết lập đó, đồng thời chịu giới hạn chung của nhóm.

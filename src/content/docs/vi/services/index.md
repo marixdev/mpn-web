@@ -10,7 +10,7 @@ Trang **Dịch vụ** liệt kê những gì Mini Panel quản lý trên máy ch
 ## Các nhóm
 
 - **Dịch vụ chạy nền**: web server, bảo mật và các chương trình của máy chủ thư. Bộ thư và fail2ban cài ở trang riêng của chúng.
-- **Máy chủ cơ sở dữ liệu**: mỗi máy dùng một loại, MariaDB hoặc MySQL. Chọn phiên bản trước khi cài; phiên bản có sẵn phụ thuộc hệ điều hành. Đã có máy chủ thì không cài thêm loại kia ở đây.
+- **Máy chủ cơ sở dữ liệu**: chọn MariaDB hoặc MySQL (một trong hai), có thể cài thêm PostgreSQL chạy cùng. Chọn phiên bản trước khi cài.
 - **Phiên bản PHP**: cài thêm khi một website cần. Một phiên bản chỉ chạy khi có website dùng nó, nên phiên bản mới cài ở trạng thái đã dừng.
 - **Phiên bản Node.js**: cài vào `/opt/node`. Website Node chọn phiên bản khi tạo hoặc trong cài đặt của website.
 - **Công cụ**: phpMyAdmin, mở bằng nút trong tab [Cơ sở dữ liệu](/vi/websites/databases/) của từng website. Từ bản 1.2.0, cài MariaDB hoặc MySQL thì phpMyAdmin được cài kèm.
@@ -27,12 +27,18 @@ Trạng thái: **Chưa cài**, **Đã cài**, **Đang chạy**, **Đã dừng**,
 
 Panel, SSH và tường lửa không nằm trong danh sách này vì dừng chúng sẽ làm bạn mất quyền truy cập.
 
+## PostgreSQL và bộ nhớ đệm (1.2.7)
+
+Cài PostgreSQL 17 hoặc 18 từ kho PGDG bên cạnh MariaDB hoặc MySQL. Adminer được cài cùng PostgreSQL; phpMyAdmin được cài cùng MariaDB/MySQL. Mở công cụ tương ứng tại tab [Cơ sở dữ liệu](/vi/websites/databases/) của website.
+
+Cài Redis hoặc Memcached ở đây, sau đó bật tiến trình riêng cho từng website tại tab [Tổng quan](/vi/websites/overview-tab/). Chỉ cài gói phần mềm chưa có nghĩa mọi website đã được bật cache.
+
+### PHP cũ với MySQL 8
+
+Cài PHP 7.3 trở xuống sẽ bật plugin mật khẩu cũ của MySQL trong `99-mpn_legacy.cnf` và khởi động lại MySQL. Nếu MySQL không khởi động được, panel xoá tệp đó và chạy lại MySQL. Người dùng cơ sở dữ liệu đã có vẫn giữ cơ chế xác thực mạnh hơn cho tới khi đặt lại mật khẩu ở tab Cơ sở dữ liệu hoặc qua `mpn db passwd`; lần đặt lại này chuyển họ sang plugin cũ. Chỉ dùng cách tương thích này cho ứng dụng thực sự cần.
+
 ## Gỡ dịch vụ
 
-Từ bản 1.3.0, phiên bản PHP, phiên bản Node.js, phpMyAdmin và fail2ban có nút **Gỡ**. Gõ tên để xác nhận. Chương trình bị gỡ nhưng cấu hình được giữ, nên cài lại từ trang này là dùng tiếp được.
+Có thể gỡ phiên bản PHP, Node.js, fail2ban, Redis, Memcached và PostgreSQL tại đây khi không còn được sử dụng. Gõ tên để xác nhận. Trước khi gỡ, đổi runtime của website đang dùng, tắt các tiến trình cache tương ứng hoặc xoá cơ sở dữ liệu PostgreSQL liên quan.
 
-- Phiên bản PHP hoặc Node.js đang có website dùng sẽ hiện **Đang dùng** thay cho nút. Rê chuột lên để xem website nào; đổi các website đó sang phiên bản khác trước.
-- PHP 8.3 được tính là đang dùng khi còn phpMyAdmin, vì phpMyAdmin chạy trên phiên bản này.
-- MariaDB, MySQL và các chương trình mail không gỡ được ở đây, vì cơ sở dữ liệu và hộp thư sẽ mất theo.
-
-Mỗi lần gỡ được ghi với nhãn Quan trọng trong [nhật ký hoạt động](/vi/activity/).
+phpMyAdmin và Adminer không có nút Gỡ riêng vì đi cùng máy chủ cơ sở dữ liệu. MariaDB, MySQL và dịch vụ thư không gỡ tại đây. Gỡ toàn bộ panel là thao tác riêng: xem [Gỡ Mini Panel](/vi/install/#gỡ-mini-panel). Mỗi lần gỡ được ghi trong [nhật ký hoạt động](/vi/activity/).

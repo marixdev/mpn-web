@@ -1,13 +1,13 @@
 ---
 title: Cơ sở dữ liệu
-description: Tạo, đổi mật khẩu, xoá cơ sở dữ liệu và mở phpMyAdmin.
+description: Tạo, đổi mật khẩu, xoá cơ sở dữ liệu và mở phpMyAdmin hoặc Adminer.
 ---
 
 Tab **Cơ sở dữ liệu** quản lý các cơ sở dữ liệu của website. Mỗi cơ sở dữ liệu có một người dùng riêng, chỉ truy cập được chính nó.
 
 ## Danh sách
 
-Bảng liệt kê **Cơ sở dữ liệu và người dùng** (cùng một tên) kèm các thao tác **phpMyAdmin**, **Đổi mật khẩu** và **Xoá**.
+Bảng liệt kê **Cơ sở dữ liệu và người dùng** (cùng một tên) kèm các thao tác **phpMyAdmin / Adminer**, **Đổi mật khẩu** và **Xoá**.
 
 ## Thêm cơ sở dữ liệu
 
@@ -30,3 +30,18 @@ Xoá cơ sở dữ liệu cùng toàn bộ dữ liệu và người dùng của 
 ## phpMyAdmin
 
 Nhấn **phpMyAdmin** để mở phiên quản trị trong tab mới. Lượt đăng nhập dùng một tài khoản tạm chỉ có quyền trên cơ sở dữ liệu đó, tự hết hạn sau 30 phút hoặc khi bạn đăng xuất khỏi phpMyAdmin. Mật khẩu thật của cơ sở dữ liệu không bị đụng tới và không được lưu ở đâu.
+
+## PostgreSQL và quản lý qua trình duyệt
+
+Từ bản 1.2.7, cài **PostgreSQL 17 hoặc 18** tại **Dịch vụ**. Gói lấy từ kho PGDG và có thể chạy cùng MariaDB hoặc MySQL. PostgreSQL chỉ lắng nghe trên địa chỉ loopback và xác thực mật khẩu bằng SCRAM.
+
+Khi thêm cơ sở dữ liệu, chọn máy chủ lưu nó. Lựa chọn được lưu cố định cho cơ sở dữ liệu đó, không thể đổi trực tiếp sau khi tạo; chuyển hệ quản trị cần di chuyển dữ liệu riêng. Bảng trong tab Cơ sở dữ liệu hiển thị máy chủ tương ứng.
+
+- **MariaDB / MySQL:** mở **phpMyAdmin**.
+- **PostgreSQL:** mở **Adminer**, được cài cùng PostgreSQL. Biểu mẫu đăng nhập riêng của Adminer bị tắt.
+
+Cả hai nút đều mở tab mới bằng tài khoản tạm chỉ có quyền trên cơ sở dữ liệu đã chọn, hết hạn sau 30 phút hoặc khi đăng xuất. Trong ứng dụng, dùng tài khoản cơ sở dữ liệu thông thường của website, không dùng tài khoản tạm này.
+
+phpMyAdmin có giao diện **Harbor** mới; Adminer dùng giao diện đồng bộ với panel. Cả hai hỗ trợ sáng/tối. Trên máy chủ đã cài từ trước, chạy `sudo mpn panel migrate -apply` để cài hoặc cập nhật giao diện phpMyAdmin.
+
+Sao lưu PostgreSQL dùng `pg_dump`, khôi phục dùng `psql`. Xem [Sao lưu](/vi/websites/backups/).

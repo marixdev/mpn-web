@@ -204,3 +204,7 @@ Backups contain both the database and the files, so copy them only to storage yo
 :::
 
 **Disconnect** deletes the storage credentials from the server (for Google Drive with your own OAuth client it also revokes access at Google). Copies already in the storage stay there. This applies to all websites.
+
+## PostgreSQL databases
+
+From 1.2.7, site backups also dump PostgreSQL databases with `pg_dump` and restore them with `psql`. The database's recorded engine determines which tool is used. Restore to a server with the corresponding database engine installed; this does not convert PostgreSQL data to MySQL or vice versa.

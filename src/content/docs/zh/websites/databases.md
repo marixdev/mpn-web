@@ -1,13 +1,13 @@
 ---
 title: 数据库
-description: 创建、修改密码和删除数据库，并打开 phpMyAdmin。
+description: 创建、修改密码和删除数据库，并打开 phpMyAdmin 或 Adminer。
 ---
 
 **数据库**标签页用于管理网站的数据库。每个数据库都有自己的用户，该用户只能访问该数据库。
 
 ## 列表
 
-表格列出每个**数据库和用户**（两者名称相同），并提供**phpMyAdmin**、**修改密码**和**删除**操作。
+表格列出每个**数据库和用户**（两者名称相同），并提供**phpMyAdmin / Adminer**、**修改密码**和**删除**操作。
 
 ## 添加数据库
 
@@ -30,3 +30,18 @@ description: 创建、修改密码和删除数据库，并打开 phpMyAdmin。
 ## phpMyAdmin
 
 点击 **phpMyAdmin** 可在新标签页中打开管理会话。登录使用一个临时账户，该账户只拥有此数据库的权限，并在 30 分钟后或退出 phpMyAdmin 时过期。数据库的真实密码不受影响，且不保存在任何地方。
+
+## PostgreSQL 与浏览器管理
+
+从 1.2.7 起，可在**服务**中安装 **PostgreSQL 17 或 18**。软件包来自 PGDG 仓库，可与 MariaDB 或 MySQL 共存。PostgreSQL 仅监听回环地址，并使用 SCRAM 密码认证。
+
+添加数据库时选择所属服务器。该选择会保存在数据库记录中，创建后不能直接更换；跨数据库引擎迁移需要单独转换和迁移数据。数据库列表会显示各数据库所属的服务器。
+
+- **MariaDB / MySQL：**打开 **phpMyAdmin**。
+- **PostgreSQL：**打开随 PostgreSQL 安装的 **Adminer**。Adminer 自带的登录表单已禁用。
+
+两个按钮均使用仅限所选数据库的临时账户在新标签页中打开。账户在 30 分钟后或退出时失效。应用程序应使用网站正常的数据库凭据，而非这个临时账户。
+
+phpMyAdmin 使用新的 **Harbor** 主题，Adminer 的样式与面板保持一致，均支持明暗模式。已有服务器可运行 `sudo mpn panel migrate -apply` 安装或刷新 phpMyAdmin 主题。
+
+PostgreSQL 使用 `pg_dump` 备份、`psql` 恢复。参见[备份](/zh/websites/backups/)。

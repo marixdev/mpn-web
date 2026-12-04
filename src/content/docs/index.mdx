@@ -40,7 +40,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<a class="lp-feature" href="/websites/databases/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Databases</h3>
-			<p>MariaDB or MySQL. Each database gets its own account.</p>
+			<p>MariaDB, MySQL or PostgreSQL, with a dedicated account for each database and browser access through phpMyAdmin or Adminer.</p>
 		</a>
 		<a class="lp-feature" href="/websites/ssl/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
@@ -65,7 +65,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<a class="lp-feature" href="/security/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Security</h3>
-			<p>ModSecurity with the OWASP CRS filters web requests. Fail2ban limits password guessing.</p>
+			<p>ModSecurity and fail2ban, plus optional YARA scans that report suspicious PHP and JavaScript without deleting files.</p>
 		</a>
 		<a class="lp-feature" href="/monitor/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
@@ -86,6 +86,16 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Telegram alerts</h3>
 			<p>Get a message when a server or website has a problem, for one machine or many.</p>
+		</a>
+		<a class="lp-feature" href="/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Per-site caching</h3>
+			<p>Redis and Memcached with private sockets, separate site users and configurable memory limits.</p>
+		</a>
+		<a class="lp-feature" href="/install/#uninstalling">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Backup before uninstalling</h3>
+			<p>Remove the panel and its managed components, with an option to back up every website first.</p>
 		</a>
 	</div>
 </section>

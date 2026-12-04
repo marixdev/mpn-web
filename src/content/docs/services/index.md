@@ -10,7 +10,7 @@ The **Services** page lists what Mini Panel manages on the server. Installed com
 ## Service groups
 
 - **Background services**: the web server, security and mail server programs. The mail suite and fail2ban are installed from their own pages.
-- **Database server**: each machine uses one kind, MariaDB or MySQL. Pick a version before installing. Available versions depend on the operating system. Once one exists, the other kind cannot be installed here.
+- **Database servers**: MariaDB or MySQL (one of these), with optional PostgreSQL alongside them. Choose the version before installing.
 - **PHP versions**: install more when a website needs them. A version runs only when a website uses it, so a freshly installed version shows as stopped.
 - **Node.js versions**: installed into `/opt/node`. A Node website picks its version at creation or in its settings.
 - **Tools**: phpMyAdmin, opened from the button in each website's [Databases](/websites/databases/) tab. From 1.2.0, installing MariaDB or MySQL also installs phpMyAdmin.
@@ -27,12 +27,18 @@ States: **Not installed**, **Installed**, **Running**, **Stopped**, **Failed**.
 
 The panel, SSH and the firewall are not in this list, because stopping them would cut your access.
 
-## Removing
+## PostgreSQL and caching (1.2.7)
 
-From 1.3.0, a PHP version, a Node.js version, phpMyAdmin and fail2ban have a **Remove** button. Type the name to confirm. The program is removed, but its settings stay, so installing it again from this page brings them back.
+Install PostgreSQL 17 or 18 from the PGDG repositories alongside MariaDB or MySQL. Adminer is installed with PostgreSQL; phpMyAdmin is installed with MariaDB/MySQL. Open either from the website's [Databases](/websites/databases/) tab.
 
-- A PHP or Node.js version that a website runs on shows **In use** instead. Hover over it to see which websites; give them another version first.
-- PHP 8.3 stays in use while phpMyAdmin is installed, because phpMyAdmin runs on it.
-- MariaDB, MySQL and the mail programs cannot be removed here, because their databases and mailboxes would go with them.
+Install Redis or Memcached here, then enable a separate instance for each website on its [Overview](/websites/overview-tab/) tab. The packages alone do not enable caching for every website.
 
-Each removal is recorded as Important in the [activity log](/activity/).
+### Older PHP with MySQL 8
+
+Installing PHP 7.3 or older enables MySQL's legacy password plugin in `99-mpn_legacy.cnf` and restarts MySQL. If startup fails, the panel removes that file and starts MySQL again. Existing database users keep their stronger authentication until their password is reset from the Databases tab or `mpn db passwd`; that reset moves them to the legacy plugin. Use this compatibility path only for applications that need it.
+
+## Removing services
+
+PHP and Node.js versions, fail2ban, Redis, Memcached and PostgreSQL can be removed from this page when not in use. Type the name to confirm. Move websites off an in-use runtime, disable their cache instances, or remove their PostgreSQL databases before removing the corresponding component.
+
+phpMyAdmin and Adminer have no separate Remove button; they belong to their database server. MariaDB, MySQL and mail services cannot be removed here. Removing the entire panel is a separate operation: see [Uninstalling](/install/#uninstalling). Removals are recorded in the [activity log](/activity/).

@@ -48,3 +48,13 @@ Click **Save settings**. The panel rebuilds the configuration and validates it b
 ## Deleting a website
 
 The **Delete website** section is at the bottom of the tab and requires typing the website name to confirm. By default it only removes the configuration and unregisters the site from the panel. Tick "Also delete the system account, home directory and all files" to remove everything.
+
+## Redis and Memcached per website
+
+From 1.2.7, first install **Redis** or **Memcached** on the **Services** page. Then open a website's **Overview** tab and enable the cache it needs. Choose a memory value between **16 and 2048 MB**; the form defaults to **64 MB**. The panel displays the socket path for the application to use. Your application or plugin must be configured to connect to that socket; enabling a cache does not configure the application's caching automatically.
+
+Each website runs its own instance under its own system account, on a private Unix socket. These are separate instances, not a shared cache exposed on a public TCP port.
+
+Cache processes belong to the same `mpn-bg.slice` as website background workers. Their memory therefore counts toward the combined background-service budget (40% of server RAM by default), rather than providing an additional allowance. MariaDB/MySQL, PostgreSQL and PHP-FPM remain outside that pool. See [Background services](/websites/background/) before sizing caches on a small VPS.
+
+Turn a cache off from the same Overview tab when the site no longer needs it.

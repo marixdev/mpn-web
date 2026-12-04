@@ -5,7 +5,7 @@ description: 面板自身的 SSL 证书、带 OWASP 规则的 ModSecurity Web �
 
 ![安全页面](../../../../assets/screenshots/zh/security.png)
 
-**安全**页面分为三部分：面板自身的 SSL 证书、拦截网站攻击（ModSecurity 配合 OWASP 规则），以及自动封禁猜测密码的 IP 地址（fail2ban）。
+**安全**页面包括：面板自身的 SSL 证书、拦截网站攻击（ModSecurity 配合 OWASP 规则），自动封禁猜测密码的 IP 地址（fail2ban），以及可选的 YARA 恶意代码扫描。
 
 ## 面板 SSL 证书
 
@@ -82,3 +82,21 @@ Nginx 只在来自 Cloudflare 公布网段的连接上采用 `CF-Connecting-IP` 
 - **永不封禁的地址**：每行一个 IP 或网段。开启时，您当前的 IP 始终会被添加到此列表。
 - **Jail 列表**：SSH、面板登录、被 OWASP 规则拦截。表格显示失败次数、当前被封禁的地址以及累计封禁数。
 - **解封**：立即解除对某个地址的封禁。
+
+## 使用 YARA 扫描恶意代码
+
+从 1.2.7 起，**安全 → 恶意代码扫描**可检查网站 PHP 和 JavaScript 中的 webshell、后门和 Node.js 挖矿代码特征。启用后安装 YARA 并安排每晚扫描；点击**立即扫描**可马上检查。结果按网站显示，核查后可以忽略某项发现。
+
+每晚的任务以较低的 CPU 和磁盘优先级运行，CPU 配额为单核的 25%。通常只读取新增或变更的文件，跳过 `node_modules`、`vendor` 和大于 2 MB 的文件，因此并非检查所有文件。发现可疑代码后仍需人工核实；没有发现也不能证明网站没有恶意代码。扫描仅报告，不会隔离、删除或修改网站文件。
+
+SSH 命令（以 root 运行）：
+
+```sh
+mpn scan status
+mpn scan enable -apply
+mpn scan run -all -apply
+mpn scan run -site example-com -full -apply
+mpn scan disable -apply
+```
+
+忽略已核查的发现：`mpn scan ignore -site example-com -file path/to/file.php -apply`。路径相对于网站的文档根目录。

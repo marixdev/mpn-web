@@ -8,12 +8,13 @@ Mini Panel (`mpn`) is a web server admin panel written in Go, shipped as a singl
 ## What Mini Panel manages
 
 - **Websites**: PHP, Node.js, Python, static, reverse proxy — each type has its own settings tab.
-- **Databases**: MariaDB or MySQL, each database with its own dedicated user.
+- **Databases**: MariaDB, MySQL or PostgreSQL, with a dedicated account for each database and browser access through phpMyAdmin or Adminer.
+- **Redis / Memcached**: Redis and Memcached with private sockets, separate site users and configurable memory limits.
 - **Email**: Postfix + Dovecot + OpenDKIM, with per-domain webmail.
 - **SSL**: Let's Encrypt with automatic renewal, or your own certificate.
 - **Backups**: nightly automatic backups, latest 7 kept, copied off-site to Google Drive, S3, Backblaze B2, SFTP, WebDAV or FTP.
 - **Firewall**: uses nftables and keeps the SSH and panel ports open in its default rules.
-- **Security**: ModSecurity + OWASP CRS, fail2ban against password guessing.
+- **Security**: ModSecurity and fail2ban, plus optional YARA scans that report suspicious PHP and JavaScript without deleting files.
 - **Monitoring**: CPU, memory, disk and network in real time.
 
 ## What Mini Panel is for

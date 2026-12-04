@@ -204,3 +204,7 @@ Paste the following into your remote machine --->
 :::
 
 **断开连接**会从服务器删除存储凭据（使用您自己 OAuth 客户端的 Google Drive 还会在 Google 端撤销访问权限）。已在存储中的副本会保留。此操作对所有网站生效。
+
+## PostgreSQL 数据库
+
+从 1.2.7 起，网站备份也支持 PostgreSQL 数据库，使用 `pg_dump` 导出、`psql` 恢复。工具由数据库记录中的引擎决定。恢复目标服务器需要安装相应数据库引擎；这不会将 PostgreSQL 数据转换为 MySQL，反之亦然。

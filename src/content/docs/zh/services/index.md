@@ -10,7 +10,7 @@ description: 启动、停止、重载和安装 Mini Panel 管理的组件。
 ## 服务分类
 
 - **后台服务**：Web 服务器、安全和邮件服务器程序。邮件套件和 fail2ban 需在各自的页面中安装。
-- **数据库服务器**：每台机器只能使用一种类型，MariaDB 或 MySQL。安装前请先选择版本。可用版本取决于操作系统。一旦已安装某一类型，就无法在此安装另一类型。
+- **数据库服务器**：MariaDB 或 MySQL 二选一，可另外安装 PostgreSQL 共存。请在安装前选择版本。
 - **PHP 版本**：网站需要时可以再安装。某个版本只有在网站使用时才会运行，因此刚安装的版本显示为已停止。
 - **Node.js 版本**：安装在 `/opt/node` 目录中。Node 网站在创建时或在其设置中选择版本。
 - **工具**：phpMyAdmin，可通过每个网站的[数据库](/zh/websites/databases/)标签页中的按钮打开。从 1.2.0 起，安装 MariaDB 或 MySQL 时会同时安装 phpMyAdmin。
@@ -27,12 +27,18 @@ description: 启动、停止、重载和安装 Mini Panel 管理的组件。
 
 面板、SSH 和防火墙不在此列表中，因为停止它们会切断您的访问。
 
-## 卸载
+## PostgreSQL 与缓存（1.2.7）
 
-从 1.3.0 起，PHP 版本、Node.js 版本、phpMyAdmin 和 fail2ban 带有**卸载**按钮。请输入名称确认。程序会被卸载，但配置会保留，在此页面重新安装即可继续使用。
+可从 PGDG 仓库安装 PostgreSQL 17 或 18，与 MariaDB 或 MySQL 共存。Adminer 随 PostgreSQL 安装，phpMyAdmin 随 MariaDB/MySQL 安装。从网站的[数据库](/zh/websites/databases/)标签页打开相应工具。
 
-- 有网站正在使用的 PHP 或 Node.js 版本会显示**使用中**而不是按钮。将鼠标悬停其上可查看是哪些网站；请先将它们切换到其他版本。
-- 安装了 phpMyAdmin 时，PHP 8.3 视为使用中，因为 phpMyAdmin 运行在该版本上。
-- MariaDB、MySQL 和邮件程序不能在此卸载，因为其数据库和邮箱会一并丢失。
+在此安装 Redis 或 Memcached 后，再到每个网站的[概览](/zh/websites/overview-tab/)标签页启用独立实例。仅安装软件包不会为所有网站自动启用缓存。
 
-每次卸载都会在[操作日志](/zh/activity/)中标记为“重要”。
+### 旧版 PHP 与 MySQL 8
+
+安装 PHP 7.3 或更早版本时，会在 `99-mpn_legacy.cnf` 中启用 MySQL 旧密码插件并重启 MySQL。如果启动失败，面板会删除该文件并重新启动 MySQL。现有数据库用户仍保留更强的认证方式，直到在数据库标签页或通过 `mpn db passwd` 重设密码；重设后将改用旧插件。仅在应用程序确实需要时使用此兼容方式。
+
+## 卸载服务
+
+未被使用的 PHP、Node.js 版本、fail2ban、Redis、Memcached 和 PostgreSQL 可在此卸载，需输入名称确认。卸载前，请先切换网站运行时、关闭相关网站缓存实例，或删除相关 PostgreSQL 数据库。
+
+phpMyAdmin 和 Adminer 随数据库服务器安装，没有单独的卸载按钮。MariaDB、MySQL 和邮件服务不能在此卸载。卸载整个面板是另一项操作，参见[卸载 Mini Panel](/zh/install/#卸载-mini-panel)。卸载操作会写入[操作日志](/zh/activity/)。

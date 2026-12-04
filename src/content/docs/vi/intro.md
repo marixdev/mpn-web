@@ -8,12 +8,13 @@ Mini Panel (`mpn`) là panel quản trị máy chủ web, viết bằng Go, ch�
 ## Mini Panel quản lý gì
 
 - **Website**: PHP, Node.js, Python, static, reverse proxy — mỗi loại một tab cấu hình riêng.
-- **Cơ sở dữ liệu**: MariaDB hoặc MySQL, mỗi cơ sở dữ liệu có một tài khoản riêng.
+- **Cơ sở dữ liệu**: MariaDB, MySQL hoặc PostgreSQL, mỗi cơ sở dữ liệu có tài khoản riêng; quản lý trên trình duyệt qua phpMyAdmin hoặc Adminer.
+- **Redis / Memcached**: Redis và Memcached chạy riêng theo tài khoản website, dùng socket riêng và giới hạn RAM tuỳ chỉnh.
 - **Email**: Postfix + Dovecot + OpenDKIM, webmail riêng theo từng tên miền.
 - **SSL**: Let's Encrypt tự động gia hạn, hoặc chứng chỉ tự đưa lên.
 - **Sao lưu**: tự động mỗi đêm, giữ 7 bản gần nhất, chép ra Google Drive, S3, Backblaze B2, SFTP, WebDAV hoặc FTP.
 - **Tường lửa**: dựa trên nftables, giữ mở các cổng SSH và panel trong quy tắc mặc định.
-- **Bảo mật**: ModSecurity + OWASP CRS, fail2ban chặn dò mật khẩu.
+- **Bảo mật**: ModSecurity, fail2ban và tuỳ chọn quét YARA để báo mã PHP, JavaScript đáng ngờ mà không tự xoá tệp.
 - **Giám sát**: CPU, RAM, ổ đĩa và mạng theo thời gian thực.
 
 ## Mini Panel sinh ra để làm gì

@@ -204,3 +204,7 @@ Bản sao lưu gồm cả cơ sở dữ liệu và tệp của website, nên ch�
 :::
 
 **Ngắt kết nối** làm panel xoá thông tin đăng nhập khỏi máy chủ (với Google Drive dùng OAuth client của bạn thì thu hồi luôn quyền ở Google). Các bản đã có ở nơi lưu trữ vẫn còn. Việc này áp dụng cho mọi website.
+
+## Cơ sở dữ liệu PostgreSQL
+
+Từ bản 1.2.7, bản sao lưu website bao gồm cả cơ sở dữ liệu PostgreSQL: xuất bằng `pg_dump`, khôi phục bằng `psql`. Panel chọn công cụ theo hệ quản trị đã lưu của cơ sở dữ liệu. Máy chủ khôi phục cần cài hệ quản trị tương ứng; chức năng này không chuyển dữ liệu PostgreSQL sang MySQL hay ngược lại.

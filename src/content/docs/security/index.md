@@ -5,7 +5,7 @@ description: The panel's own SSL certificate, ModSecurity web application firewa
 
 ![The Security page](../../../assets/screenshots/en/security.png)
 
-The **Security** page has three parts: the SSL certificate of the panel itself, blocking attacks on websites (ModSecurity with the OWASP rules) and automatically banning addresses that guess passwords (fail2ban).
+The **Security** page covers: the SSL certificate of the panel itself, blocking attacks on websites (ModSecurity with the OWASP rules) automatically banning addresses that guess passwords (fail2ban), and optional YARA malware scanning.
 
 ## Panel SSL certificate
 
@@ -82,3 +82,21 @@ It bans an IP address after repeated wrong SSH or panel logins, and after many r
 - **Addresses never blocked**: one IP or network per line. Your current IP is always added when you turn it on.
 - **Jails**: SSH, Panel login, Blocked by OWASP rules. The table shows failures, currently banned addresses and total banned.
 - **Unban**: lifts the ban on an address immediately.
+
+## Malware scanning with YARA
+
+From 1.2.7, **Security → Malware scan** can scan website PHP and JavaScript for patterns associated with webshells, backdoors and Node.js miners. Turn it on to install YARA and enable nightly scans; **Scan now** runs a check immediately. The page shows findings per website, and a finding can be ignored after review.
+
+The nightly job runs at low CPU and disk priority, limited to 25% of one CPU core. It normally reads only new or changed files, skips `node_modules` and `vendor`, and skips files larger than 2 MB. These exclusions mean it does not inspect every file. A finding needs investigation; a clean result does not prove a website is free of malware. The scanner only reports: it does not quarantine, delete or modify website files.
+
+SSH commands (run as root):
+
+```sh
+mpn scan status
+mpn scan enable -apply
+mpn scan run -all -apply
+mpn scan run -site example-com -full -apply
+mpn scan disable -apply
+```
+
+To ignore a reviewed finding, use `mpn scan ignore -site example-com -file path/to/file.php -apply`. The path is relative to that website's document root.

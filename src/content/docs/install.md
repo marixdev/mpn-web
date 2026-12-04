@@ -107,3 +107,20 @@ mpn update -apply
 The panel installs a release only when its signature matches the key built into the program, so a file altered on the way is refused. The running program is kept as `/usr/local/bin/mpn.prev` and put back if the panel does not answer after the update. The panel restarts during the update; reload the page after about a minute.
 
 A server on 1.1.x or older does not have this command yet: run the install command once more. The installer downloads the latest release, replaces the `mpn` and `mpn-cloud` programs and runs `mpn panel migrate` to bring the configuration up to date. Websites, databases and the administrator account are kept.
+
+## Uninstalling
+
+From 1.2.7, open the **Update** page and choose **Uninstall**. Select a mode and type the server's hostname to confirm:
+
+- **Backup first:** backs up every website into `/root/mpn-backups-<time>`, together with the backup signing key, before removing the panel and its managed components. A failed backup stops the uninstall before deletion.
+- **Delete everything:** removes the panel and its managed components without creating these backups.
+
+This is a server-wide removal, not the removal of a single website or service. Copy important backups off the VPS beforehand. The panel becomes unavailable during removal.
+
+To inspect the plan over SSH without changing anything:
+
+```sh
+sudo mpn uninstall -mode backup
+```
+
+Only after reviewing the plan, execute it by adding `-confirm YOUR_HOSTNAME -apply`, replacing `YOUR_HOSTNAME` with the server's actual hostname. The `all` mode skips the backup step.

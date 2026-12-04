@@ -56,3 +56,5 @@ mpn bg sync -all -apply
 ```
 
 Without `-apply`, the command only prints the plan and changes nothing. Services with an explicit memory limit keep that setting and are also subject to the shared limit.
+
+From 1.2.7, per-site Redis and Memcached instances also belong to this pool. Their memory counts toward the same combined cap; PostgreSQL, like MariaDB/MySQL and PHP-FPM, is outside it.

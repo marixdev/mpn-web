@@ -5,7 +5,7 @@ description: Chứng chỉ SSL của panel, tường lửa ứng dụng web ModS
 
 ![Trang Bảo mật](../../../../assets/screenshots/vi/security.png)
 
-Trang **Bảo mật** gồm ba phần: chứng chỉ SSL của chính panel, chặn tấn công vào website (ModSecurity với bộ luật OWASP) và tự khoá địa chỉ đoán mật khẩu (fail2ban).
+Trang **Bảo mật** bao gồm: chứng chỉ SSL của chính panel, chặn tấn công vào website (ModSecurity với bộ luật OWASP) tự khoá địa chỉ đoán mật khẩu (fail2ban) và tuỳ chọn quét mã độc YARA.
 
 ## Chứng chỉ SSL của panel
 
@@ -82,3 +82,21 @@ Tự chặn địa chỉ IP sau nhiều lần đăng nhập SSH hoặc panel sai
 - **Địa chỉ không bao giờ bị chặn**: mỗi dòng một IP hoặc một mạng. IP hiện tại của bạn luôn được thêm khi bật.
 - **Các jail**: SSH, Đăng nhập panel, Bị bộ luật OWASP chặn. Bảng cho biết số lần sai, số địa chỉ đang bị chặn và tổng đã chặn.
 - **Bỏ chặn**: gỡ chặn ngay một địa chỉ.
+
+## Quét mã độc bằng YARA
+
+Từ bản 1.2.7, mục **Bảo mật → Quét mã độc** kiểm tra mã PHP và JavaScript của website để tìm dấu hiệu webshell, backdoor và mã đào tiền trong Node.js. Bật chức năng để cài YARA và lên lịch quét hằng đêm; nhấn **Quét ngay** để kiểm tra ngay. Kết quả được chia theo website; có thể bỏ qua một phát hiện sau khi kiểm tra.
+
+Lượt quét hằng đêm chạy ở mức ưu tiên CPU và ổ đĩa thấp, giới hạn 25% của một lõi CPU. Thông thường chỉ đọc tệp mới hoặc đã thay đổi, bỏ qua `node_modules`, `vendor` và tệp lớn hơn 2 MB. Vì vậy, chức năng không kiểm tra mọi tệp. Phát hiện cần được xác minh; không có phát hiện cũng không đồng nghĩa website chắc chắn sạch mã độc. Công cụ chỉ báo cáo, không cách ly, xoá hay sửa tệp website.
+
+Các lệnh SSH (chạy bằng root):
+
+```sh
+mpn scan status
+mpn scan enable -apply
+mpn scan run -all -apply
+mpn scan run -site example-com -full -apply
+mpn scan disable -apply
+```
+
+Để bỏ qua phát hiện đã kiểm tra: `mpn scan ignore -site example-com -file path/to/file.php -apply`. Đường dẫn tính từ thư mục gốc phục vụ web của website.

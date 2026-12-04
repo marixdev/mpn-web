@@ -56,3 +56,5 @@ mpn bg sync -all -apply
 ```
 
 不带 `-apply` 时，命令只显示计划，不做任何更改。已有的单独内存上限会保留，同时仍受共享上限约束。
+
+从 1.2.7 起，每站 Redis 和 Memcached 实例也属于此池，内存计入同一个总上限。PostgreSQL 与 MariaDB/MySQL、PHP-FPM 一样，仍在该池之外。

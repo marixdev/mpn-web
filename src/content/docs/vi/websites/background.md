@@ -56,3 +56,5 @@ mpn bg sync -all -apply
 ```
 
 Không có `-apply`, lệnh chỉ in kế hoạch và không thay đổi gì. Dịch vụ có giới hạn RAM riêng vẫn giữ thiết lập đó, đồng thời chịu giới hạn chung của nhóm.
+
+Từ bản 1.2.7, Redis và Memcached riêng của website cũng nằm trong nhóm này, dùng chung hạn mức tổng. PostgreSQL, cũng như MariaDB/MySQL và PHP-FPM, vẫn nằm ngoài nhóm.

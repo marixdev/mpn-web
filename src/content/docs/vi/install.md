@@ -107,3 +107,20 @@ mpn update -apply
 Panel chỉ cài bản phát hành có chữ ký khớp với khoá dựng sẵn trong chương trình, nên một tệp bị sửa trên đường tải về sẽ bị từ chối. Bản đang chạy được giữ ở `/usr/local/bin/mpn.prev`, và nếu panel không trả lời sau khi cập nhật thì bản đó được đặt lại. Panel khởi động lại trong lúc cập nhật; tải lại trang sau khoảng một phút.
 
 Máy đang chạy 1.1.x trở về trước chưa có lệnh này: chạy lại lệnh cài đặt một lần. Bộ cài tải bản mới nhất, thay chương trình `mpn` và `mpn-cloud` rồi chạy `mpn panel migrate` để đưa cấu hình về đúng bản mới. Website, cơ sở dữ liệu và tài khoản quản trị được giữ nguyên.
+
+## Gỡ Mini Panel
+
+Từ bản 1.2.7, mở trang **Cập nhật** và chọn **Gỡ cài đặt**. Chọn chế độ rồi nhập hostname của máy chủ để xác nhận:
+
+- **Sao lưu trước:** sao lưu mọi website vào `/root/mpn-backups-<time>`, kèm khoá ký bản sao lưu, rồi mới gỡ panel và các thành phần do panel quản lý. Nếu có bản sao lưu thất bại, quá trình dừng trước khi xoá.
+- **Xoá toàn bộ:** gỡ panel và các thành phần do panel quản lý mà không tạo những bản sao lưu trên.
+
+Đây là thao tác gỡ trên toàn máy chủ, không phải xoá riêng một website hay một dịch vụ. Hãy chép bản sao lưu quan trọng ra ngoài VPS trước. Panel sẽ ngừng truy cập được trong quá trình gỡ.
+
+Để xem kế hoạch qua SSH mà chưa thay đổi gì:
+
+```sh
+sudo mpn uninstall -mode backup
+```
+
+Chỉ sau khi kiểm tra kế hoạch, thêm `-confirm YOUR_HOSTNAME -apply` để thực hiện, thay `YOUR_HOSTNAME` bằng hostname thực tế của máy chủ. Chế độ `all` bỏ qua bước sao lưu.

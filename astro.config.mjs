@@ -154,7 +154,7 @@ export default defineConfig({
 					{ label: 'Managing services', translations: { vi: 'Quản lý dịch vụ', 'zh-CN': '管理服务' }, slug: 'services' },
 				] },
 				{ label: 'Security', translations: { vi: 'Bảo mật', 'zh-CN': '安全' }, items: [
-					{ label: 'WAF & fail2ban', translations: { vi: 'WAF & fail2ban', 'zh-CN': 'WAF 与 fail2ban' }, slug: 'security' },
+					{ label: 'WAF, fail2ban & malware scan', translations: { vi: 'WAF, fail2ban & quét mã độc', 'zh-CN': 'WAF、fail2ban 与恶意代码扫描' }, slug: 'security' },
 				] },
 				{ label: 'Account settings', translations: { vi: 'Cài đặt tài khoản', 'zh-CN': '账户设置' }, items: [
 					{ label: 'Password & 2FA', translations: { vi: 'Mật khẩu & 2FA', 'zh-CN': '密码与 2FA' }, slug: 'account-settings' },

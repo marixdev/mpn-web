@@ -48,3 +48,13 @@ Nhấn **Lưu cài đặt** để panel dựng lại và kiểm tra cấu hình 
 ## Xoá website
 
 Mục **Xoá website** ở cuối tab, có xác nhận bằng cách gõ lại tên website. Theo mặc định chỉ xoá cấu hình và gỡ khỏi panel; tick thêm ô "Đồng thời xoá tài khoản hệ thống, thư mục home và toàn bộ tệp" nếu muốn xoá sạch.
+
+## Redis và Memcached riêng cho từng website
+
+Từ bản 1.2.7, cài **Redis** hoặc **Memcached** tại trang **Dịch vụ**, sau đó mở tab **Tổng quan** của website để bật bộ nhớ đệm cần dùng. Chọn dung lượng từ **16 đến 2048 MB**; biểu mẫu mặc định **64 MB**. Panel hiển thị đường dẫn socket để khai báo trong ứng dụng. Bạn vẫn cần cấu hình ứng dụng hoặc plugin kết nối tới socket đó; bật bộ nhớ đệm không tự thiết lập cache cho mã nguồn.
+
+Mỗi website có tiến trình riêng chạy bằng tài khoản hệ thống của website, dùng Unix socket riêng. Đây không phải một bộ nhớ đệm chung mở cổng TCP công khai.
+
+Tiến trình cache nằm trong cùng `mpn-bg.slice` với các dịch vụ nền của website, nên RAM được tính vào hạn mức chung (mặc định 40% RAM máy chủ), không phải một khoản RAM được cộng thêm. MariaDB/MySQL, PostgreSQL và PHP-FPM vẫn nằm ngoài nhóm này. Xem [Dịch vụ nền](/vi/websites/background/) trước khi phân bổ cache trên VPS nhỏ.
+
+Tắt bộ nhớ đệm tại chính tab Tổng quan khi website không còn cần dùng.

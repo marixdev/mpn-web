@@ -40,7 +40,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<a class="lp-feature" href="/vi/websites/databases/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Cơ sở dữ liệu</h3>
-			<p>MariaDB hoặc MySQL. Mỗi cơ sở dữ liệu có một tài khoản riêng.</p>
+			<p>MariaDB, MySQL hoặc PostgreSQL, mỗi cơ sở dữ liệu có tài khoản riêng; quản lý trên trình duyệt qua phpMyAdmin hoặc Adminer.</p>
 		</a>
 		<a class="lp-feature" href="/vi/websites/ssl/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
@@ -65,7 +65,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<a class="lp-feature" href="/vi/security/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Bảo mật</h3>
-			<p>ModSecurity với bộ quy tắc OWASP CRS lọc yêu cầu web. Fail2ban hạn chế dò mật khẩu.</p>
+			<p>ModSecurity, fail2ban và tuỳ chọn quét YARA để báo mã PHP, JavaScript đáng ngờ mà không tự xoá tệp.</p>
 		</a>
 		<a class="lp-feature" href="/vi/monitor/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
@@ -86,6 +86,16 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Cảnh báo Telegram</h3>
 			<p>Nhận tin nhắn khi máy chủ hoặc website gặp sự cố, cho một hay nhiều máy.</p>
+		</a>
+		<a class="lp-feature" href="/vi/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Bộ nhớ đệm riêng cho website</h3>
+			<p>Redis và Memcached chạy riêng theo tài khoản website, dùng socket riêng và giới hạn RAM tuỳ chỉnh.</p>
+		</a>
+		<a class="lp-feature" href="/vi/install/#gỡ-mini-panel">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Sao lưu trước khi gỡ</h3>
+			<p>Gỡ panel và các thành phần do panel quản lý, với tuỳ chọn sao lưu toàn bộ website trước.</p>
 		</a>
 	</div>
 </section>

@@ -8,12 +8,13 @@ Mini Panel（`mpn`）是一个用 Go 编写的网站服务器管理面板，以�
 ## Mini Panel 管理的内容
 
 - **网站**：PHP、Node.js、Python、静态网站、反向代理。每种类型都有独立的设置标签页。
-- **数据库**：MariaDB 或 MySQL，每个数据库都有专属用户。
+- **数据库**: 支持 MariaDB、MySQL 和 PostgreSQL，每个数据库使用专属账户，可通过 phpMyAdmin 或 Adminer 在浏览器中管理。
+- **Redis / Memcached**: Redis 和 Memcached 按网站账户独立运行，使用私有套接字，支持自定义内存限制。
 - **邮箱**：Postfix + Dovecot + OpenDKIM，每个域名可配置网页邮箱。
 - **SSL**：Let's Encrypt 证书自动续期，或使用您自己的证书。
 - **备份**：每晚自动备份，保留最近 7 份，可复制到 Google Drive、S3、Backblaze B2、SFTP、WebDAV 或 FTP。
 - **防火墙**：基于 nftables，默认规则会保留 SSH 和面板端口。
-- **安全**：ModSecurity + OWASP CRS，通过 fail2ban 防止密码猜测攻击。
+- **安全**: ModSecurity、fail2ban，以及可选的 YARA 扫描；报告可疑 PHP 和 JavaScript，不会自动删除文件。
 - **监控**：实时查看 CPU、内存、磁盘和网络。
 
 ## Mini Panel 的用途

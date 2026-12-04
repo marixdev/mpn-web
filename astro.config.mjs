@@ -76,6 +76,15 @@ function lastModified(url) {
 export default defineConfig({
 	site: 'https://mpanel.biz',
 	redirects: legacyEnglishRedirects(),
+	// Dev-only: lets the v0 preview domains reach the Astro dev server. Has no effect on the production build.
+	vite: {
+		server: {
+			allowedHosts: [
+				'mpanel-website-redesign-mini-panel-site-2de47ac8ff0e380c.v0.build',
+				'mpanel-website-redesign-2de47ac8ff0e380c.v0.build',
+			],
+		},
+	},
 	integrations: [
 		// Starlight adds this integration with the same i18n settings when it is missing; it is listed here only to add
 		// last-modified dates. The old /en/ redirect pages are left out.

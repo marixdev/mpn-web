@@ -92,13 +92,15 @@ const command = 'curl -fsSL https://mpanel.biz/install.sh | sh';
 				</div>
 			)
 		}
-		<a class="lp-star" href="https://github.com/marixdev/mini-panel" target="_blank" rel="noopener noreferrer">
-			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.78 5.63L21 9.54l-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.91L12 3Z" /></svg>
-			<span>{t.star}</span>
-		</a>
-		<a class="lp-install-count" data-install-count href={`${base}/install/#installation-statistics`} hidden>
-			<span>{t.installs}</span> <strong data-install-total></strong>
-		</a>
+		<div class="lp-hero-meta">
+			<a class="lp-star" href="https://github.com/marixdev/mini-panel" target="_blank" rel="noopener noreferrer">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.78 5.63L21 9.54l-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.93 1.06-6.2L3 9.54l6.22-.91L12 3Z" /></svg>
+				<span>{t.star}</span>
+			</a>
+			<a class="lp-install-count" data-install-count href={`${base}/install/#installation-statistics`} hidden>
+				<span>{t.installs}</span> <strong data-install-total></strong>
+			</a>
+		</div>
 	</div>
 
 	{

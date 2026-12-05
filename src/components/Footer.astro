@@ -5,6 +5,12 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 import Analytics from './Analytics.astro';
 
 const TELEGRAM = 'https://t.me/minipanelbiz';
+const forumLabels: Record<string, string> = {
+ vi: 'Diễn đàn cộng đồng',
+ en: 'Community forum',
+ 'zh-CN': '社区论坛',
+};
+const forumLabel = forumLabels[Astro.locals.starlightRoute.lang] ?? forumLabels.en;
 const labels: Record<string, string> = {
 	vi: 'Tham gia nhóm Telegram',
 	en: 'Join us on Telegram',
@@ -23,6 +29,11 @@ const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorL
 ---
 
 <Default><slot /></Default>
+<p class="sponsor">
+ <a href="https://forum.mpanel.biz/" target="_blank" rel="noopener noreferrer">{forumLabel}</a>
+ <span aria-hidden="true">·</span>
+ <a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a>
+</p>
 <p class="sponsor">
 	<span>{sponsorLabel}</span>
 	<a href={SPONSOR} target="_blank" rel="sponsored noopener">DataPacket</a>

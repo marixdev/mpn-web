@@ -37,6 +37,10 @@ Bạn cũng có thể quản lý hộp thư và bí danh trong tab **Email** c�
 - **Bí danh**: thư gửi tới bí danh được chuyển tới tối đa 20 địa chỉ đích, kể cả ở tên miền khác.
 - Xoá tên miền sẽ xoá mọi hộp thư và bí danh của nó khỏi panel; tick thêm ô để xoá luôn thư đã lưu trên đĩa.
 
+### Tạo hộp thư từ tệp
+
+Trong tab **Email** của website, form tạo hộp thư điền sẵn mật khẩu ngẫu nhiên và cho phép sửa. Để tạo hàng loạt, tải tệp CSV UTF-8, Excel `.xlsx` hoặc TXT UTF-8 chứa tối đa 50 hộp thư, dung lượng tối đa 256 KiB. CSV và trang tính đầu tiên của Excel dùng các cột `address,password,quota_mb` theo thứ tự. TXT ghi một địa chỉ mỗi dòng. Bạn có thể nhập tên hộp thư hoặc địa chỉ đầy đủ thuộc tên miền email của website. Để trống mật khẩu nếu muốn hệ thống tự sinh và sao chép mật khẩu từ kết quả trước khi rời trang.
+
 ## Cấu hình ứng dụng thư
 
 - **Nhận (IMAP)**: máy chủ thư của bạn, cổng 993 (SSL/TLS).

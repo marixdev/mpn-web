@@ -33,3 +33,26 @@ Each type has different settings tabs once you open a website's detail page — 
 - Click a website's name to open its detail page, with tabs: Overview, Databases, Backups, and more. The SSH/SFTP settings are in Overview.
 - **Apply**: reload the website's Nginx configuration (useful after a manual edit, or if the running configuration seems out of sync with saved settings).
 - **Remove**: delete the website from the server (with a confirmation step before it happens).
+
+## Manage existing Node.js processes with PM2
+
+On a Node.js website, open **PM2**. Enter the absolute path to the PM2 executable and, if you use a custom directory, the `PM2_HOME` of the website’s Linux user. Click **List processes**. The panel shows processes whose working directories are inside the site and lets you start, stop, or restart each one.
+
+Keep the existing Nginx upstream when adopting an app. If systemd already starts the app, plan the handoff so only one process manager starts it.
+
+## Deploy a static website from CI
+
+On Debian or Ubuntu, open **Deployment** on a static site with public HTTPS and a panel-generated Nginx configuration. Enable deployments, then copy the displayed URL and one-time token to your CI configuration as `DEPLOY_URL` and `DEPLOY_TOKEN`. Store the token as a secret.
+
+After building, ZIP the contents of the output directory with `index.html` at the root. The limits are 64 MiB compressed and 256 MiB extracted.
+
+```bash
+(cd dist && zip -qr ../website.zip .)
+digest="$(sha256sum website.zip | cut -d ' ' -f 1)"
+curl --fail-with-body --silent --show-error \
+  -H "Authorization: Bearer ${DEPLOY_TOKEN}" \
+  -H "X-Artifact-SHA256: ${digest}" \
+  --data-binary @website.zip "${DEPLOY_URL}"
+```
+
+Use the same tab to roll back to the previous build or rotate the token.

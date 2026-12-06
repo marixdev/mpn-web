@@ -37,6 +37,10 @@ You can also manage mailboxes and aliases in each website’s **Email** tab.
 - **Aliases**: mail sent to an alias is forwarded to up to 20 target addresses, including ones on other domains.
 - Deleting a domain removes all its mailboxes and aliases from the panel. Tick the extra box to also delete the stored mail on disk.
 
+### Create mailboxes from a file
+
+In the website’s **Email** tab, the new mailbox form starts with an editable random password. For bulk creation, upload one UTF-8 CSV, Excel `.xlsx`, or UTF-8 TXT file with up to 50 mailboxes and a maximum size of 256 KiB. Use `address,password,quota_mb` in CSV or the first Excel sheet, or one address per line in TXT. Use local names or full addresses in the website’s mail domain. Leave passwords blank to generate them and copy the generated passwords from the results before leaving the page.
+
 ## Mail client settings
 
 - **Incoming (IMAP)**: your mail server name, port 993 (SSL/TLS).

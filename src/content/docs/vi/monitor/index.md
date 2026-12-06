@@ -5,11 +5,13 @@ description: Theo dõi CPU, bộ nhớ, ổ đĩa, mạng và dịch vụ của 
 
 ![Trang Giám sát](../../../../assets/screenshots/vi/monitor.png)
 
-Trang **Giám sát** hiển thị tình trạng bộ xử lý, bộ nhớ, ổ đĩa và mạng. Số liệu lấy mỗi 30 giây và giữ 24 giờ. Panel mới cài cần vài phút để có đủ hai lần đo trước khi vẽ biểu đồ.
+Trang **Giám sát** hiển thị tình trạng bộ xử lý, bộ nhớ, ổ đĩa và mạng. Số liệu được lấy mỗi 30 giây. Panel giữ dữ liệu chi tiết của 24 giờ gần nhất và lưu lịch sử tối đa 30 ngày. Panel mới cài cần vài phút để có đủ hai lần đo trước khi biểu đồ xuất hiện.
 
 ## Khoảng thời gian
 
-Chọn **1 giờ**, **6 giờ** hoặc **24 giờ** để đổi phạm vi các biểu đồ. Mỗi biểu đồ có thể xem dạng bảng.
+Có thể chọn **1 giờ**, **6 giờ**, **24 giờ**, **7 ngày** hoặc **30 ngày** để đổi phạm vi biểu đồ. Mỗi biểu đồ cũng có thể xem ở dạng bảng.
+
+Dữ liệu trong 24 giờ gần nhất giữ nguyên độ chi tiết lấy mẫu 30 giây. Dữ liệu cũ hơn được gộp thành giá trị trung bình theo từng khoảng 5 phút để giảm dung lượng lưu trữ. Vì vậy, những đỉnh tăng giảm diễn ra rất ngắn trong dữ liệu cũ có thể đã được làm mượt.
 
 ## Các chỉ số
 

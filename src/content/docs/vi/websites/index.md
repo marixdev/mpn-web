@@ -33,3 +33,26 @@ Mỗi loại có các tab cấu hình khác nhau khi mở chi tiết một websi
 - Nhấn vào tên một website để mở trang chi tiết, với các tab: Tổng quan, Cơ sở dữ liệu, Sao lưu… Mục SSH/SFTP nằm trong tab Tổng quan.
 - **Áp dụng**: tải lại cấu hình Nginx của website (hữu ích sau khi sửa tay, hoặc khi nghi ngờ cấu hình đang chạy không khớp với cài đặt đã lưu).
 - **Gỡ**: xoá website khỏi máy chủ (có xác nhận trước khi thực hiện).
+
+## Quản lý tiến trình Node.js bằng PM2
+
+Trong website Node.js, mở **PM2**. Nhập đường dẫn tuyệt đối đến tệp thực thi PM2. Nếu dùng thư mục riêng, nhập `PM2_HOME` của tài khoản Linux của website. Nhấn **List processes** để xem các tiến trình có thư mục làm việc bên trong website. Bạn có thể bật, dừng hoặc khởi động lại từng tiến trình.
+
+Khi tiếp quản ứng dụng có sẵn, giữ nguyên upstream của Nginx. Nếu systemd đang khởi động ứng dụng, hãy bố trí thời điểm chuyển sang PM2 để chỉ một trình quản lý khởi động ứng dụng.
+
+## Triển khai website tĩnh từ CI
+
+Trên Debian hoặc Ubuntu, mở **Deployment** của website tĩnh có HTTPS công khai và dùng cấu hình Nginx do panel tạo. Bật triển khai rồi đưa URL và token chỉ hiện một lần vào cấu hình CI dưới tên `DEPLOY_URL` và `DEPLOY_TOKEN`. Lưu token dưới dạng secret.
+
+Sau khi build, nén nội dung thư mục đầu ra thành ZIP, đặt `index.html` ở gốc. Giới hạn là 64 MiB cho tệp nén và 256 MiB sau giải nén.
+
+```bash
+(cd dist && zip -qr ../website.zip .)
+digest="$(sha256sum website.zip | cut -d ' ' -f 1)"
+curl --fail-with-body --silent --show-error \
+  -H "Authorization: Bearer ${DEPLOY_TOKEN}" \
+  -H "X-Artifact-SHA256: ${digest}" \
+  --data-binary @website.zip "${DEPLOY_URL}"
+```
+
+Dùng tab này để quay lại bản build trước hoặc đổi token.

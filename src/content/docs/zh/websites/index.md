@@ -33,3 +33,26 @@ description: 网站列表以及 Mini Panel 支持的网站类型。
 - 点击网站名称打开其详情页，包含以下标签页：概览、数据库、备份等。SSH/SFTP 设置位于概览标签页。
 - **应用**：重新加载网站的 Nginx 配置（在手动编辑后，或运行中的配置似乎与已保存的设置不同步时使用）。
 - **移除网站**：从服务器删除网站（执行前会有确认步骤）。
+
+## 使用 PM2 管理已有的 Node.js 进程
+
+打开 Node.js 网站的 **PM2** 标签页。输入 PM2 可执行文件的绝对路径。如使用自定义目录，请填写网站 Linux 用户的 `PM2_HOME`。点击 **List processes** 可查看工作目录位于网站内的进程，并可逐个启动、停止或重启。
+
+接管现有应用时，保留 Nginx 上游配置。如果应用已由 systemd 启动，请安排切换时间，确保只有一个进程管理器负责启动应用。
+
+## 从 CI 部署静态网站
+
+在 Debian 或 Ubuntu 上，打开静态网站的 **Deployment** 标签页。网站需要有效的公共 HTTPS 证书和面板生成的 Nginx 配置。启用部署后，将显示的 URL 和仅显示一次的令牌配置为 `DEPLOY_URL` 和 `DEPLOY_TOKEN`。请将令牌保存为 CI 密钥。
+
+构建完成后，将输出目录的内容压缩为 ZIP，确保 `index.html` 位于压缩包根目录。压缩包不得超过 64 MiB，解压后不得超过 256 MiB。
+
+```bash
+(cd dist && zip -qr ../website.zip .)
+digest="$(sha256sum website.zip | cut -d ' ' -f 1)"
+curl --fail-with-body --silent --show-error \
+  -H "Authorization: Bearer ${DEPLOY_TOKEN}" \
+  -H "X-Artifact-SHA256: ${digest}" \
+  --data-binary @website.zip "${DEPLOY_URL}"
+```
+
+在同一标签页可回滚至上一构建或轮换令牌。

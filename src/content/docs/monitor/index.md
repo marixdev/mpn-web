@@ -5,11 +5,13 @@ description: Watch the server's CPU, memory, disk, network and services.
 
 ![The Monitoring page](../../../assets/screenshots/en/monitor.png)
 
-The **Monitoring** page shows the state of the processor, memory, disks and network. Figures are sampled every 30 seconds and kept for 24 hours. A freshly installed panel needs a few minutes to collect two samples before charts appear.
+The **Monitoring** page shows the state of the processor, memory, disks and network. Metrics are sampled every 30 seconds. The panel keeps detailed samples for the latest 24 hours and retains up to 30 days of history. A freshly installed panel needs a few minutes to collect two samples before charts appear.
 
 ## Time range
 
-Choose **1 hour**, **6 hours** or **24 hours** to change the range of the charts. Each chart can also be viewed as a table.
+Choose **1 hour**, **6 hours**, **24 hours**, **7 days** or **30 days** to change the range of the charts. Each chart can also be viewed as a table.
+
+The latest 24 hours retain the original 30-second sampling detail. Older history is compacted into 5-minute averages to reduce storage use. As a result, brief spikes in older data may be smoothed out.
 
 ## Metrics
 

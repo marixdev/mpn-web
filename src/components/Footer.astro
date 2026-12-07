@@ -4,19 +4,23 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 import Analytics from './Analytics.astro';
 
-const communityLabels: Record<string, string> = { vi: 'Cộng đồng Mini Panel', en: 'Mini Panel community', 'zh-CN': 'Mini Panel 社区' };
+const communityLabels: Record<string, string> = { vi: 'Cộng đồng Mini Panel', en: 'Mini Panel community', 'zh-CN': 'Mini Panel 社区', ja: 'Mini Panel コミュニティ', ko: 'Mini Panel 커뮤니티' };
 const communityLabel = communityLabels[Astro.locals.starlightRoute.lang] ?? communityLabels.en;
 const TELEGRAM = 'https://t.me/minipanelbiz';
 const forumLabels: Record<string, string> = {
  vi: 'Diễn đàn cộng đồng',
  en: 'Community forum',
  'zh-CN': '社区论坛',
+ ja: 'コミュニティフォーラム',
+ ko: '커뮤니티 포럼',
 };
 const forumLabel = forumLabels[Astro.locals.starlightRoute.lang] ?? forumLabels.en;
 const labels: Record<string, string> = {
 	vi: 'Tham gia nhóm Telegram',
 	en: 'Join us on Telegram',
 	'zh-CN': '加入 Telegram 群组',
+ ja: 'Telegram グループに参加',
+ ko: 'Telegram 그룹 가입',
 };
 const label = labels[Astro.locals.starlightRoute.lang] ?? labels.en;
 
@@ -26,6 +30,8 @@ const sponsorLabels: Record<string, string> = {
 	vi: 'VPS được tài trợ bởi',
 	en: 'VPS sponsored by',
 	'zh-CN': 'VPS 赞助商：',
+ ja: 'VPS 提供',
+ ko: 'VPS 후원',
 };
 const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorLabels.en;
 ---
@@ -68,7 +74,8 @@ const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorL
 		const select = event.target;
 		if (!(select instanceof HTMLSelectElement) || !select.closest('starlight-lang-select')) return;
 		const path = new URL(select.value, location.href).pathname;
-		const lang = path.startsWith('/vi/') ? 'vi' : path.startsWith('/zh/') ? 'zh' : 'en';
+		const prefix = path.split('/')[1];
+		const lang = ['vi', 'zh', 'ja', 'ko'].includes(prefix) ? prefix : 'en';
 		document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax; Secure`;
 	});
 </script>

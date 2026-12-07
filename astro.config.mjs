@@ -14,10 +14,11 @@ import { fileURLToPath } from 'node:url';
 const geoLanguage = `(() => {
   try {
     if (/(^|; )lang=/.test(document.cookie) || /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) return;
+    if (/^\\/(ja|ko)(\\/|$)/.test(location.pathname)) return;
     const keep = (lang) => { document.cookie = 'lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); };
     const go = (lang) => {
       keep(lang);
-      const rest = location.pathname.replace(/^\\/(vi|zh)(\\/|$)/, '/');
+      const rest = location.pathname.replace(/^\\/(vi|zh|ja|ko)(\\/|$)/, '/');
       const want = lang === 'en' ? rest : '/' + lang + rest;
       if (want !== location.pathname) location.replace(want + location.search + location.hash);
     };
@@ -42,7 +43,7 @@ function legacyEnglishRedirects() {
 	const walk = (dir, rel) => {
 		for (const entry of readdirSync(dir, { withFileTypes: true })) {
 			if (entry.isDirectory()) {
-				if (!rel && (entry.name === 'vi' || entry.name === 'zh')) continue;
+				if (!rel && ['vi', 'zh', 'ja', 'ko'].includes(entry.name)) continue;
 				walk(join(dir, entry.name), rel ? `${rel}/${entry.name}` : entry.name);
 			} else if (/\.mdx?$/.test(entry.name)) {
 				const name = entry.name.replace(/\.mdx?$/, '');
@@ -89,7 +90,7 @@ export default defineConfig({
 		// Starlight adds this integration with the same i18n settings when it is missing; it is listed here only to add
 		// last-modified dates. The old /en/ redirect pages are left out.
 		sitemap({
-			i18n: { defaultLocale: 'root', locales: { root: 'en', vi: 'vi', zh: 'zh-CN' } },
+			i18n: { defaultLocale: 'root', locales: { root: 'en', vi: 'vi', zh: 'zh-CN', ja: 'ja', ko: 'ko' } },
 			filter: (page) => !/^https:\/\/mpanel\.biz\/en(\/|$)/.test(page),
 			serialize(item) {
 				const lastmod = lastModified(item.url);
@@ -108,6 +109,8 @@ export default defineConfig({
 				root: { label: 'English', lang: 'en' },
 				vi: { label: 'Tiếng Việt', lang: 'vi' },
 				zh: { label: '简体中文', lang: 'zh-CN' },
+				ja: { label: '日本語', lang: 'ja' },
+				ko: { label: '한국어', lang: 'ko' },
 			},
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/marixdev/mini-panel' },

@@ -10,6 +10,8 @@ const byLang: Record<string, { og: string; locale: string; homeTitle: string; do
 	en: { og: 'en', locale: 'en_US', homeTitle: 'Mini Panel – Lightweight VPS control panel written in Go', docs: 'Documentation' },
 	vi: { og: 'vi', locale: 'vi_VN', homeTitle: 'Mini Panel – Bảng điều khiển VPS gọn nhẹ viết bằng Go', docs: 'Tài liệu' },
 	'zh-CN': { og: 'zh', locale: 'zh_CN', homeTitle: 'Mini Panel – 用 Go 编写的轻量级 VPS 控制面板', docs: '文档' },
+ ja: { og: 'en', locale: 'ja_JP', homeTitle: 'Mini Panel – Go 製の軽量 VPS コントロールパネル', docs: 'ドキュメント' },
+ ko: { og: 'en', locale: 'ko_KR', homeTitle: 'Mini Panel – Go로 만든 경량 VPS 관리 패널', docs: '문서' },
 };
 
 type Head = { tag: string; attrs?: Record<string, string | boolean | undefined>; content?: string }[];
@@ -27,7 +29,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 	const t = byLang[route.lang] ?? byLang.en;
 	const head = route.head as Head;
 	const path = context.url.pathname;
-	const isHome = path === '/' || path === '/vi/' || path === '/zh/';
+	const isHome = path === '/' || path === '/vi/' || path === '/zh/' || path === '/ja/' || path === '/ko/';
 	const url = SITE + path;
 	const description = route.entry.data.description ?? '';
 	const image = `${SITE}/og/${t.og}.png`;
@@ -48,7 +50,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 	set(head, 'meta', 'property', 'og:image:alt', { content: t.homeTitle });
 	set(head, 'meta', 'name', 'twitter:image', { content: image });
 
-	const home = route.lang === 'en' ? '/' : route.lang === 'vi' ? '/vi/' : '/zh/';
+	const home = route.lang === 'en' ? '/' : route.lang === 'zh-CN' ? '/zh/' : `/${route.lang}/`;
 	const graph: Record<string, unknown>[] = [];
 	if (isHome) {
 		graph.push(

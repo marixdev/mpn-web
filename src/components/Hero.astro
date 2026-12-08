@@ -3,6 +3,8 @@
 // button, and a screenshot of the panel. The version badge is read from the latest GitHub release when the site is
 // built, and the browser asks GitHub again when the page loads, so a release made after the last build still shows.
 import { Image } from 'astro:assets';
+import { localePath } from '../locales.mjs';
+import websiteLabels from '../website-labels.json';
 import { latestVersion, RELEASES_URL } from '../lib/release';
 
 const { data } = Astro.locals.starlightRoute.entry;
@@ -12,8 +14,8 @@ const version = await latestVersion();
 // Enable when the maintainer's public GitHub Sponsors profile can accept sponsorships.
 const sponsorsLive = import.meta.env.PUBLIC_GITHUB_SPONSORS_LIVE === 'true';
 const lang = Astro.locals.starlightRoute.lang;
-const base = lang === 'vi' ? '/vi' : lang === 'zh-CN' ? '/zh' : '';
-const dir = lang === 'en' ? 'en' : lang === 'zh-CN' ? 'zh' : 'vi';
+const base = localePath(lang);
+const dir = lang === 'zh-CN' ? 'zh' : lang === 'vi' ? 'vi' : 'en';
 
 const text: Record<string, { label: string; news: string; copy: string; copied: string; note: string; shot: string; star: string; forum: string; sponsor: string; support: string; installs: string }> = {
 	vi: {
@@ -56,7 +58,12 @@ const text: Record<string, { label: string; news: string; copy: string; copied: 
 		installs: '已记录的安装次数：',
 	},
 };
-const t = text[lang] ?? text.en;
+const labels = (websiteLabels as Record<string, typeof websiteLabels.ja>)[lang];
+const t = labels ? {
+	label: labels.news, news: labels.news, copy: labels.copy, copied: labels.copied, note: labels.note,
+	shot: 'Mini Panel', star: 'GitHub', forum: labels.forum, sponsor: labels.support,
+	support: labels.support, installs: labels.installs,
+} : text[lang] ?? text.en;
 
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshots/*/monitor.png', { eager: true });
 const shot = shots[`../assets/screenshots/${dir}/monitor.png`]?.default;

@@ -1,0 +1,226 @@
+---
+title: Mini Panel
+description: แผงควบคุม VPS ขนาดเบาที่เขียนด้วย Go สำหรับจัดการเว็บไซต์ ฐานข้อมูล และอีเมล
+template: splash
+hero:
+  title: แผงควบคุมสำหรับ VPS ของคุณ <em>ในไฟล์เดียว</em>
+  tagline: รันเว็บไซต์ ฐานข้อมูล อีเมล และ SSL จากแผงควบคุมขนาดเบาที่เขียนด้วย Go ใช้ไฟล์ปฏิบัติการเพียงไฟล์เดียว ไม่ต้องใช้คอนเทนเนอร์ และตัวแผงเองไม่ต้องใช้ PHP
+  actions:
+    - text: ติดตั้งเลย
+      link: /th/install/
+      variant: primary
+    - text: ลองใช้เดโมออนไลน์
+      link: https://demo.mpanel.biz
+      variant: secondary
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="lp not-content">
+
+<ul class="lp-facts">
+	<li><strong>1 ไฟล์</strong><span>ไฟล์ปฏิบัติการเดียว</span></li>
+	<li><strong>1 GB</strong><span>RAM ขั้นต่ำ</span></li>
+	<li><strong>1 คำสั่ง</strong><span>เพื่อติดตั้ง</span></li>
+	<li><strong>x86_64 / arm64</strong><span>CPU ที่รองรับ</span></li>
+</ul>
+
+<section class="lp-section" aria-labelledby="lp-features">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// features</span>
+		<h2 id="lp-features">ทุกอย่างที่เซิร์ฟเวอร์ขนาดเล็กต้องการ</h2>
+		<p>ตั้งค่า HTTPS จัดการฐานข้อมูลและอีเมล สำรองข้อมูลเว็บไซต์ และเฝ้าดูเซิร์ฟเวอร์ได้โดยไม่ต้องออกจากแผงควบคุม</p>
+	</div>
+	<div class="lp-features">
+		<a class="lp-feature" href="/th/websites/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>เว็บไซต์</h3>
+			<p>PHP, Node.js, Python, เว็บไซต์แบบสแตติก หรือ reverse proxy โดยแต่ละเว็บไซต์มี cron job บันทึก และเทอร์มินัลของตัวเอง</p>
+		</a>
+		<a class="lp-feature" href="/th/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>ฐานข้อมูล</h3>
+			<p>MariaDB, MySQL หรือ PostgreSQL โดยมีบัญชีเฉพาะสำหรับแต่ละฐานข้อมูล และเข้าถึงผ่านเบราว์เซอร์ด้วย phpMyAdmin หรือ Adminer</p>
+		</a>
+		<a class="lp-feature" href="/th/websites/ssl/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SSL</h3>
+			<p>ใบรับรอง Let’s Encrypt พร้อมการต่ออายุอัตโนมัติ หรือติดตั้งใบรับรองของคุณเอง</p>
+		</a>
+		<a class="lp-feature" href="/th/email/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>อีเมล</h3>
+			<p>อีเมลสำหรับโดเมนของคุณด้วย Postfix, Dovecot และ OpenDKIM พร้อมเว็บเมล</p>
+		</a>
+		<a class="lp-feature" href="/th/websites/backups/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>การสำรองข้อมูล</h3>
+			<p>สำรองข้อมูลทุกคืน เก็บไว้ 7 ชุดล่าสุด และคัดลอกไปยังที่เก็บนอกเซิร์ฟเวอร์ ได้แก่ Google Drive, S3, B2, SFTP, WebDAV หรือ FTP</p>
+		</a>
+		<a class="lp-feature" href="/th/firewall/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>ไฟร์วอลล์</h3>
+			<p>จัดการพอร์ตและบล็อก IP ด้วย nftables โดยพอร์ต SSH และพอร์ตของแผงควบคุมจะเปิดไว้ตามค่าเริ่มต้น</p>
+		</a>
+		<a class="lp-feature" href="/th/security/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>ความปลอดภัย</h3>
+			<p>ModSecurity และ fail2ban พร้อมการสแกน YARA แบบเลือกเปิดได้ ซึ่งรายงาน PHP และ JavaScript ที่น่าสงสัยโดยไม่ลบไฟล์</p>
+		</a>
+		<a class="lp-feature" href="/th/monitor/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>การตรวจสอบ</h3>
+			<p>CPU หน่วยความจำ ดิสก์ และทราฟฟิกเครือข่ายแบบเรียลไทม์</p>
+		</a>
+		<a class="lp-feature" href="/th/websites/files/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>ไฟล์และเทอร์มินัล</h3>
+			<p>ตัวจัดการไฟล์และเทอร์มินัลบนเบราว์เซอร์ ซึ่งจำกัดอยู่ในบัญชีระบบของเว็บไซต์นั้นเท่านั้น</p>
+		</a>
+		<a class="lp-feature" href="/th/users/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>ผู้ใช้และกิจกรรม</h3>
+			<p>ให้ผู้อื่นเข้าถึงเว็บไซต์ที่คุณเลือก และดูว่าใครทำอะไรได้จากบันทึกกิจกรรม</p>
+		</a>
+		<a class="lp-feature" href="/th/notify/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>การแจ้งเตือนผ่าน Telegram</h3>
+			<p>รับข้อความเมื่อเซิร์ฟเวอร์หรือเว็บไซต์มีปัญหา ไม่ว่าจะเป็นเครื่องเดียวหรือหลายเครื่อง</p>
+		</a>
+		<a class="lp-feature" href="/th/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>แคชแยกตามเว็บไซต์</h3>
+			<p>Redis และ Memcached ผ่านซ็อกเก็ตส่วนตัว พร้อมผู้ใช้แยกของแต่ละเว็บไซต์และกำหนดขีดจำกัดหน่วยความจำได้</p>
+		</a>
+		<a class="lp-feature" href="/install/#uninstalling">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>สำรองข้อมูลก่อนถอนการติดตั้ง</h3>
+			<p>ลบแผงควบคุมและคอมโพเนนต์ที่แผงจัดการ โดยมีตัวเลือกให้สำรองข้อมูลทุกเว็บไซต์ก่อน</p>
+		</a>
+	</div>
+</section>
+
+<section class="lp-section lp-shots" aria-labelledby="lp-shots">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// interface</span>
+		<h2 id="lp-shots">ชมภายในแผงควบคุม</h2>
+		<p>เลือกหน้าเพื่อดูภาพหน้าจอ</p>
+	</div>
+	<Tabs>
+		<TabItem label="เว็บไซต์">
+			![หน้ารายการเว็บไซต์](../../../assets/screenshots/en/websites.png)
+		</TabItem>
+		<TabItem label="อีเมล">
+			![หน้าอีเมล](../../../assets/screenshots/en/email.png)
+		</TabItem>
+		<TabItem label="การตรวจสอบ">
+			![หน้าการตรวจสอบ](../../../assets/screenshots/en/monitor.png)
+		</TabItem>
+		<TabItem label="ไฟร์วอลล์">
+			![หน้าไฟร์วอลล์](../../../assets/screenshots/en/firewall.png)
+		</TabItem>
+		<TabItem label="ความปลอดภัย">
+			![หน้าความปลอดภัย](../../../assets/screenshots/en/security.png)
+		</TabItem>
+		<TabItem label="บริการ">
+			![หน้าบริการ](../../../assets/screenshots/en/services.png)
+		</TabItem>
+		<TabItem label="ไฟล์">
+			![ตัวจัดการไฟล์ของเว็บไซต์](../../../assets/screenshots/en/site-files.png)
+		</TabItem>
+		<TabItem label="เทอร์มินัล">
+			![เทอร์มินัลของเว็บไซต์](../../../assets/screenshots/en/site-terminal.png)
+		</TabItem>
+		<TabItem label="ผู้ใช้">
+			![หน้าผู้ใช้](../../../assets/screenshots/en/users.png)
+		</TabItem>
+		<TabItem label="Telegram">
+			![หน้าการแจ้งเตือนผ่าน Telegram](../../../assets/screenshots/en/notify.png)
+		</TabItem>
+	</Tabs>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-arch">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// architecture</span>
+		<h2 id="lp-arch">เว็บอินเทอร์เฟซไม่เคยรันด้วยสิทธิ์ root</h2>
+		<p>Mini Panel ทำงานเป็นสองโพรเซสแยกกัน โพรเซสที่คุณเข้าถึงจากเบราว์เซอร์มีสิทธิ์จำกัด ส่วนโพรเซสที่มีสิทธิ์ root จะรับคำขอจากโพรเซสนั้นเท่านั้น</p>
+	</div>
+	<ol class="lp-flow">
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>เบราว์เซอร์</span>
+			<h3>คุณ</h3>
+			<p>เปิดแผงควบคุมผ่าน HTTPS ที่พอร์ต 2610</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">HTTPS</li>
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>ไม่มีสิทธิ์พิเศษ</span>
+			<h3>mpn-web</h3>
+			<p>ให้บริการเว็บอินเทอร์เฟซด้วยสิทธิ์ที่จำกัด</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">คำขอ</li>
+		<li class="lp-node is-root">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/></svg>root</span>
+			<h3>mpn-root</h3>
+			<p>สร้างเว็บไซต์ ติดตั้งบริการ และดำเนินการอื่น ๆ ที่ต้องใช้สิทธิ์ root</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-steps">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// get started</span>
+		<h2 id="lp-steps">จาก VPS เครื่องใหม่สู่เว็บไซต์แรกของคุณ</h2>
+	</div>
+	<ol class="lp-steps">
+		<li>
+			<h3>ติดตั้ง</h3>
+			<p>รันคำสั่งติดตั้งด้วยสิทธิ์ root ระบบจะตั้งค่าทั้งสองบริการและใบรับรองแบบ self-signed</p>
+		</li>
+		<li>
+			<h3>สร้างผู้ดูแลระบบ</h3>
+			<p>เปิดลิงก์ตั้งค่าที่ตัวติดตั้งแสดง แล้วสร้างบัญชีของคุณ</p>
+		</li>
+		<li>
+			<h3>เพิ่มสิ่งที่คุณต้องการ</h3>
+			<p>ติดตั้ง PHP, Node.js หรือฐานข้อมูลจากหน้าบริการ แล้วเพิ่มเว็บไซต์</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-reqs">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// compatibility</span>
+		<h2 id="lp-reqs">ความต้องการของระบบ</h2>
+	</div>
+	<div class="lp-reqs">
+		<div>
+			<h3>ระบบปฏิบัติการ</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
+			</ul>
+		</div>
+		<div>
+			<h3>เซิร์ฟเวอร์</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 หรือ arm64</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>RAM 1 GB ขึ้นไป</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>สิทธิ์ root</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="lp-cta" aria-labelledby="lp-cta">
+	<h2 id="lp-cta">พร้อมตั้งค่าเซิร์ฟเวอร์ของคุณหรือยัง</h2>
+	<p>ทำตามคู่มือการติดตั้ง หรือลองใช้ทุกหน้าของแผงควบคุมในเดโมออนไลน์ก่อนก็ได้ โดยไม่ต้องมีเซิร์ฟเวอร์</p>
+	<div class="lp-actions">
+		<a class="lp-btn lp-btn-primary" href="/th/install/">ติดตั้งเลย<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">ลองใช้เดโมออนไลน์</a>
+		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
+	</div>
+</section>
+
+</div>

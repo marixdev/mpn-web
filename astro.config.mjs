@@ -6,6 +6,9 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { locales } from './src/locales.mjs';
+
+const prefixes = Object.keys(locales).filter((locale) => locale !== 'root');
 
 // On a visitor's first page, pick the language by country: Vietnam gets Vietnamese, China gets Chinese, everyone else
 // English. The country comes from api.country.is (the visitor's IP is sent there once). If that fails or is slow, the
@@ -14,10 +17,12 @@ import { fileURLToPath } from 'node:url';
 const geoLanguage = `(() => {
   try {
     if (/(^|; )lang=/.test(document.cookie) || /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) return;
+    const prefixes = ${JSON.stringify(prefixes)};
+    if (prefixes.includes(location.pathname.split("/")[1])) return;
     const keep = (lang) => { document.cookie = 'lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); };
     const go = (lang) => {
       keep(lang);
-      const rest = location.pathname.replace(/^\\/(vi|zh)(\\/|$)/, '/');
+      const rest = location.pathname;
       const want = lang === 'en' ? rest : '/' + lang + rest;
       if (want !== location.pathname) location.replace(want + location.search + location.hash);
     };
@@ -89,7 +94,7 @@ export default defineConfig({
 		// Starlight adds this integration with the same i18n settings when it is missing; it is listed here only to add
 		// last-modified dates. The old /en/ redirect pages are left out.
 		sitemap({
-			i18n: { defaultLocale: 'root', locales: { root: 'en', vi: 'vi', zh: 'zh-CN' } },
+			i18n: { defaultLocale: 'root', locales: Object.fromEntries(Object.entries(locales).map(([key, value]) => [key, value.lang])) },
 			filter: (page) => !/^https:\/\/mpanel\.biz\/en(\/|$)/.test(page),
 			serialize(item) {
 				const lastmod = lastModified(item.url);
@@ -104,11 +109,7 @@ export default defineConfig({
 			components: { Footer: './src/components/Footer.astro', Hero: './src/components/Hero.astro' },
 			head: [{ tag: 'script', content: geoLanguage }],
 			defaultLocale: 'root',
-			locales: {
-				root: { label: 'English', lang: 'en' },
-				vi: { label: 'Tiếng Việt', lang: 'vi' },
-				zh: { label: '简体中文', lang: 'zh-CN' },
-			},
+			locales,
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/marixdev/mini-panel' },
 				{ icon: 'telegram', label: 'Telegram', href: 'https://t.me/minipanelbiz' },

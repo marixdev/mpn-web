@@ -1,0 +1,123 @@
+{
+  "ja": {
+    "news": "更新内容",
+    "copy": "インストールコマンドをコピー",
+    "copied": "コピーしました",
+    "note": "root 権限で実行し、表示されたセットアップリンクを開いて管理者アカウントを作成してください。",
+    "forum": "コミュニティフォーラム",
+    "support": "Mini Panel を支援",
+    "installs": "記録されたインストール数:",
+    "telegram": "Telegram グループに参加",
+    "sponsor": "VPS 提供:"
+  },
+  "ko": {
+    "news": "새로운 기능",
+    "copy": "설치 명령 복사",
+    "copied": "복사됨",
+    "note": "root 권한으로 실행한 뒤 표시되는 설정 링크에서 관리자 계정을 만드세요.",
+    "forum": "커뮤니티 포럼",
+    "support": "Mini Panel 후원",
+    "installs": "기록된 설치 횟수:",
+    "telegram": "Telegram 그룹 참여",
+    "sponsor": "VPS 후원:"
+  },
+  "de": {
+    "news": "Neuigkeiten",
+    "copy": "Installationsbefehl kopieren",
+    "copied": "Kopiert",
+    "note": "Als root ausführen und anschließend über den angezeigten Einrichtungslink ein Administratorkonto erstellen.",
+    "forum": "Community-Forum",
+    "support": "Mini Panel unterstützen",
+    "installs": "Erfasste Installationen:",
+    "telegram": "Telegram-Gruppe beitreten",
+    "sponsor": "VPS bereitgestellt von"
+  },
+  "fr": {
+    "news": "Nouveautés",
+    "copy": "Copier la commande d’installation",
+    "copied": "Copié",
+    "note": "Exécutez la commande en tant que root, puis ouvrez le lien de configuration affiché pour créer un compte administrateur.",
+    "forum": "Forum communautaire",
+    "support": "Soutenir Mini Panel",
+    "installs": "Installations recensées :",
+    "telegram": "Rejoindre le groupe Telegram",
+    "sponsor": "VPS fourni par"
+  },
+  "es": {
+    "news": "Novedades",
+    "copy": "Copiar el comando de instalación",
+    "copied": "Copiado",
+    "note": "Ejecuta el comando como root y abre el enlace de configuración que se muestra para crear una cuenta de administrador.",
+    "forum": "Foro de la comunidad",
+    "support": "Apoyar a Mini Panel",
+    "installs": "Instalaciones registradas:",
+    "telegram": "Unirse al grupo de Telegram",
+    "sponsor": "VPS patrocinado por"
+  },
+  "pt-BR": {
+    "news": "Novidades",
+    "copy": "Copiar comando de instalação",
+    "copied": "Copiado",
+    "note": "Execute como root e abra o link de configuração exibido para criar uma conta de administrador.",
+    "forum": "Fórum da comunidade",
+    "support": "Apoiar o Mini Panel",
+    "installs": "Instalações registradas:",
+    "telegram": "Entrar no grupo do Telegram",
+    "sponsor": "VPS patrocinado por"
+  },
+  "id": {
+    "news": "Yang baru",
+    "copy": "Salin perintah pemasangan",
+    "copied": "Disalin",
+    "note": "Jalankan sebagai root, lalu buka tautan penyiapan yang ditampilkan untuk membuat akun administrator.",
+    "forum": "Forum komunitas",
+    "support": "Dukung Mini Panel",
+    "installs": "Pemasangan tercatat:",
+    "telegram": "Gabung ke grup Telegram",
+    "sponsor": "VPS disponsori oleh"
+  },
+  "ru": {
+    "news": "Что нового",
+    "copy": "Скопировать команду установки",
+    "copied": "Скопировано",
+    "note": "Выполните команду от имени root, затем откройте показанную ссылку настройки и создайте учётную запись администратора.",
+    "forum": "Форум сообщества",
+    "support": "Поддержать Mini Panel",
+    "installs": "Зарегистрированные установки:",
+    "telegram": "Вступить в группу Telegram",
+    "sponsor": "VPS предоставлен"
+  },
+  "tr": {
+    "news": "Yenilikler",
+    "copy": "Kurulum komutunu kopyala",
+    "copied": "Kopyalandı",
+    "note": "Komutu root olarak çalıştırın ve yönetici hesabı oluşturmak için gösterilen kurulum bağlantısını açın.",
+    "forum": "Topluluk forumu",
+    "support": "Mini Panel’i destekle",
+    "installs": "Kaydedilen kurulumlar:",
+    "telegram": "Telegram grubuna katıl",
+    "sponsor": "VPS sponsoru:"
+  },
+  "th": {
+    "news": "มีอะไรใหม่",
+    "copy": "คัดลอกคำสั่งติดตั้ง",
+    "copied": "คัดลอกแล้ว",
+    "note": "เรียกใช้ด้วยสิทธิ์ root แล้วเปิดลิงก์ตั้งค่าที่แสดงเพื่อสร้างบัญชีผู้ดูแลระบบ",
+    "forum": "ฟอรัมชุมชน",
+    "support": "สนับสนุน Mini Panel",
+    "installs": "จำนวนการติดตั้งที่บันทึกไว้:",
+    "telegram": "เข้าร่วมกลุ่ม Telegram",
+    "sponsor": "VPS สนับสนุนโดย"
+  },
+  "fil": {
+    "news": "Mga bagong pagbabago",
+    "copy": "Kopyahin ang command sa pag-install",
+    "copied": "Nakopya",
+    "note": "Patakbuhin bilang root, saka buksan ang ipinakitang link sa pag-setup upang gumawa ng administrator account.",
+    "forum": "Forum ng komunidad",
+    "support": "Suportahan ang Mini Panel",
+    "installs": "Mga naitalang pag-install:",
+    "telegram": "Sumali sa Telegram group",
+    "sponsor": "VPS na inisponsor ng"
+  }
+}

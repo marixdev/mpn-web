@@ -1,0 +1,226 @@
+---
+title: Mini Panel
+description: Лёгкая панель управления VPS, написанная на Go, для управления сайтами, базами данных и почтой.
+template: splash
+hero:
+  title: Панель управления вашим VPS, <em>в одном файле</em>
+  tagline: Управляйте сайтами, базами данных, почтой и SSL из лёгкой панели, написанной на Go. Один исполняемый файл, без контейнеров, и сама панель не требует PHP.
+  actions:
+    - text: Установить сейчас
+      link: /ru/install/
+      variant: primary
+    - text: Попробовать живую демо-версию
+      link: https://demo.mpanel.biz
+      variant: secondary
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="lp not-content">
+
+<ul class="lp-facts">
+	<li><strong>1 файл</strong><span>Единый исполняемый файл</span></li>
+	<li><strong>1 ГБ</strong><span>Минимум ОЗУ</span></li>
+	<li><strong>1 команда</strong><span>Для установки</span></li>
+	<li><strong>x86_64 / arm64</strong><span>Поддерживаемые процессоры</span></li>
+</ul>
+
+<section class="lp-section" aria-labelledby="lp-features">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// возможности</span>
+		<h2 id="lp-features">Всё, что нужно небольшому серверу</h2>
+		<p>Настраивайте HTTPS, управляйте базами данных и почтой, создавайте резервные копии сайтов и следите за сервером, не выходя из панели.</p>
+	</div>
+	<div class="lp-features">
+		<a class="lp-feature" href="/ru/websites/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Сайты</h3>
+			<p>PHP, Node.js, Python, статические сайты или обратный прокси, у каждого свои задания cron, журналы и терминал.</p>
+		</a>
+		<a class="lp-feature" href="/ru/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Базы данных</h3>
+			<p>MariaDB, MySQL или PostgreSQL с отдельной учётной записью для каждой базы данных и доступом из браузера через phpMyAdmin или Adminer.</p>
+		</a>
+		<a class="lp-feature" href="/ru/websites/ssl/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SSL</h3>
+			<p>Сертификаты Let’s Encrypt с автоматическим продлением или установка собственных.</p>
+		</a>
+		<a class="lp-feature" href="/ru/email/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Почта</h3>
+			<p>Почта для ваших доменов на базе Postfix, Dovecot и OpenDKIM, а также веб-почта.</p>
+		</a>
+		<a class="lp-feature" href="/ru/websites/backups/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Резервные копии</h3>
+			<p>Ночные резервные копии, хранятся семь последних, с копированием во внешнее хранилище: Google Drive, S3, B2, SFTP, WebDAV или FTP.</p>
+		</a>
+		<a class="lp-feature" href="/ru/firewall/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Межсетевой экран</h3>
+			<p>Управление портами и блокировка IP-адресов с помощью nftables. SSH и порт панели по умолчанию остаются открытыми.</p>
+		</a>
+		<a class="lp-feature" href="/ru/security/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Безопасность</h3>
+			<p>ModSecurity и fail2ban, а также необязательные проверки YARA, которые сообщают о подозрительном PHP и JavaScript, не удаляя файлы.</p>
+		</a>
+		<a class="lp-feature" href="/ru/monitor/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Мониторинг</h3>
+			<p>Процессор, память, диск и сетевой трафик в реальном времени.</p>
+		</a>
+		<a class="lp-feature" href="/ru/websites/files/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Файлы &amp; терминал</h3>
+			<p>Файловый менеджер и терминал в браузере, оба ограничены системной учётной записью самого сайта.</p>
+		</a>
+		<a class="lp-feature" href="/ru/users/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Пользователи &amp; активность</h3>
+			<p>Предоставляйте другим людям доступ к выбранным сайтам и смотрите в журнале активности, кто что делал.</p>
+		</a>
+		<a class="lp-feature" href="/ru/notify/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Оповещения в Telegram</h3>
+			<p>Получайте сообщение, когда у сервера или сайта возникает проблема, для одной машины или для многих.</p>
+		</a>
+		<a class="lp-feature" href="/ru/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Кэширование для каждого сайта</h3>
+			<p>Redis и Memcached с приватными сокетами, отдельными пользователями сайтов и настраиваемыми лимитами памяти.</p>
+		</a>
+		<a class="lp-feature" href="/install/#uninstalling">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Резервная копия перед удалением</h3>
+			<p>Удалите панель и управляемые ею компоненты, при желании предварительно создав резервную копию каждого сайта.</p>
+		</a>
+	</div>
+</section>
+
+<section class="lp-section lp-shots" aria-labelledby="lp-shots">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// интерфейс</span>
+		<h2 id="lp-shots">Взгляд внутрь панели</h2>
+		<p>Выберите страницу, чтобы увидеть её снимок экрана.</p>
+	</div>
+	<Tabs>
+		<TabItem label="Сайты">
+			![Страница со списком сайтов](../../../assets/screenshots/en/websites.png)
+		</TabItem>
+		<TabItem label="Почта">
+			![Страница почты](../../../assets/screenshots/en/email.png)
+		</TabItem>
+		<TabItem label="Мониторинг">
+			![Страница мониторинга](../../../assets/screenshots/en/monitor.png)
+		</TabItem>
+		<TabItem label="Межсетевой экран">
+			![Страница межсетевого экрана](../../../assets/screenshots/en/firewall.png)
+		</TabItem>
+		<TabItem label="Безопасность">
+			![Страница безопасности](../../../assets/screenshots/en/security.png)
+		</TabItem>
+		<TabItem label="Службы">
+			![Страница служб](../../../assets/screenshots/en/services.png)
+		</TabItem>
+		<TabItem label="Файлы">
+			![Файловый менеджер сайта](../../../assets/screenshots/en/site-files.png)
+		</TabItem>
+		<TabItem label="Терминал">
+			![Терминал сайта](../../../assets/screenshots/en/site-terminal.png)
+		</TabItem>
+		<TabItem label="Пользователи">
+			![Страница пользователей](../../../assets/screenshots/en/users.png)
+		</TabItem>
+		<TabItem label="Telegram">
+			![Страница оповещений Telegram](../../../assets/screenshots/en/notify.png)
+		</TabItem>
+	</Tabs>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-arch">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// архитектура</span>
+		<h2 id="lp-arch">Веб-интерфейс никогда не работает от root</h2>
+		<p>Mini Panel работает как два отдельных процесса. Тот, к которому вы обращаетесь из браузера, имеет ограниченные привилегии; процесс с правами root принимает запросы только от него.</p>
+	</div>
+	<ol class="lp-flow">
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>браузер</span>
+			<h3>Вы</h3>
+			<p>Открываете панель по HTTPS на порту 2610.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">HTTPS</li>
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>без привилегий</span>
+			<h3>mpn-web</h3>
+			<p>Обслуживает веб-интерфейс с ограниченными привилегиями.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">запрос</li>
+		<li class="lp-node is-root">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/></svg>root</span>
+			<h3>mpn-root</h3>
+			<p>Создаёт сайты, устанавливает службы и выполняет другие операции, требующие прав root.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-steps">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// начало работы</span>
+		<h2 id="lp-steps">От чистого VPS до вашего первого сайта</h2>
+	</div>
+	<ol class="lp-steps">
+		<li>
+			<h3>Установите</h3>
+			<p>Выполните команду установки от имени root. Она настроит обе службы и самоподписанный сертификат.</p>
+		</li>
+		<li>
+			<h3>Создайте администратора</h3>
+			<p>Откройте ссылку для настройки, которую выводит установщик, и создайте свою учётную запись.</p>
+		</li>
+		<li>
+			<h3>Добавьте то, что нужно</h3>
+			<p>Установите PHP, Node.js или базу данных на странице «Службы», затем добавьте сайт.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-reqs">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// совместимость</span>
+		<h2 id="lp-reqs">Требования</h2>
+	</div>
+	<div class="lp-reqs">
+		<div>
+			<h3>Операционная система</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
+			</ul>
+		</div>
+		<div>
+			<h3>Сервер</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 или arm64</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1 ГБ ОЗУ или больше</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Доступ root</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="lp-cta" aria-labelledby="lp-cta">
+	<h2 id="lp-cta">Готовы настроить свой сервер?</h2>
+	<p>Следуйте руководству по установке или сначала опробуйте каждую страницу панели в живой демо-версии. Для неё сервер не нужен.</p>
+	<div class="lp-actions">
+		<a class="lp-btn lp-btn-primary" href="/ru/install/">Установить сейчас<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">Попробовать живую демо-версию</a>
+		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
+	</div>
+</section>
+
+</div>

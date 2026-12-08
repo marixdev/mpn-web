@@ -1,0 +1,226 @@
+---
+title: Mini Panel
+description: Panel kontrol VPS ringan yang ditulis dengan Go untuk mengelola situs web, basis data, dan email.
+template: splash
+hero:
+  title: Panel kontrol untuk VPS Anda, <em>dalam satu file</em>
+  tagline: Jalankan situs web, basis data, email, dan SSL dari panel ringan yang ditulis dengan Go. Satu file eksekusi, tanpa kontainer, dan tidak perlu PHP untuk panelnya sendiri.
+  actions:
+    - text: Instal sekarang
+      link: /id/install/
+      variant: primary
+    - text: Coba demo langsung
+      link: https://demo.mpanel.biz
+      variant: secondary
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="lp not-content">
+
+<ul class="lp-facts">
+	<li><strong>1 file</strong><span>Satu file eksekusi</span></li>
+	<li><strong>1 GB</strong><span>RAM minimum</span></li>
+	<li><strong>1 perintah</strong><span>Untuk menginstal</span></li>
+	<li><strong>x86_64 / arm64</strong><span>CPU yang didukung</span></li>
+</ul>
+
+<section class="lp-section" aria-labelledby="lp-features">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// fitur</span>
+		<h2 id="lp-features">Semua yang dibutuhkan server kecil</h2>
+		<p>Konfigurasikan HTTPS, kelola basis data dan email, cadangkan situs web, dan pantau server tanpa keluar dari panel.</p>
+	</div>
+	<div class="lp-features">
+		<a class="lp-feature" href="/id/websites/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Situs web</h3>
+			<p>PHP, Node.js, Python, situs statis, atau reverse proxy, masing-masing dengan cron job, log, dan terminalnya sendiri.</p>
+		</a>
+		<a class="lp-feature" href="/id/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Basis data</h3>
+			<p>MariaDB, MySQL, atau PostgreSQL, dengan akun khusus untuk setiap basis data dan akses lewat browser melalui phpMyAdmin atau Adminer.</p>
+		</a>
+		<a class="lp-feature" href="/id/websites/ssl/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SSL</h3>
+			<p>Sertifikat Let’s Encrypt dengan perpanjangan otomatis, atau pasang sertifikat Anda sendiri.</p>
+		</a>
+		<a class="lp-feature" href="/id/email/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Email</h3>
+			<p>Email untuk domain Anda dengan Postfix, Dovecot, dan OpenDKIM, ditambah webmail.</p>
+		</a>
+		<a class="lp-feature" href="/id/websites/backups/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Cadangan</h3>
+			<p>Pencadangan setiap malam dengan tujuh cadangan terbaru disimpan, disalin ke luar server ke Google Drive, S3, B2, SFTP, WebDAV, atau FTP.</p>
+		</a>
+		<a class="lp-feature" href="/id/firewall/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Firewall</h3>
+			<p>Pemblokiran port dan IP dengan nftables. SSH dan port panel tetap terbuka secara default.</p>
+		</a>
+		<a class="lp-feature" href="/id/security/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Keamanan</h3>
+			<p>ModSecurity dan fail2ban, ditambah pemindaian YARA opsional yang melaporkan PHP dan JavaScript mencurigakan tanpa menghapus file.</p>
+		</a>
+		<a class="lp-feature" href="/id/monitor/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Pemantauan</h3>
+			<p>CPU, memori, disk, dan lalu lintas jaringan secara real time.</p>
+		</a>
+		<a class="lp-feature" href="/id/websites/files/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>File &amp; terminal</h3>
+			<p>Pengelola file dan terminal di browser, keduanya dibatasi pada akun sistem milik situs web tersebut.</p>
+		</a>
+		<a class="lp-feature" href="/id/users/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Pengguna &amp; aktivitas</h3>
+			<p>Beri orang lain akses ke situs web tertentu, dan lihat siapa melakukan apa di log aktivitas.</p>
+		</a>
+		<a class="lp-feature" href="/id/notify/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Peringatan Telegram</h3>
+			<p>Terima pesan saat server atau situs web bermasalah, untuk satu mesin maupun banyak mesin.</p>
+		</a>
+		<a class="lp-feature" href="/id/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Cache per situs</h3>
+			<p>Redis dan Memcached dengan socket privat, pengguna situs yang terpisah, dan batas memori yang dapat dikonfigurasi.</p>
+		</a>
+		<a class="lp-feature" href="/install/#uninstalling">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Cadangkan sebelum mencopot pemasangan</h3>
+			<p>Hapus panel beserta komponen yang dikelolanya, dengan opsi untuk mencadangkan setiap situs web terlebih dahulu.</p>
+		</a>
+	</div>
+</section>
+
+<section class="lp-section lp-shots" aria-labelledby="lp-shots">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// antarmuka</span>
+		<h2 id="lp-shots">Sekilas tentang isi panel</h2>
+		<p>Pilih halaman untuk melihat tangkapan layarnya.</p>
+	</div>
+	<Tabs>
+		<TabItem label="Situs web">
+			![Halaman daftar Situs web](../../../assets/screenshots/en/websites.png)
+		</TabItem>
+		<TabItem label="Email">
+			![Halaman Email](../../../assets/screenshots/en/email.png)
+		</TabItem>
+		<TabItem label="Pemantauan">
+			![Halaman Pemantauan](../../../assets/screenshots/en/monitor.png)
+		</TabItem>
+		<TabItem label="Firewall">
+			![Halaman Firewall](../../../assets/screenshots/en/firewall.png)
+		</TabItem>
+		<TabItem label="Keamanan">
+			![Halaman Keamanan](../../../assets/screenshots/en/security.png)
+		</TabItem>
+		<TabItem label="Layanan">
+			![Halaman Layanan](../../../assets/screenshots/en/services.png)
+		</TabItem>
+		<TabItem label="File">
+			![Pengelola file situs web](../../../assets/screenshots/en/site-files.png)
+		</TabItem>
+		<TabItem label="Terminal">
+			![Terminal situs web](../../../assets/screenshots/en/site-terminal.png)
+		</TabItem>
+		<TabItem label="Pengguna">
+			![Halaman Pengguna](../../../assets/screenshots/en/users.png)
+		</TabItem>
+		<TabItem label="Telegram">
+			![Halaman peringatan Telegram](../../../assets/screenshots/en/notify.png)
+		</TabItem>
+	</Tabs>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-arch">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// arsitektur</span>
+		<h2 id="lp-arch">Antarmuka web tidak pernah berjalan sebagai root</h2>
+		<p>Mini Panel berjalan sebagai dua proses terpisah. Proses yang Anda akses dari browser memiliki hak akses terbatas; proses dengan hak akses root hanya menerima permintaan darinya.</p>
+	</div>
+	<ol class="lp-flow">
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>browser</span>
+			<h3>Anda</h3>
+			<p>Buka panel melalui HTTPS pada port 2610.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">HTTPS</li>
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>tanpa hak istimewa</span>
+			<h3>mpn-web</h3>
+			<p>Menyajikan antarmuka web dengan hak akses terbatas.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">permintaan</li>
+		<li class="lp-node is-root">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/></svg>root</span>
+			<h3>mpn-root</h3>
+			<p>Membuat situs web, menginstal layanan, dan menjalankan operasi lain yang memerlukan root.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-steps">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// mulai</span>
+		<h2 id="lp-steps">Dari VPS baru hingga situs pertama Anda</h2>
+	</div>
+	<ol class="lp-steps">
+		<li>
+			<h3>Instal</h3>
+			<p>Jalankan perintah instalasi sebagai root. Perintah ini menyiapkan kedua layanan dan sertifikat yang ditandatangani sendiri.</p>
+		</li>
+		<li>
+			<h3>Buat administrator</h3>
+			<p>Buka tautan penyiapan yang ditampilkan oleh installer dan buat akun Anda.</p>
+		</li>
+		<li>
+			<h3>Tambahkan yang Anda perlukan</h3>
+			<p>Instal PHP, Node.js, atau basis data dari halaman Layanan, lalu tambahkan situs web.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-reqs">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// kompatibilitas</span>
+		<h2 id="lp-reqs">Persyaratan</h2>
+	</div>
+	<div class="lp-reqs">
+		<div>
+			<h3>Sistem operasi</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
+			</ul>
+		</div>
+		<div>
+			<h3>Server</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 atau arm64</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>RAM 1 GB atau lebih</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Akses root</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="lp-cta" aria-labelledby="lp-cta">
+	<h2 id="lp-cta">Siap menyiapkan server Anda?</h2>
+	<p>Ikuti panduan instalasi, atau coba dulu setiap halaman panel di demo langsung. Tidak memerlukan server.</p>
+	<div class="lp-actions">
+		<a class="lp-btn lp-btn-primary" href="/id/install/">Instal sekarang<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">Coba demo langsung</a>
+		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
+	</div>
+</section>
+
+</div>

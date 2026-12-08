@@ -1,0 +1,226 @@
+---
+title: Mini Panel
+description: ウェブサイト、データベース、メールを管理するための、Goで書かれた軽量VPSコントロールパネル。
+template: splash
+hero:
+  title: VPS のコントロールパネルを、<em>たった1つのファイルで</em>
+  tagline: Goで書かれた軽量パネルから、ウェブサイト、データベース、メール、SSLを運用できます。実行ファイルは1つだけで、コンテナも不要。パネル自体にPHPも必要ありません。
+  actions:
+    - text: 今すぐインストール
+      link: /ja/install/
+      variant: primary
+    - text: ライブデモを試す
+      link: https://demo.mpanel.biz
+      variant: secondary
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="lp not-content">
+
+<ul class="lp-facts">
+	<li><strong>1ファイル</strong><span>単一の実行ファイル</span></li>
+	<li><strong>1 GB</strong><span>最小RAM</span></li>
+	<li><strong>1コマンド</strong><span>でインストール</span></li>
+	<li><strong>x86_64 / arm64</strong><span>対応CPU</span></li>
+</ul>
+
+<section class="lp-section" aria-labelledby="lp-features">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// features</span>
+		<h2 id="lp-features">小規模サーバーに必要なものがすべて揃っています</h2>
+		<p>HTTPSの設定、データベースとメールの管理、ウェブサイトのバックアップ、サーバーの監視まで、パネルから離れることなく行えます。</p>
+	</div>
+	<div class="lp-features">
+		<a class="lp-feature" href="/ja/websites/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>ウェブサイト</h3>
+			<p>PHP、Node.js、Python、静的サイト、リバースプロキシに対応。それぞれ独自のcronジョブ、ログ、ターミナルを持てます。</p>
+		</a>
+		<a class="lp-feature" href="/ja/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>データベース</h3>
+			<p>MariaDB、MySQL、PostgreSQLに対応。データベースごとに専用アカウントを用意し、phpMyAdminまたはAdminerからブラウザでアクセスできます。</p>
+		</a>
+		<a class="lp-feature" href="/ja/websites/ssl/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SSL</h3>
+			<p>自動更新に対応したLet’s Encrypt証明書を利用できます。独自の証明書をインストールすることも可能です。</p>
+		</a>
+		<a class="lp-feature" href="/ja/email/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>メール</h3>
+			<p>Postfix、Dovecot、OpenDKIMによるドメイン用メールに加え、ウェブメールも利用できます。</p>
+		</a>
+		<a class="lp-feature" href="/ja/websites/backups/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>バックアップ</h3>
+			<p>毎晩のバックアップを直近7世代まで保持し、Google Drive、S3、B2、SFTP、WebDAV、FTPへオフサイトコピーできます。</p>
+		</a>
+		<a class="lp-feature" href="/ja/firewall/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>ファイアウォール</h3>
+			<p>nftablesによるポートとIPのブロック。SSHとパネルのポートはデフォルトで開いたままになります。</p>
+		</a>
+		<a class="lp-feature" href="/ja/security/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>セキュリティ</h3>
+			<p>ModSecurityとfail2banに加え、オプションのYARAスキャンで不審なPHPやJavaScriptを、ファイルを削除せずに報告します。</p>
+		</a>
+		<a class="lp-feature" href="/ja/monitor/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>モニタリング</h3>
+			<p>CPU、メモリ、ディスク、ネットワークトラフィックをリアルタイムで確認できます。</p>
+		</a>
+		<a class="lp-feature" href="/ja/websites/files/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>ファイルとターミナル</h3>
+			<p>ブラウザ上のファイルマネージャーとターミナル。どちらもそのウェブサイト専用のシステムアカウントの範囲に制限されます。</p>
+		</a>
+		<a class="lp-feature" href="/ja/users/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>ユーザーとアクティビティ</h3>
+			<p>他のユーザーに選択したウェブサイトへのアクセス権を付与し、アクティビティログで誰が何をしたかを確認できます。</p>
+		</a>
+		<a class="lp-feature" href="/ja/notify/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Telegramアラート</h3>
+			<p>サーバーやウェブサイトに問題が発生すると、1台でも複数台でもメッセージで通知を受け取れます。</p>
+		</a>
+		<a class="lp-feature" href="/ja/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>サイトごとのキャッシュ</h3>
+			<p>RedisとMemcachedを、プライベートソケット、サイトごとに分離されたユーザー、設定可能なメモリ上限とともに利用できます。</p>
+		</a>
+		<a class="lp-feature" href="/install/#uninstalling">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>アンインストール前のバックアップ</h3>
+			<p>パネルと管理対象のコンポーネントを削除できます。事前にすべてのウェブサイトをバックアップするオプションもあります。</p>
+		</a>
+	</div>
+</section>
+
+<section class="lp-section lp-shots" aria-labelledby="lp-shots">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// interface</span>
+		<h2 id="lp-shots">パネルの中を見てみましょう</h2>
+		<p>ページを選ぶとスクリーンショットが表示されます。</p>
+	</div>
+	<Tabs>
+		<TabItem label="ウェブサイト">
+			![ウェブサイト一覧ページ](../../../assets/screenshots/en/websites.png)
+		</TabItem>
+		<TabItem label="メール">
+			![メールページ](../../../assets/screenshots/en/email.png)
+		</TabItem>
+		<TabItem label="モニタリング">
+			![モニタリングページ](../../../assets/screenshots/en/monitor.png)
+		</TabItem>
+		<TabItem label="ファイアウォール">
+			![ファイアウォールページ](../../../assets/screenshots/en/firewall.png)
+		</TabItem>
+		<TabItem label="セキュリティ">
+			![セキュリティページ](../../../assets/screenshots/en/security.png)
+		</TabItem>
+		<TabItem label="サービス">
+			![サービスページ](../../../assets/screenshots/en/services.png)
+		</TabItem>
+		<TabItem label="ファイル">
+			![ウェブサイトのファイルマネージャー](../../../assets/screenshots/en/site-files.png)
+		</TabItem>
+		<TabItem label="ターミナル">
+			![ウェブサイトのターミナル](../../../assets/screenshots/en/site-terminal.png)
+		</TabItem>
+		<TabItem label="ユーザー">
+			![ユーザーページ](../../../assets/screenshots/en/users.png)
+		</TabItem>
+		<TabItem label="Telegram">
+			![Telegramアラートページ](../../../assets/screenshots/en/notify.png)
+		</TabItem>
+	</Tabs>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-arch">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// architecture</span>
+		<h2 id="lp-arch">Webインターフェースはrootでは動作しません</h2>
+		<p>Mini Panelは2つの独立したプロセスとして動作します。ブラウザからアクセスするプロセスは権限が制限されており、root権限を持つプロセスはそこからのリクエストのみを受け付けます。</p>
+	</div>
+	<ol class="lp-flow">
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>ブラウザ</span>
+			<h3>あなた</h3>
+			<p>ポート2610のHTTPSでパネルを開きます。</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">HTTPS</li>
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>非特権</span>
+			<h3>mpn-web</h3>
+			<p>限定された権限でWebインターフェースを提供します。</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">リクエスト</li>
+		<li class="lp-node is-root">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/></svg>root</span>
+			<h3>mpn-root</h3>
+			<p>ウェブサイトの作成、サービスのインストールなど、root権限が必要な操作を実行します。</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-steps">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// get started</span>
+		<h2 id="lp-steps">新しいVPSから最初のサイトまで</h2>
+	</div>
+	<ol class="lp-steps">
+		<li>
+			<h3>インストール</h3>
+			<p>rootとしてインストールコマンドを実行します。両方のサービスと自己署名証明書がセットアップされます。</p>
+		</li>
+		<li>
+			<h3>管理者を作成</h3>
+			<p>インストーラーが表示するセットアップリンクを開き、アカウントを作成します。</p>
+		</li>
+		<li>
+			<h3>必要なものを追加</h3>
+			<p>サービスページからPHP、Node.js、データベースをインストールし、ウェブサイトを追加します。</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-reqs">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// compatibility</span>
+		<h2 id="lp-reqs">動作要件</h2>
+	</div>
+	<div class="lp-reqs">
+		<div>
+			<h3>オペレーティングシステム</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
+			</ul>
+		</div>
+		<div>
+			<h3>サーバー</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 または arm64</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1 GB以上のRAM</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>root権限</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="lp-cta" aria-labelledby="lp-cta">
+	<h2 id="lp-cta">サーバーをセットアップする準備はできましたか?</h2>
+	<p>インストールガイドに従うか、まずライブデモでパネルのすべてのページを試してみてください。サーバーは不要です。</p>
+	<div class="lp-actions">
+		<a class="lp-btn lp-btn-primary" href="/ja/install/">今すぐインストール<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">ライブデモを試す</a>
+		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
+	</div>
+</section>
+
+</div>

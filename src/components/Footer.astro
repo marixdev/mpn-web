@@ -3,22 +3,25 @@
 // remembers the language a visitor picks, so the server stops choosing one for them by their IP address.
 import Default from '@astrojs/starlight/components/Footer.astro';
 import Analytics from './Analytics.astro';
+import websiteLabels from '../website-labels.json';
+
+const localized = (websiteLabels as Record<string, typeof websiteLabels.ja>)[Astro.locals.starlightRoute.lang];
 
 const communityLabels: Record<string, string> = { vi: 'Cộng đồng Mini Panel', en: 'Mini Panel community', 'zh-CN': 'Mini Panel 社区' };
-const communityLabel = communityLabels[Astro.locals.starlightRoute.lang] ?? communityLabels.en;
+const communityLabel = localized?.forum ?? communityLabels[Astro.locals.starlightRoute.lang] ?? communityLabels.en;
 const TELEGRAM = 'https://t.me/minipanelbiz';
 const forumLabels: Record<string, string> = {
  vi: 'Diễn đàn cộng đồng',
  en: 'Community forum',
  'zh-CN': '社区论坛',
 };
-const forumLabel = forumLabels[Astro.locals.starlightRoute.lang] ?? forumLabels.en;
+const forumLabel = localized?.forum ?? forumLabels[Astro.locals.starlightRoute.lang] ?? forumLabels.en;
 const labels: Record<string, string> = {
 	vi: 'Tham gia nhóm Telegram',
 	en: 'Join us on Telegram',
 	'zh-CN': '加入 Telegram 群组',
 };
-const label = labels[Astro.locals.starlightRoute.lang] ?? labels.en;
+const label = localized?.telegram ?? labels[Astro.locals.starlightRoute.lang] ?? labels.en;
 
 // The servers the panel is built and tested on are given by DataPacket.
 const SPONSOR = 'https://www.datapacket.net/';
@@ -27,7 +30,7 @@ const sponsorLabels: Record<string, string> = {
 	en: 'VPS sponsored by',
 	'zh-CN': 'VPS 赞助商：',
 };
-const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorLabels.en;
+const sponsorLabel = localized?.sponsor ?? sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorLabels.en;
 ---
 
 <Default><slot /></Default>
@@ -57,6 +60,7 @@ const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorL
 </nav>
 
 <script>
+	import { locales } from "../locales.mjs";
 	// The footer sits inside Starlight's main pane, which is its own stacking context, so on wide docs pages the fixed
 	// table of contents on the right covers the button and takes its clicks. Moving the button to <body> puts it above.
 	const fab = document.querySelector('.community-fabs');
@@ -68,7 +72,8 @@ const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorL
 		const select = event.target;
 		if (!(select instanceof HTMLSelectElement) || !select.closest('starlight-lang-select')) return;
 		const path = new URL(select.value, location.href).pathname;
-		const lang = path.startsWith('/vi/') ? 'vi' : path.startsWith('/zh/') ? 'zh' : 'en';
+		const prefix = path.split('/')[1];
+		const lang = Object.hasOwn(locales, prefix) && prefix !== 'root' ? prefix : 'en';
 		document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax; Secure`;
 	});
 </script>

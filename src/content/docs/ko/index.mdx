@@ -1,0 +1,226 @@
+---
+title: 미니 패널
+description: 웹사이트, 데이터베이스, 이메일을 관리하기 위해 Go로 작성된 경량 VPS 제어 패널입니다.
+template: splash
+hero:
+  title: VPS를 위한 제어 패널, <em>단 하나의 파일로</em>
+  tagline: Go로 작성된 경량 패널에서 웹사이트, 데이터베이스, 이메일, SSL을 운영하세요. 실행 파일 하나면 충분하며, 컨테이너도 필요 없고 패널 자체에는 PHP도 필요 없습니다.
+  actions:
+    - text: 지금 설치하기
+      link: /ko/install/
+      variant: primary
+    - text: 라이브 데모 체험하기
+      link: https://demo.mpanel.biz
+      variant: secondary
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="lp not-content">
+
+<ul class="lp-facts">
+	<li><strong>파일 1개</strong><span>단일 실행 파일</span></li>
+	<li><strong>1 GB</strong><span>최소 RAM</span></li>
+	<li><strong>명령어 1개</strong><span>설치용</span></li>
+	<li><strong>x86_64 / arm64</strong><span>지원 CPU</span></li>
+</ul>
+
+<section class="lp-section" aria-labelledby="lp-features">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// features</span>
+		<h2 id="lp-features">작은 서버에 필요한 모든 것</h2>
+		<p>패널을 떠나지 않고 HTTPS 구성, 데이터베이스와 이메일 관리, 웹사이트 백업, 서버 모니터링을 할 수 있습니다.</p>
+	</div>
+	<div class="lp-features">
+		<a class="lp-feature" href="/ko/websites/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>웹사이트</h3>
+			<p>PHP, Node.js, Python, 정적 사이트 또는 리버스 프록시를 지원하며, 각각 자체 크론 작업, 로그, 터미널을 갖습니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>데이터베이스</h3>
+			<p>MariaDB, MySQL 또는 PostgreSQL을 지원하며, 데이터베이스마다 전용 계정을 제공하고 phpMyAdmin 또는 Adminer를 통해 브라우저에서 접속할 수 있습니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/websites/ssl/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SSL</h3>
+			<p>자동 갱신되는 Let’s Encrypt 인증서를 사용하거나 직접 인증서를 설치할 수 있습니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/email/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>이메일</h3>
+			<p>Postfix, Dovecot, OpenDKIM으로 도메인 메일을 운영하며 웹메일도 제공합니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/websites/backups/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>백업</h3>
+			<p>매일 밤 백업하고 최근 7개를 보관하며, Google Drive, S3, B2, SFTP, WebDAV 또는 FTP로 외부에 복사합니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/firewall/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>방화벽</h3>
+			<p>nftables로 포트와 IP를 차단합니다. SSH와 패널 포트는 기본적으로 열려 있습니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/security/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>보안</h3>
+			<p>ModSecurity와 fail2ban, 그리고 파일을 삭제하지 않고 의심스러운 PHP 및 JavaScript를 보고하는 선택형 YARA 검사를 제공합니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/monitor/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>모니터링</h3>
+			<p>CPU, 메모리, 디스크, 네트워크 트래픽을 실시간으로 확인합니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/websites/files/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>파일 &amp; 터미널</h3>
+			<p>브라우저 기반 파일 관리자와 터미널이며, 둘 다 해당 웹사이트의 시스템 계정 범위로 제한됩니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/users/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>사용자 &amp; 활동</h3>
+			<p>다른 사람에게 선택한 웹사이트에 대한 접근 권한을 부여하고, 활동 로그에서 누가 무엇을 했는지 확인하세요.</p>
+		</a>
+		<a class="lp-feature" href="/ko/notify/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Telegram 알림</h3>
+			<p>서버나 웹사이트에 문제가 생기면 한 대든 여러 대든 메시지를 받을 수 있습니다.</p>
+		</a>
+		<a class="lp-feature" href="/ko/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>사이트별 캐싱</h3>
+			<p>비공개 소켓, 분리된 사이트 사용자, 설정 가능한 메모리 제한을 갖춘 Redis와 Memcached를 제공합니다.</p>
+		</a>
+		<a class="lp-feature" href="/install/#uninstalling">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>제거 전 백업</h3>
+			<p>패널과 관리되는 구성 요소를 제거하며, 먼저 모든 웹사이트를 백업하는 옵션이 있습니다.</p>
+		</a>
+	</div>
+</section>
+
+<section class="lp-section lp-shots" aria-labelledby="lp-shots">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// interface</span>
+		<h2 id="lp-shots">패널 둘러보기</h2>
+		<p>페이지를 선택하면 스크린샷을 볼 수 있습니다.</p>
+	</div>
+	<Tabs>
+		<TabItem label="웹사이트">
+			![웹사이트 목록 페이지](../../../assets/screenshots/en/websites.png)
+		</TabItem>
+		<TabItem label="이메일">
+			![이메일 페이지](../../../assets/screenshots/en/email.png)
+		</TabItem>
+		<TabItem label="모니터링">
+			![모니터링 페이지](../../../assets/screenshots/en/monitor.png)
+		</TabItem>
+		<TabItem label="방화벽">
+			![방화벽 페이지](../../../assets/screenshots/en/firewall.png)
+		</TabItem>
+		<TabItem label="보안">
+			![보안 페이지](../../../assets/screenshots/en/security.png)
+		</TabItem>
+		<TabItem label="서비스">
+			![서비스 페이지](../../../assets/screenshots/en/services.png)
+		</TabItem>
+		<TabItem label="파일">
+			![웹사이트의 파일 관리자](../../../assets/screenshots/en/site-files.png)
+		</TabItem>
+		<TabItem label="터미널">
+			![웹사이트의 터미널](../../../assets/screenshots/en/site-terminal.png)
+		</TabItem>
+		<TabItem label="사용자">
+			![사용자 페이지](../../../assets/screenshots/en/users.png)
+		</TabItem>
+		<TabItem label="Telegram">
+			![Telegram 알림 페이지](../../../assets/screenshots/en/notify.png)
+		</TabItem>
+	</Tabs>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-arch">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// architecture</span>
+		<h2 id="lp-arch">웹 인터페이스는 root로 실행되지 않습니다</h2>
+		<p>Mini Panel은 두 개의 별도 프로세스로 실행됩니다. 브라우저에서 접속하는 프로세스는 제한된 권한을 가지며, root 권한을 가진 프로세스는 그 프로세스의 요청만 받습니다.</p>
+	</div>
+	<ol class="lp-flow">
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>브라우저</span>
+			<h3>사용자</h3>
+			<p>2610 포트에서 HTTPS로 패널을 엽니다.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">HTTPS</li>
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>권한 없음</span>
+			<h3>mpn-web</h3>
+			<p>제한된 권한으로 웹 인터페이스를 제공합니다.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">요청</li>
+		<li class="lp-node is-root">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/></svg>root</span>
+			<h3>mpn-root</h3>
+			<p>웹사이트 생성, 서비스 설치 등 root 권한이 필요한 작업을 수행합니다.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-steps">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// get started</span>
+		<h2 id="lp-steps">새 VPS에서 첫 사이트까지</h2>
+	</div>
+	<ol class="lp-steps">
+		<li>
+			<h3>설치</h3>
+			<p>root로 설치 명령어를 실행하세요. 두 서비스와 자체 서명 인증서가 설정됩니다.</p>
+		</li>
+		<li>
+			<h3>관리자 만들기</h3>
+			<p>설치 프로그램이 출력하는 설정 링크를 열어 계정을 만드세요.</p>
+		</li>
+		<li>
+			<h3>필요한 것 추가</h3>
+			<p>서비스 페이지에서 PHP, Node.js 또는 데이터베이스를 설치한 다음 웹사이트를 추가하세요.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-reqs">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// compatibility</span>
+		<h2 id="lp-reqs">요구 사항</h2>
+	</div>
+	<div class="lp-reqs">
+		<div>
+			<h3>운영 체제</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
+			</ul>
+		</div>
+		<div>
+			<h3>서버</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 또는 arm64</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>RAM 1 GB 이상</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Root 권한</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="lp-cta" aria-labelledby="lp-cta">
+	<h2 id="lp-cta">서버를 설정할 준비가 되셨나요?</h2>
+	<p>설치 가이드를 따라 하거나, 먼저 라이브 데모에서 패널의 모든 페이지를 체험해 보세요. 서버가 필요 없습니다.</p>
+	<div class="lp-actions">
+		<a class="lp-btn lp-btn-primary" href="/ko/install/">지금 설치하기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">라이브 데모 체험하기</a>
+		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
+	</div>
+</section>
+
+</div>

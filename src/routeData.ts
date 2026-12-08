@@ -2,6 +2,7 @@
 // language, Open Graph values in the form Facebook expects, a descriptive title for the home pages (Starlight would print
 // "Mini Panel | Mini Panel") and structured data (JSON-LD) that tells search engines what the site is.
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+import { localePath } from './locales.mjs';
 
 const SITE = 'https://mpanel.biz';
 const REPO = 'https://github.com/marixdev/mini-panel';
@@ -24,10 +25,16 @@ function set(head: Head, tag: string, key: string, value: string, attrs: Record<
 
 export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute;
-	const t = byLang[route.lang] ?? byLang.en;
+	const t = byLang[route.lang] ?? {
+		...byLang.en,
+		locale: route.lang.replace('-', '_'),
+		homeTitle: context.locals.starlightRoute.entry.data.hero?.title
+			?.replace(/<[^>]*>/g, '') ?? context.locals.starlightRoute.entry.data.title,
+	};
 	const head = route.head as Head;
 	const path = context.url.pathname;
-	const isHome = path === '/' || path === '/vi/' || path === '/zh/';
+	const home = localePath(route.lang) + '/';
+	const isHome = path === home;
 	const url = SITE + path;
 	const description = route.entry.data.description ?? '';
 	const image = `${SITE}/og/${t.og}.png`;
@@ -48,7 +55,6 @@ export const onRequest = defineRouteMiddleware((context) => {
 	set(head, 'meta', 'property', 'og:image:alt', { content: t.homeTitle });
 	set(head, 'meta', 'name', 'twitter:image', { content: image });
 
-	const home = route.lang === 'en' ? '/' : route.lang === 'vi' ? '/vi/' : '/zh/';
 	const graph: Record<string, unknown>[] = [];
 	if (isHome) {
 		graph.push(

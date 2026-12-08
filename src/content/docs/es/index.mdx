@@ -1,0 +1,226 @@
+---
+title: Mini Panel
+description: Un panel de control ligero para VPS escrito en Go para administrar sitios web, bases de datos y correo electrónico.
+template: splash
+hero:
+  title: El panel de control para tu VPS, <em>en un solo archivo</em>
+  tagline: Ejecuta sitios web, bases de datos, correo electrónico y SSL desde un panel ligero escrito en Go. Un único ejecutable, sin contenedores, sin necesidad de PHP para el propio panel.
+  actions:
+    - text: Instalar ahora
+      link: /es/install/
+      variant: primary
+    - text: Probar la demo en vivo
+      link: https://demo.mpanel.biz
+      variant: secondary
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="lp not-content">
+
+<ul class="lp-facts">
+	<li><strong>1 archivo</strong><span>Ejecutable único</span></li>
+	<li><strong>1 GB</strong><span>RAM mínima</span></li>
+	<li><strong>1 comando</strong><span>Para instalar</span></li>
+	<li><strong>x86_64 / arm64</strong><span>CPU compatibles</span></li>
+</ul>
+
+<section class="lp-section" aria-labelledby="lp-features">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// funciones</span>
+		<h2 id="lp-features">Todo lo que necesita un servidor pequeño</h2>
+		<p>Configura HTTPS, administra bases de datos y correo electrónico, haz copias de seguridad de tus sitios web y supervisa el servidor sin salir del panel.</p>
+	</div>
+	<div class="lp-features">
+		<a class="lp-feature" href="/es/websites/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Sitios web</h3>
+			<p>PHP, Node.js, Python, sitios estáticos o un proxy inverso, cada uno con sus propias tareas cron, registros y terminal.</p>
+		</a>
+		<a class="lp-feature" href="/es/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Bases de datos</h3>
+			<p>MariaDB, MySQL o PostgreSQL, con una cuenta dedicada para cada base de datos y acceso desde el navegador mediante phpMyAdmin o Adminer.</p>
+		</a>
+		<a class="lp-feature" href="/es/websites/ssl/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SSL</h3>
+			<p>Certificados de Let’s Encrypt con renovación automática, o instala el tuyo.</p>
+		</a>
+		<a class="lp-feature" href="/es/email/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Correo electrónico</h3>
+			<p>Correo para tus dominios con Postfix, Dovecot y OpenDKIM, además de webmail.</p>
+		</a>
+		<a class="lp-feature" href="/es/websites/backups/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Copias de seguridad</h3>
+			<p>Copias de seguridad nocturnas, con las siete más recientes conservadas, y copiadas externamente a Google Drive, S3, B2, SFTP, WebDAV o FTP.</p>
+		</a>
+		<a class="lp-feature" href="/es/firewall/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Firewall</h3>
+			<p>Bloqueo de puertos e IP con nftables. SSH y el puerto del panel permanecen abiertos de forma predeterminada.</p>
+		</a>
+		<a class="lp-feature" href="/es/security/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Seguridad</h3>
+			<p>ModSecurity y fail2ban, además de análisis YARA opcionales que informan de PHP y JavaScript sospechosos sin eliminar archivos.</p>
+		</a>
+		<a class="lp-feature" href="/es/monitor/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Monitorización</h3>
+			<p>CPU, memoria, disco y tráfico de red en tiempo real.</p>
+		</a>
+		<a class="lp-feature" href="/es/websites/files/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Archivos y terminal</h3>
+			<p>Un administrador de archivos y una terminal en el navegador, ambos limitados a la cuenta de sistema del propio sitio web.</p>
+		</a>
+		<a class="lp-feature" href="/es/users/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Usuarios y actividad</h3>
+			<p>Da acceso a otras personas a los sitios web que elijas y consulta quién hizo qué en el registro de actividad.</p>
+		</a>
+		<a class="lp-feature" href="/es/notify/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Alertas de Telegram</h3>
+			<p>Recibe un mensaje cuando un servidor o sitio web tenga un problema, para una máquina o para muchas.</p>
+		</a>
+		<a class="lp-feature" href="/es/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Caché por sitio</h3>
+			<p>Redis y Memcached con sockets privados, usuarios de sitio independientes y límites de memoria configurables.</p>
+		</a>
+		<a class="lp-feature" href="/install/#uninstalling">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Copia de seguridad antes de desinstalar</h3>
+			<p>Elimina el panel y sus componentes administrados, con la opción de hacer antes una copia de seguridad de todos los sitios web.</p>
+		</a>
+	</div>
+</section>
+
+<section class="lp-section lp-shots" aria-labelledby="lp-shots">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// interfaz</span>
+		<h2 id="lp-shots">Un vistazo al panel</h2>
+		<p>Elige una página para ver su captura de pantalla.</p>
+	</div>
+	<Tabs>
+		<TabItem label="Sitios web">
+			![La página de lista de sitios web](../../../assets/screenshots/en/websites.png)
+		</TabItem>
+		<TabItem label="Correo electrónico">
+			![La página de correo electrónico](../../../assets/screenshots/en/email.png)
+		</TabItem>
+		<TabItem label="Monitorización">
+			![La página de monitorización](../../../assets/screenshots/en/monitor.png)
+		</TabItem>
+		<TabItem label="Firewall">
+			![La página del firewall](../../../assets/screenshots/en/firewall.png)
+		</TabItem>
+		<TabItem label="Seguridad">
+			![La página de seguridad](../../../assets/screenshots/en/security.png)
+		</TabItem>
+		<TabItem label="Servicios">
+			![La página de servicios](../../../assets/screenshots/en/services.png)
+		</TabItem>
+		<TabItem label="Archivos">
+			![El administrador de archivos de un sitio web](../../../assets/screenshots/en/site-files.png)
+		</TabItem>
+		<TabItem label="Terminal">
+			![La terminal de un sitio web](../../../assets/screenshots/en/site-terminal.png)
+		</TabItem>
+		<TabItem label="Usuarios">
+			![La página de usuarios](../../../assets/screenshots/en/users.png)
+		</TabItem>
+		<TabItem label="Telegram">
+			![La página de alertas de Telegram](../../../assets/screenshots/en/notify.png)
+		</TabItem>
+	</Tabs>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-arch">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// arquitectura</span>
+		<h2 id="lp-arch">La interfaz web nunca se ejecuta como root</h2>
+		<p>Mini Panel se ejecuta como dos procesos independientes. El que alcanzas desde el navegador tiene privilegios limitados; el que tiene privilegios de root solo acepta solicitudes de aquel.</p>
+	</div>
+	<ol class="lp-flow">
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>navegador</span>
+			<h3>Tú</h3>
+			<p>Abre el panel por HTTPS en el puerto 2610.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">HTTPS</li>
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>sin privilegios</span>
+			<h3>mpn-web</h3>
+			<p>Sirve la interfaz web con privilegios limitados.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">solicitud</li>
+		<li class="lp-node is-root">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/></svg>root</span>
+			<h3>mpn-root</h3>
+			<p>Crea sitios web, instala servicios y ejecuta otras operaciones que requieren root.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-steps">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// primeros pasos</span>
+		<h2 id="lp-steps">De un VPS nuevo a tu primer sitio</h2>
+	</div>
+	<ol class="lp-steps">
+		<li>
+			<h3>Instala</h3>
+			<p>Ejecuta el comando de instalación como root. Configura ambos servicios y un certificado autofirmado.</p>
+		</li>
+		<li>
+			<h3>Crea el administrador</h3>
+			<p>Abre el enlace de configuración que muestra el instalador y crea tu cuenta.</p>
+		</li>
+		<li>
+			<h3>Añade lo que necesites</h3>
+			<p>Instala PHP, Node.js o una base de datos desde la página de Servicios y luego añade un sitio web.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-reqs">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// compatibilidad</span>
+		<h2 id="lp-reqs">Requisitos</h2>
+	</div>
+	<div class="lp-reqs">
+		<div>
+			<h3>Sistema operativo</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
+			</ul>
+		</div>
+		<div>
+			<h3>Servidor</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 o arm64</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1 GB de RAM o más</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Acceso root</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="lp-cta" aria-labelledby="lp-cta">
+	<h2 id="lp-cta">¿Listo para configurar tu servidor?</h2>
+	<p>Sigue la guía de instalación, o prueba antes todas las páginas del panel en la demo en vivo. No necesita ningún servidor.</p>
+	<div class="lp-actions">
+		<a class="lp-btn lp-btn-primary" href="/es/install/">Instalar ahora<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">Probar la demo en vivo</a>
+		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
+	</div>
+</section>
+
+</div>

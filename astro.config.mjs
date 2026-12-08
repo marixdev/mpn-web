@@ -3,9 +3,10 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LOCALES, GROUPS } from './src/lib/locales.ts';
 
 // On a visitor's first page, pick the language by country: Vietnam gets Vietnamese, China gets Chinese, everyone else
 // English. The country comes from api.country.is (the visitor's IP is sent there once). If that fails or is slow, the
@@ -14,10 +15,12 @@ import { fileURLToPath } from 'node:url';
 const geoLanguage = `(() => {
   try {
     if (/(^|; )lang=/.test(document.cookie) || /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) return;
+    // A page of one of the other languages was asked for by its address: leave it as it is.
+    if (/^\\/(ja|ko|de|fr|es|pt-br|id|ru|tr|th|fil)(\\/|$)/.test(location.pathname)) return;
     const keep = (lang) => { document.cookie = 'lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); };
     const go = (lang) => {
       keep(lang);
-      const rest = location.pathname.replace(/^\\/(vi|zh)(\\/|$)/, '/');
+      const rest = location.pathname.replace(/^\\/(vi|zh|ja|ko|de|fr|es|pt-br|id|ru|tr|th|fil)(\\/|$)/, '/');
       const want = lang === 'en' ? rest : '/' + lang + rest;
       if (want !== location.pathname) location.replace(want + location.search + location.hash);
     };
@@ -42,7 +45,7 @@ function legacyEnglishRedirects() {
 	const walk = (dir, rel) => {
 		for (const entry of readdirSync(dir, { withFileTypes: true })) {
 			if (entry.isDirectory()) {
-				if (!rel && (entry.name === 'vi' || entry.name === 'zh')) continue;
+				if (!rel && LOCALES.some((l) => l.key === entry.name)) continue;
 				walk(join(dir, entry.name), rel ? `${rel}/${entry.name}` : entry.name);
 			} else if (/\.mdx?$/.test(entry.name)) {
 				const name = entry.name.replace(/\.mdx?$/, '');
@@ -72,6 +75,36 @@ function lastModified(url) {
 	return undefined;
 }
 
+// The title of a translated page, read from its front matter, so the sidebar of a new language needs no list of labels.
+function pageTitle(key, slug) {
+	const docs = fileURLToPath(new URL('./src/content/docs/', import.meta.url));
+	for (const f of [`${slug}.md`, `${slug}.mdx`, `${slug}/index.md`, `${slug}/index.mdx`]) {
+		const file = join(docs, key, f);
+		if (!existsSync(file)) continue;
+		const m = readFileSync(file, 'utf8').match(/^title:\s*(.+)$/m);
+		if (m) return m[1].trim().replace(/^(['"])(.*)\1$/, '$2');
+	}
+	return undefined;
+}
+
+// Adds the labels of the languages that have no hand-written ones (ja, ko, de ...): group names from src/lib/locales.ts,
+// page names from the translated pages.
+function withTranslatedLabels(groups) {
+	const added = LOCALES.filter((l) => !['root', 'vi', 'zh'].includes(l.key));
+	for (const g of groups) {
+		g.translations = { ...g.translations };
+		for (const l of added) if (GROUPS[g.label]?.[l.key]) g.translations[l.lang] = GROUPS[g.label][l.key];
+		for (const item of g.items) {
+			item.translations = { ...item.translations };
+			for (const l of added) {
+				const title = pageTitle(l.key, item.slug);
+				if (title) item.translations[l.lang] = title;
+			}
+		}
+	}
+	return groups;
+}
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://mpanel.biz',
@@ -89,7 +122,7 @@ export default defineConfig({
 		// Starlight adds this integration with the same i18n settings when it is missing; it is listed here only to add
 		// last-modified dates. The old /en/ redirect pages are left out.
 		sitemap({
-			i18n: { defaultLocale: 'root', locales: { root: 'en', vi: 'vi', zh: 'zh-CN' } },
+			i18n: { defaultLocale: 'root', locales: Object.fromEntries(LOCALES.map((l) => [l.key, l.lang])) },
 			filter: (page) => !/^https:\/\/mpanel\.biz\/en(\/|$)/.test(page),
 			serialize(item) {
 				const lastmod = lastModified(item.url);
@@ -104,16 +137,12 @@ export default defineConfig({
 			components: { Footer: './src/components/Footer.astro', Hero: './src/components/Hero.astro' },
 			head: [{ tag: 'script', content: geoLanguage }],
 			defaultLocale: 'root',
-			locales: {
-				root: { label: 'English', lang: 'en' },
-				vi: { label: 'Tiếng Việt', lang: 'vi' },
-				zh: { label: '简体中文', lang: 'zh-CN' },
-			},
+			locales: Object.fromEntries(LOCALES.map((l) => [l.key, { label: l.label, lang: l.lang }])),
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/marixdev/mini-panel' },
 				{ icon: 'telegram', label: 'Telegram', href: 'https://t.me/minipanelbiz' },
 			],
-			sidebar: [
+			sidebar: withTranslatedLabels([
 				{ label: 'Getting started', translations: { vi: 'Bắt đầu', 'zh-CN': '入门' }, items: [
 					{ label: 'Introduction', translations: { vi: 'Giới thiệu', 'zh-CN': '简介' }, slug: 'intro' },
 					{ label: 'Installation', translations: { vi: 'Cài đặt', 'zh-CN': '安装' }, slug: 'install' },
@@ -160,7 +189,7 @@ export default defineConfig({
 					{ label: 'Password & 2FA', translations: { vi: 'Mật khẩu & 2FA', 'zh-CN': '密码与 2FA' }, slug: 'account-settings' },
 					{ label: 'Users', translations: { vi: 'Người dùng', 'zh-CN': '用户' }, slug: 'users' },
 				] },
-			],
+			]),
 		}),
 	],
 });

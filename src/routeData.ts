@@ -2,15 +2,17 @@
 // language, Open Graph values in the form Facebook expects, a descriptive title for the home pages (Starlight would print
 // "Mini Panel | Mini Panel") and structured data (JSON-LD) that tells search engines what the site is.
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+import { LOCALES, basePath, textsFor } from './lib/locales';
 
 const SITE = 'https://mpanel.biz';
 const REPO = 'https://github.com/marixdev/mini-panel';
 
-const byLang: Record<string, { og: string; locale: string; homeTitle: string; docs: string }> = {
-	en: { og: 'en', locale: 'en_US', homeTitle: 'Mini Panel – Lightweight VPS control panel written in Go', docs: 'Documentation' },
-	vi: { og: 'vi', locale: 'vi_VN', homeTitle: 'Mini Panel – Bảng điều khiển VPS gọn nhẹ viết bằng Go', docs: 'Tài liệu' },
-	'zh-CN': { og: 'zh', locale: 'zh_CN', homeTitle: 'Mini Panel – 用 Go 编写的轻量级 VPS 控制面板', docs: '文档' },
-};
+const byLang: Record<string, { og: string; locale: string; homeTitle: string; docs: string }> = Object.fromEntries(
+	LOCALES.map((l) => {
+		const t = textsFor(l.lang);
+		return [l.lang, { og: l.key === 'root' ? 'en' : l.key === 'pt-br' ? 'pt-BR' : l.key, locale: t.ogLocale, homeTitle: t.homeTitle, docs: t.docs }];
+	}),
+);
 
 type Head = { tag: string; attrs?: Record<string, string | boolean | undefined>; content?: string }[];
 
@@ -27,7 +29,8 @@ export const onRequest = defineRouteMiddleware((context) => {
 	const t = byLang[route.lang] ?? byLang.en;
 	const head = route.head as Head;
 	const path = context.url.pathname;
-	const isHome = path === '/' || path === '/vi/' || path === '/zh/';
+	const home = (basePath(route.lang) || '') + '/';
+	const isHome = LOCALES.some((l) => path === (l.key === 'root' ? '/' : `/${l.key}/`));
 	const url = SITE + path;
 	const description = route.entry.data.description ?? '';
 	const image = `${SITE}/og/${t.og}.png`;
@@ -48,7 +51,6 @@ export const onRequest = defineRouteMiddleware((context) => {
 	set(head, 'meta', 'property', 'og:image:alt', { content: t.homeTitle });
 	set(head, 'meta', 'name', 'twitter:image', { content: image });
 
-	const home = route.lang === 'en' ? '/' : route.lang === 'vi' ? '/vi/' : '/zh/';
 	const graph: Record<string, unknown>[] = [];
 	if (isHome) {
 		graph.push(

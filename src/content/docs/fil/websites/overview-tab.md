@@ -1,0 +1,60 @@
+---
+title: Tab ng Overview
+description: Status, mga setting ng PHP/Node.js/Python at mga opsyon para sa isang website.
+---
+
+Magbukas ng website mula sa pahina ng [Websites](/websites/) para mapunta sa tab na **Overview**, ang default na tab ng pahina ng detalye ng website.
+
+## Impormasyon ng status
+
+- **Status**: Running / Stopped (para sa Node.js at Python. Ang PHP at mga static na site ay laging "running" dahil pinagsisilbihan sila ng shared na nginx/PHP-FPM).
+- **Paggamit ng disk**: kabuuang laki ng home directory ng website. Para sa napakalalaking directory, ipinapakita ng panel ang "too large to measure quickly" para hindi mag-hang ang pahina.
+- **SSL certificate**: natitirang araw, o "No certificate".
+- **Pinakahuling backup**: oras ng pinakahuling matagumpay na backup.
+
+## Mga setting ayon sa uri ng website
+
+### PHP
+
+- **Bersyon ng PHP**: mabilis na lumipat sa pagitan ng mga naka-install na bersyon.
+- **Mga karaniwang setting**: `memory_limit`, `max_execution_time`, `upload_max_filesize` at mga katulad nito. Nililimitahan ng panel ang bawat website sa mga sinusuportahang setting ng PHP.
+- **Iba pang mga setting**: mas bihirang opsyon ng php.ini, nakatago bilang default.
+
+### Node.js
+
+- **Bersyon ng Node.js**
+- **Entry file**: path na kaugnay ng document root, hal. `server.js` o `dist/index.js`.
+- **Port ng application**: iwanan itong walang laman at makikinig ang app sa Unix socket na `/run/mpn-app/<website>/app.sock`, na Nginx lang ang makaaabot (ang default para sa mga bagong website mula sa 1.2.0). Ang path ay nasa environment variable na `SOCKET`, at hawak din ng `PORT` ang parehong path, kaya patuloy na gumagana ang `server.listen(process.env.PORT)` ng Node.js. Maglagay ng numero ng port at makikinig ang app sa `127.0.0.1` sa `PORT`. Sa AlmaLinux, Rocky Linux at CentOS Stream, laging gumagamit ng port ang mga app.
+- **Maximum RAM**: ang application na lumampas sa limitasyong ito ay ihihinto at awtomatikong ire-restart.
+
+### Python
+
+- **Bersyon ng Python**
+- **Entry file**: isang path, o `-m module_name`. Tumatakbo ang app sa sariling virtualenv ng website (`~/venv`).
+- **Port ng application**: gaya ng sa Node.js, ang walang laman ay nangangahulugang Unix socket. Binabasa ng Python app ang path mula sa `SOCKET`, halimbawa `gunicorn --bind unix:$SOCKET app:app`.
+
+### Reverse proxy
+
+- **Upstream address**: ang HTTP/HTTPS address kung saan ipinapasa ng Nginx ang mga request.
+
+## Document root
+
+Ang default ay `htdocs`. Maaari kang lumipat sa isang subdirectory, halimbawa `public` para sa Laravel. Gagawin ng panel ang directory kung wala pa ito.
+
+## Pag-apply ng mga pagbabago
+
+I-click ang **Save settings**. Muling binubuo ng panel ang configuration at vine-validate ito bago i-load. Kung pumalya ang validation (halimbawa, may error na iniulat ang `nginx -t`), **pinananatili ng panel ang tumatakbong configuration** at ipinapakita ang detalyadong error, kaya hindi naaabala ang website.
+
+## Pagtanggal ng website
+
+Ang seksyong **Delete website** ay nasa ibaba ng tab at kinakailangang i-type ang pangalan ng website para kumpirmahin. Bilang default, inaalis lang nito ang configuration at inaalis sa rehistro ng panel ang site. I-tick ang "Also delete the system account, home directory and all files" para alisin ang lahat.
+
+## Redis at Memcached bawat website
+
+Mula sa 1.2.7, i-install muna ang **Redis** o **Memcached** sa pahina ng **Services**. Pagkatapos ay buksan ang tab na **Overview** ng isang website at i-enable ang cache na kailangan nito. Pumili ng halaga ng memory sa pagitan ng **16 at 2048 MB**; ang default ng form ay **64 MB**. Ipinapakita ng panel ang path ng socket na gagamitin ng application. Dapat i-configure ang iyong application o plugin para kumonekta sa socket na iyon; hindi awtomatikong kino-configure ng pag-enable ng cache ang caching ng application.
+
+Bawat website ay may sariling instance na tumatakbo sa ilalim ng sarili nitong system account, sa isang pribadong Unix socket. Magkakahiwalay ang mga instance na ito, hindi isang shared na cache na nakalantad sa pampublikong TCP port.
+
+Ang mga proseso ng cache ay kabilang sa parehong `mpn-bg.slice` ng mga background worker ng website. Kaya ang memory ng mga ito ay kasama sa pinagsamang budget ng background-service (40% ng RAM ng server bilang default), sa halip na magbigay ng karagdagang alokasyon. Ang MariaDB/MySQL, PostgreSQL at PHP-FPM ay nananatili sa labas ng pool na iyon. Tingnan ang [Background services](/websites/background/) bago i-size ang mga cache sa maliit na VPS.
+
+I-off ang cache mula sa parehong tab na Overview kapag hindi na ito kailangan ng site.

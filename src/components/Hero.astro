@@ -4,6 +4,7 @@
 // built, and the browser asks GitHub again when the page loads, so a release made after the last build still shows.
 import { Image } from 'astro:assets';
 import { latestVersion, RELEASES_URL } from '../lib/release';
+import { basePath, shotDir, textsFor } from '../lib/locales';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero || {};
@@ -12,51 +13,9 @@ const version = await latestVersion();
 // Enable when the maintainer's public GitHub Sponsors profile can accept sponsorships.
 const sponsorsLive = import.meta.env.PUBLIC_GITHUB_SPONSORS_LIVE === 'true';
 const lang = Astro.locals.starlightRoute.lang;
-const base = lang === 'vi' ? '/vi' : lang === 'zh-CN' ? '/zh' : '';
-const dir = lang === 'en' ? 'en' : lang === 'zh-CN' ? 'zh' : 'vi';
-
-const text: Record<string, { label: string; news: string; copy: string; copied: string; note: string; shot: string; star: string; forum: string; sponsor: string; support: string; installs: string }> = {
-	vi: {
-		label: 'Xem thay đổi của bản',
-		news: 'Có gì mới',
-		copy: 'Sao chép lệnh cài đặt',
-		copied: 'Đã sao chép',
-		note: 'Chạy với quyền root, rồi mở liên kết thiết lập mà bộ cài in ra để tạo tài khoản quản trị.',
-		shot: 'Trang Giám sát của Mini Panel',
-		star: 'Star trên GitHub',
-		forum: 'Diễn đàn cộng đồng',
-		sponsor: 'Tài trợ Mini Panel',
-		support: 'Ủng hộ Mini Panel',
-		installs: 'Lượt cài đặt được ghi nhận:',
-	},
-	en: {
-		label: 'See what changed in',
-		news: 'What’s new',
-		copy: 'Copy the install command',
-		copied: 'Copied',
-		note: 'Run as root, then open the setup link the installer prints to create an administrator account.',
-		shot: 'The Monitoring page of Mini Panel',
-		star: 'Star on GitHub',
-		forum: 'Community forum',
-		sponsor: 'Sponsor Mini Panel',
-		support: 'Support Mini Panel',
-		installs: 'Recorded installations:',
-	},
-	'zh-CN': {
-		label: '查看更新内容：',
-		news: '更新内容',
-		copy: '复制安装命令',
-		copied: '已复制',
-		note: '以 root 身份运行，然后打开安装程序输出的设置链接，创建管理员账户。',
-		shot: 'Mini Panel 的监控页面',
-		star: '在 GitHub 上点 Star',
-		forum: '社区论坛',
-		sponsor: '赞助 Mini Panel',
-		support: '支持 Mini Panel',
-		installs: '已记录的安装次数：',
-	},
-};
-const t = text[lang] ?? text.en;
+const base = basePath(lang);
+const dir = shotDir(lang);
+const t = textsFor(lang);
 
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshots/*/monitor.png', { eager: true });
 const shot = shots[`../assets/screenshots/${dir}/monitor.png`]?.default;

@@ -1,11 +1,7 @@
 ---
+import { textsFor } from '../lib/locales';
 const endpoint = import.meta.env.PUBLIC_GOATCOUNTER_ENDPOINT ?? 'https://mpanel.goatcounter.com/count';
-const labels: Record<string, string> = {
-	vi: 'Tổng lượt truy cập',
-	en: 'Total visits',
-	'zh-CN': '总访问量',
-};
-const label = labels[Astro.locals.starlightRoute.lang] ?? labels.en;
+const label = textsFor(Astro.locals.starlightRoute.lang).visits;
 const counterUrl = endpoint ? new URL('/counter/TOTAL.json', endpoint).href : '';
 ---
 

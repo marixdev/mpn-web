@@ -20,7 +20,7 @@ const pages = [
   ['/firewall', 'firewall'],
   ['/security', 'security'],
   ['/email', 'email'],
-  ['/email/cf', 'email-cf'],
+  ['/email/cf?domain=example.com', 'email-cf'],
   ['/settings', 'settings'],
   ['/users', 'users'],
   ['/activity', 'activity'],
@@ -83,7 +83,16 @@ try {
       }
       await new Promise((r) => setTimeout(r, 500));
       await rename(page);
+      // The panel footer sticks to the bottom of the viewport, so a full-page shot of a long page would show it in the
+      // middle. Make the viewport as tall as the page first so the footer lands at the bottom.
+      await page.setViewport({ width: 1440, height: 900 });
+      const height = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+      if (height > 900) {
+        await page.setViewport({ width: 1440, height });
+        await new Promise((r) => setTimeout(r, 300));
+      }
       await page.screenshot({ path: out + name + '.png', fullPage: true });
+      await page.setViewport({ width: 1440, height: 900 });
       console.log(lang, name, res.status(), at);
     };
 

@@ -1,0 +1,227 @@
+---
+title: Mini Panel
+description: Isang magaan na control panel para sa VPS na isinulat sa Go para sa pamamahala ng mga website, database, at email.
+template: splash
+hero:
+  title: Ang control panel para sa iyong VPS, <em>sa isang file lang</em>
+  tagline: Patakbuhin ang mga website, database, email at SSL mula sa isang magaan na panel na isinulat sa Go. Isang executable, walang container, at hindi kailangan ng PHP para sa mismong panel.
+  actions:
+    - text: I-install na ngayon
+      link: /install/
+      variant: primary
+    - text: Subukan ang live demo
+      link: https://demo.mpanel.biz
+      variant: secondary
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="lp not-content">
+
+<ul class="lp-facts">
+	<li><strong>1 file</strong><span>Isang executable</span></li>
+	<li><strong>1 GB</strong><span>Pinakamababang RAM</span></li>
+	<li><strong>1 command</strong><span>Para mag-install</span></li>
+	<li><strong>x86_64 / arm64</strong><span>Mga sinusuportahang CPU</span></li>
+</ul>
+
+<section class="lp-section" aria-labelledby="lp-features">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// mga feature</span>
+		<h2 id="lp-features">Lahat ng kailangan ng maliit na server</h2>
+		<p>Mag-configure ng HTTPS, mamahala ng mga database at email, mag-back up ng mga website, at subaybayan ang server nang hindi umaalis sa panel.</p>
+	</div>
+	<div class="lp-features">
+		<a class="lp-feature" href="/websites/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Mga Website</h3>
+			<p>PHP, Node.js, Python, mga static na site o reverse proxy, bawat isa ay may sariling cron job, log at terminal.</p>
+		</a>
+		<a class="lp-feature" href="/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Mga Database</h3>
+			<p>MariaDB, MySQL o PostgreSQL, na may nakalaang account para sa bawat database at access sa browser sa pamamagitan ng phpMyAdmin o Adminer.</p>
+		</a>
+		<a class="lp-feature" href="/websites/ssl/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SSL</h3>
+			<p>Mga certificate ng Let’s Encrypt na may awtomatikong pag-renew, o mag-install ng sarili mo.</p>
+		</a>
+		<a class="lp-feature" href="/email/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Email</h3>
+			<p>Mail para sa iyong mga domain gamit ang Postfix, Dovecot at OpenDKIM, kasama ang webmail.</p>
+		</a>
+		<a class="lp-feature" href="/websites/backups/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Mga Backup</h3>
+			<p>Gabi-gabing backup, pitong pinakabago ang iniingatan, at kinokopya sa labas ng server papunta sa Google Drive, S3, B2, SFTP, WebDAV o FTP.</p>
+		</a>
+		<a class="lp-feature" href="/firewall/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Firewall</h3>
+			<p>Pag-block ng mga port at IP gamit ang nftables. Nananatiling bukas ang SSH at ang port ng panel bilang default.</p>
+		</a>
+		<a class="lp-feature" href="/security/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Seguridad</h3>
+			<p>ModSecurity at fail2ban, kasama ang opsyonal na YARA scan na nag-uulat ng mga kahina-hinalang PHP at JavaScript nang hindi nagbubura ng mga file.</p>
+		</a>
+		<a class="lp-feature" href="/monitor/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Pagmo-monitor</h3>
+			<p>CPU, memory, disk at trapiko ng network sa real time.</p>
+		</a>
+		<a class="lp-feature" href="/websites/files/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Mga file &amp; terminal</h3>
+			<p>Isang file manager at terminal sa browser, parehong limitado sa sariling system account ng website.</p>
+		</a>
+		<a class="lp-feature" href="/users/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Mga user &amp; aktibidad</h3>
+			<p>Bigyan ng access ang ibang tao sa mga piling website, at tingnan sa activity log kung sino ang gumawa ng ano.</p>
+		</a>
+		<a class="lp-feature" href="/notify/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Mga alerto sa Telegram</h3>
+			<p>Makatanggap ng mensahe kapag may problema ang server o website, para sa isang makina o marami.</p>
+		</a>
+		<a class="lp-feature" href="/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Caching kada site</h3>
+			<p>Redis at Memcached na may mga pribadong socket, hiwalay na user ng site at mga limitasyon sa memory na maaaring i-configure.</p>
+		</a>
+		<a class="lp-feature" href="/install/#uninstalling">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Mag-backup bago mag-uninstall</h3>
+			<p>Alisin ang panel at ang mga component na pinamamahalaan nito, na may opsyong i-back up muna ang bawat website.</p>
+		</a>
+	</div>
+</section>
+
+<section class="lp-section lp-shots" aria-labelledby="lp-shots">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// interface</span>
+		<h2 id="lp-shots">Silip sa loob ng panel</h2>
+		<p>Pumili ng pahina para makita ang screenshot nito.</p>
+	</div>
+	<Tabs>
+		<TabItem label="Mga Website">
+			![Ang pahina ng listahan ng Mga Website](../../../assets/screenshots/fil/websites.png)
+		</TabItem>
+		<TabItem label="Email">
+			![Ang pahina ng Email](../../../assets/screenshots/fil/email.png)
+		</TabItem>
+		<TabItem label="Pagmo-monitor">
+			![Ang pahina ng Pagmo-monitor](../../../assets/screenshots/fil/monitor.png)
+		</TabItem>
+		<TabItem label="Firewall">
+			![Ang pahina ng Firewall](../../../assets/screenshots/fil/firewall.png)
+		</TabItem>
+		<TabItem label="Seguridad">
+			![Ang pahina ng Seguridad](../../../assets/screenshots/fil/security.png)
+		</TabItem>
+		<TabItem label="Mga Serbisyo">
+			![Ang pahina ng Mga Serbisyo](../../../assets/screenshots/fil/services.png)
+		</TabItem>
+		<TabItem label="Mga File">
+			![File manager ng isang website](../../../assets/screenshots/fil/site-files.png)
+		</TabItem>
+		<TabItem label="Terminal">
+			![Terminal ng isang website](../../../assets/screenshots/fil/site-terminal.png)
+		</TabItem>
+		<TabItem label="Mga User">
+			![Ang pahina ng Mga User](../../../assets/screenshots/fil/users.png)
+		</TabItem>
+		<TabItem label="Telegram">
+			![Ang pahina ng mga alerto sa Telegram](../../../assets/screenshots/fil/notify.png)
+		</TabItem>
+	</Tabs>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-arch">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// arkitektura</span>
+		<h2 id="lp-arch">Hindi kailanman tumatakbo bilang root ang web interface</h2>
+		<p>Tumatakbo ang Mini Panel bilang dalawang magkahiwalay na proseso. Ang naaabot mo mula sa browser ay may limitadong pribilehiyo; ang may root privilege ay tumatanggap lamang ng mga request mula rito.</p>
+	</div>
+	<ol class="lp-flow">
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>browser</span>
+			<h3>Ikaw</h3>
+			<p>Buksan ang panel sa HTTPS sa port 2610.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">HTTPS</li>
+		<li class="lp-node">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>walang pribilehiyo</span>
+			<h3>mpn-web</h3>
+			<p>Nagseserbisyo ng web interface na may limitadong pribilehiyo.</p>
+		</li>
+		<li class="lp-link" aria-hidden="true">request</li>
+		<li class="lp-node is-root">
+			<span class="lp-node-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/></svg>root</span>
+			<h3>mpn-root</h3>
+			<p>Gumagawa ng mga website, nag-i-install ng mga serbisyo at nagpapatakbo ng iba pang operasyong nangangailangan ng root.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-steps">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// magsimula</span>
+		<h2 id="lp-steps">Mula sa bagong VPS hanggang sa una mong site</h2>
+	</div>
+	<ol class="lp-steps">
+		<li>
+			<h3>I-install</h3>
+			<p>Patakbuhin ang install command bilang root. Ise-set up nito ang parehong serbisyo at isang self-signed na certificate.</p>
+		</li>
+		<li>
+			<h3>Gawin ang administrator</h3>
+			<p>Buksan ang setup link na ipinapakita ng installer at gawin ang iyong account.</p>
+		</li>
+		<li>
+			<h3>Idagdag ang kailangan mo</h3>
+			<p>Mag-install ng PHP, Node.js o database mula sa pahina ng Mga Serbisyo, pagkatapos ay magdagdag ng website.</p>
+		</li>
+	</ol>
+</section>
+
+<section class="lp-section" aria-labelledby="lp-reqs">
+	<div class="lp-head">
+		<span class="lp-eyebrow">// compatibility</span>
+		<h2 id="lp-reqs">Mga Kinakailangan</h2>
+	</div>
+	<div class="lp-reqs">
+		<div>
+			<h3>Operating system</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
+			</ul>
+		</div>
+		<div>
+			<h3>Server</h3>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 o arm64</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1 GB RAM o higit pa</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Root access</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="lp-cta" aria-labelledby="lp-cta">
+	<h2 id="lp-cta">Handa ka na bang i-set up ang iyong server?</h2>
+	<p>Sundin ang gabay sa pag-install, o subukan muna ang bawat pahina ng panel sa live demo. Hindi ito nangangailangan ng server.</p>
+	<div class="lp-actions">
+		<a class="lp-btn lp-btn-primary" href="/install/">I-install na ngayon<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">Subukan ang live demo</a>
+		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
+		<a class="lp-btn lp-btn-secondary" href="https://ko-fi.com/marixdev" target="_blank" rel="noopener noreferrer">Suportahan ang Mini Panel sa Ko-fi</a>
+	</div>
+</section>
+
+</div>

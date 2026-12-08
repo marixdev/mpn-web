@@ -4,22 +4,21 @@
 export const REPO = 'marixdev/mini-panel';
 export const RELEASES_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
 
-// The changelog in each language of the site. From 1.2.0 English is the original in the repository (CHANGELOG.md, the
-// release notes come from it); Vietnamese and Chinese are its translations, kept beside it.
-export const CHANGELOG_FILES: Record<string, string> = {
-	vi: 'CHANGELOG.vi.md',
-	en: 'CHANGELOG.md',
-	'zh-CN': 'CHANGELOG.zh.md',
-};
+// The changelog in each language of the site. English is the original in the repository root (CHANGELOG.md, the release
+// notes come from it); the translations are in its translations/ folder (translations/CHANGELOG.<code>.md).
+import { LOCALES } from './locales';
+
+export function changelogFile(lang: string): string {
+	const code = LOCALES.find((l) => l.lang === lang)?.changelog ?? 'en';
+	return code === 'en' ? 'CHANGELOG.md' : `translations/CHANGELOG.${code}.md`;
+}
 
 export function changelogUrl(lang: string): string {
-	const file = CHANGELOG_FILES[lang] ?? CHANGELOG_FILES.en;
-	return `https://raw.githubusercontent.com/${REPO}/main/${file}`;
+	return `https://raw.githubusercontent.com/${REPO}/main/${changelogFile(lang)}`;
 }
 
 export function changelogPageUrl(lang: string): string {
-	const file = CHANGELOG_FILES[lang] ?? CHANGELOG_FILES.en;
-	return `https://github.com/${REPO}/blob/main/${file}`;
+	return `https://github.com/${REPO}/blob/main/${changelogFile(lang)}`;
 }
 
 const SEMVER = /^\d+\.\d+\.\d+$/;

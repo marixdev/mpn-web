@@ -1,0 +1,60 @@
+---
+title: Onglet Vue d'ensemble
+description: État, paramètres PHP/Node.js/Python et options d'un site web.
+---
+
+Ouvrez un site web depuis la page [Sites web](/websites/) pour accéder à l'onglet **Vue d'ensemble**, l'onglet par défaut de la page de détail d'un site web.
+
+## Informations d'état
+
+- **État** : En cours d'exécution / Arrêté (pour Node.js et Python. Les sites PHP et statiques sont toujours « en cours d'exécution », car ils sont servis par le nginx/PHP-FPM partagé).
+- **Utilisation du disque** : taille totale du répertoire personnel du site web. Pour les très gros répertoires, le panneau affiche « trop volumineux pour être mesuré rapidement » afin que la page ne se bloque pas.
+- **Certificat SSL** : nombre de jours restants, ou « Aucun certificat ».
+- **Dernière sauvegarde** : heure de la dernière sauvegarde réussie.
+
+## Paramètres selon le type de site web
+
+### PHP
+
+- **Version de PHP** : passez rapidement d'une version installée à une autre.
+- **Paramètres courants** : `memory_limit`, `max_execution_time`, `upload_max_filesize` et similaires. Le panneau limite chaque site web aux paramètres PHP pris en charge.
+- **Autres paramètres** : options php.ini moins courantes, masquées par défaut.
+
+### Node.js
+
+- **Version de Node.js**
+- **Fichier d'entrée** : chemin relatif à la racine du document, par exemple `server.js` ou `dist/index.js`.
+- **Port de l'application** : laissez-le vide et l'application écoute sur le socket Unix `/run/mpn-app/<website>/app.sock`, que seul Nginx peut atteindre (valeur par défaut pour les nouveaux sites web depuis la version 1.2.0). Le chemin se trouve dans la variable d'environnement `SOCKET`, et `PORT` contient le même chemin, de sorte que `server.listen(process.env.PORT)` de Node.js continue de fonctionner. Saisissez un numéro de port et l'application écoute sur `127.0.0.1` au port `PORT`. Sur AlmaLinux, Rocky Linux et CentOS Stream, les applications utilisent toujours un port.
+- **RAM maximale** : une application qui dépasse cette limite est arrêtée puis redémarrée automatiquement.
+
+### Python
+
+- **Version de Python**
+- **Fichier d'entrée** : un chemin, ou `-m module_name`. L'application s'exécute dans l'environnement virtuel propre au site web (`~/venv`).
+- **Port de l'application** : comme pour Node.js, vide signifie un socket Unix. Une application Python lit le chemin depuis `SOCKET`, par exemple `gunicorn --bind unix:$SOCKET app:app`.
+
+### Proxy inverse
+
+- **Adresse en amont** : l'adresse HTTP/HTTPS vers laquelle Nginx transmet les requêtes.
+
+## Racine du document
+
+Par défaut, `htdocs`. Vous pouvez passer à un sous-répertoire, par exemple `public` pour Laravel. Le panneau crée le répertoire s'il n'existe pas.
+
+## Application des modifications
+
+Cliquez sur **Enregistrer les paramètres**. Le panneau reconstruit la configuration et la valide avant de la charger. Si la validation échoue (par exemple, `nginx -t` signale une erreur), le panneau **conserve la configuration en cours d'exécution** et affiche l'erreur détaillée, de sorte que le site web n'est pas interrompu.
+
+## Suppression d'un site web
+
+La section **Supprimer le site web** se trouve en bas de l'onglet et nécessite de saisir le nom du site web pour confirmer. Par défaut, elle supprime uniquement la configuration et retire le site du panneau. Cochez « Supprimer également le compte système, le répertoire personnel et tous les fichiers » pour tout supprimer.
+
+## Redis et Memcached par site web
+
+À partir de la version 1.2.7, installez d'abord **Redis** ou **Memcached** depuis la page **Services**. Ouvrez ensuite l'onglet **Vue d'ensemble** d'un site web et activez le cache dont il a besoin. Choisissez une valeur de mémoire comprise entre **16 et 2048 Mo** ; le formulaire propose **64 Mo** par défaut. Le panneau affiche le chemin du socket que l'application doit utiliser. Votre application ou votre extension doit être configurée pour se connecter à ce socket ; activer un cache ne configure pas automatiquement la mise en cache de l'application.
+
+Chaque site web exécute sa propre instance sous son propre compte système, sur un socket Unix privé. Il s'agit d'instances distinctes, et non d'un cache partagé exposé sur un port TCP public.
+
+Les processus de cache appartiennent à la même `mpn-bg.slice` que les workers d'arrière-plan des sites web. Leur mémoire est donc comptabilisée dans le budget combiné des services d'arrière-plan (40 % de la RAM du serveur par défaut), au lieu de constituer une allocation supplémentaire. MariaDB/MySQL, PostgreSQL et PHP-FPM restent en dehors de ce pool. Consultez [Services d'arrière-plan](/websites/background/) avant de dimensionner les caches sur un petit VPS.
+
+Désactivez un cache depuis ce même onglet Vue d'ensemble lorsque le site n'en a plus besoin.

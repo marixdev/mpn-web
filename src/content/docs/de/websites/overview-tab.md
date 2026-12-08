@@ -1,0 +1,60 @@
+---
+title: Registerkarte „Übersicht"
+description: Status, PHP-/Node.js-/Python-Einstellungen und Optionen für eine Website.
+---
+
+Öffnen Sie eine Website über die Seite [Websites](/websites/), um zur Registerkarte **Übersicht** zu gelangen, der Standardregisterkarte der Website-Detailseite.
+
+## Statusinformationen
+
+- **Status**: Läuft / Gestoppt (für Node.js und Python. PHP- und statische Websites „laufen" immer, da sie vom gemeinsam genutzten nginx/PHP-FPM ausgeliefert werden).
+- **Speicherplatznutzung**: Gesamtgröße des Home-Verzeichnisses der Website. Bei sehr großen Verzeichnissen zeigt das Panel „zu groß für eine schnelle Messung" an, damit die Seite nicht hängen bleibt.
+- **SSL-Zertifikat**: verbleibende Tage oder „Kein Zertifikat".
+- **Letztes Backup**: Zeitpunkt des letzten erfolgreichen Backups.
+
+## Einstellungen nach Website-Typ
+
+### PHP
+
+- **PHP-Version**: schnelles Wechseln zwischen installierten Versionen.
+- **Allgemeine Einstellungen**: `memory_limit`, `max_execution_time`, `upload_max_filesize` und ähnliche. Das Panel beschränkt jede Website auf die unterstützten PHP-Einstellungen.
+- **Weitere Einstellungen**: weniger gebräuchliche php.ini-Optionen, standardmäßig ausgeblendet.
+
+### Node.js
+
+- **Node.js-Version**
+- **Einstiegsdatei**: Pfad relativ zum Document Root, z. B. `server.js` oder `dist/index.js`.
+- **Anwendungsport**: Lassen Sie das Feld leer, dann lauscht die App auf dem Unix-Socket `/run/mpn-app/<website>/app.sock`, den nur Nginx erreichen kann (Standard für neue Websites ab 1.2.0). Der Pfad steht in der Umgebungsvariable `SOCKET`, und `PORT` enthält denselben Pfad, sodass `server.listen(process.env.PORT)` in Node.js weiterhin funktioniert. Geben Sie eine Portnummer ein, lauscht die App auf `127.0.0.1` unter `PORT`. Unter AlmaLinux, Rocky Linux und CentOS Stream verwenden Apps immer einen Port.
+- **Maximaler RAM**: Eine Anwendung, die dieses Limit überschreitet, wird gestoppt und automatisch neu gestartet.
+
+### Python
+
+- **Python-Version**
+- **Einstiegsdatei**: ein Pfad oder `-m module_name`. Die App läuft in der eigenen virtuellen Umgebung (virtualenv) der Website (`~/venv`).
+- **Anwendungsport**: wie bei Node.js bedeutet leer einen Unix-Socket. Eine Python-App liest den Pfad aus `SOCKET`, zum Beispiel `gunicorn --bind unix:$SOCKET app:app`.
+
+### Reverse-Proxy
+
+- **Upstream-Adresse**: die HTTP-/HTTPS-Adresse, an die Nginx Anfragen weiterleitet.
+
+## Document Root
+
+Standardmäßig `htdocs`. Sie können zu einem Unterverzeichnis wechseln, zum Beispiel `public` für Laravel. Das Panel erstellt das Verzeichnis, falls es nicht existiert.
+
+## Änderungen anwenden
+
+Klicken Sie auf **Einstellungen speichern**. Das Panel erstellt die Konfiguration neu und validiert sie vor dem Laden. Schlägt die Validierung fehl (zum Beispiel meldet `nginx -t` einen Fehler), **behält das Panel die laufende Konfiguration bei** und zeigt den detaillierten Fehler an, sodass die Website nicht unterbrochen wird.
+
+## Eine Website löschen
+
+Der Abschnitt **Website löschen** befindet sich am Ende der Registerkarte und erfordert zur Bestätigung die Eingabe des Website-Namens. Standardmäßig werden nur die Konfiguration entfernt und die Website im Panel abgemeldet. Aktivieren Sie „Auch das Systemkonto, das Home-Verzeichnis und alle Dateien löschen", um alles zu entfernen.
+
+## Redis und Memcached pro Website
+
+Ab 1.2.7 installieren Sie zuerst **Redis** oder **Memcached** auf der Seite **Dienste**. Öffnen Sie dann die Registerkarte **Übersicht** einer Website und aktivieren Sie den benötigten Cache. Wählen Sie einen Speicherwert zwischen **16 und 2048 MB**; das Formular verwendet standardmäßig **64 MB**. Das Panel zeigt den Socket-Pfad an, den die Anwendung verwenden soll. Ihre Anwendung oder Ihr Plugin muss so konfiguriert sein, dass sie sich mit diesem Socket verbindet; das Aktivieren eines Caches konfiguriert das Caching der Anwendung nicht automatisch.
+
+Jede Website betreibt ihre eigene Instanz unter ihrem eigenen Systemkonto, auf einem privaten Unix-Socket. Dies sind getrennte Instanzen, kein gemeinsam genutzter Cache, der über einen öffentlichen TCP-Port erreichbar ist.
+
+Cache-Prozesse gehören zum selben `mpn-bg.slice` wie die Hintergrund-Worker der Website. Ihr Speicher wird daher auf das gemeinsame Budget für Hintergrunddienste angerechnet (standardmäßig 40 % des Server-RAMs), anstatt ein zusätzliches Kontingent zu bieten. MariaDB/MySQL, PostgreSQL und PHP-FPM bleiben außerhalb dieses Pools. Siehe [Hintergrunddienste](/websites/background/), bevor Sie Caches auf einem kleinen VPS dimensionieren.
+
+Schalten Sie einen Cache auf derselben Registerkarte „Übersicht" aus, wenn die Website ihn nicht mehr benötigt.

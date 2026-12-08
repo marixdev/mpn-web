@@ -3,18 +3,15 @@
 // JavaScript and search engines see it; the browser then fetches the file again and replaces the list when the
 // repository has changed since the build. The first heading and intro of the file are dropped: the page has its own.
 import { marked } from 'marked';
-import { changelog, changelogPageUrl, changelogUrl } from '../lib/release';
+import { changelog, changelogFile, changelogPageUrl, changelogUrl } from '../lib/release';
+import { textsFor } from '../lib/locales';
 
 interface Props {
 	lang: string;
 }
 const { lang } = Astro.props;
-const text: Record<string, { source: string; failed: string }> = {
-	vi: { source: 'Nguồn: CHANGELOG.vi.md trên GitHub', failed: 'Không tải được nhật ký thay đổi. Xem trực tiếp trên GitHub:' },
-	en: { source: 'Source: CHANGELOG.md on GitHub', failed: 'The changelog could not be loaded. Read it on GitHub:' },
-	'zh-CN': { source: '来源：GitHub 上的 CHANGELOG.zh.md', failed: '无法加载更新日志。请在 GitHub 上查看：' },
-};
-const t = text[lang] ?? text.en;
+const t0 = textsFor(lang);
+const t = { source: t0.source.replace('{file}', changelogFile(lang).split('/').pop()!), failed: t0.failed };
 const page = changelogPageUrl(lang);
 
 // body drops everything before the first release heading and the link references at the end.

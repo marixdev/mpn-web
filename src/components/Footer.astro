@@ -3,31 +3,17 @@
 // remembers the language a visitor picks, so the server stops choosing one for them by their IP address.
 import Default from '@astrojs/starlight/components/Footer.astro';
 import Analytics from './Analytics.astro';
+import { textsFor } from '../lib/locales';
 
-const communityLabels: Record<string, string> = { vi: 'Cộng đồng Mini Panel', en: 'Mini Panel community', 'zh-CN': 'Mini Panel 社区' };
-const communityLabel = communityLabels[Astro.locals.starlightRoute.lang] ?? communityLabels.en;
+const t = textsFor(Astro.locals.starlightRoute.lang);
+const communityLabel = t.community;
 const TELEGRAM = 'https://t.me/minipanelbiz';
-const forumLabels: Record<string, string> = {
- vi: 'Diễn đàn cộng đồng',
- en: 'Community forum',
- 'zh-CN': '社区论坛',
-};
-const forumLabel = forumLabels[Astro.locals.starlightRoute.lang] ?? forumLabels.en;
-const labels: Record<string, string> = {
-	vi: 'Tham gia nhóm Telegram',
-	en: 'Join us on Telegram',
-	'zh-CN': '加入 Telegram 群组',
-};
-const label = labels[Astro.locals.starlightRoute.lang] ?? labels.en;
+const forumLabel = t.forum;
+const label = t.telegram;
 
 // The servers the panel is built and tested on are given by DataPacket.
 const SPONSOR = 'https://www.datapacket.net/';
-const sponsorLabels: Record<string, string> = {
-	vi: 'VPS được tài trợ bởi',
-	en: 'VPS sponsored by',
-	'zh-CN': 'VPS 赞助商：',
-};
-const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorLabels.en;
+const sponsorLabel = t.vps;
 ---
 
 <Default><slot /></Default>
@@ -35,6 +21,8 @@ const sponsorLabel = sponsorLabels[Astro.locals.starlightRoute.lang] ?? sponsorL
  <a href="https://forum.mpanel.biz/" target="_blank" rel="noopener noreferrer">{forumLabel}</a>
  <span aria-hidden="true">·</span>
  <a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a>
+ <span aria-hidden="true">·</span>
+ <a href="https://ko-fi.com/marixdev" target="_blank" rel="noopener noreferrer">{t.support}</a>
 </p>
 <p class="sponsor">
 	<span>{sponsorLabel}</span>

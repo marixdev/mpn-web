@@ -6,13 +6,24 @@ import { readFileSync, mkdirSync } from 'node:fs';
 
 const W = 1200, H = 630;
 const logo = readFileSync('src/assets/logo.svg', 'utf8').replace(/^<svg /, '<svg width="96" height="67" ');
-const font = "'Segoe UI', Arial, 'Microsoft YaHei', sans-serif";
+const font = "'Segoe UI', Arial, 'Microsoft YaHei', 'Yu Gothic', 'Malgun Gothic', 'Leelawadee UI', sans-serif";
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const langs = {
 	en: { lines: ['Lightweight control panel', 'for your VPS'], sub: 'Websites, databases, email and SSL. One file, written in Go.' },
 	vi: { lines: ['Bảng điều khiển VPS', 'gọn nhẹ, một tệp'], sub: 'Website, cơ sở dữ liệu, email và SSL. Viết bằng Go.' },
 	zh: { lines: ['轻量级 VPS 控制面板', '单个文件即可运行'], sub: '网站、数据库、邮件和 SSL，用 Go 编写。' },
+	ja: { lines: ['軽量な VPS コントロールパネル', '1 つのファイルで動作'], sub: 'ウェブサイト、データベース、メール、SSL。Go 製。' },
+	ko: { lines: ['가벼운 VPS 컨트롤 패널', '파일 하나로 실행'], sub: '웹사이트, 데이터베이스, 이메일, SSL. Go로 작성.' },
+	de: { lines: ['Schlankes Control-Panel', 'für Ihren VPS'], sub: 'Websites, Datenbanken, E-Mail und SSL. Eine Datei, in Go.' },
+	fr: { lines: ['Panneau de contrôle léger', 'pour votre VPS'], sub: 'Sites, bases de données, e-mail et SSL. Un fichier, en Go.' },
+	es: { lines: ['Panel de control ligero', 'para su VPS'], sub: 'Sitios, bases de datos, correo y SSL. Un archivo, en Go.' },
+	'pt-BR': { lines: ['Painel de controle leve', 'para o seu VPS'], sub: 'Sites, bancos de dados, e-mail e SSL. Um arquivo, em Go.' },
+	id: { lines: ['Panel kontrol ringan', 'untuk VPS Anda'], sub: 'Situs web, basis data, email, dan SSL. Satu berkas, ditulis dengan Go.' },
+	ru: { lines: ['Лёгкая панель управления', 'для вашего VPS'], sub: 'Сайты, базы данных, почта и SSL. Один файл, на Go.' },
+	tr: { lines: ['VPS’iniz için hafif', 'kontrol paneli'], sub: 'Web siteleri, veritabanları, e-posta ve SSL. Tek dosya, Go ile.' },
+	th: { lines: ['แผงควบคุม VPS น้ำหนักเบา', 'ไฟล์เดียวก็ใช้งานได้'], sub: 'เว็บไซต์ ฐานข้อมูล อีเมล และ SSL เขียนด้วย Go' },
+	fil: { lines: ['Magaang control panel', 'para sa iyong VPS'], sub: 'Mga website, database, email at SSL. Isang file, sa Go.' },
 };
 
 mkdirSync('public/og', { recursive: true });

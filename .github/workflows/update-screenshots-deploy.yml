@@ -1,0 +1,82 @@
+name: Update Screenshots & Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [capture, deploy]
+        default: capture
+      reviewed:
+        description: Confirm existing repository images have been reviewed for public release (deploy only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: mpn-screenshots-deploy
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: inputs.mode == 'capture'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+      - name: Capture into temporary directory
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          MPN_BASE: ${{ secrets.MPN_BASE }}
+          MPN_USER: ${{ secrets.MPN_USER }}
+          MPN_PASS: ${{ secrets.MPN_PASS }}
+          MPN_SITE: ${{ secrets.MPN_SITE }}
+          MPN_OUTPUT: ${{ runner.temp }}/mpn-capture
+        run: |
+          set -eu
+          : "${MPN_BASE:?}" "${MPN_USER:?}" "${MPN_PASS:?}" "${MPN_SITE:?}"
+          [[ "$MPN_BASE" == https://* ]]
+          node scripts/shoot-unified.mjs
+      - name: Encrypt screenshots for private manual review
+        env:
+          MPN_REVIEW_KEY: ${{ secrets.MPN_REVIEW_KEY }}
+        run: |
+          set -eu
+          : "${MPN_REVIEW_KEY:?}"
+          tar -C "$RUNNER_TEMP/mpn-capture" -czf - . | openssl enc -aes-256-cbc -salt -pbkdf2 -iter 600000 -pass env:MPN_REVIEW_KEY -out "$RUNNER_TEMP/screenshots.tar.gz.enc"
+          rm -rf "$RUNNER_TEMP/mpn-capture"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-screenshots
+          path: ${{ runner.temp }}/screenshots.tar.gz.enc
+          retention-days: 1
+  deploy:
+    if: inputs.mode == 'deploy' && inputs.reviewed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+      - name: Deploy through Panel
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          MPN_BASE: ${{ secrets.MPN_BASE }}
+          MPN_USER: ${{ secrets.MPN_USER }}
+          MPN_PASS: ${{ secrets.MPN_PASS }}
+          MPN_SITE: ${{ secrets.MPN_DEPLOY_SITE }}
+        run: |
+          set -eu
+          : "${MPN_BASE:?}" "${MPN_USER:?}" "${MPN_PASS:?}" "${MPN_SITE:?}"
+          [[ "$MPN_BASE" == https://* ]]
+          sed -i "s/acceptInsecureCerts: true/acceptInsecureCerts: false/; s/--ignore-certificate-errors/--no-sandbox/" scripts/deploy-fm.mjs
+          (cd dist && zip -qr "$RUNNER_TEMP/mpn-${GITHUB_RUN_ID}.zip" .)
+          node scripts/deploy-fm.mjs "$RUNNER_TEMP/mpn-${GITHUB_RUN_ID}.zip" > "$RUNNER_TEMP/deploy.log" 2>&1 || { echo "Deploy failed"; exit 1; }
+          curl --fail --silent --show-error --output /dev/null https://mpanel.biz/

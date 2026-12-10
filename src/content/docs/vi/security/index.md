@@ -30,6 +30,14 @@ Khi đã có chứng chỉ, thẻ hiển thị tên miền, nguồn chứng ch�
 
 Panel kiểm tra DNS trước. Nếu tên miền chưa trỏ về máy chủ, panel báo lỗi thay vì gửi yêu cầu để bị từ chối. Khi xác nhận, panel mở một khối Nginx ở cổng 80 chỉ dành cho tên miền của panel, phản hồi yêu cầu xác thực của Let's Encrypt và chuyển các yêu cầu khác sang cổng của panel. Trong mục này, Mini Panel chỉ hỗ trợ cấp chứng chỉ cho tên miền.
 
+### Cloudflare Tunnel hoặc reverse proxy
+
+Trong **Bảo mật**, thêm tên miền công khai ở mục **Tên panel sau proxy**. Nhờ đó Mini Panel chấp nhận tên miền dù chưa cấp chứng chỉ. Cấu hình proxy giữ nguyên header Host công khai và kết nối HTTPS tới panel.
+
+Để cấp chứng chỉ Let's Encrypt, nhập token Cloudflare có quyền **Zone:Read** và **DNS:Edit** trên zone tương ứng. Panel dùng DNS-01 để cấp và gia hạn, nên luồng này không cần HTTP-01 hay mở cổng 80. Nếu dùng Cloudflare Origin CA, dán chứng chỉ trong biểu mẫu chứng chỉ riêng và chọn ô **Cài dù chuỗi chứng chỉ không được trình duyệt tin cậy**.
+
+Chỉ bật **Dùng IP người truy cập qua Cloudflare Tunnel** khi proxy cục bộ được tin cậy để thay thế header `CF-Connecting-IP`. Nginx kiểm tra nguồn header trước khi panel dùng IP đó để giới hạn đăng nhập.
+
 ### Dán chứng chỉ riêng
 
 Điền tên miền, rồi ba ô **Chứng chỉ**, **Khoá riêng** và **Chuỗi trung gian** (tuỳ chọn) giống như ở tab [SSL của website](/vi/websites/ssl/). Chứng chỉ phải phủ đúng tên miền ở trên. Với chứng chỉ gốc của Cloudflare hoặc CA riêng, tick ô cài dù chuỗi không được trình duyệt tin cậy.

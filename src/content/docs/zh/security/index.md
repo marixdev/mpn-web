@@ -21,6 +21,14 @@ description: 面板自身的 SSL 证书、带 OWASP 规则的 ModSecurity Web �
 
 证书安装后，卡片会显示域名、来源和可访问地址。如果证书**不涵盖**正在使用的域名，将显示警告。
 
+### Cloudflare Tunnel 或反向代理
+
+在 **安全** 页面的 **代理后的面板主机名** 中填写外部域名。面板无需先签发证书即可接受该域名。请让代理保留公开的 Host 请求头，并通过 HTTPS 连接到面板源站。
+
+签发 Let's Encrypt 证书时，可以填写具有对应 DNS 区域 **Zone:Read** 和 **DNS:Edit** 权限的 Cloudflare API 令牌。面板将通过 DNS-01 签发和续期，无需开放公共的 80 端口。使用 Cloudflare Origin CA 时，请在自定义证书表单中勾选允许安装浏览器不信任的证书链。
+
+仅在可信的本地代理会替换 `CF-Connecting-IP` 请求头时启用访客 IP 恢复。Nginx 检查请求来源后，面板才会将此 IP 用于登录限速。
+
 ### 使用 Let's Encrypt 签发
 
 1. 为面板选择一个独立的域名，例如 `panel.example.com`。不要使用网站的域名，面板会拒绝。

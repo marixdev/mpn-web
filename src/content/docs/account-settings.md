@@ -33,4 +33,4 @@ Sign in to the server over SSH and run the command shown on the Settings page to
 
 ## Updating the panel
 
-Updating has its own page: click **Update** in the main menu. It shows the running version. Click **Check for updates**; when a new release is out, click **Update**. See [Installation › Updating](/install/#updating) for how the panel checks the signature and goes back to the old program.
+Updating has its own page: open **About & Updates** in the main menu. It explains what Mini Panel is and contains the update controls. Click **Check for updates**; when a new release is out, click **Update**. See [Installation › Updating](/install/#updating) for how the panel checks the signature and goes back to the old program.

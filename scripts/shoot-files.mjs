@@ -27,7 +27,7 @@ const renameUser = (page, from, to) => page.evaluate((from, to) => {
 
 try {
   for (const lang of (process.env.MPN_LANGS ?? 'vi,en,zh').split(',')) {
-    const out = ROOT + lang + '/';
+    const out = ROOT + (lang === 'pt' ? 'pt-BR' : lang) + '/';
     mkdirSync(out, { recursive: true });
     const ctx = await browser.createBrowserContext();
     const page = await ctx.newPage();

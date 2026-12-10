@@ -13,6 +13,7 @@ const SITE = process.env.MPN_SITE ?? 'demo-com';
 const SHOW = process.env.MPN_SHOW_NAME ?? 'admin';
 
 const pages = [
+  ['/dashboard', 'dashboard'],
   ['/sites/new', 'sites-new'],
   ['/', 'websites'],
   ['/services', 'services'],
@@ -20,7 +21,6 @@ const pages = [
   ['/firewall', 'firewall'],
   ['/security', 'security'],
   ['/email', 'email'],
-  ['/email/cf?domain=example.com', 'email-cf'],
   ['/settings', 'settings'],
   ['/users', 'users'],
   ['/activity', 'activity'],
@@ -68,7 +68,7 @@ const rename = (page) =>
 
 try {
   for (const lang of (process.env.MPN_LANGS ?? 'vi,en,zh').split(',')) {
-    const out = ROOT + lang + '/';
+    const out = ROOT + (lang === 'pt' ? 'pt-BR' : lang) + '/';
     mkdirSync(out, { recursive: true });
     const ctx = await browser.createBrowserContext();
     const page = await ctx.newPage();
@@ -77,11 +77,10 @@ try {
     const shoot = async (path, name) => {
       const res = await page.goto(BASE + path, { waitUntil: 'networkidle2', timeout: 30000 });
       const at = page.url().replace(BASE, '');
-      if (res?.status() !== 200 || at.split('?')[0] !== path) {
-        console.log(lang, name, res?.status(), at, 'SKIPPED');
-        return;
+      if (res?.status() !== 200 || at.split('?')[0] !== path.split('?')[0]) {
+        throw new Error(`${lang} ${name}: HTTP ${res?.status()} at ${at}`);
       }
-      await new Promise((r) => setTimeout(r, 500));
+      await page.evaluate(() => document.fonts.ready);
       await rename(page);
       // The panel footer sticks to the bottom of the viewport, so a full-page shot of a long page would show it in the
       // middle. Make the viewport as tall as the page first so the footer lands at the bottom.
@@ -95,6 +94,17 @@ try {
       await page.setViewport({ width: 1440, height: 900 });
       console.log(lang, name, res.status(), at);
     };
+
+    if (process.env.MPN_SETUP_BASE && process.env.MPN_SETUP_KEY) {
+      const setup = new URL('/setup', process.env.MPN_SETUP_BASE);
+      await page.setCookie({ name: 'mpn_language', value: lang, url: setup.origin });
+      setup.searchParams.set('t', process.env.MPN_SETUP_KEY);
+      const res = await page.goto(setup.href, { waitUntil: 'networkidle2' });
+      if (res?.status() !== 200 || new URL(page.url()).search || !(await page.$('form[action="/setup"]'))) {
+        throw new Error(`${lang} setup page was not ready`);
+      }
+      await page.screenshot({ path: out + 'setup.png', fullPage: true });
+    }
 
     await shoot('/login', 'login');
     await page.type('#user', process.env.MPN_USER);

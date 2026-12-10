@@ -33,4 +33,4 @@ Cần cả mật khẩu và mã hiện tại, để người khác lấy đượ
 
 ## Cập nhật panel
 
-Cập nhật có trang riêng: nhấn **Cập nhật** trên menu chính. Trang này cho biết phiên bản đang chạy. Nhấn **Kiểm tra bản mới**; nếu có bản mới, nhấn **Cập nhật**. Xem [Cài đặt › Cập nhật](/vi/install/#cập-nhật) để biết panel kiểm chữ ký và quay lại bản cũ thế nào.
+Cập nhật có trang riêng: nhấn **Thông tin & Cập nhật** trên menu chính. Trang này cho biết phiên bản đang chạy. Nhấn **Kiểm tra bản mới**; nếu có bản mới, nhấn **Cập nhật**. Xem [Cài đặt › Cập nhật](/vi/install/#cập-nhật) để biết panel kiểm chữ ký và quay lại bản cũ thế nào.

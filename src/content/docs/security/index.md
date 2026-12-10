@@ -52,6 +52,14 @@ A sign-in session is tied to the address it was created on. After changing the c
 ### Return to self-signed
 
 Open **Return to self-signed certificate** and click **Use self-signed certificate**. The panel stops responding on that domain and is reachable only by IP address with the self-signed certificate.
+### Cloudflare Tunnel or reverse proxy
+
+In **Security**, add the public hostname under **Panel hostname behind a proxy**. This lets Mini Panel accept the hostname without issuing a certificate. Configure the reverse proxy to preserve the public Host header and use HTTPS to the panel origin.
+
+For a Let's Encrypt certificate, enter a Cloudflare API token with **Zone:Read** and **DNS:Edit** for the relevant zone. The panel then uses DNS-01 for issuance and renewal, so HTTP-01 and a public port 80 are unnecessary. For a Cloudflare Origin CA certificate, use the custom certificate form and select the option to install a chain browsers do not trust.
+
+Leave tunnel visitor IP restoration off unless the local proxy can be trusted to replace `CF-Connecting-IP`. The open-source panel validates the header's source in Nginx before using the address for login throttling.
+
 
 ## Web application firewall
 

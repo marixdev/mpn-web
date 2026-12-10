@@ -1,0 +1,65 @@
+name: Refresh Mini Panel screenshots
+
+on:
+  push:
+    branches:
+      - 'screenshots/v*'
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: marixdev/mpn-demo
+          ref: 75d86c7d16ac5bfb9541d086ca881ef91bdfa6c6
+          submodules: recursive
+          fetch-depth: 0
+          path: .demo-checkout
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: .demo-checkout/mini-panel/go.mod
+          cache-dependency-path: .demo-checkout/mini-panel/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Capture demo and first-run pages in all languages
+        run: |
+          set -euo pipefail
+          expected="${GITHUB_REF_NAME#screenshots/}"
+          test "$(git -C .demo-checkout/mini-panel describe --tags --exact-match)" = "$expected"
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+          npm ci
+          export CHROME="$(command -v google-chrome)"
+          sh scripts/refresh-screenshots.sh .demo-checkout
+      - name: Build and check the website
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          npm run build
+          test -s dist/index.html
+          test -s dist/vi/security/index.html
+          test -s dist/zh/security/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mpanel-biz-dist
+          path: dist
+      - name: Commit regenerated screenshots and sync main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/screenshots public/og
+          test "$(git diff --cached --name-only -- src/assets/screenshots | wc -l)" -ge 392
+          git commit -m "Refresh Mini Panel screenshots for ${GITHUB_REF_NAME#screenshots/}"
+          git push origin "HEAD:refs/heads/main"

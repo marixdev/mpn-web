@@ -3,7 +3,7 @@
 // JavaScript and search engines see it; the browser then fetches the file again and replaces the list when the
 // repository has changed since the build. The first heading and intro of the file are dropped: the page has its own.
 import { marked } from 'marked';
-import { changelog, changelogFile, changelogPageUrl, changelogUrl } from '../lib/release';
+import { changelog } from '../lib/release';
 import { textsFor } from '../lib/locales';
 
 interface Props {
@@ -11,15 +11,16 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t0 = textsFor(lang);
-const t = { source: t0.source.replace('{file}', changelogFile(lang).split('/').pop()!), failed: t0.failed };
-const page = changelogPageUrl(lang);
+const source = await changelog(lang);
+const t = { source: t0.source.replace('{file}', source.file), failed: t0.failed };
+const page = source.page;
 
 // body drops everything before the first release heading and the link references at the end.
 function body(md: string): string {
 	const start = md.search(/^## \[/m);
 	return (start >= 0 ? md.slice(start) : md).replace(/^\[[^\]]+\]:\s+\S+\s*$/gm, '').trim();
 }
-const md = await changelog(lang);
+const md = source.text;
 // Links in the file are relative to the repository (README.zh.md); point them at GitHub so they work on this site.
 const html = md
 	? (await marked.parse(body(md), { gfm: true })).replace(
@@ -29,7 +30,7 @@ const html = md
 	: '';
 ---
 
-<div class="changelog" data-changelog data-src={changelogUrl(lang)}>
+<div class="changelog" data-changelog data-src={source.url}>
 	{
 		html ? (
 			<div class="changelog-body" data-changelog-body set:html={html} />

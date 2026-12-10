@@ -35,14 +35,6 @@ MPN_BASE=https://<máy chủ>:2610 MPN_USER=... MPN_PASS=... MPN_SITE=<website> 
 
 Trang nào không trả về 200 đúng địa chỉ yêu cầu thì bị bỏ qua, ảnh cũ được giữ nguyên.
 
-## GoatCounter
-
-Điểm thu mặc định là `https://mpanel.goatcounter.com/count` cho `mpanel.biz`, không cần cấu hình hay khoá API. Muốn dùng site GoatCounter khác, chép `.env.example` thành `.env` và đặt `PUBLIC_GOATCOUNTER_ENDPOINT` bằng địa chỉ `data-goatcounter` trong mã cài đặt của site đó. Đặt chuỗi rỗng để dựng không có theo dõi.
-
-Theo dõi chỉ bật trong bản dựng production và dùng chung cho mọi ngôn ngữ. Chân trang hiển thị tổng lượt xem toàn site qua bộ đếm công khai của GoatCounter. Cần bật "Allow adding visitor counts on your website" trong cài đặt site GoatCounter; khi chưa bật hoặc yêu cầu lỗi, chân trang hiện dấu gạch. GoatCounter có thể lưu đệm số đếm tối đa bốn giờ. Thống kê chi tiết vẫn xem trong bảng điều khiển GoatCounter.
-
-Sau khi triển khai, mở website và kiểm tra bảng điều khiển với trình chặn quảng cáo đã tắt.
-
 Để chụp đủ giao diện demo và màn hình thiết lập bằng dữ liệu mẫu, chạy từ repo này với bản checkout `mpn-demo` đã có submodule và Chromium:
 
 ```sh
@@ -50,3 +42,11 @@ CHROME=/path/to/chrome sh scripts/refresh-screenshots.sh ../mpn-demo
 ```
 
 Workflow **Refresh Mini Panel screenshots** chạy khi đẩy nhánh `screenshots/vX.Y.Z`. Workflow kiểm tra tag của demo, chụp 14 ngôn ngữ, build site, lưu gói `mpanel-biz-dist` và đồng bộ ảnh lên `main` bằng fast-forward. Gói `dist` được triển khai riêng lên máy chủ mpanel.biz.
+
+## GoatCounter
+
+Điểm thu mặc định là `https://mpanel.goatcounter.com/count` cho `mpanel.biz`, không cần cấu hình hay khoá API. Muốn dùng site GoatCounter khác, chép `.env.example` thành `.env` và đặt `PUBLIC_GOATCOUNTER_ENDPOINT` bằng địa chỉ `data-goatcounter` trong mã cài đặt của site đó. Đặt chuỗi rỗng để dựng không có theo dõi.
+
+Theo dõi chỉ bật trong bản dựng production và dùng chung cho mọi ngôn ngữ. Chân trang hiển thị tổng lượt xem toàn site qua bộ đếm công khai của GoatCounter. Cần bật "Allow adding visitor counts on your website" trong cài đặt site GoatCounter; khi chưa bật hoặc yêu cầu lỗi, chân trang hiện dấu gạch. GoatCounter có thể lưu đệm số đếm tối đa bốn giờ. Thống kê chi tiết vẫn xem trong bảng điều khiển GoatCounter.
+
+Sau khi triển khai, mở website và kiểm tra bảng điều khiển với trình chặn quảng cáo đã tắt.

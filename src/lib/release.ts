@@ -13,12 +13,12 @@ export function changelogFile(lang: string): string {
 	return code === 'en' ? 'CHANGELOG.md' : `translations/CHANGELOG.${code}.md`;
 }
 
-export function changelogUrl(lang: string): string {
-	return `https://raw.githubusercontent.com/${REPO}/main/${changelogFile(lang)}`;
+function changelogUrl(lang: string, ref: string): string {
+	return `https://raw.githubusercontent.com/${REPO}/${ref}/${changelogFile(lang)}`;
 }
 
-export function changelogPageUrl(lang: string): string {
-	return `https://github.com/${REPO}/blob/main/${changelogFile(lang)}`;
+function changelogPageUrl(lang: string, ref: string): string {
+	return `https://github.com/${REPO}/blob/${ref}/${changelogFile(lang)}`;
 }
 
 const SEMVER = /^\d+\.\d+\.\d+$/;
@@ -45,23 +45,37 @@ export function latestVersion(): Promise<string | undefined> {
 
 const changelogCache = new Map<string, Promise<string | undefined>>();
 
-// changelog returns the Markdown of the changelog for a language, or undefined when it cannot be fetched.
-export function changelog(lang: string): Promise<string | undefined> {
-	const url = changelogUrl(lang);
-	if (!changelogCache.has(url)) {
-		changelogCache.set(
-			url,
-			(async () => {
-				try {
-					const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
-					if (!r.ok) throw new Error(`HTTP ${r.status}`);
-					return await r.text();
-				} catch (e) {
-					console.warn(`[release] could not read ${url}: ${(e as Error).message}`);
-					return undefined;
-				}
-			})(),
-		);
+function changelogAt(url: string): Promise<string | undefined> {
+	let pending = changelogCache.get(url);
+	if (!pending) {
+		pending = (async () => {
+			try {
+				const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+				return response.ok ? await response.text() : undefined;
+			} catch (error) {
+				console.warn(`[release] could not read ${url}: ${(error as Error).message}`);
+				return undefined;
+			}
+		})();
+		changelogCache.set(url, pending);
 	}
-	return changelogCache.get(url)!;
+	return pending;
+}
+
+// Prefer maintained notes when they already include the current release. Newly published tags
+// can be ahead of main, and translations may reach main after the English release notes.
+export async function changelog(lang: string) {
+	const version = await latestVersion();
+	const candidates = [{ lang, ref: 'main' }];
+	if (version) {
+		candidates.push({ lang, ref: `v${version}` });
+		if (lang !== 'en') candidates.push({ lang: 'en', ref: `v${version}` });
+	}
+	const sources = await Promise.all(candidates.map(async ({ lang, ref }) => {
+		const url = changelogUrl(lang, ref);
+		return { url, page: changelogPageUrl(lang, ref), file: changelogFile(lang).split('/').pop()!, text: await changelogAt(url) };
+	}));
+	return sources.find(({ text }) => text && (!version || text.split(/\r?\n/).some((line) => line.startsWith(`## [${version}]`))))
+		?? sources.find(({ text }) => text)
+		?? sources[0];
 }

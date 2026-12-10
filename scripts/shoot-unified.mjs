@@ -66,6 +66,7 @@ const rename = (page) =>
     }
   }, process.env.MPN_USER, SHOW);
 
+let stage = 'initialization';
 try {
   for (const lang of (process.env.MPN_LANGS ?? 'de,en,es,fil,fr,id,ja,ko,pt-BR,ru,th,tr,vi,zh').split(',')) {
     const out = ROOT + (lang === 'pt' ? 'pt-BR' : lang) + '/';
@@ -75,6 +76,7 @@ try {
     await page.setCookie({ name: 'mpn_language', value: lang, url: BASE });
 
     const shoot = async (path, name) => {
+      stage = `${lang}: capture ${name}`;
       const res = await page.goto(BASE + path, { waitUntil: 'networkidle2', timeout: 30000 });
       const at = page.url().replace(BASE, '');
       if (res?.status() !== 200 || at.split('?')[0] !== path.split('?')[0]) {
@@ -107,6 +109,7 @@ try {
     }
 
     await shoot('/login', 'login');
+    stage = `${lang}: login`;
     await page.type('#user', process.env.MPN_USER);
     await page.type('#password', process.env.MPN_PASS);
     await Promise.all([
@@ -115,6 +118,7 @@ try {
     ]);
     if (page.url().includes('/login')) throw new Error('login failed');
     for (const [path, name] of pages) await shoot(path, name);
+    stage = `${lang}: file manager interactions`;
     await page.goto(`${BASE}/sites/${SITE}/files?path=htdocs`, { waitUntil: 'networkidle2' });
     await page.evaluate((k) => sessionStorage.removeItem(k), 'mpn-fm-clip:' + SITE);
     await page.reload({ waitUntil: 'networkidle2' });
@@ -163,7 +167,9 @@ try {
     await ctx.close();
   }
 } catch (e) {
-  console.error('Capture failed; no publication performed.');
+  const message = String(e?.message ?? '');
+  const code = message.match(/net::ERR_[A-Z_]+/)?.[0] ?? (e?.name === 'TimeoutError' ? 'TIMEOUT' : message === 'login failed' ? 'LOGIN_FAILED' : 'CAPTURE_ERROR');
+  console.error(`Capture failed at ${stage}: ${code}; no publication performed.`);
   process.exitCode = 1;
 } finally {
   await browser.close();

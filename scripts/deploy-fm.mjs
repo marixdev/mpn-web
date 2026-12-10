@@ -3,6 +3,7 @@
 // Files that were removed from the build stay on the server.
 // Usage: npm run build; tar -a -cf dist.zip -C dist <entries>; MPN_BASE=... MPN_USER=... MPN_PASS=... node scripts/deploy-fm.mjs dist.zip
 import puppeteer from 'puppeteer-core';
+import { loginPanel } from './panel-login.mjs';
 import { readFileSync } from 'fs';
 import { basename } from 'path';
 
@@ -18,10 +19,7 @@ try {
   const page = await browser.newPage();
   await page.setCookie({ name: 'mpn_language', value: 'en', url: BASE });
   await page.goto(BASE + '/login', { waitUntil: 'networkidle2' });
-  await page.type('#user', process.env.MPN_USER);
-  await page.type('#password', process.env.MPN_PASS);
-  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle2' }), page.click('button[type=submit]')]);
-  if (page.url().includes('/login')) throw new Error('login failed');
+  await loginPanel(page, process.env.MPN_USER, process.env.MPN_PASS);
   await page.goto(`${BASE}/sites/${SITE}/files?path=${encodeURIComponent(DIR)}`, { waitUntil: 'networkidle2' });
 
   const data = readFileSync(zipPath).toString('base64');

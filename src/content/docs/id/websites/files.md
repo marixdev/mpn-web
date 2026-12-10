@@ -64,6 +64,8 @@ Panel melewati tautan dan berkas khusus di dalam ZIP, dan menolak berkas ZIP yan
 
 ## Mengubah izin akses
 
+Pilih satu atau beberapa berkas atau folder, lalu tekan **F8** untuk membuka dialog **Ubah izin akses** (chmod). Periksa pilihan dan konfirmasikan di dialog.
+
 **Ubah izin akses** membuka dialog dengan sembilan kotak (izin baca, tulis, dan eksekusi untuk pemilik, grup, dan lainnya) atau kolom oktal seperti `644`. Untuk direktori, Anda dapat menerapkan perubahan ke isinya secara rekursif, dengan memilih hanya berkas, hanya direktori, atau keduanya. Nilai umum: berkas `644`, direktori `755`.
 
 Jika akun situs web tidak berada dalam grup sebuah direktori, sistem dapat menghapus bit setgid-nya saat izin akses diubah. Panel memberi tahu Anda saat hal ini terjadi.
@@ -75,6 +77,7 @@ Pintasan hanya berfungsi saat Anda tidak sedang mengetik di sebuah kolom.
 | Tombol | Tindakan |
 |---|---|
 | **F2** | Ganti nama entri yang dipilih |
+| **F8** | Buka dialog izin akses (chmod) untuk item yang dipilih |
 | **Delete** | Hapus entri yang dipilih |
 | **Ctrl+X** | Potong |
 | **Ctrl+C** | Salin (saat tidak ada teks yang dipilih di halaman) |

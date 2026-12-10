@@ -64,6 +64,8 @@ The panel skips links and special files inside a ZIP, and refuses ZIP files that
 
 ## Changing permissions
 
+Select one or more files or folders, then press **F8** to open **Change permissions** (chmod). Review the selected items and confirm in the dialog.
+
 **Change permissions** opens a dialog with nine boxes (read, write and execute permissions for the owner, group and others) or an octal field such as `644`. For directories you can apply the change to their contents recursively, choosing files only, directories only or both. Common values: files `644`, directories `755`.
 
 If the website account is not in a directory's group, the system may remove its setgid bit when permissions change. The panel tells you when this happens.
@@ -75,6 +77,7 @@ Shortcuts work only when you are not typing in a field.
 | Key | Action |
 |---|---|
 | **F2** | Rename the selected entry |
+| **F8** | Change permissions for the selected items (chmod) |
 | **Delete** | Delete the selected entries |
 | **Ctrl+X** | Cut |
 | **Ctrl+C** | Copy (when no text is selected on the page) |

@@ -64,6 +64,8 @@ El panel omite los enlaces y los archivos especiales dentro de un ZIP, y rechaza
 
 ## Cambiar permisos
 
+Selecciona uno o varios archivos o carpetas y pulsa **F8** para abrir **Cambiar permisos** (chmod). Revisa la selección y confirma en el cuadro de diálogo.
+
 **Cambiar permisos** abre un diálogo con nueve casillas (permisos de lectura, escritura y ejecución para el propietario, el grupo y otros) o un campo octal como `644`. Para los directorios puedes aplicar el cambio a su contenido de forma recursiva, eligiendo solo archivos, solo directorios o ambos. Valores habituales: archivos `644`, directorios `755`.
 
 Si la cuenta del sitio web no pertenece al grupo de un directorio, el sistema puede quitar su bit setgid al cambiar los permisos. El panel te avisa cuando esto ocurre.
@@ -75,6 +77,7 @@ Los atajos funcionan solo cuando no estás escribiendo en un campo.
 | Tecla | Acción |
 |---|---|
 | **F2** | Renombrar la entrada seleccionada |
+| **F8** | Abrir el cuadro de permisos (chmod) de los elementos seleccionados |
 | **Delete** | Eliminar las entradas seleccionadas |
 | **Ctrl+X** | Cortar |
 | **Ctrl+C** | Copiar (cuando no hay texto seleccionado en la página) |

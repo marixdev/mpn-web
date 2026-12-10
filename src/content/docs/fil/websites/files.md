@@ -64,6 +64,8 @@ Nilalaktawan ng panel ang mga link at espesyal na file sa loob ng ZIP, at tinata
 
 ## Pagbabago ng mga pahintulot
 
+Pumili ng isa o higit pang file o folder at pindutin ang **F8** upang buksan ang **Baguhin ang mga pahintulot** (chmod). Suriin ang napili at kumpirmahin ito sa dialog.
+
 Ang **Change permissions** ay nagbubukas ng dialog na may siyam na kahon (mga pahintulot sa read, write at execute para sa owner, group at iba pa) o isang octal field gaya ng `644`. Para sa mga direktoryo, maaari mong ilapat ang pagbabago sa laman nito nang recursive, at piliin ang mga file lang, mga direktoryo lang o pareho. Karaniwang halaga: mga file `644`, mga direktoryo `755`.
 
 Kung wala sa group ng direktoryo ang account ng website, maaaring alisin ng system ang setgid bit nito kapag nagbago ang mga pahintulot. Sasabihan ka ng panel kapag nangyari ito.
@@ -75,6 +77,7 @@ Gumagana lang ang mga shortcut kapag hindi ka nagta-type sa isang field.
 | Key | Aksyon |
 |---|---|
 | **F2** | Palitan ang pangalan ng napiling entry |
+| **F8** | Buksan ang dialog ng mga pahintulot (chmod) para sa mga napiling item |
 | **Delete** | Burahin ang mga napiling entry |
 | **Ctrl+X** | Cut |
 | **Ctrl+C** | Copy (kapag walang napiling text sa pahina) |

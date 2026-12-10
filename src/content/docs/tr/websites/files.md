@@ -64,6 +64,8 @@ Panel, bir ZIP içindeki bağlantıları ve özel dosyaları atlar ve hedef dizi
 
 ## İzinleri değiştirme
 
+Bir veya daha fazla dosya ya da klasör seçip **F8** tuşuna basarak **İzinleri değiştir** (chmod) penceresini açın. Seçimi kontrol edin ve pencerede onaylayın.
+
 **İzinleri değiştir**, dokuz kutu (sahip, grup ve diğerleri için okuma, yazma ve çalıştırma izinleri) veya `644` gibi sekizli bir alan içeren bir iletişim kutusu açar. Dizinler için değişikliği içeriklerine özyinelemeli olarak uygulayabilir; yalnızca dosyaları, yalnızca dizinleri veya her ikisini seçebilirsiniz. Yaygın değerler: dosyalar için `644`, dizinler için `755`.
 
 Web sitesi hesabı bir dizinin grubunda değilse, izinler değiştiğinde sistem setgid bitini kaldırabilir. Bu olduğunda panel sizi bilgilendirir.
@@ -75,6 +77,7 @@ Kısayollar yalnızca bir alana yazmadığınızda çalışır.
 | Tuş | Eylem |
 |---|---|
 | **F2** | Seçili girdiyi yeniden adlandır |
+| **F8** | Seçili öğelerin izin değiştirme (chmod) penceresini aç |
 | **Delete** | Seçili girdileri sil |
 | **Ctrl+X** | Kes |
 | **Ctrl+C** | Kopyala (sayfada metin seçili değilken) |

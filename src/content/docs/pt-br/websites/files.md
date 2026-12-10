@@ -64,6 +64,8 @@ O painel ignora links e arquivos especiais dentro de um ZIP e recusa arquivos ZI
 
 ## Alteração de permissões
 
+Selecione um ou mais arquivos ou pastas e pressione **F8** para abrir **Alterar permissões** (chmod). Revise a seleção e confirme na janela.
+
 **Alterar permissões** abre uma caixa de diálogo com nove caixas de seleção (permissões de leitura, escrita e execução para o proprietário, o grupo e os outros) ou um campo octal, como `644`. Para diretórios, você pode aplicar a alteração ao conteúdo de forma recursiva, escolhendo apenas arquivos, apenas diretórios ou ambos. Valores comuns: arquivos `644`, diretórios `755`.
 
 Se a conta do site não pertencer ao grupo de um diretório, o sistema pode remover o bit setgid dele quando as permissões mudarem. O painel avisa quando isso acontece.
@@ -75,6 +77,7 @@ Os atalhos só funcionam quando você não está digitando em um campo.
 | Tecla | Ação |
 |---|---|
 | **F2** | Renomear a entrada selecionada |
+| **F8** | Abrir a janela de permissões (chmod) dos itens selecionados |
 | **Delete** | Excluir as entradas selecionadas |
 | **Ctrl+X** | Recortar |
 | **Ctrl+C** | Copiar (quando nenhum texto está selecionado na página) |

@@ -64,6 +64,8 @@ Das Panel überspringt Links und Spezialdateien in einer ZIP-Datei und weist ZIP
 
 ## Berechtigungen ändern
 
+Wählen Sie eine oder mehrere Dateien oder Ordner aus und drücken Sie **F8**, um **Berechtigungen ändern** (chmod) zu öffnen. Prüfen Sie die Auswahl und bestätigen Sie im Dialog.
+
 **Berechtigungen ändern** öffnet einen Dialog mit neun Kästchen (Lese-, Schreib- und Ausführungsrechte für Eigentümer, Gruppe und Andere) oder einem Oktalfeld, z. B. `644`. Bei Verzeichnissen können Sie die Änderung rekursiv auf deren Inhalt anwenden und dabei nur Dateien, nur Verzeichnisse oder beides wählen. Übliche Werte: Dateien `644`, Verzeichnisse `755`.
 
 Gehört das Website-Konto nicht zur Gruppe eines Verzeichnisses, kann das System beim Ändern der Berechtigungen dessen setgid-Bit entfernen. Das Panel weist Sie darauf hin, wenn das geschieht.
@@ -75,6 +77,7 @@ Die Tastenkürzel funktionieren nur, wenn Sie nicht in ein Feld tippen.
 | Taste | Aktion |
 |---|---|
 | **F2** | Ausgewählten Eintrag umbenennen |
+| **F8** | Berechtigungen der ausgewählten Einträge ändern (chmod) |
 | **Entf** | Ausgewählte Einträge löschen |
 | **Strg+X** | Ausschneiden |
 | **Strg+C** | Kopieren (wenn auf der Seite kein Text ausgewählt ist) |

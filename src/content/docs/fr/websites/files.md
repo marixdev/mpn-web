@@ -64,6 +64,8 @@ Le panneau ignore les liens et les fichiers spéciaux contenus dans un ZIP, et r
 
 ## Modification des permissions
 
+Sélectionnez un ou plusieurs fichiers ou dossiers, puis appuyez sur **F8** pour ouvrir **Modifier les permissions** (chmod). Vérifiez la sélection et confirmez dans la boîte de dialogue.
+
 **Modifier les permissions** ouvre une boîte de dialogue avec neuf cases (permissions de lecture, d'écriture et d'exécution pour le propriétaire, le groupe et les autres) ou un champ octal tel que `644`. Pour les répertoires, vous pouvez appliquer la modification à leur contenu de façon récursive, en choisissant les fichiers uniquement, les répertoires uniquement ou les deux. Valeurs courantes : fichiers `644`, répertoires `755`.
 
 Si le compte du site web n'appartient pas au groupe d'un répertoire, le système peut supprimer son bit setgid lors d'un changement de permissions. Le panneau vous le signale lorsque cela se produit.
@@ -75,6 +77,7 @@ Les raccourcis ne fonctionnent que lorsque vous ne saisissez pas de texte dans u
 | Touche | Action |
 |---|---|
 | **F2** | Renommer l'entrée sélectionnée |
+| **F8** | Ouvrir la boîte de dialogue des permissions (chmod) pour les éléments sélectionnés |
 | **Suppr** | Supprimer les entrées sélectionnées |
 | **Ctrl+X** | Couper |
 | **Ctrl+C** | Copier (lorsqu'aucun texte n'est sélectionné sur la page) |

@@ -64,6 +64,8 @@ Panel bỏ qua liên kết và tệp đặc biệt trong zip, và từ chối t�
 
 ## Đổi quyền
 
+Chọn một hoặc nhiều tệp hay thư mục, rồi nhấn **F8** để mở hộp thoại **Đổi quyền** (chmod). Kiểm tra danh sách đã chọn và xác nhận trong hộp thoại.
+
 **Đổi quyền** mở hộp thoại với chín ô (Đọc, Ghi, Chạy / vào cho Chủ sở hữu, Nhóm, Người khác) hoặc ô nhập dạng số như `644`. Với thư mục, bạn có thể áp dụng cho cả những gì bên trong, chọn chỉ tệp, chỉ thư mục hoặc cả hai. Giá trị thường dùng: tệp `644`, thư mục `755`.
 
 Nếu tài khoản website không thuộc nhóm của thư mục, hệ thống có thể gỡ bit setgid khi đổi quyền. Panel báo khi điều đó xảy ra.
@@ -75,6 +77,7 @@ Phím tắt chỉ có tác dụng khi bạn không gõ trong ô nhập nào.
 | Phím | Việc |
 |---|---|
 | **F2** | Đổi tên mục đang chọn |
+| **F8** | Mở hộp thoại Đổi quyền (chmod) cho các mục đã chọn |
 | **Delete** | Xóa các mục đang chọn |
 | **Ctrl+X** | Cắt |
 | **Ctrl+C** | Sao chép (khi không bôi đen chữ trên trang) |

@@ -3,6 +3,7 @@
 // The signed-in user's name is replaced in the page by MPN_SHOW_NAME before each shot, so real account names stay out of
 // the docs. A page that does not answer 200 at the address asked for is skipped, so it never overwrites a good image.
 import puppeteer from 'puppeteer-core';
+import { loginPanel } from './panel-login.mjs';
 import { fileURLToPath } from 'url';
 import { mkdirSync } from 'fs';
 
@@ -110,13 +111,7 @@ try {
 
     await shoot('/login', 'login');
     stage = `${lang}: login`;
-    await page.type('#user', process.env.MPN_USER);
-    await page.type('#password', process.env.MPN_PASS);
-    await Promise.all([
-      page.waitForNavigation({ waitUntil: 'networkidle2' }),
-      page.click('button[type=submit]'),
-    ]);
-    if (page.url().includes('/login')) throw new Error('login failed');
+    await loginPanel(page, process.env.MPN_USER, process.env.MPN_PASS);
     for (const [path, name] of pages) await shoot(path, name);
     stage = `${lang}: file manager interactions`;
     await page.goto(`${BASE}/sites/${SITE}/files?path=htdocs`, { waitUntil: 'networkidle2' });
@@ -168,7 +163,7 @@ try {
   }
 } catch (e) {
   const message = String(e?.message ?? '');
-  const code = message.match(/net::ERR_[A-Z_]+/)?.[0] ?? (e?.name === 'TimeoutError' ? 'TIMEOUT' : message === 'login failed' ? 'LOGIN_FAILED' : 'CAPTURE_ERROR');
+  const code = message.match(/^(AUTH_[A-Z0-9_]+)$/)?.[0] ?? message.match(/net::ERR_[A-Z_]+/)?.[0] ?? (e?.name === 'TimeoutError' ? 'TIMEOUT' : message === 'login failed' ? 'LOGIN_FAILED' : 'CAPTURE_ERROR');
   console.error(`Capture failed at ${stage}: ${code}; no publication performed.`);
   process.exitCode = 1;
 } finally {

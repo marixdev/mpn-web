@@ -148,6 +148,8 @@ export default defineConfig({
 					{ label: 'Installation', translations: { vi: 'Cài đặt', 'zh-CN': '安装' }, slug: 'install' },
 					{ label: 'First-run setup', translations: { vi: 'Thiết lập lần đầu', 'zh-CN': '首次设置' }, slug: 'setup' },
 					{ label: 'Signing in', translations: { vi: 'Đăng nhập', 'zh-CN': '登录' }, slug: 'login' },
+					{ label: 'Server overview', translations: { vi: 'Tổng quan máy chủ', 'zh-CN': '服务器概览' }, slug: 'overview' },
+					{ label: 'Quick search', translations: { vi: 'Tìm nhanh', 'zh-CN': '快速搜索' }, slug: 'quick-search' },
 					{ label: 'Changelog', translations: { vi: 'Nhật ký thay đổi', 'zh-CN': '更新日志' }, slug: 'changelog' },
 				] },
 				{ label: 'Websites', translations: { vi: 'Website', 'zh-CN': '网站' }, items: [

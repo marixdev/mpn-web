@@ -1,0 +1,119 @@
+name: Deploy Mini Panel production
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mpanel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marixdev/mpn-demo
+          ref: 478078f10160ad51d2192bf446f4140de17010ad
+          path: .demo-checkout
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: .demo-checkout/mini-panel/go.mod
+          cache-dependency-path: .demo-checkout/mini-panel/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the website and demo
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          npm ci
+          npm run build
+          test -s dist/index.html
+          test -s dist/vi/security/index.html
+          test -s dist/zh/security/index.html
+          for arch in amd64 arm64; do
+            GOARCH="$arch" sh .demo-checkout/build.sh
+            mv .demo-checkout/mpn-demo "$RUNNER_TEMP/mpn-demo-$arch"
+          done
+      - name: Deploy over verified SSH
+        env:
+          SSH_KEY: ${{ secrets.MPN_PRODUCTION_SSH_KEY }}
+          SSH_HOST_KEYS: ${{ secrets.MPN_PRODUCTION_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          : "${SSH_KEY:?Configure MPN_PRODUCTION_SSH_KEY in the production environment}"
+          : "${SSH_HOST_KEYS:?Configure MPN_PRODUCTION_KNOWN_HOSTS in the production environment}"
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$work/key"
+          printf '%s\n' "$SSH_HOST_KEYS" > "$work/known_hosts"
+          cat > "$work/config" <<CONFIG
+          Host mpn-production
+            HostName c.mpanel.biz
+            User root
+            IdentityFile $work/key
+            UserKnownHostsFile $work/known_hosts
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            BatchMode yes
+            ConnectTimeout 15
+          CONFIG
+          ssh -F "$work/config" mpn-production 'test -d /home/mpanelweb/htdocs && test -x /usr/local/bin/mpn-demo && systemctl is-active --quiet mpn-demo && command -v rsync >/dev/null'
+          case "$(ssh -F "$work/config" mpn-production uname -m)" in
+            x86_64) arch=amd64 ;;
+            aarch64) arch=arm64 ;;
+            *) echo "Unsupported production architecture" >&2; exit 1 ;;
+          esac
+          remote=$(ssh -F "$work/config" mpn-production 'mktemp -d /tmp/mpn-deploy.XXXXXXXX')
+          [[ "$remote" =~ ^/tmp/mpn-deploy\.[A-Za-z0-9]+$ ]]
+          trap 'ssh -F "$work/config" mpn-production "rm -r -- $remote" || true; rm -rf "$work"' EXIT
+          scp -F "$work/config" "$RUNNER_TEMP/mpn-demo-$arch" "mpn-production:$remote/mpn-demo"
+          rsync -rz --delay-updates -e "ssh -F $work/config" dist/ "mpn-production:$remote/site/"
+          ssh -F "$work/config" mpn-production bash -s -- "$remote" <<'REMOTE'
+          set -euo pipefail
+          stage=$1
+          bin=/usr/local/bin/mpn-demo
+          docroot=/home/mpanelweb/htdocs
+          owner=$(stat -c "%u:%g" "$docroot")
+          exec 9>/run/lock/mpanel-production.lock
+          flock -n 9
+          test -s "$stage/site/index.html"
+          cp -p "$bin" "$stage/previous-demo"
+          install -m 0755 "$stage/mpn-demo" "$bin.new"
+          mv -f "$bin.new" "$bin"
+          demo_ready() {
+            systemctl restart mpn-demo || return 1
+            for attempt in $(seq 1 12); do
+              if curl -fsS -H 'Host: demo.mpanel.biz' http://127.0.0.1:8790/login > "$stage/demo.html" && grep -Fq 'v1.3.5' "$stage/demo.html"; then return 0; fi
+              sleep 1
+            done
+            return 1
+          }
+          if ! demo_ready; then
+            install -m 0755 "$stage/previous-demo" "$bin.new"
+            mv -f "$bin.new" "$bin"
+            systemctl restart mpn-demo
+            exit 1
+          fi
+          # Versioned assets arrive before the HTML that references them. Keep files managed by other services.
+          rsync -r --chown="$owner" --delay-updates --exclude='*.html' "$stage/site/" "$docroot/"
+          rsync -r --chown="$owner" --delay-updates --include='*/' --include='*.html' --exclude='*' "$stage/site/" "$docroot/"
+          curl -fkSs --resolve mpanel.biz:443:127.0.0.1 https://mpanel.biz/vi/security/ > "$stage/security.html"
+          grep -Fq 'Tên panel sau proxy' "$stage/security.html"
+          REMOTE

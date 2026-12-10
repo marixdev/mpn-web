@@ -38,7 +38,21 @@ jobs:
         run: |
           set -eu
           : "${MPN_BASE:?}" "${MPN_USER:?}" "${MPN_PASS:?}" "${MPN_SITE:?}"
-          [[ "$MPN_BASE" == https://* ]]
+          MPN_BASE="$(printf '%s' "$MPN_BASE" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//;s:/*$::')"
+          case "$MPN_BASE" in
+            https://*) ;;
+            http://*) echo "::error::MPN_BASE must use HTTPS, not HTTP"; exit 1 ;;
+            *://*) echo "::error::Unsupported MPN_BASE protocol"; exit 1 ;;
+            *) MPN_BASE="https://$MPN_BASE" ;;
+          esac
+          export MPN_BASE
+          echo "::add-mask::$MPN_BASE"
+          echo "Checking Panel HTTPS connectivity"
+          if ! curl --silent --output /dev/null --connect-timeout 15 --max-time 30 "$MPN_BASE/login"; then
+            echo "::error::Panel HTTPS connection failed; check DNS, network and TLS certificate"
+            exit 1
+          fi
+          echo "Panel HTTPS connection established"
           node scripts/shoot-unified.mjs
       - name: Encrypt screenshots for private manual review
         env:
@@ -75,7 +89,21 @@ jobs:
         run: |
           set -eu
           : "${MPN_BASE:?}" "${MPN_USER:?}" "${MPN_PASS:?}" "${MPN_SITE:?}"
-          [[ "$MPN_BASE" == https://* ]]
+          MPN_BASE="$(printf '%s' "$MPN_BASE" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//;s:/*$::')"
+          case "$MPN_BASE" in
+            https://*) ;;
+            http://*) echo "::error::MPN_BASE must use HTTPS, not HTTP"; exit 1 ;;
+            *://*) echo "::error::Unsupported MPN_BASE protocol"; exit 1 ;;
+            *) MPN_BASE="https://$MPN_BASE" ;;
+          esac
+          export MPN_BASE
+          echo "::add-mask::$MPN_BASE"
+          echo "Checking Panel HTTPS connectivity"
+          if ! curl --silent --output /dev/null --connect-timeout 15 --max-time 30 "$MPN_BASE/login"; then
+            echo "::error::Panel HTTPS connection failed; check DNS, network and TLS certificate"
+            exit 1
+          fi
+          echo "Panel HTTPS connection established"
           sed -i "s/acceptInsecureCerts: true/acceptInsecureCerts: false/; s/--ignore-certificate-errors/--no-sandbox/" scripts/deploy-fm.mjs
           (cd dist && zip -qr "$RUNNER_TEMP/mpn-${GITHUB_RUN_ID}.zip" .)
           node scripts/deploy-fm.mjs "$RUNNER_TEMP/mpn-${GITHUB_RUN_ID}.zip" > "$RUNNER_TEMP/deploy.log" 2>&1 || { echo "Deploy failed"; exit 1; }

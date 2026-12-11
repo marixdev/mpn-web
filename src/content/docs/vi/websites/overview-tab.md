@@ -58,3 +58,7 @@ Mỗi website có tiến trình riêng chạy bằng tài khoản hệ thống c
 Tiến trình cache nằm trong cùng `mpn-bg.slice` với các dịch vụ nền của website, nên RAM được tính vào hạn mức chung (mặc định 40% RAM máy chủ), không phải một khoản RAM được cộng thêm. MariaDB/MySQL, PostgreSQL và PHP-FPM vẫn nằm ngoài nhóm này. Xem [Dịch vụ nền](/vi/websites/background/) trước khi phân bổ cache trên VPS nhỏ.
 
 Tắt bộ nhớ đệm tại chính tab Tổng quan khi website không còn cần dùng.
+
+## WHOIS và hạn tên miền
+
+Nhấn **WHOIS** cạnh **Mở website** để xem thông tin đăng ký do registry cung cấp. Khi có ngày hết hạn, Mini Panel hiện số ngày còn lại cạnh tên miền và ghim cảnh báo từ 30 ngày trở xuống. Bật nhóm cảnh báo **Website** trong [Telegram](/vi/notify/) để nhận nhắc ở các mốc 30, 7, 1 ngày và khi hết hạn.

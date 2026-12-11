@@ -56,3 +56,9 @@ curl --fail-with-body --silent --show-error \
 ```
 
 Dùng tab này để quay lại bản build trước hoặc đổi token.
+
+## Công cụ website
+
+- **Cloudflare DNS** trong menu chính cho phép quản trị viên quản lý bản ghi của các zone. Tạo token Cloudflare có quyền **Zone Read** và **DNS Edit** trên các zone cần quản lý, rồi lưu theo hướng dẫn trên trang.
+- **Website Speed Test** trong menu chính đo phản hồi HTTP từ máy chủ Mini Panel. Chọn tên miền và thiết bị, bật **CheckHost** để đo theo vị trí hoặc **PageSpeed Insights** để xem điểm Lighthouse. Quản trị viên thêm Google Cloud API key dùng chung trên trang nếu muốn bật phép đo Google. Kết quả có thể xuất CSV hoặc HTML.
+- Dùng [Tìm kiếm nhanh](/vi/quick-search/) từ thanh đầu trang hoặc phím **Ctrl+K** (**⌘K** trên macOS).

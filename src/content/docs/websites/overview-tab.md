@@ -58,3 +58,7 @@ Each website runs its own instance under its own system account, on a private Un
 Cache processes belong to the same `mpn-bg.slice` as website background workers. Their memory therefore counts toward the combined background-service budget (40% of server RAM by default), rather than providing an additional allowance. MariaDB/MySQL, PostgreSQL and PHP-FPM remain outside that pool. See [Background services](/websites/background/) before sizing caches on a small VPS.
 
 Turn a cache off from the same Overview tab when the site no longer needs it.
+
+## WHOIS and domain expiry
+
+Select **WHOIS** next to **Open website** for registration information published by the registry. When an expiry date is available, the panel shows the remaining days next to the domain and pins a warning at 30 days or fewer. In [Telegram alerts](/notify/), enable **Website** to get reminders at 30, 7, and 1 days and at expiry.

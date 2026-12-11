@@ -56,3 +56,9 @@ curl --fail-with-body --silent --show-error \
 ```
 
 Use the same tab to roll back to the previous build or rotate the token.
+
+## Website tools
+
+- **Cloudflare DNS** in the main menu lets an administrator manage a zone’s DNS records. Create a token with **Zone Read** and **DNS Edit** on the relevant zones, then connect it using the guide on the page.
+- **Website Speed Test** in the main menu measures HTTP response from the panel server. Select a domain and device. Enable **CheckHost** for regional results and **PageSpeed Insights** for Lighthouse scores. An administrator can save a shared Google Cloud API key to enable the Google test. Export the report as CSV or HTML.
+- Open [Quick search](/quick-search/) from the header or with **Ctrl+K** (**⌘K** on macOS).

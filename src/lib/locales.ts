@@ -185,6 +185,7 @@ export function textsFor(lang: string): Texts {
 
 // The names of the sidebar groups; the pages inside take the title of their own translated page.
 export const GROUPS: Record<string, Record<string, string>> = {
+	Tools: { ja: 'ツール', ko: '도구', de: 'Werkzeuge', fr: 'Outils', es: 'Herramientas', 'pt-BR': 'Ferramentas', id: 'Alat', ru: 'Инструменты', tr: 'Araçlar', th: 'เครื่องมือ', fil: 'Mga tool' },
 	'Getting started': { ja: 'はじめに', ko: '시작하기', de: 'Erste Schritte', fr: 'Premiers pas', es: 'Primeros pasos', 'pt-BR': 'Primeiros passos', id: 'Memulai', ru: 'Начало работы', tr: 'Başlarken', th: 'เริ่มต้นใช้งาน', fil: 'Pagsisimula' },
 	Websites: { ja: 'ウェブサイト', ko: '웹사이트', de: 'Websites', fr: 'Sites web', es: 'Sitios web', 'pt-BR': 'Sites', id: 'Situs web', ru: 'Сайты', tr: 'Web siteleri', th: 'เว็บไซต์', fil: 'Mga website' },
 	Email: { ja: 'メール', ko: '이메일', de: 'E-Mail', fr: 'E-mail', es: 'Correo', 'pt-BR': 'E-mail', id: 'Email', ru: 'Почта', tr: 'E-posta', th: 'อีเมล', fil: 'Email' },

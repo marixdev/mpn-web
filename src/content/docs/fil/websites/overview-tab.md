@@ -58,3 +58,7 @@ Bawat website ay may sariling instance na tumatakbo sa ilalim ng sarili nitong s
 Ang mga proseso ng cache ay kabilang sa parehong `mpn-bg.slice` ng mga background worker ng website. Kaya ang memory ng mga ito ay kasama sa pinagsamang budget ng background-service (40% ng RAM ng server bilang default), sa halip na magbigay ng karagdagang alokasyon. Ang MariaDB/MySQL, PostgreSQL at PHP-FPM ay nananatili sa labas ng pool na iyon. Tingnan ang [Background services](/websites/background/) bago i-size ang mga cache sa maliit na VPS.
 
 I-off ang cache mula sa parehong tab na Overview kapag hindi na ito kailangan ng site.
+
+## WHOIS at pag-expire ng domain
+
+Buksan ang WHOIS sa tabi ng link ng website. Kung may petsa mula sa registry, makikita ang nalalabing araw at may nakapirming babala kapag 30 araw o mas kaunti. I-enable ang mga alerto ng Website sa Telegram para sa mga paalala sa 30, 7 at 1 araw at sa pag-expire.

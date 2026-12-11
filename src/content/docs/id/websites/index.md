@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 Gunakan tab yang sama untuk melakukan rollback ke build sebelumnya atau merotasi token.
+
+## Alat situs web
+
+- Pada Cloudflare DNS, sambungkan token API dengan Zone Read dan DNS Edit untuk zona yang ingin dikelola.
+- Website Speed Test mengukur respons HTTP dari server panel. Pilih domain dan perangkat. Gunakan CheckHost untuk lokasi tambahan serta PageSpeed Insights untuk Lighthouse dengan kunci API Google. Ekspor laporan dalam CSV atau HTML.

@@ -58,3 +58,7 @@ Setiap website menjalankan instansnya sendiri di bawah akun sistemnya sendiri, p
 Proses cache termasuk dalam `mpn-bg.slice` yang sama dengan worker latar belakang website. Karena itu, memorinya dihitung dalam anggaran gabungan layanan latar belakang (40% RAM server secara bawaan), dan tidak menambah jatah. MariaDB/MySQL, PostgreSQL, dan PHP-FPM tetap berada di luar kumpulan tersebut. Lihat [Layanan latar belakang](/websites/background/) sebelum menentukan ukuran cache pada VPS kecil.
 
 Matikan cache dari tab Ringkasan yang sama ketika situs tidak lagi membutuhkannya.
+
+## WHOIS dan masa berlaku domain
+
+Buka WHOIS di samping tautan situs. Jika registri menyediakan tanggal, panel menampilkan sisa hari dan menyematkan peringatan mulai 30 hari. Aktifkan peringatan Situs Web di Telegram untuk pengingat pada 30, 7, dan 1 hari serta saat kedaluwarsa.

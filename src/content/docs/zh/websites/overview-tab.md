@@ -58,3 +58,7 @@ description: 网站的状态、PHP/Node.js/Python 设置及各项选项。
 缓存进程与网站后台服务同属 `mpn-bg.slice`，其内存计入共享预算（默认服务器内存的 40%），不是额外的配额。MariaDB/MySQL、PostgreSQL 和 PHP-FPM 仍在该池之外。小型 VPS 分配缓存前，请阅读[后台服务](/zh/websites/background/)。
 
 网站不再需要缓存时，可在同一概览标签页中关闭。
+
+## WHOIS 与域名到期
+
+点击打开网站按钮旁的 WHOIS。注册局提供到期日期时，面板会显示剩余天数，并在剩余不超过 30 天时固定显示警告。在 Telegram 启用网站告警后，可在剩余 30、7、1 天及到期时接收提醒。

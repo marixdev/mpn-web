@@ -58,3 +58,7 @@ Jede Website betreibt ihre eigene Instanz unter ihrem eigenen Systemkonto, auf e
 Cache-Prozesse gehören zum selben `mpn-bg.slice` wie die Hintergrund-Worker der Website. Ihr Speicher wird daher auf das gemeinsame Budget für Hintergrunddienste angerechnet (standardmäßig 40 % des Server-RAMs), anstatt ein zusätzliches Kontingent zu bieten. MariaDB/MySQL, PostgreSQL und PHP-FPM bleiben außerhalb dieses Pools. Siehe [Hintergrunddienste](/websites/background/), bevor Sie Caches auf einem kleinen VPS dimensionieren.
 
 Schalten Sie einen Cache auf derselben Registerkarte „Übersicht" aus, wenn die Website ihn nicht mehr benötigt.
+
+## WHOIS und Domainablauf
+
+Öffnen Sie WHOIS neben dem Link zur Website. Wenn die Registry ein Ablaufdatum liefert, zeigt Mini Panel die verbleibenden Tage an und blendet ab 30 Tagen eine fixierte Warnung ein. Aktivieren Sie Website-Meldungen in Telegram für Hinweise bei 30, 7 und 1 Tag sowie bei Ablauf.

@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 同じタブで、以前のビルドへのロールバックやトークンのローテーションも行えます。
+
+## ウェブサイトツール
+
+- Cloudflare DNS では、対象ゾーンの Zone Read と DNS Edit 権限を持つ API トークンを接続します。
+- Website Speed Test はパネルのサーバーから HTTP 応答を測定します。ドメインと端末を選択します。CheckHost で測定地点を追加でき、Google API キーを使う PageSpeed Insights で Lighthouse の結果を確認できます。CSV または HTML にエクスポートできます。

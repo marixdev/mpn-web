@@ -58,3 +58,7 @@ Cada sitio web ejecuta su propia instancia con su propia cuenta del sistema, en 
 Los procesos de caché pertenecen al mismo `mpn-bg.slice` que los procesos en segundo plano del sitio web. Por tanto, su memoria cuenta dentro del presupuesto combinado de servicios en segundo plano (el 40 % de la RAM del servidor de forma predeterminada), en lugar de aportar una asignación adicional. MariaDB/MySQL, PostgreSQL y PHP-FPM quedan fuera de ese conjunto. Consulta [Servicios en segundo plano](/websites/background/) antes de dimensionar las cachés en un VPS pequeño.
 
 Desactiva una caché desde la misma pestaña Resumen cuando el sitio web ya no la necesite.
+
+## WHOIS y vencimiento del dominio
+
+Abre WHOIS junto al botón para abrir el sitio. Si el registro publica el vencimiento, Mini Panel muestra los días restantes y fija un aviso desde los 30 días. Activa las alertas de sitios web en Telegram para recibir avisos a los 30, 7 y 1 días y al vencer.

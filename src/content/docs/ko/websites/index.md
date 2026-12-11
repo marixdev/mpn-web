@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 같은 탭에서 이전 빌드로 롤백하거나 토큰을 교체할 수 있습니다.
+
+## 웹사이트 도구
+
+- Cloudflare DNS에서 관리할 영역의 Zone Read 및 DNS Edit 권한이 있는 API 토큰을 연결합니다.
+- Website Speed Test는 패널 서버에서 HTTP 응답을 측정합니다. 도메인과 기기를 선택합니다. CheckHost는 측정 위치를 추가하며, Google API 키를 연결한 PageSpeed Insights에서 Lighthouse 결과를 볼 수 있습니다. 보고서를 CSV 또는 HTML로 내보낼 수 있습니다.

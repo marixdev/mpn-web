@@ -58,3 +58,7 @@ Her web sitesi, kendi sistem hesabı altında, özel bir Unix soketi üzerinde k
 Önbellek işlemleri, web sitesi arka plan işçileriyle aynı `mpn-bg.slice` içinde yer alır. Bu nedenle bellekleri ek bir pay sağlamak yerine birleşik arka plan hizmeti bütçesine (varsayılan olarak sunucu RAM'inin %40'ı) sayılır. MariaDB/MySQL, PostgreSQL ve PHP-FPM bu havuzun dışında kalır. Küçük bir VPS'te önbellek boyutlandırmadan önce [Arka plan hizmetleri](/websites/background/) sayfasına bakın.
 
 Site artık ihtiyaç duymadığında önbelleği aynı Genel Bakış sekmesinden kapatın.
+
+## WHOIS ve alan adı süresi
+
+Siteyi aç düğmesinin yanındaki WHOIS seçeneğini açın. Kayıt kuruluşunun verisinde bitiş tarihi varsa panel kalan günleri gösterir ve 30 gün veya daha az kaldığında uyarıyı sabitler. Telegram’da web sitesi uyarılarını açarak 30, 7 ve 1 gün kala ve süre dolduğunda bildirim alın.

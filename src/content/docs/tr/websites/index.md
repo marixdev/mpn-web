@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 Önceki derlemeye geri dönmek veya belirteci yenilemek için aynı sekmeyi kullanın.
+
+## Web sitesi araçları
+
+- Cloudflare DNS sayfasında yönetilecek bölgeler için Zone Read ve DNS Edit yetkileri olan bir API belirteci bağlayın.
+- Website Speed Test, panel sunucusundan HTTP yanıtını ölçer. Alan adını ve cihazı seçin. CheckHost ek konumları, Google API anahtarıyla PageSpeed Insights ise Lighthouse sonuçlarını sağlar. Raporu CSV veya HTML olarak dışa aktarın.

@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 Utilisez le même onglet pour revenir à la compilation précédente ou renouveler le jeton.
+
+## Outils du site web
+
+- Dans Cloudflare DNS, connectez un jeton disposant de Zone Read et DNS Edit pour les zones à gérer.
+- Website Speed Test mesure la réponse HTTP depuis le serveur du panneau. Sélectionnez le domaine et l’appareil. CheckHost ajoute des points de mesure et PageSpeed Insights ajoute Lighthouse avec une clé API Google. Exportez le rapport en CSV ou HTML.

@@ -58,3 +58,7 @@ Cada site executa sua própria instância, sob sua própria conta de sistema, em
 Os processos de cache pertencem ao mesmo `mpn-bg.slice` dos workers em segundo plano do site. Por isso, a memória deles conta para o orçamento combinado de serviços em segundo plano (40% da RAM do servidor por padrão), em vez de oferecer uma cota adicional. MariaDB/MySQL, PostgreSQL e PHP-FPM continuam fora desse conjunto. Consulte [Serviços em segundo plano](/websites/background/) antes de dimensionar caches em um VPS pequeno.
 
 Desative um cache na mesma aba Visão geral quando o site não precisar mais dele.
+
+## WHOIS e vencimento do domínio
+
+Abra WHOIS ao lado do botão para abrir o site. Se o registro fornecer uma data de vencimento, o painel mostra os dias restantes e fixa um aviso a partir de 30 dias. Ative os alertas de site no Telegram para receber lembretes com 30, 7 e 1 dias de antecedência e no vencimento.

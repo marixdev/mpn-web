@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 Verwenden Sie denselben Tab, um zum vorherigen Build zurückzukehren oder das Token zu erneuern.
+
+## Website-Werkzeuge
+
+- Cloudflare DNS verwaltet DNS-Einträge. Verbinden Sie ein API-Token mit Zone Read und DNS Edit für die gewünschten Zonen.
+- Website Speed Test misst die HTTP-Antwort vom Panel-Server. Wählen Sie Domain und Gerät. CheckHost ergänzt weitere Standorte, PageSpeed Insights ergänzt Lighthouse (mit Google-API-Schlüssel). Exportieren Sie den Bericht als CSV oder HTML.

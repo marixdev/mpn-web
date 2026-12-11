@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 Use a mesma aba para reverter para o build anterior ou rotacionar o token.
+
+## Ferramentas do site
+
+- No Cloudflare DNS, conecte um token com Zone Read e DNS Edit para as zonas que deseja administrar.
+- O Website Speed Test mede a resposta HTTP a partir do servidor do painel. Selecione o domínio e o dispositivo. Use CheckHost para locais adicionais e PageSpeed Insights com uma chave de API do Google para ver o Lighthouse. Exporte o relatório em CSV ou HTML.

@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 На этой же вкладке можно откатиться к предыдущей сборке или заменить токен.
+
+## Инструменты сайта
+
+- В Cloudflare DNS подключите API-токен с правами Zone Read и DNS Edit для нужных зон.
+- Website Speed Test измеряет HTTP-отклик с сервера панели. Выберите домен и устройство. CheckHost добавляет точки измерения, а PageSpeed Insights с ключом Google API — оценки Lighthouse. Отчёт можно экспортировать в CSV или HTML.

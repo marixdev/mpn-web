@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 Gamitin ang parehong tab para bumalik sa nakaraang build o para i-rotate ang token.
+
+## Mga tool para sa website
+
+- Sa Cloudflare DNS, ikonekta ang API token na may Zone Read at DNS Edit sa mga zone na pamamahalaan.
+- Sinusukat ng Website Speed Test ang tugon ng HTTP mula sa panel server. Piliin ang domain at device. I-enable ang CheckHost para sa ibang lokasyon at ang PageSpeed Insights para sa Lighthouse gamit ang Google API key. I-export bilang CSV o HTML.

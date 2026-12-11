@@ -58,3 +58,7 @@ Chaque site web exécute sa propre instance sous son propre compte système, sur
 Les processus de cache appartiennent à la même `mpn-bg.slice` que les workers d'arrière-plan des sites web. Leur mémoire est donc comptabilisée dans le budget combiné des services d'arrière-plan (40 % de la RAM du serveur par défaut), au lieu de constituer une allocation supplémentaire. MariaDB/MySQL, PostgreSQL et PHP-FPM restent en dehors de ce pool. Consultez [Services d'arrière-plan](/websites/background/) avant de dimensionner les caches sur un petit VPS.
 
 Désactivez un cache depuis ce même onglet Vue d'ensemble lorsque le site n'en a plus besoin.
+
+## WHOIS et expiration du domaine
+
+Ouvrez WHOIS à côté du lien du site. Si le registre fournit une date, le panneau affiche les jours restants et épingle un avertissement à 30 jours ou moins. Activez les alertes Site web dans Telegram pour recevoir des rappels à 30, 7 et 1 jours, puis à l’expiration.

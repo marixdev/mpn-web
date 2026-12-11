@@ -56,3 +56,8 @@ curl --fail-with-body --silent --show-error \
 ```
 
 在同一标签页可回滚至上一构建或轮换令牌。
+
+## 网站工具
+
+- 在 Cloudflare DNS 页面连接 API 令牌。令牌需在要管理的区域中拥有 Zone Read 和 DNS Edit 权限。
+- Website Speed Test 从面板服务器测量 HTTP 响应。选择域名和设备。CheckHost 提供更多测量地点。配置 Google API 密钥后，PageSpeed Insights 提供 Lighthouse 评分。报告可导出为 CSV 或 HTML。

@@ -3,9 +3,12 @@
 // remembers the language a visitor picks, so the server stops choosing one for them by their IP address.
 import Default from '@astrojs/starlight/components/Footer.astro';
 import Analytics from './Analytics.astro';
+import Sponsors from './Sponsors.astro';
 import { textsFor } from '../lib/locales';
 
-const t = textsFor(Astro.locals.starlightRoute.lang);
+const { lang, entry } = Astro.locals.starlightRoute;
+const t = textsFor(lang);
+const isLanding = entry.data.template === 'splash';
 const communityLabel = t.community;
 const TELEGRAM = 'https://t.me/minipanelbiz';
 const forumLabel = t.forum;
@@ -16,6 +19,7 @@ const SPONSOR = 'https://www.datapacket.net/';
 const sponsorLabel = t.vps;
 ---
 
+{isLanding && <Sponsors lang={lang} />}
 <Default><slot /></Default>
 <p class="sponsor">
  <a href="https://forum.mpanel.biz/" target="_blank" rel="noopener noreferrer">{forumLabel}</a>
@@ -24,10 +28,10 @@ const sponsorLabel = t.vps;
  <span aria-hidden="true">·</span>
  <a href="https://ko-fi.com/marixdev" target="_blank" rel="noopener noreferrer">{t.support}</a>
 </p>
-<p class="sponsor">
+{!isLanding && <p class="sponsor">
 	<span>{sponsorLabel}</span>
 	<a href={SPONSOR} target="_blank" rel="sponsored noopener">DataPacket</a>
-</p>
+</p>}
 <Analytics />
 
 <nav class="community-fabs" aria-label={communityLabel}>

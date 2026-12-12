@@ -3,7 +3,6 @@
 // button, and a screenshot of the panel. The version badge is read from the latest GitHub release when the site is
 // built, and the browser asks GitHub again when the page loads, so a release made after the last build still shows.
 import { Image } from 'astro:assets';
-import Sponsors from './Sponsors.astro';
 import { latestVersion, RELEASES_URL } from '../lib/release';
 import { basePath, shotDir, textsFor } from '../lib/locales';
 
@@ -102,8 +101,6 @@ const command = 'curl -fsSL https://mpanel.biz/install.sh | sh';
 		)
 	}
 </div>
-
-<Sponsors lang={lang} />
 
 <script define:vars={{ releasesUrl: RELEASES_URL }}>
 	// Copy the install command. navigator.clipboard needs a secure context, which the live site has.

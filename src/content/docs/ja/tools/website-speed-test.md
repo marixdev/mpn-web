@@ -3,6 +3,8 @@ title: ウェブサイト速度テスト
 description: ウェブサイト速度テスト · Mini Panel v1.3.6
 ---
 
+![ウェブサイト速度テスト](../../../../assets/screenshots/ja/website-speed-test.webp)
+
 メインメニューの Website Speed Test でドメインとモバイルまたはデスクトップを選択し、テストを実行します。HTTP 状態、DNS 時間、TTFB（最初のバイトまでの時間）、合計時間、応答バイト数が表示されます。ブラウザー全体の読み込み時間ではありません。CheckHost を有効にすると他地域の結果を確認できます。
 
 ## PageSpeed Insights

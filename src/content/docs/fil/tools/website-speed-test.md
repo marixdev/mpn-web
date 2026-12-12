@@ -3,6 +3,8 @@ title: Pagsubok sa bilis ng website
 description: Pagsubok sa bilis ng website · Mini Panel v1.3.6
 ---
 
+![Pagsubok sa bilis ng website](../../../../assets/screenshots/fil/website-speed-test.webp)
+
 Buksan ang Website Speed Test sa pangunahing menu, piliin ang domain at mobile o desktop, at patakbuhin ang test. Makikita ang HTTP status, DNS time, TTFB (oras hanggang unang byte), kabuuang oras at response bytes. Hindi ito buong browser load time. Gamitin ang CheckHost para sa resulta mula sa ibang rehiyon.
 
 ## PageSpeed Insights

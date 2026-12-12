@@ -3,6 +3,8 @@ title: Uji kecepatan situs web
 description: Uji kecepatan situs web · Mini Panel v1.3.6
 ---
 
+![Uji kecepatan situs web](../../../../assets/screenshots/id/website-speed-test.webp)
+
 Buka Website Speed Test dari menu utama, pilih domain dan perangkat seluler atau desktop, lalu jalankan pengujian. Hasil mencakup status HTTP, waktu DNS, TTFB (waktu hingga byte pertama), waktu total dan byte respons. Ini bukan waktu pemuatan penuh browser. CheckHost menampilkan hasil dari wilayah lain.
 
 ## PageSpeed Insights

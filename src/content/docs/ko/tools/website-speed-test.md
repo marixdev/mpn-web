@@ -3,6 +3,8 @@ title: 웹사이트 속도 테스트
 description: 웹사이트 속도 테스트 · Mini Panel v1.3.6
 ---
 
+![웹사이트 속도 테스트](../../../../assets/screenshots/ko/website-speed-test.webp)
+
 메인 메뉴에서 Website Speed Test를 열고 도메인과 모바일 또는 데스크톱을 선택한 뒤 실행합니다. HTTP 상태, DNS 시간, TTFB(첫 바이트까지의 시간), 총 시간, 응답 바이트를 표시합니다. 전체 브라우저 로딩 시간은 아닙니다. CheckHost로 다른 지역의 결과를 확인할 수 있습니다.
 
 ## PageSpeed Insights

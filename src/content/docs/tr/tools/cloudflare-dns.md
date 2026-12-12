@@ -3,6 +3,8 @@ title: Cloudflare DNS
 description: Cloudflare DNS · Mini Panel v1.3.6
 ---
 
+![Cloudflare DNS](../../../../assets/screenshots/tr/cloudflare-dns.webp)
+
 ## API token
 
 Yönetici olarak Cloudflare DNS'i açın. Cloudflare'da Zone Read ve DNS Edit izinli, gerekli bölgelerle sınırlı kullanıcı API belirteci oluşturun. Panele yapıştırıp bağlanın. Belirteci gizli tutun.

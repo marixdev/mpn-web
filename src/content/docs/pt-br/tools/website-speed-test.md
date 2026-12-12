@@ -3,6 +3,8 @@ title: Teste de velocidade do site
 description: Teste de velocidade do site · Mini Panel v1.3.6
 ---
 
+![Teste de velocidade do site](../../../../assets/screenshots/pt-BR/website-speed-test.webp)
+
 Abra Website Speed Test no menu principal, selecione domínio e dispositivo móvel ou desktop e execute o teste. São exibidos status HTTP, tempo DNS, TTFB (tempo até o primeiro byte), tempo total e bytes recebidos. Não é o carregamento completo no navegador. CheckHost fornece resultados de outras regiões.
 
 ## PageSpeed Insights

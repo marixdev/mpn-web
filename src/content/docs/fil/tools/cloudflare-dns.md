@@ -3,6 +3,8 @@ title: Cloudflare DNS
 description: Cloudflare DNS · Mini Panel v1.3.6
 ---
 
+![Cloudflare DNS](../../../../assets/screenshots/fil/cloudflare-dns.webp)
+
 ## API token
 
 Bilang administrator, buksan ang Cloudflare DNS. Gumawa ng user API token sa Cloudflare na may Zone Read at DNS Edit, limitado sa kinakailangang zones. I-paste sa panel at kumonekta. Panatilihing lihim ang token.

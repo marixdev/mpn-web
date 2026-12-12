@@ -3,6 +3,8 @@ title: Prueba de velocidad web
 description: Prueba de velocidad web · Mini Panel v1.3.6
 ---
 
+![Prueba de velocidad web](../../../../assets/screenshots/es/website-speed-test.webp)
+
 Abra Website Speed Test en el menú principal, elija dominio y móvil o escritorio y ejecute la prueba. Muestra estado HTTP, tiempo DNS, TTFB (tiempo hasta el primer byte), tiempo total y bytes de respuesta. No mide la carga completa del navegador. CheckHost ofrece resultados de otras regiones.
 
 ## PageSpeed Insights

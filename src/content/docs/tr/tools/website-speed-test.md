@@ -3,6 +3,8 @@ title: Web sitesi hız testi
 description: Web sitesi hız testi · Mini Panel v1.3.6
 ---
 
+![Web sitesi hız testi](../../../../assets/screenshots/tr/website-speed-test.webp)
+
 Ana menüden Website Speed Test'i açın, alan adı ve mobil veya masaüstü seçip testi çalıştırın. HTTP durumu, DNS süresi, TTFB (ilk bayta kadar süre), toplam süre ve yanıt baytları gösterilir. Bu, tarayıcının tam yükleme süresi değildir. CheckHost diğer bölgelerden sonuç sağlar.
 
 ## PageSpeed Insights

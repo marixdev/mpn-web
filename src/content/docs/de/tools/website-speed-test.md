@@ -3,6 +3,8 @@ title: Website-Geschwindigkeitstest
 description: Website-Geschwindigkeitstest · Mini Panel v1.3.6
 ---
 
+![Website-Geschwindigkeitstest](../../../../assets/screenshots/de/website-speed-test.webp)
+
 Öffnen Sie Website Speed Test im Hauptmenü, wählen Sie Domain und Mobilgerät oder Desktop und starten Sie den Test. Angezeigt werden HTTP-Status, DNS-Zeit, TTFB (Zeit bis zum ersten Byte), Gesamtzeit und Antwortbytes. Dies ist keine vollständige Browser-Ladezeit. CheckHost liefert Ergebnisse aus anderen Regionen.
 
 ## PageSpeed Insights

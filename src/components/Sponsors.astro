@@ -1,0 +1,64 @@
+---
+const { lang } = Astro.props;
+const titles: Record<string, string> = {
+	en: 'Sponsors',
+	vi: 'Nhà tài trợ',
+	'zh-CN': '赞助商',
+	ja: 'スポンサー',
+	ko: '후원사',
+	de: 'Sponsoren',
+	fr: 'Sponsors',
+	es: 'Patrocinadores',
+	'pt-BR': 'Patrocinadores',
+	id: 'Sponsor',
+	ru: 'Спонсоры',
+	tr: 'Sponsorlar',
+	th: 'ผู้สนับสนุน',
+	fil: 'Mga sponsor',
+};
+---
+
+<section class="sponsors" aria-labelledby="landing-sponsors">
+	<h2 id="landing-sponsors">{titles[lang] ?? titles.en}</h2>
+	<a href="https://www.datapacket.net/" rel="sponsored">
+		<img src="/sponsors/datapacket.png" alt="" width="42" height="28" loading="lazy" />
+		<span>DataPacket</span>
+	</a>
+</section>
+
+<style>
+	.sponsors {
+		display: grid;
+		justify-items: center;
+		gap: 0.85rem;
+		padding-block: 1.5rem;
+		border-block: 1px solid var(--sl-color-gray-5);
+	}
+	h2 {
+		margin: 0;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		max-width: 100%;
+		padding: 0.75rem 1.2rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.6rem;
+		background: #111827;
+		color: #fff;
+		font-weight: 650;
+		text-decoration: none;
+	}
+	a:is(:hover, :focus-visible) {
+		border-color: var(--sl-color-accent);
+	}
+	img {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+</style>

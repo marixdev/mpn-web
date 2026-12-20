@@ -34,6 +34,11 @@ jobs:
           test -s dist/websites/overview-tab/index.html
           grep -Fq 'Change the website type' dist/websites/overview-tab/index.html
           grep -Fq 'Đổi loại website' dist/vi/websites/overview-tab/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mpn-web-1.3.9-docs
+          path: dist
+          if-no-files-found: error
       - name: Deploy the static documentation
         env:
           SSH_KEY: ${{ secrets.MPN_PRODUCTION_SSH_KEY }}

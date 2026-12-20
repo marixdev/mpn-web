@@ -28,7 +28,10 @@ jobs:
           set -euo pipefail
           npm ci
           npm run build
-          test "$(find dist -path '*/websites/overview-tab/index.html' | wc -l)" -eq 14
+          for locale in de es fil fr id ja ko pt-br ru th tr vi zh; do
+            test -s "dist/$locale/websites/overview-tab/index.html" || { echo "Missing $locale overview"; exit 1; }
+          done
+          test -s dist/websites/overview-tab/index.html
           grep -Fq 'Change the website type' dist/websites/overview-tab/index.html
           grep -Fq 'Đổi loại website' dist/vi/websites/overview-tab/index.html
       - name: Deploy the static documentation

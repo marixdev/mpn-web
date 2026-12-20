@@ -5,6 +5,12 @@ description: Status, pengaturan PHP/Node.js/Python, dan opsi untuk sebuah websit
 
 Buka sebuah website dari halaman [Websites](/websites/) untuk masuk ke tab **Ringkasan**, yaitu tab bawaan pada halaman detail website.
 
+## Ubah jenis situs
+
+Sejak Mini Panel 1.3.9, administrator dapat memilih PHP, Node.js, Python, Go, Statis, atau Reverse proxy dari **Ringkasan → Ubah jenis situs**. Pilih jenis tujuan, klik **Konfigurasi**, isi pengaturan, lalu konfirmasi.
+
+Pasang runtime dan siapkan berkas aplikasi terlebih dahulu. Simpan salinan konfigurasi Nginx kustom lalu reset sebelum beralih. Domain, TLS, akun, berkas, database dan cadangan tetap tersimpan. Jika proses gagal, panel mencoba memulihkan konfigurasi sebelumnya. Deployment otomatis dijeda saat meninggalkan tipe Statis.
+
 ## Informasi status
 
 - **Status**: Berjalan / Berhenti (untuk Node.js dan Python. Situs PHP dan statis selalu "berjalan" karena dilayani oleh nginx/PHP-FPM bersama).

@@ -5,6 +5,12 @@ description: Status, mga setting ng PHP/Node.js/Python at mga opsyon para sa isa
 
 Magbukas ng website mula sa pahina ng [Websites](/websites/) para mapunta sa tab na **Overview**, ang default na tab ng pahina ng detalye ng website.
 
+## Baguhin ang uri ng website
+
+Sa Mini Panel 1.3.9 pataas, makakapili ang administrator ng PHP, Node.js, Python, Go, Static o Reverse proxy sa **Overview → Baguhin ang uri ng website**. Piliin ang uri, pindutin ang **I-configure**, ilagay ang mga setting at kumpirmahin.
+
+I-install muna ang runtime at ihanda ang mga file ng app. I-save at i-reset muna ang custom na Nginx configuration. Mananatili ang domain, TLS, account, mga file, database at backup. Kung mabigo, susubukan ng panel na ibalik ang dating configuration. Hihinto muna ang awtomatikong pag-deploy kapag umalis sa Static.
+
 ## Impormasyon ng status
 
 - **Status**: Running / Stopped (para sa Node.js at Python. Ang PHP at mga static na site ay laging "running" dahil pinagsisilbihan sila ng shared na nginx/PHP-FPM).

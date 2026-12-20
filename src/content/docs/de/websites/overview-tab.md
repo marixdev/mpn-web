@@ -5,6 +5,12 @@ description: Status, PHP-/Node.js-/Python-Einstellungen und Optionen für eine W
 
 Öffnen Sie eine Website über die Seite [Websites](/websites/), um zur Registerkarte **Übersicht** zu gelangen, der Standardregisterkarte der Website-Detailseite.
 
+## Website-Typ ändern
+
+Ab Mini Panel 1.3.9 können Administratoren unter **Übersicht → Website-Typ ändern** zwischen PHP, Node.js, Python, Go, Statisch und Reverse Proxy wechseln. Wählen Sie den Zieltyp, klicken Sie auf **Konfigurieren**, geben Sie die benötigten Einstellungen ein und bestätigen Sie die Änderung.
+
+Installieren Sie die Laufzeit und bereiten Sie die Anwendungsdateien vor. Sichern Sie eine eigene Nginx-Konfiguration und setzen Sie sie zuvor zurück. Domains, TLS, Konto, Dateien, Datenbanken und Backups bleiben erhalten. Bei einem Fehler versucht das Panel, die bisherige Konfiguration wiederherzustellen. Beim Wechsel von Statisch pausiert die automatische Bereitstellung.
+
 ## Statusinformationen
 
 - **Status**: Läuft / Gestoppt (für Node.js und Python. PHP- und statische Websites „laufen" immer, da sie vom gemeinsam genutzten nginx/PHP-FPM ausgeliefert werden).

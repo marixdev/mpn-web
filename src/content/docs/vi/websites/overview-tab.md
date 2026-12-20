@@ -5,6 +5,18 @@ description: Trạng thái, cấu hình PHP/Node.js/Python và các tuỳ chọn
 
 Mở một website từ trang [Website](/vi/websites/) để vào tab **Tổng quan** — tab mặc định của trang chi tiết website.
 
+## Đổi loại website
+
+Từ Mini Panel 1.3.9, quản trị viên có thể chuyển website hiện có giữa **PHP**, **Node.js**, **Python**, **Go / binary Linux**, **Static** và **Reverse proxy**.
+
+1. Mở **Website → website cần đổi → Tổng quan**, rồi tìm mục **Đổi loại website**.
+2. Chọn loại mới và nhấn **Cấu hình**. Điền thông số phù hợp, ví dụ phiên bản runtime và tệp khởi chạy hoặc địa chỉ máy chủ đích HTTP(S).
+3. Nhấn **Đổi loại website** để áp dụng.
+
+Cài runtime cần thiết và chuẩn bị tệp ứng dụng trước. Nếu đã chỉnh cấu hình Nginx thủ công, hãy lưu một bản sao và khôi phục cấu hình do panel tạo trước khi đổi loại.
+
+Website giữ nguyên tên miền, TLS, tài khoản hệ thống, tệp, cơ sở dữ liệu và bản sao lưu. Panel kiểm tra ứng dụng Node.js, Python hoặc Go có trả lời HTTP trước khi chuyển Nginx. Nếu chuyển đổi lỗi, panel thử khôi phục cấu hình trước đó. Khi chuyển khỏi Static, tính năng tự động triển khai tạm dừng. Bạn có thể bật lại từ tab **Triển khai** sau khi chuyển về Static.
+
 ## Thông tin trạng thái
 
 - **Trạng thái**: Đang chạy / Đã dừng (với Node.js, Python — PHP và static luôn "chạy" vì chạy qua nginx/PHP-FPM dùng chung).

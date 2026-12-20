@@ -5,6 +5,18 @@ description: Status, PHP/Node.js/Python settings and options for a website.
 
 Open a website from the [Websites](/websites/) page to land on the **Overview** tab, the default tab of the website detail page.
 
+## Change the website type
+
+Starting with Mini Panel 1.3.9, administrators can switch an existing website between **PHP**, **Node.js**, **Python**, **Go / Linux binary**, **Static**, and **Reverse proxy**.
+
+1. Open **Websites → your website → Overview** and find **Change website type**.
+2. Choose the new type and select **Configure**. Enter the settings for that type, such as a runtime version and entry file or an HTTP(S) upstream.
+3. Select **Change website type** to apply the settings.
+
+Install the required runtime and prepare the application files first. If the site uses a custom Nginx configuration, save a copy and reset to the generated configuration before changing the type.
+
+The website keeps its domains, TLS settings, system account, files, databases, and backups. Mini Panel checks that a new Node.js, Python, or Go app answers HTTP before switching Nginx. If conversion fails, the panel attempts to restore the previous configuration. Switching away from Static pauses automatic deployment. You can enable it again from the **Deploy** tab after returning to Static.
+
 ## Status information
 
 - **Status**: Running / Stopped (for Node.js and Python. PHP and static sites are always "running" because they are served by the shared nginx/PHP-FPM).

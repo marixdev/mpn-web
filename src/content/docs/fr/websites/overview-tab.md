@@ -5,6 +5,12 @@ description: État, paramètres PHP/Node.js/Python et options d'un site web.
 
 Ouvrez un site web depuis la page [Sites web](/websites/) pour accéder à l'onglet **Vue d'ensemble**, l'onglet par défaut de la page de détail d'un site web.
 
+## Changer le type de site
+
+Depuis Mini Panel 1.3.9, les administrateurs peuvent passer de PHP, Node.js, Python, Go, statique ou proxy inverse à un autre type depuis **Vue d’ensemble → Changer le type de site**. Choisissez le type cible, cliquez sur **Configurer**, renseignez les paramètres puis confirmez.
+
+Installez l’environnement requis et préparez les fichiers. Sauvegardez puis réinitialisez toute configuration Nginx personnalisée. Le domaine, TLS, le compte, les fichiers, les bases et les sauvegardes sont conservés. En cas d’échec, le panneau tente de rétablir la configuration précédente. Quitter le type statique suspend le déploiement automatique.
+
 ## Informations d'état
 
 - **État** : En cours d'exécution / Arrêté (pour Node.js et Python. Les sites PHP et statiques sont toujours « en cours d'exécution », car ils sont servis par le nginx/PHP-FPM partagé).

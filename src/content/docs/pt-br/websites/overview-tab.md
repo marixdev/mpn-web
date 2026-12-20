@@ -5,6 +5,12 @@ description: Status, configurações de PHP/Node.js/Python e opções de um site
 
 Abra um site na página [Sites](/websites/) para acessar a aba **Visão geral**, a aba padrão da página de detalhes do site.
 
+## Alterar o tipo de site
+
+A partir do Mini Panel 1.3.9, administradores podem alternar entre PHP, Node.js, Python, Go, Estático e Proxy reverso em **Visão geral → Alterar tipo de site**. Selecione o tipo, clique em **Configurar**, preencha os campos e confirme.
+
+Instale o runtime e prepare os arquivos antes da alteração. Salve e redefina configurações personalizadas do Nginx. O domínio, TLS, a conta, os arquivos, os bancos e os backups são preservados. Se ocorrer um erro, o painel tenta restaurar a configuração anterior. Ao sair do tipo Estático, a implantação automática é pausada.
+
 ## Informações de status
 
 - **Status**: Em execução / Parado (para Node.js e Python. Sites PHP e estáticos estão sempre "em execução", pois são servidos pelo nginx/PHP-FPM compartilhado).

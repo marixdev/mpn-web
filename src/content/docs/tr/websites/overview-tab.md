@@ -5,6 +5,12 @@ description: Bir web sitesi için durum, PHP/Node.js/Python ayarları ve seçene
 
 Web sitesi ayrıntı sayfasının varsayılan sekmesi olan **Genel Bakış** sekmesine ulaşmak için [Web siteleri](/websites/) sayfasından bir web sitesi açın.
 
+## Site türünü değiştirme
+
+Mini Panel 1.3.9 ve sonrasında yöneticiler **Genel Bakış → Site türünü değiştir** bölümünden PHP, Node.js, Python, Go, Statik ve Ters proxy arasında geçiş yapabilir. Hedef türü seçin, **Yapılandır** düğmesine basın, alanları doldurun ve onaylayın.
+
+Çalışma ortamını kurup uygulama dosyalarını hazırlayın. Özel Nginx yapılandırmasını kopyalayıp sıfırlayın. Alan adı, TLS, hesap, dosyalar, veritabanları ve yedekler korunur. Hata durumunda panel önceki yapılandırmayı geri yüklemeyi dener. Statik türden geçerken otomatik dağıtım duraklatılır.
+
 ## Durum bilgisi
 
 - **Durum**: Çalışıyor / Durduruldu (Node.js ve Python için. PHP ve statik siteler paylaşımlı nginx/PHP-FPM tarafından sunulduğu için her zaman "çalışıyor" durumundadır).

@@ -19,6 +19,7 @@ jobs:
       - run: npm run build
         env:
           ASTRO_TELEMETRY_DISABLED: 1
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Verify docs and package
         run: |
           set -eu
@@ -27,6 +28,15 @@ jobs:
             test -s "dist/$lang/tools/cloudflare-dns/index.html"
           done
           test -s dist/tools/local-dns/index.html
+          for lang in de es fil fr id ja ko pt-br ru th tr vi zh; do
+            for date in 2026-12-14 2026-12-20 2026-12-23; do
+              grep -Fq "$date" "dist/$lang/changelog/index.html"
+            done
+          done
+          for date in 2026-12-14 2026-12-20 2026-12-23; do
+            grep -Fq "$date" dist/changelog/index.html
+          done
+          rm -f production-static-6831b70.zip production-static-6831b70.zip.sha256
           (cd dist && zip -qr ../production-static-6831b70.zip .)
           sha256sum production-static-6831b70.zip > production-static-6831b70.zip.sha256
           unzip -tq production-static-6831b70.zip

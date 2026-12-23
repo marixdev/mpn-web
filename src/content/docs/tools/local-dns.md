@@ -7,11 +7,15 @@ Local DNS is available from Mini Panel **1.4.0** and starts disabled. Open **DNS
 
 ## Configure the primary
 
+![Mini Panel 1.4.0 · Local DNS](../../../assets/screenshots/en/local-dns.webp)
+
 1. Select **Start Local DNS**. Mini Panel installs BIND9 on Debian or Ubuntu when needed. If another service already uses port 53, migrate it before enabling Local DNS.
 2. Choose **Create zone → Primary zone**, enter the domain and nameserver, then open **Manage** to add records. Use `@` for the domain itself or a name such as `www` for a subdomain.
 3. Allow inbound UDP and TCP port 53 in both the server and provider firewalls.
 
 ## Set up a separate secondary VPS
+
+![Mini Panel 1.4.0 · Local DNS](../../../assets/screenshots/en/local-dns-agents.webp)
 
 1. On the primary, open **DNS → Local DNS → Secondary servers**. Enter the secondary VPS IP and its root SSH account and password, then select **Install and connect**.
 2. Compare the SSH fingerprint displayed by Mini Panel with the one you obtain independently from the secondary VPS console. Confirm only when they match. Keep the page open to follow the installation and pairing progress.

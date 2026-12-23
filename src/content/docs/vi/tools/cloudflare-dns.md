@@ -1,6 +1,6 @@
 ---
 title: Cloudflare DNS
-description: Cloudflare DNS · Mini Panel v1.3.6
+description: Cloudflare DNS · Mini Panel v1.4.0
 ---
 
 ![Cloudflare DNS](../../../../assets/screenshots/vi/cloudflare-dns.webp)

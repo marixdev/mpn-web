@@ -1,13 +1,15 @@
 ---
 title: Cloudflare DNS
-description: Cloudflare DNS · Mini Panel v1.3.6
+description: Cloudflare DNS · Mini Panel v1.4.0
 ---
 
 ![Cloudflare DNS](../../../../assets/screenshots/ja/cloudflare-dns.webp)
 
+**Mini Panel 1.4.0** · **DNS → Cloudflare** · [ローカル DNS](/ja/tools/local-dns/)
+
 ## API token
 
-管理者として Cloudflare DNS を開き、Cloudflare で Zone Read と DNS Edit 権限を持つユーザー API トークンを作成します。対象ゾーンだけに制限し、パネルに貼り付けて接続します。トークンは秘密にしてください。
+管理者として **DNS → Cloudflare** を開き、Cloudflare で Zone Read と DNS Edit 権限を持つユーザー API トークンを作成します。対象ゾーンだけに制限し、パネルに貼り付けて接続します。トークンは秘密にしてください。
 
 - [Cloudflare API Tokens](https://dash.cloudflare.com/profile/api-tokens)
 

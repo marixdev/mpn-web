@@ -1,13 +1,15 @@
 ---
 title: Cloudflare DNS
-description: Cloudflare DNS · Mini Panel v1.3.6
+description: Cloudflare DNS · Mini Panel v1.4.0
 ---
 
 ![Cloudflare DNS](../../../../assets/screenshots/fil/cloudflare-dns.webp)
 
+**Mini Panel 1.4.0** · **DNS → Cloudflare** · [Lokal na DNS](/fil/tools/local-dns/)
+
 ## API token
 
-Bilang administrator, buksan ang Cloudflare DNS. Gumawa ng user API token sa Cloudflare na may Zone Read at DNS Edit, limitado sa kinakailangang zones. I-paste sa panel at kumonekta. Panatilihing lihim ang token.
+Bilang administrator, buksan ang **DNS → Cloudflare**. Gumawa ng user API token sa Cloudflare na may Zone Read at DNS Edit, limitado sa kinakailangang zones. I-paste sa panel at kumonekta. Panatilihing lihim ang token.
 
 - [Cloudflare API Tokens](https://dash.cloudflare.com/profile/api-tokens)
 

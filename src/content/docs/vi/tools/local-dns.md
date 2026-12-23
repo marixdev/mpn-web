@@ -7,11 +7,15 @@ Local DNS có từ Mini Panel **1.4.0** và mặc định tắt. Đăng nhập q
 
 ## Cấu hình máy chính
 
+![Mini Panel 1.4.0 · Local DNS](../../../../assets/screenshots/vi/local-dns.webp)
+
 1. Bấm **Bật DNS cục bộ**. Mini Panel tự cài BIND9 nếu cần trên Debian hoặc Ubuntu. Nếu cổng 53 đang được dịch vụ khác sử dụng, hãy di chuyển dịch vụ đó trước khi bật.
 2. Chọn **Tạo zone → Zone chính**, nhập tên miền và nameserver. Mở **Quản lý** để thêm bản ghi. Dùng `@` cho tên miền gốc, hoặc tên như `www` cho tên miền phụ.
 3. Mở cổng 53 cho cả UDP và TCP trên tường lửa của VPS và của nhà cung cấp.
 
 ## Cài DNS Agent trên một VPS phụ
+
+![Mini Panel 1.4.0 · Local DNS](../../../../assets/screenshots/vi/local-dns-agents.webp)
 
 1. Trên máy chính, vào **DNS → Local DNS → Máy chủ phụ**. Nhập IP, tài khoản SSH có quyền root và mật khẩu của VPS phụ, rồi bấm **Cài và ghép nối**.
 2. Đối chiếu fingerprint SSH mà Panel hiển thị với fingerprint lấy trực tiếp từ console VPS phụ. Chỉ xác nhận khi trùng nhau và giữ trang mở để theo dõi các bước cài đặt.

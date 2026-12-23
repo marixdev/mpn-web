@@ -5,9 +5,11 @@ description: Cloudflare DNS · Mini Panel v1.3.6
 
 ![Cloudflare DNS](../../../../assets/screenshots/vi/cloudflare-dns.webp)
 
+Dùng [Local DNS](/vi/tools/local-dns/) nếu muốn phục vụ zone từ máy chủ BIND9 của bạn.
+
 ## API token
 
-Đăng nhập quản trị viên và mở Cloudflare DNS từ menu chính. Tạo API token người dùng tại Cloudflare với quyền Zone Read và DNS Edit, chỉ giới hạn ở các zone cần quản lý. Dán token vào API token rồi kết nối. Giữ bí mật token.
+Đăng nhập quản trị viên và mở **DNS → Cloudflare** từ menu chính. Tạo API token người dùng tại Cloudflare với quyền Zone Read và DNS Edit, chỉ giới hạn ở các zone cần quản lý. Dán token vào API token rồi kết nối. Giữ bí mật token.
 
 - [Cloudflare API Tokens](https://dash.cloudflare.com/profile/api-tokens)
 

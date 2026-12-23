@@ -171,6 +171,7 @@ export default defineConfig({
 				{ label: 'Tools', translations: { vi: 'Công cụ', 'zh-CN': '工具' }, items: [
 					{ label: 'Website Speed Test', translations: { vi: 'Kiểm tra tốc độ website', 'zh-CN': '网站速度测试' }, slug: 'tools/website-speed-test' },
 					{ label: 'Cloudflare DNS', slug: 'tools/cloudflare-dns' },
+					{ label: 'Local DNS', slug: 'tools/local-dns' },
 				] },
 				{ label: 'Email', translations: { vi: 'Email', 'zh-CN': '邮件' }, items: [
 					{ label: 'Mail server', translations: { vi: 'Máy chủ Email', 'zh-CN': '邮件服务器' }, slug: 'email' },

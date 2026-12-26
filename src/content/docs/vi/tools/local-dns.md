@@ -7,6 +7,8 @@ Local DNS có từ Mini Panel **1.4.0** và mặc định tắt. Đăng nhập q
 
 ## Cấu hình máy chính
 
+**Yêu cầu hệ điều hành (v1.4.0):** Máy chủ DNS chính chạy Mini Panel chỉ hỗ trợ Debian và Ubuntu (APT). Các hệ điều hành RPM như AlmaLinux, Rocky Linux, CentOS Stream và RHEL chỉ được hỗ trợ đối với DNS Agent độc lập trên máy phụ, chưa được hỗ trợ làm máy chính Local DNS trong Panel. Cài BIND thủ công trên máy chính RPM cũng không làm cho cấu hình này được hỗ trợ.
+
 ![Mini Panel 1.4.0 · Local DNS](../../../../assets/screenshots/vi/local-dns.webp)
 
 1. Bấm **Bật DNS cục bộ**. Mini Panel tự cài BIND9 nếu cần trên Debian hoặc Ubuntu. Nếu cổng 53 đang được dịch vụ khác sử dụng, hãy di chuyển dịch vụ đó trước khi bật.

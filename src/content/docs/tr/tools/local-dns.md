@@ -7,6 +7,8 @@ Yerel DNS, Mini Panel **1.4.0** sürümünden itibaren kullanılabilir ve varsay
 
 ## Birincil sunucuyu yapılandırma
 
+**Sistem gereksinimleri (v1.4.0):** Mini Panel birincil DNS sunucusu yalnızca Debian ve Ubuntu (APT) üzerinde desteklenir. AlmaLinux, Rocky Linux, CentOS Stream ve RHEL gibi RPM tabanlı sistemler yalnızca bağımsız ikincil DNS Agent için desteklenir; panelde birincil Yerel DNS için desteklenmez. RPM tabanlı birincil sunucuya BIND’ı elle kurmak bu yapılandırmayı desteklenen hâle getirmez.
+
 ![Yerel DNS](../../../../assets/screenshots/tr/local-dns.webp)
 
 1. **Yerel DNS’yi başlat** düğmesini seçin. Mini Panel gerektiğinde Debian veya Ubuntu üzerinde BIND9’u kurar. Başka bir hizmet 53 numaralı bağlantı noktasını kullanıyorsa Yerel DNS’i etkinleştirmeden önce bu hizmeti taşıyın.

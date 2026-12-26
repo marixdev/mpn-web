@@ -7,6 +7,8 @@ description: BIND9 권한 DNS 영역을 관리하고 보조 VPS를 연결합니�
 
 ## 기본 서버 구성
 
+**시스템 요구 사항(v1.4.0):** Mini Panel 기본 DNS 서버는 Debian과 Ubuntu(APT)에서만 지원됩니다. AlmaLinux, Rocky Linux, CentOS Stream, RHEL 등 RPM 기반 시스템은 독립 보조 DNS Agent에만 지원되며 패널의 기본 Local DNS 서버에는 지원되지 않습니다. RPM 기반 기본 서버에 BIND를 수동 설치해도 지원되는 구성이 되지 않습니다.
+
 ![로컬 DNS](../../../../assets/screenshots/ko/local-dns.webp)
 
 1. **로컬 DNS 시작**을 선택합니다. 필요한 경우 Mini Panel이 Debian 또는 Ubuntu에 BIND9를 설치합니다. 다른 서비스가 53번 포트를 사용 중이면 로컬 DNS를 활성화하기 전에 해당 서비스를 옮기세요.

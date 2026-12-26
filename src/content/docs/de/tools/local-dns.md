@@ -7,6 +7,8 @@ Lokales DNS ist ab Mini Panel **1.4.0** verfügbar und standardmäßig deaktivie
 
 ## Primärserver einrichten
 
+**Systemanforderungen (v1.4.0):** Der primäre DNS-Server mit Mini Panel wird nur auf Debian und Ubuntu (APT) unterstützt. RPM-basierte Systeme wie AlmaLinux, Rocky Linux, CentOS Stream und RHEL werden nur für den eigenständigen sekundären DNS-Agenten unterstützt, nicht als primärer Local-DNS-Server im Panel. Auch eine manuelle BIND-Installation auf einem RPM-Primärserver macht diese Konfiguration nicht unterstützt.
+
 ![Lokales DNS](../../../../assets/screenshots/de/local-dns.webp)
 
 1. Wählen Sie **Lokales DNS starten**. Mini Panel installiert BIND9 bei Bedarf auf Debian oder Ubuntu. Belegen andere Dienste Port 53, verlegen Sie diese vor der Aktivierung.

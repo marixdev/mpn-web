@@ -7,6 +7,8 @@ description: BIND9 で権威 DNS ゾーンを管理し、セカンダリ VPS を
 
 ## プライマリサーバーの設定
 
+**システム要件（v1.4.0）：** Mini Panel のプライマリ DNS サーバーは Debian と Ubuntu（APT）のみ対応しています。AlmaLinux、Rocky Linux、CentOS Stream、RHEL などの RPM 系 OS は独立したセカンダリ DNS Agent のみ対応しており、パネルのプライマリ Local DNS には対応していません。RPM 系プライマリに BIND を手動で導入してもサポート対象にはなりません。
+
 ![ローカル DNS](../../../../assets/screenshots/ja/local-dns.webp)
 
 1. **ローカル DNS を開始** を選択します。必要に応じて Mini Panel が Debian または Ubuntu に BIND9 をインストールします。別のサービスがポート 53 を使用している場合は、有効化する前に移動してください。

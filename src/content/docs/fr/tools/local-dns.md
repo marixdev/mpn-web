@@ -7,11 +7,11 @@ Le DNS local est disponible depuis Mini Panel **1.4.0** et désactivé par défa
 
 ## Configurer le serveur primaire
 
-**Configuration requise (v1.4.0) :** le serveur DNS primaire avec Mini Panel est pris en charge uniquement sur Debian et Ubuntu (APT). Les systèmes RPM tels qu’AlmaLinux, Rocky Linux, CentOS Stream et RHEL sont pris en charge uniquement pour l’agent DNS secondaire autonome, pas comme serveur DNS local primaire dans le panel. L’installation manuelle de BIND sur un serveur primaire RPM ne rend pas cette configuration prise en charge.
+**Configuration requise (à partir de v1.4.1) :** le serveur DNS primaire prend en charge Debian et Ubuntu (APT), ainsi qu’AlmaLinux, Rocky Linux, CentOS Stream et RHEL (DNF). Mini Panel installe les paquets BIND9 natifs et configure le service avec les contextes SELinux sur les systèmes RPM. En v1.4.0, ces systèmes sont pris en charge uniquement comme agents DNS secondaires ; effectuez la mise à jour avant de les utiliser comme serveur primaire.
 
 ![DNS local](../../../../assets/screenshots/fr/local-dns.webp)
 
-1. Cliquez sur **Démarrer le DNS local**. Mini Panel installe BIND9 sur Debian ou Ubuntu si nécessaire. Si un autre service utilise le port 53, déplacez-le avant d’activer le DNS local.
+1. Cliquez sur **Démarrer le DNS local**. Mini Panel installe BIND9 sur les systèmes APT et DNF pris en charge si nécessaire. Si un autre service utilise le port 53, déplacez-le avant d’activer le DNS local.
 2. Choisissez **Créer une zone → Zone primaire**, renseignez le domaine et le serveur de noms, puis ouvrez **Gérer** pour ajouter des enregistrements. Utilisez `@` pour le domaine lui-même ou `www`, par exemple, pour un sous-domaine.
 3. Autorisez le port 53 entrant en UDP et TCP dans le pare-feu du serveur et celui de l’hébergeur.
 
@@ -26,7 +26,7 @@ Le DNS local est disponible depuis Mini Panel **1.4.0** et désactivé par défa
 
 Le VPS secondaire nécessite uniquement le DNS Agent autonome, sans interface web Mini Panel. Debian, Ubuntu et les systèmes Enterprise Linux utilisant DNF sont pris en charge. **Créer une zone → Zone secondaire** configure la machine où Mini Panel est exécuté pour recevoir une zone ; pour un autre VPS, utilisez **Serveurs secondaires**.
 
-Si vous utilisez des clés SSH ou si l’accès root par mot de passe est désactivé, ouvrez **Manual setup** (Configuration manuelle). Téléchargez l’agent de la [version 1.4.0](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0), vérifiez sa somme de contrôle avec le manifeste signé puis suivez le [guide d’association manuelle](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
+Si vous utilisez des clés SSH ou si l’accès root par mot de passe est désactivé, ouvrez **Manual setup** (Configuration manuelle). Téléchargez l’agent de la [version 1.4.1](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1), vérifiez sa somme de contrôle avec le manifeste signé puis suivez le [guide d’association manuelle](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
 
 ## Déléguer le domaine
 

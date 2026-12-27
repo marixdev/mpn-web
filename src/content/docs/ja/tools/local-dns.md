@@ -7,11 +7,11 @@ description: BIND9 で権威 DNS ゾーンを管理し、セカンダリ VPS を
 
 ## プライマリサーバーの設定
 
-**システム要件（v1.4.0）：** Mini Panel のプライマリ DNS サーバーは Debian と Ubuntu（APT）のみ対応しています。AlmaLinux、Rocky Linux、CentOS Stream、RHEL などの RPM 系 OS は独立したセカンダリ DNS Agent のみ対応しており、パネルのプライマリ Local DNS には対応していません。RPM 系プライマリに BIND を手動で導入してもサポート対象にはなりません。
+**システム要件（v1.4.1 以降）：** プライマリ DNS サーバーは Debian と Ubuntu（APT）に加え、AlmaLinux、Rocky Linux、CentOS Stream、RHEL（DNF）に対応します。Mini Panel は標準の BIND9 パッケージをインストールし、RPM 系 OS では SELinux ラベルを設定します。v1.4.0 では RPM 系 OS はセカンダリ DNS Agent のみ対応しているため、プライマリとして使用する前に更新してください。
 
 ![ローカル DNS](../../../../assets/screenshots/ja/local-dns.webp)
 
-1. **ローカル DNS を開始** を選択します。必要に応じて Mini Panel が Debian または Ubuntu に BIND9 をインストールします。別のサービスがポート 53 を使用している場合は、有効化する前に移動してください。
+1. **ローカル DNS を開始** を選択します。必要に応じて Mini Panel が対応する APT または DNF 系 OS に BIND9 をインストールします。別のサービスがポート 53 を使用している場合は、有効化する前に移動してください。
 2. **ゾーンを作成 → プライマリゾーン** を選択し、ドメインとネームサーバーを入力して **管理** を開き、レコードを追加します。ドメイン自体には `@`、サブドメインには `www` などを使います。
 3. サーバーと VPS プロバイダーの両方のファイアウォールで UDP および TCP の受信ポート 53 を許可します。
 
@@ -26,7 +26,7 @@ description: BIND9 で権威 DNS ゾーンを管理し、セカンダリ VPS を
 
 セカンダリ VPS には独立した DNS Agent のみが必要で、Mini Panel の Web インターフェースは不要です。Debian、Ubuntu、および DNF を使用する Enterprise Linux に対応します。**ゾーンを作成 → セカンダリゾーン** は Mini Panel を実行中のサーバーでゾーンを受信するための設定です。別の VPS には **セカンダリサーバー** を使用します。
 
-SSH 鍵を使用する場合や root のパスワードログインが無効な場合は **Manual setup** (手動設定) を開きます。[1.4.0 リリース](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0)からエージェントを取得し、署名付きマニフェストのチェックサムを検証して、[手動登録ガイド](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent)に従います。
+SSH 鍵を使用する場合や root のパスワードログインが無効な場合は **Manual setup** (手動設定) を開きます。[1.4.1 リリース](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1)からエージェントを取得し、署名付きマニフェストのチェックサムを検証して、[手動登録ガイド](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent)に従います。
 
 ## ドメインを委任する
 

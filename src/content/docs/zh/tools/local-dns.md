@@ -7,11 +7,11 @@ description: 使用 BIND9 管理权威 DNS 区域并连接辅助 VPS。
 
 ## 配置主服务器
 
-**系统要求（v1.4.0）：** 运行 Mini Panel 的主 DNS 服务器仅支持 Debian 和 Ubuntu（APT）。AlmaLinux、Rocky Linux、CentOS Stream 和 RHEL 等 RPM 系统仅支持独立的辅助 DNS Agent，不支持作为面板本地 DNS 主服务器。在 RPM 主服务器上手动安装 BIND 也不会使该配置获得支持。
+**系统要求（v1.4.1 及更高版本）：** 主 DNS 服务器支持 Debian 和 Ubuntu（APT），以及 AlmaLinux、Rocky Linux、CentOS Stream 和 RHEL（DNF）。Mini Panel 安装系统原生的 BIND9 软件包，并在 RPM 系统上配置服务的 SELinux 标签。v1.4.0 中 RPM 系统仅支持辅助 DNS Agent；作为主服务器使用前请先更新。
 
 ![本地 DNS](../../../../assets/screenshots/zh/local-dns.webp)
 
-1. 点击**启动本地 DNS**。必要时 Mini Panel 会在 Debian 或 Ubuntu 上安装 BIND9。如果其他服务已占用 53 端口，请先迁移该服务再启用本地 DNS。
+1. 点击**启动本地 DNS**。必要时 Mini Panel 会在受支持的 APT 和 DNF 系统上安装 BIND9。如果其他服务已占用 53 端口，请先迁移该服务再启用本地 DNS。
 2. 选择**创建区域 → 主区域**，输入域名和名称服务器，然后打开**管理**添加记录。根域名使用 `@`，子域名可使用 `www` 等名称。
 3. 在服务器及 VPS 提供商的防火墙中同时放行入站 UDP 和 TCP 53 端口。
 
@@ -26,7 +26,7 @@ description: 使用 BIND9 管理权威 DNS 区域并连接辅助 VPS。
 
 辅助 VPS 只需要独立的 DNS Agent，无需 Mini Panel 网页界面。Agent 支持 Debian、Ubuntu 以及使用 DNF 的 Enterprise Linux。**创建区域 → 辅助区域**是配置当前运行 Mini Panel 的主机接收其他服务器的区域；若要在另一台 VPS 上安装 Agent，请使用**辅助服务器**。
 
-如果使用 SSH 密钥或禁用了 root 密码登录，请展开**Manual setup** (手动设置)。从 [1.4.0 版本](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0)下载 Agent，根据已签名的清单核验校验和，并按照[手动注册指南](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent)操作。
+如果使用 SSH 密钥或禁用了 root 密码登录，请展开**Manual setup** (手动设置)。从 [1.4.1 版本](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1)下载 Agent，根据已签名的清单核验校验和，并按照[手动注册指南](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent)操作。
 
 ## 委派域名
 

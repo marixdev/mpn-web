@@ -7,11 +7,11 @@ O DNS local está disponível desde o Mini Panel **1.4.0** e vem desativado por 
 
 ## Configurar o servidor primário
 
-**Requisitos do sistema (v1.4.0):** o servidor DNS primário do Mini Panel é compatível apenas com Debian e Ubuntu (APT). Sistemas RPM como AlmaLinux, Rocky Linux, CentOS Stream e RHEL são compatíveis apenas com o DNS Agent secundário independente, não com o DNS local primário do painel. A instalação manual do BIND em um servidor primário RPM não torna essa configuração compatível.
+**Requisitos do sistema (a partir da v1.4.1):** o servidor DNS primário é compatível com Debian e Ubuntu (APT), além de AlmaLinux, Rocky Linux, CentOS Stream e RHEL (DNF). O Mini Panel instala os pacotes nativos do BIND9 e configura o serviço com rótulos SELinux nos sistemas RPM. Na v1.4.0, sistemas RPM são compatíveis apenas como DNS Agents secundários; atualize antes de usá-los como primários.
 
 ![DNS local](../../../../assets/screenshots/pt-BR/local-dns.webp)
 
-1. Clique em **Iniciar DNS local**. O Mini Panel instala o BIND9 no Debian ou Ubuntu quando necessário. Se outro serviço utiliza a porta 53, transfira-o antes de ativar o DNS local.
+1. Clique em **Iniciar DNS local**. O Mini Panel instala o BIND9 nos sistemas APT e DNF compatíveis quando necessário. Se outro serviço utiliza a porta 53, transfira-o antes de ativar o DNS local.
 2. Escolha **Criar zona → Zona primária**, informe o domínio e o servidor de nomes e abra **Gerenciar** para adicionar registros. Use `@` para o próprio domínio ou um nome como `www` para um subdomínio.
 3. Libere a porta 53 de entrada em UDP e TCP no firewall do servidor e no firewall do provedor.
 
@@ -26,7 +26,7 @@ O DNS local está disponível desde o Mini Panel **1.4.0** e vem desativado por 
 
 O VPS secundário só precisa do DNS Agent independente, não da interface web do Mini Panel. Há suporte a Debian, Ubuntu e sistemas Enterprise Linux com DNF. **Criar zona → Zona secundária** configura a máquina que executa o Mini Panel para receber uma zona; para outro VPS, use **Servidores secundários**.
 
-Se você utiliza chaves SSH ou o login root por senha está desativado, abra **Manual setup** (Configuração manual). Baixe o agente da [versão 1.4.0](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0), verifique seu checksum com o manifesto assinado e siga o [guia de registro manual](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
+Se você utiliza chaves SSH ou o login root por senha está desativado, abra **Manual setup** (Configuração manual). Baixe o agente da [versão 1.4.1](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1), verifique seu checksum com o manifesto assinado e siga o [guia de registro manual](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
 
 ## Delegar o domínio
 

@@ -7,11 +7,11 @@ DNS lokal tersedia mulai Mini Panel **1.4.0** dan dinonaktifkan secara default. 
 
 ## Konfigurasi server primer
 
-**Persyaratan sistem (v1.4.0):** server DNS primer Mini Panel hanya didukung pada Debian dan Ubuntu (APT). Sistem RPM seperti AlmaLinux, Rocky Linux, CentOS Stream, dan RHEL hanya didukung untuk DNS Agent sekunder mandiri, bukan sebagai server DNS lokal primer di panel. Memasang BIND secara manual pada server primer RPM tidak membuat konfigurasi tersebut didukung.
+**Persyaratan sistem (mulai v1.4.1):** server DNS primer mendukung Debian dan Ubuntu (APT), serta AlmaLinux, Rocky Linux, CentOS Stream, dan RHEL (DNF). Mini Panel memasang paket BIND9 bawaan sistem dan mengonfigurasi layanan dengan label SELinux pada sistem RPM. Pada v1.4.0, sistem RPM hanya didukung sebagai DNS Agent sekunder; perbarui sebelum menggunakannya sebagai server primer.
 
 ![DNS lokal](../../../../assets/screenshots/id/local-dns.webp)
 
-1. Klik **Jalankan DNS lokal**. Mini Panel memasang BIND9 di Debian atau Ubuntu jika diperlukan. Jika port 53 sudah digunakan layanan lain, pindahkan layanan tersebut sebelum mengaktifkan DNS lokal.
+1. Klik **Jalankan DNS lokal**. Mini Panel memasang BIND9 pada sistem APT dan DNF yang didukung jika diperlukan. Jika port 53 sudah digunakan layanan lain, pindahkan layanan tersebut sebelum mengaktifkan DNS lokal.
 2. Pilih **Buat zona → Zona primer**, masukkan domain dan nameserver, lalu buka **Kelola** untuk menambah rekaman. Gunakan `@` untuk domain itu sendiri atau nama seperti `www` untuk subdomain.
 3. Izinkan port 53 masuk melalui UDP dan TCP pada firewall server serta firewall penyedia VPS.
 
@@ -26,7 +26,7 @@ DNS lokal tersedia mulai Mini Panel **1.4.0** dan dinonaktifkan secara default. 
 
 VPS sekunder hanya membutuhkan DNS Agent mandiri, bukan antarmuka web Mini Panel. Agent mendukung Debian, Ubuntu, dan sistem Enterprise Linux dengan DNF. **Buat zona → Zona sekunder** mengatur mesin yang menjalankan Mini Panel untuk menerima zona; gunakan **Server sekunder** untuk VPS lain.
 
-Jika menggunakan kunci SSH atau login root dengan kata sandi dinonaktifkan, buka **Manual setup** (Penyiapan manual). Unduh agent dari [rilis 1.4.0](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0), verifikasi checksum dengan manifes bertanda tangan, lalu ikuti [panduan pendaftaran manual](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
+Jika menggunakan kunci SSH atau login root dengan kata sandi dinonaktifkan, buka **Manual setup** (Penyiapan manual). Unduh agent dari [rilis 1.4.1](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1), verifikasi checksum dengan manifes bertanda tangan, lalu ikuti [panduan pendaftaran manual](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
 
 ## Delegasikan domain
 

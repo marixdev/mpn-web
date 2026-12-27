@@ -7,11 +7,11 @@ Yerel DNS, Mini Panel **1.4.0** sürümünden itibaren kullanılabilir ve varsay
 
 ## Birincil sunucuyu yapılandırma
 
-**Sistem gereksinimleri (v1.4.0):** Mini Panel birincil DNS sunucusu yalnızca Debian ve Ubuntu (APT) üzerinde desteklenir. AlmaLinux, Rocky Linux, CentOS Stream ve RHEL gibi RPM tabanlı sistemler yalnızca bağımsız ikincil DNS Agent için desteklenir; panelde birincil Yerel DNS için desteklenmez. RPM tabanlı birincil sunucuya BIND’ı elle kurmak bu yapılandırmayı desteklenen hâle getirmez.
+**Sistem gereksinimleri (v1.4.1 ve sonrası):** Birincil DNS sunucusu Debian ve Ubuntu (APT) ile AlmaLinux, Rocky Linux, CentOS Stream ve RHEL (DNF) sistemlerini destekler. Mini Panel yerel BIND9 paketlerini kurar ve RPM sistemlerinde hizmetin SELinux etiketlerini yapılandırır. v1.4.0 sürümünde RPM sistemleri yalnızca ikincil DNS Agent olarak desteklenir; birincil olarak kullanmadan önce güncelleyin.
 
 ![Yerel DNS](../../../../assets/screenshots/tr/local-dns.webp)
 
-1. **Yerel DNS’yi başlat** düğmesini seçin. Mini Panel gerektiğinde Debian veya Ubuntu üzerinde BIND9’u kurar. Başka bir hizmet 53 numaralı bağlantı noktasını kullanıyorsa Yerel DNS’i etkinleştirmeden önce bu hizmeti taşıyın.
+1. **Yerel DNS’yi başlat** düğmesini seçin. Mini Panel gerektiğinde desteklenen APT ve DNF sistemlerine BIND9’u kurar. Başka bir hizmet 53 numaralı bağlantı noktasını kullanıyorsa Yerel DNS’i etkinleştirmeden önce bu hizmeti taşıyın.
 2. **Bölge oluştur → Birincil bölge** seçeneğini seçin, alan adını ve ad sunucusunu girin, kayıt eklemek için **Yönet** bölümünü açın. Alan adının kendisi için `@`, alt alan adı için `www` gibi bir ad kullanın.
 3. Sunucunun ve VPS sağlayıcısının güvenlik duvarlarında gelen UDP ve TCP 53 bağlantı noktasına izin verin.
 
@@ -26,7 +26,7 @@ Yerel DNS, Mini Panel **1.4.0** sürümünden itibaren kullanılabilir ve varsay
 
 İkincil VPS’ye yalnızca bağımsız DNS Agent gerekir; Mini Panel web arayüzüne gerek yoktur. Debian, Ubuntu ve DNF kullanan Enterprise Linux sistemleri desteklenir. **Bölge oluştur → İkincil bölge** mevcut Mini Panel sunucusunu bölge alacak şekilde yapılandırır; başka bir VPS için **İkincil sunucular** bölümünü kullanın.
 
-SSH anahtarı kullanıyorsanız veya root parolalı girişi kapalıysa **Manual setup** (Elle kurulum) bölümünü açın. Agent’ı [1.4.0 sürümünden](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0) indirin, sağlama toplamını imzalı manifestle doğrulayın ve [elle kayıt kılavuzunu](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent) izleyin.
+SSH anahtarı kullanıyorsanız veya root parolalı girişi kapalıysa **Manual setup** (Elle kurulum) bölümünü açın. Agent’ı [1.4.1 sürümünden](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1) indirin, sağlama toplamını imzalı manifestle doğrulayın ve [elle kayıt kılavuzunu](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent) izleyin.
 
 ## Alan adını delege etme
 

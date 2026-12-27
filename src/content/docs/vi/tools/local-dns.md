@@ -7,11 +7,11 @@ Local DNS có từ Mini Panel **1.4.0** và mặc định tắt. Đăng nhập q
 
 ## Cấu hình máy chính
 
-**Yêu cầu hệ điều hành (v1.4.0):** Máy chủ DNS chính chạy Mini Panel chỉ hỗ trợ Debian và Ubuntu (APT). Các hệ điều hành RPM như AlmaLinux, Rocky Linux, CentOS Stream và RHEL chỉ được hỗ trợ đối với DNS Agent độc lập trên máy phụ, chưa được hỗ trợ làm máy chính Local DNS trong Panel. Cài BIND thủ công trên máy chính RPM cũng không làm cho cấu hình này được hỗ trợ.
+**Yêu cầu hệ điều hành (từ v1.4.1):** Máy chủ DNS chính hỗ trợ Debian và Ubuntu (APT) cũng như AlmaLinux, Rocky Linux, CentOS Stream và RHEL (DNF). Mini Panel tự cài gói BIND9 của hệ điều hành và cấu hình dịch vụ với nhãn SELinux trên hệ RPM. Ở v1.4.0, hệ RPM chỉ được hỗ trợ làm máy phụ DNS Agent; hãy cập nhật trước khi dùng làm máy chính.
 
 ![Mini Panel 1.4.0 · Local DNS](../../../../assets/screenshots/vi/local-dns.webp)
 
-1. Bấm **Bật DNS cục bộ**. Mini Panel tự cài BIND9 nếu cần trên Debian hoặc Ubuntu. Nếu cổng 53 đang được dịch vụ khác sử dụng, hãy di chuyển dịch vụ đó trước khi bật.
+1. Bấm **Bật DNS cục bộ**. Mini Panel tự cài BIND9 nếu cần trên các hệ APT và DNF được hỗ trợ. Nếu cổng 53 đang được dịch vụ khác sử dụng, hãy di chuyển dịch vụ đó trước khi bật.
 2. Chọn **Tạo zone → Zone chính**, nhập tên miền và nameserver. Mở **Quản lý** để thêm bản ghi. Dùng `@` cho tên miền gốc, hoặc tên như `www` cho tên miền phụ.
 3. Mở cổng 53 cho cả UDP và TCP trên tường lửa của VPS và của nhà cung cấp.
 
@@ -26,7 +26,7 @@ Local DNS có từ Mini Panel **1.4.0** và mặc định tắt. Đăng nhập q
 
 VPS phụ chỉ cần DNS Agent độc lập. Agent hỗ trợ Debian, Ubuntu và các bản Enterprise Linux dùng DNF. Mục **Tạo zone phụ** cấu hình máy đang chạy Panel nhận zone từ máy DNS khác. Để cài agent trên một VPS khác, dùng mục **Máy chủ phụ**.
 
-Nếu VPS phụ dùng khóa SSH hoặc tắt đăng nhập root bằng mật khẩu, mở **Cài thủ công**. Tải binary agent từ [bản 1.4.0](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0), xác minh theo bảng checksum có chữ ký và làm theo [hướng dẫn ghép nối thủ công](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
+Nếu VPS phụ dùng khóa SSH hoặc tắt đăng nhập root bằng mật khẩu, mở **Cài thủ công**. Tải binary agent từ [bản 1.4.1](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1), xác minh theo bảng checksum có chữ ký và làm theo [hướng dẫn ghép nối thủ công](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
 
 ## Đổi nameserver tại nhà đăng ký
 

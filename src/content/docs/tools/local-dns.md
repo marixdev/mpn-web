@@ -7,11 +7,11 @@ Local DNS is available from Mini Panel **1.4.0** and starts disabled. Open **DNS
 
 ## Configure the primary
 
-**System requirements (v1.4.0):** The Mini Panel primary DNS server is supported on Debian and Ubuntu only (APT). RPM-based Enterprise Linux (AlmaLinux, Rocky Linux, CentOS Stream and RHEL) is supported for the standalone secondary DNS Agent, not for primary Local DNS in the panel. Installing BIND manually on an RPM-based primary does not make that configuration supported.
+**System requirements (v1.4.1 and later):** The primary DNS server supports Debian and Ubuntu (APT) as well as AlmaLinux, Rocky Linux, CentOS Stream and RHEL (DNF). Mini Panel installs the native BIND9 packages and configures the service with SELinux labels on RPM systems. In v1.4.0, RPM systems are supported only as secondary DNS Agents; upgrade before using one as the primary.
 
 ![Mini Panel 1.4.0 · Local DNS](../../../assets/screenshots/en/local-dns.webp)
 
-1. Select **Start Local DNS**. Mini Panel installs BIND9 on Debian or Ubuntu when needed. If another service already uses port 53, migrate it before enabling Local DNS.
+1. Select **Start Local DNS**. Mini Panel installs BIND9 on the supported APT and DNF systems when needed. If another service already uses port 53, migrate it before enabling Local DNS.
 2. Choose **Create zone → Primary zone**, enter the domain and nameserver, then open **Manage** to add records. Use `@` for the domain itself or a name such as `www` for a subdomain.
 3. Allow inbound UDP and TCP port 53 in both the server and provider firewalls.
 
@@ -26,7 +26,7 @@ Local DNS is available from Mini Panel **1.4.0** and starts disabled. Open **DNS
 
 The secondary runs the standalone DNS Agent on Debian, Ubuntu or an Enterprise Linux system with DNF. It does not need the Mini Panel web interface. The **Create secondary zone** option applies to the machine currently running Mini Panel. Use **Secondary servers** to install the agent on a different VPS.
 
-If you use SSH keys or your VPS disallows root password login, expand **Manual setup**. Download the signed agent from the [1.4.0 release](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0), verify its checksum against the signed manifest and follow the [manual enrollment guide](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
+If you use SSH keys or your VPS disallows root password login, expand **Manual setup**. Download the signed agent from the [1.4.1 release](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1), verify its checksum against the signed manifest and follow the [manual enrollment guide](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
 
 ## Delegate the domain
 

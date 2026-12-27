@@ -7,11 +7,11 @@ DNS ในเครื่องมีตั้งแต่ Mini Panel **1.4.0** 
 
 ## ตั้งค่าเซิร์ฟเวอร์หลัก
 
-**ข้อกำหนดของระบบ (v1.4.0):** เซิร์ฟเวอร์ DNS หลักที่ใช้ Mini Panel รองรับเฉพาะ Debian และ Ubuntu (APT) ระบบ RPM เช่น AlmaLinux, Rocky Linux, CentOS Stream และ RHEL รองรับเฉพาะ DNS Agent แบบแยกสำหรับเซิร์ฟเวอร์รอง ไม่รองรับการเป็น DNS หลักภายในแผงควบคุม การติดตั้ง BIND ด้วยตนเองบนเซิร์ฟเวอร์หลักแบบ RPM ไม่ทำให้การกำหนดค่านี้ได้รับการรองรับ
+**ข้อกำหนดของระบบ (ตั้งแต่ v1.4.1):** เซิร์ฟเวอร์ DNS หลักรองรับ Debian และ Ubuntu (APT) รวมถึง AlmaLinux, Rocky Linux, CentOS Stream และ RHEL (DNF) Mini Panel ติดตั้งแพ็กเกจ BIND9 ของระบบและกำหนดป้ายกำกับ SELinux ให้บริการบนระบบ RPM ใน v1.4.0 ระบบ RPM รองรับเฉพาะ DNS Agent รอง โปรดอัปเดตก่อนใช้เป็นเซิร์ฟเวอร์หลัก
 
 ![DNS ในเครื่อง](../../../../assets/screenshots/th/local-dns.webp)
 
-1. เลือก **เริ่ม DNS ภายในเครื่อง** Mini Panel จะติดตั้ง BIND9 บน Debian หรือ Ubuntu เมื่อจำเป็น หากมีบริการอื่นใช้พอร์ต 53 อยู่ ให้ย้ายบริการนั้นก่อนเปิด DNS ในเครื่อง
+1. เลือก **เริ่ม DNS ภายในเครื่อง** Mini Panel จะติดตั้ง BIND9 บนระบบ APT และ DNF ที่รองรับเมื่อจำเป็น หากมีบริการอื่นใช้พอร์ต 53 อยู่ ให้ย้ายบริการนั้นก่อนเปิด DNS ในเครื่อง
 2. เลือก **สร้างโซน → โซนหลัก** ระบุโดเมนและเนมเซิร์ฟเวอร์ แล้วเปิด **จัดการ** เพื่อเพิ่มระเบียน ใช้ `@` สำหรับโดเมนเอง หรือชื่ออย่าง `www` สำหรับโดเมนย่อย
 3. อนุญาตการรับข้อมูลที่พอร์ต 53 ทั้ง UDP และ TCP ในไฟร์วอลล์ของเซิร์ฟเวอร์และของผู้ให้บริการ VPS
 
@@ -26,7 +26,7 @@ DNS ในเครื่องมีตั้งแต่ Mini Panel **1.4.0** 
 
 VPS รองต้องใช้เพียง DNS Agent แบบสแตนด์อโลน ไม่ต้องใช้เว็บ Mini Panel รองรับ Debian, Ubuntu และ Enterprise Linux ที่ใช้ DNF ตัวเลือก **สร้างโซน → โซนรอง** ใช้ตั้งค่าเครื่องที่รัน Mini Panel ให้รับโซนจากเครื่องอื่น หากใช้ VPS แยกให้เลือก **เซิร์ฟเวอร์รอง**
 
-หากใช้คีย์ SSH หรือปิดการเข้าสู่ระบบ root ด้วยรหัสผ่าน ให้เปิด **Manual setup** (ตั้งค่าด้วยตนเอง) ดาวน์โหลด Agent จาก [รุ่น 1.4.0](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0) ตรวจสอบ checksum เทียบกับ manifest ที่มีลายเซ็น แล้วทำตาม [คู่มือการลงทะเบียนด้วยตนเอง](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent)
+หากใช้คีย์ SSH หรือปิดการเข้าสู่ระบบ root ด้วยรหัสผ่าน ให้เปิด **Manual setup** (ตั้งค่าด้วยตนเอง) ดาวน์โหลด Agent จาก [รุ่น 1.4.1](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1) ตรวจสอบ checksum เทียบกับ manifest ที่มีลายเซ็น แล้วทำตาม [คู่มือการลงทะเบียนด้วยตนเอง](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent)
 
 ## มอบหมายโดเมน
 

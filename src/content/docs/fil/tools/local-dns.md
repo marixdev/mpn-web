@@ -7,11 +7,11 @@ Available ang lokal na DNS mula sa Mini Panel **1.4.0** at naka-disable bilang d
 
 ## I-set up ang pangunahing server
 
-**Mga kinakailangan sa system (v1.4.0):** Debian at Ubuntu (APT) lamang ang suportado para sa pangunahing DNS server ng Mini Panel. Ang mga RPM system tulad ng AlmaLinux, Rocky Linux, CentOS Stream at RHEL ay suportado lamang para sa hiwalay na pangalawang DNS Agent, hindi bilang pangunahing Local DNS server sa panel. Hindi magiging suportado ang configuration kahit manu-manong i-install ang BIND sa pangunahing RPM server.
+**Mga kinakailangan sa system (mula v1.4.1):** Suportado ng pangunahing DNS server ang Debian at Ubuntu (APT) pati ang AlmaLinux, Rocky Linux, CentOS Stream at RHEL (DNF). Ini-install ng Mini Panel ang mga native na BIND9 package at kino-configure ang service gamit ang mga SELinux label sa RPM system. Sa v1.4.0, pangalawang DNS Agent lamang ang suportado sa RPM; mag-update bago ito gawing pangunahing server.
 
 ![Lokal na DNS](../../../../assets/screenshots/fil/local-dns.webp)
 
-1. Piliin ang **Simulan ang lokal na DNS**. Awtomatikong ini-install ng Mini Panel ang BIND9 sa Debian o Ubuntu kung kailangan. Kung may ibang service na gumagamit ng port 53, ilipat muna ito bago i-enable ang lokal na DNS.
+1. Piliin ang **Simulan ang lokal na DNS**. Awtomatikong ini-install ng Mini Panel ang BIND9 sa mga suportadong APT at DNF system kung kailangan. Kung may ibang service na gumagamit ng port 53, ilipat muna ito bago i-enable ang lokal na DNS.
 2. Piliin ang **Gumawa ng zone → Pangunahing zone**, ilagay ang domain at nameserver, at buksan ang **Pamahalaan** para magdagdag ng record. Gamitin ang `@` para sa mismong domain o pangalan gaya ng `www` para sa subdomain.
 3. Payagan ang inbound UDP at TCP port 53 sa firewall ng server at ng VPS provider.
 
@@ -26,7 +26,7 @@ Available ang lokal na DNS mula sa Mini Panel **1.4.0** at naka-disable bilang d
 
 Standalone DNS Agent lang ang kailangan ng pangalawang VPS, hindi ang web interface ng Mini Panel. Sinusuportahan ang Debian, Ubuntu at Enterprise Linux na gumagamit ng DNF. Ang **Gumawa ng zone → Pangalawang zone** ay para sa kasalukuyang Mini Panel server na tatanggap ng zone; gamitin ang **Mga pangalawang server** para sa ibang VPS.
 
-Kung SSH key ang gamit o hindi pinapayagan ang root password login, buksan ang **Manual setup** (Manu-manong setup). I-download ang agent mula sa [release 1.4.0](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0), i-verify ang checksum gamit ang signed manifest at sundin ang [gabay sa manu-manong pagpaparehistro](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
+Kung SSH key ang gamit o hindi pinapayagan ang root password login, buksan ang **Manual setup** (Manu-manong setup). I-download ang agent mula sa [release 1.4.1](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1), i-verify ang checksum gamit ang signed manifest at sundin ang [gabay sa manu-manong pagpaparehistro](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent).
 
 ## I-delegate ang domain
 

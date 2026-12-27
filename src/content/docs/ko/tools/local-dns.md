@@ -7,11 +7,11 @@ description: BIND9 권한 DNS 영역을 관리하고 보조 VPS를 연결합니�
 
 ## 기본 서버 구성
 
-**시스템 요구 사항(v1.4.0):** Mini Panel 기본 DNS 서버는 Debian과 Ubuntu(APT)에서만 지원됩니다. AlmaLinux, Rocky Linux, CentOS Stream, RHEL 등 RPM 기반 시스템은 독립 보조 DNS Agent에만 지원되며 패널의 기본 Local DNS 서버에는 지원되지 않습니다. RPM 기반 기본 서버에 BIND를 수동 설치해도 지원되는 구성이 되지 않습니다.
+**시스템 요구 사항(v1.4.1 이상):** 기본 DNS 서버는 Debian과 Ubuntu(APT)뿐 아니라 AlmaLinux, Rocky Linux, CentOS Stream, RHEL(DNF)을 지원합니다. Mini Panel은 기본 BIND9 패키지를 설치하고 RPM 기반 시스템에서 SELinux 레이블을 설정합니다. v1.4.0에서는 RPM 시스템이 보조 DNS Agent로만 지원되므로 기본 서버로 사용하기 전에 업데이트하세요.
 
 ![로컬 DNS](../../../../assets/screenshots/ko/local-dns.webp)
 
-1. **로컬 DNS 시작**을 선택합니다. 필요한 경우 Mini Panel이 Debian 또는 Ubuntu에 BIND9를 설치합니다. 다른 서비스가 53번 포트를 사용 중이면 로컬 DNS를 활성화하기 전에 해당 서비스를 옮기세요.
+1. **로컬 DNS 시작**을 선택합니다. 필요한 경우 Mini Panel이 지원되는 APT 및 DNF 시스템에 BIND9를 설치합니다. 다른 서비스가 53번 포트를 사용 중이면 로컬 DNS를 활성화하기 전에 해당 서비스를 옮기세요.
 2. **영역 생성 → 기본 영역**을 선택하고 도메인과 네임서버를 입력한 후 **관리**를 열어 레코드를 추가합니다. 도메인 자체는 `@`, 하위 도메인은 `www` 등의 이름을 사용합니다.
 3. 서버 및 VPS 제공업체 방화벽에서 수신 UDP와 TCP 53번 포트를 모두 허용합니다.
 
@@ -26,7 +26,7 @@ description: BIND9 권한 DNS 영역을 관리하고 보조 VPS를 연결합니�
 
 보조 VPS는 독립형 DNS Agent만 필요하며 Mini Panel 웹 인터페이스는 필요하지 않습니다. Debian, Ubuntu 및 DNF를 사용하는 Enterprise Linux를 지원합니다. **영역 생성 → 보조 영역**는 현재 Mini Panel 서버가 영역을 수신하도록 설정합니다. 별도 VPS에는 **보조 서버**를 사용하세요.
 
-SSH 키를 사용하거나 root 비밀번호 로그인이 비활성화되어 있으면 **Manual setup** (수동 설정)을 엽니다. [1.4.0 릴리스](https://github.com/marixdev/mini-panel/releases/tag/v1.4.0)에서 Agent를 내려받고 서명된 매니페스트의 체크섬을 확인한 후 [수동 등록 안내](https://github.com/marixdev/mini-panel/blob/v1.4.0/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent)를 따르세요.
+SSH 키를 사용하거나 root 비밀번호 로그인이 비활성화되어 있으면 **Manual setup** (수동 설정)을 엽니다. [1.4.1 릴리스](https://github.com/marixdev/mini-panel/releases/tag/v1.4.1)에서 Agent를 내려받고 서명된 매니페스트의 체크섬을 확인한 후 [수동 등록 안내](https://github.com/marixdev/mini-panel/blob/v1.4.1/docs/local-dns.md#add-a-secondary-server-with-the-dns-agent)를 따르세요.
 
 ## 도메인 위임
 

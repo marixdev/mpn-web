@@ -1,6 +1,6 @@
 ---
 title: Overview tab
-description: Status, PHP/Node.js/Python settings and options for a website.
+description: Status, PHP/Node.js/Python/Go settings and options for a website.
 ---
 
 Open a website from the [Websites](/websites/) page to land on the **Overview** tab, the default tab of the website detail page.
@@ -19,7 +19,7 @@ The website keeps its domains, TLS settings, system account, files, databases, a
 
 ## Status information
 
-- **Status**: Running / Stopped (for Node.js and Python. PHP and static sites are always "running" because they are served by the shared nginx/PHP-FPM).
+- **Status**: Running / Stopped (for Node.js, Python and Go. PHP and static sites are always "running" because they are served by the shared nginx/PHP-FPM).
 - **Disk usage**: total size of the website's home directory. For very large directories the panel shows "too large to measure quickly" so the page does not hang.
 - **SSL certificate**: days remaining, or "No certificate".
 - **Latest backup**: time of the most recent successful backup.
@@ -44,6 +44,12 @@ The website keeps its domains, TLS settings, system account, files, databases, a
 - **Python version**
 - **Entry file**: a path, or `-m module_name`. The app runs in the website's own virtualenv (`~/venv`).
 - **Application port**: as for Node.js, empty means a Unix socket. A Python app reads the path from `SOCKET`, for example `gunicorn --bind unix:$SOCKET app:app`.
+
+### Go / Linux binary
+
+- Executable path relative to the document root, for example `app`. The application must listen on `127.0.0.1` at the port in the `PORT` environment variable; `HOST` is also set to `127.0.0.1`.
+- The panel runs the executable under systemd as the website account, in the document root, without command-line arguments. Nginx proxies HTTP to an automatically allocated TCP port (not a Unix socket).
+- The current port is shown in Overview. You can change the executable path and maximum RAM; ensure the new file is executable by the site account.
 
 ### Reverse proxy
 

@@ -10,7 +10,7 @@ Panelin ana sayfası **Web Siteleri** sayfasıdır — sunucuda şu anda çalı�
 ## Her web sitesi için gösterilen bilgiler
 
 - **Ad**: web sitesinin sistem adı (SSH/SFTP hesap adı ve ana dizin adı olarak kullanılır).
-- **Tür**: PHP, Node.js, Python, Statik veya Ters proxy.
+- **Tür**: PHP, Node.js, Python, Go / Linux ikili dosyası, Statik veya Ters proxy.
 - **Alan adı**: birincil alan adı; ek alan adları "+N diğer alan adı" şeklinde daraltılır.
 - **Ayrıntılar**: çalışma zamanı sürümü (PHP 8.4, Node 22...) veya yukarı akış adresi (ters proxy için).
 - **SSL**: bir TLS sertifikasının kurulu olup olmadığı.
@@ -22,6 +22,7 @@ Panelin ana sayfası **Web Siteleri** sayfasıdır — sunucuda şu anda çalı�
 | **PHP** | WordPress, Laravel, özel PHP kodu | `htdocs` (bir PHP framework'ü kullanılıyorsa `public`) |
 | **Node.js** | Uzun süre çalışan Node uygulamaları (Express, Next.js...) | oluşturma sırasında seçilen dizin |
 | **Python** | Kendi sanal ortamında (virtualenv) çalışan Flask, Django, FastAPI | oluşturma sırasında seçilen dizin |
+| **Go / Linux ikili dosyası** | Go veya başka bir dilde derlenmiş Linux HTTP uygulamasını site hizmeti olarak çalıştırın. | oluşturma sırasında seçilen dizin |
 | **Statik** | Düz HTML/CSS/JS, sunucu tarafı işlem yok | `htdocs` |
 | **Ters proxy** | İstekleri başka bir adrese iletir (farklı bir ana makinede/bağlantı noktasında çalışan bir uygulama) | geçerli değil |
 

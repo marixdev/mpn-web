@@ -10,7 +10,7 @@ A página **Sites** é a página principal do painel. Ela lista todos os sites q
 ## Informações exibidas para cada site
 
 - **Nome**: o nome de sistema do site (usado como nome da conta SSH/SFTP e nome do diretório home).
-- **Tipo**: PHP, Node.js, Python, Estático ou Proxy reverso.
+- **Tipo**: PHP, Node.js, Python, Go / binário Linux, Estático ou Proxy reverso.
 - **Domínio**: o domínio principal; domínios adicionais são agrupados em "+N outros domínios".
 - **Detalhes**: a versão do runtime (PHP 8.4, Node 22...) ou o endereço de upstream (no caso de proxy reverso).
 - **SSL**: indica se há um certificado TLS instalado.
@@ -22,6 +22,7 @@ A página **Sites** é a página principal do painel. Ela lista todos os sites q
 | **PHP** | WordPress, Laravel, código PHP personalizado | `htdocs` (ou `public` ao usar um framework PHP) |
 | **Node.js** | Aplicações Node de longa execução (Express, Next.js...) | o diretório escolhido na criação |
 | **Python** | Flask, Django, FastAPI, executados em seu próprio virtualenv | o diretório escolhido na criação |
+| **Go / binário Linux** | Execute um aplicativo HTTP compilado para Linux, em Go ou outra linguagem, como serviço do site. | o diretório escolhido na criação |
 | **Estático** | HTML/CSS/JS simples, sem processamento no servidor | `htdocs` |
 | **Proxy reverso** | Encaminha requisições para outro endereço (uma aplicação em outro host/porta) | não se aplica |
 

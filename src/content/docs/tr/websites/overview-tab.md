@@ -1,6 +1,6 @@
 ---
 title: Genel Bakış sekmesi
-description: Bir web sitesi için durum, PHP/Node.js/Python ayarları ve seçenekler.
+description: Bir web sitesi için durum, PHP/Node.js/Python/Go ayarları ve seçenekler.
 ---
 
 Web sitesi ayrıntı sayfasının varsayılan sekmesi olan **Genel Bakış** sekmesine ulaşmak için [Web siteleri](/websites/) sayfasından bir web sitesi açın.
@@ -13,7 +13,7 @@ Mini Panel 1.3.9 ve sonrasında yöneticiler **Genel Bakış → Site türünü 
 
 ## Durum bilgisi
 
-- **Durum**: Çalışıyor / Durduruldu (Node.js ve Python için. PHP ve statik siteler paylaşımlı nginx/PHP-FPM tarafından sunulduğu için her zaman "çalışıyor" durumundadır).
+- **Durum**: Çalışıyor / Durduruldu (Node.js, Python ve Go için. PHP ve statik siteler paylaşımlı nginx/PHP-FPM tarafından sunulduğu için her zaman "çalışıyor" durumundadır).
 - **Disk kullanımı**: web sitesinin ana dizininin toplam boyutu. Çok büyük dizinlerde sayfa donmasın diye panel "hızlı ölçülemeyecek kadar büyük" mesajını gösterir.
 - **SSL sertifikası**: kalan gün sayısı veya "Sertifika yok".
 - **Son yedek**: en son başarılı yedeğin zamanı.
@@ -38,6 +38,12 @@ Mini Panel 1.3.9 ve sonrasında yöneticiler **Genel Bakış → Site türünü 
 - **Python sürümü**
 - **Giriş dosyası**: bir yol veya `-m module_name`. Uygulama, web sitesinin kendi sanal ortamında (`~/venv`) çalışır.
 - **Uygulama bağlantı noktası**: Node.js'teki gibi, boş bırakmak Unix soketi anlamına gelir. Python uygulaması yolu `SOCKET` değişkeninden okur, örneğin `gunicorn --bind unix:$SOCKET app:app`.
+
+### Go / Linux ikili dosyası
+
+- Site köküne göre yürütülebilir dosyanın yolu, örneğin `app`. Uygulama `PORT` ortam değişkenindeki bağlantı noktasında `127.0.0.1` adresini dinlemelidir; `HOST` da `127.0.0.1` olarak ayarlanır.
+- Panel dosyayı site hesabıyla, site kökünde ve komut satırı argümanı olmadan systemd altında çalıştırır. Nginx HTTP’yi otomatik atanan TCP bağlantı noktasına iletir (Unix soketi değil).
+- Geçerli bağlantı noktası Genel Bakış’ta gösterilir. Dosya yolu ve azami RAM değiştirilebilir; site hesabının yeni dosyayı çalıştırabildiğinden emin olun.
 
 ### Ters proxy
 

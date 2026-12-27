@@ -7,7 +7,7 @@ Mini Panel (`mpn`) is a web server admin panel written in Go, shipped as a singl
 
 ## What Mini Panel manages
 
-- **Websites**: PHP, Node.js, Python, static, reverse proxy — each type has its own settings tab.
+- **Websites**: PHP, Node.js, Python, Go / Linux binary, static, reverse proxy — each type has its own settings tab.
 - **Databases**: MariaDB, MySQL or PostgreSQL, with a dedicated account for each database and browser access through phpMyAdmin or Adminer.
 - **Redis / Memcached**: Redis and Memcached with private sockets, separate site users and configurable memory limits.
 - **Email**: Postfix + Dovecot + OpenDKIM, with per-domain webmail.

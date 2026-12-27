@@ -10,7 +10,7 @@ Trang **Website** là trang chính của panel — nơi liệt kê toàn bộ we
 ## Thông tin hiển thị mỗi website
 
 - **Tên**: tên hệ thống của website (dùng làm tên tài khoản SSH/SFTP, tên thư mục home).
-- **Loại**: PHP, Node.js, Python, Static hoặc Reverse proxy.
+- **Loại**: PHP, Node.js, Python, Go / binary Linux, Static hoặc Reverse proxy.
 - **Tên miền**: tên miền chính; các tên miền phụ hiện gọn dưới dạng "+N tên miền khác".
 - **Chi tiết**: phiên bản runtime (PHP 8.4, Node 22...) hoặc địa chỉ đích (với reverse proxy).
 - **SSL**: có/không có chứng chỉ TLS.
@@ -22,6 +22,7 @@ Trang **Website** là trang chính của panel — nơi liệt kê toàn bộ we
 | **PHP** | WordPress, Laravel, mã PHP tự viết | `htdocs` (hoặc `public` nếu dùng khung PHP) |
 | **Node.js** | Ứng dụng Node chạy thường trực (Express, Next.js...) | thư mục được chỉ định khi tạo |
 | **Python** | Flask, Django, FastAPI chạy qua virtualenv riêng | thư mục được chỉ định khi tạo |
+| **Go / binary Linux** | Chạy ứng dụng HTTP viết bằng Go hoặc binary Linux khác dưới dạng dịch vụ website. | thư mục được chỉ định khi tạo |
 | **Static** | HTML/CSS/JS tĩnh, không cần xử lý phía server | `htdocs` |
 | **Reverse proxy** | Chuyển tiếp request tới một địa chỉ khác (ứng dụng chạy ở máy/cổng khác) | không áp dụng |
 

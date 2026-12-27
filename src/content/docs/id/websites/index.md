@@ -10,7 +10,7 @@ Halaman **Websites** adalah halaman utama panel. Halaman ini menampilkan daftar 
 ## Informasi yang ditampilkan untuk setiap situs web
 
 - **Name**: nama sistem situs web (digunakan sebagai nama akun SSH/SFTP dan nama direktori home).
-- **Type**: PHP, Node.js, Python, Static, atau Reverse proxy.
+- **Type**: PHP, Node.js, Python, Go / biner Linux, Static, atau Reverse proxy.
 - **Domain**: domain utama; domain tambahan diringkas menjadi "+N other domains".
 - **Details**: versi runtime (PHP 8.4, Node 22...) atau alamat upstream (untuk reverse proxy).
 - **SSL**: menunjukkan apakah sertifikat TLS sudah terpasang.
@@ -22,6 +22,7 @@ Halaman **Websites** adalah halaman utama panel. Halaman ini menampilkan daftar 
 | **PHP** | WordPress, Laravel, kode PHP kustom | `htdocs` (atau `public` jika menggunakan framework PHP) |
 | **Node.js** | Aplikasi Node yang berjalan terus-menerus (Express, Next.js...) | direktori yang dipilih saat pembuatan |
 | **Python** | Flask, Django, FastAPI, berjalan di virtualenv masing-masing | direktori yang dipilih saat pembuatan |
+| **Go / biner Linux** | Jalankan aplikasi HTTP Go atau biner Linux lain sebagai layanan situs web. | direktori yang dipilih saat pembuatan |
 | **Static** | HTML/CSS/JS biasa, tanpa pemrosesan sisi server | `htdocs` |
 | **Reverse proxy** | Meneruskan permintaan ke alamat lain (aplikasi yang berjalan di host/port berbeda) | tidak berlaku |
 

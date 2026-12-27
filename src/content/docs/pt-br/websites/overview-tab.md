@@ -1,6 +1,6 @@
 ---
 title: Aba Visão geral
-description: Status, configurações de PHP/Node.js/Python e opções de um site.
+description: Status, configurações de PHP/Node.js/Python/Go e opções de um site.
 ---
 
 Abra um site na página [Sites](/websites/) para acessar a aba **Visão geral**, a aba padrão da página de detalhes do site.
@@ -13,7 +13,7 @@ Instale o runtime e prepare os arquivos antes da alteração. Salve e redefina c
 
 ## Informações de status
 
-- **Status**: Em execução / Parado (para Node.js e Python. Sites PHP e estáticos estão sempre "em execução", pois são servidos pelo nginx/PHP-FPM compartilhado).
+- **Status**: Em execução / Parado (para Node.js, Python e Go. Sites PHP e estáticos estão sempre "em execução", pois são servidos pelo nginx/PHP-FPM compartilhado).
 - **Uso de disco**: tamanho total do diretório home do site. Para diretórios muito grandes, o painel mostra "grande demais para medir rapidamente" para que a página não trave.
 - **Certificado SSL**: dias restantes, ou "Sem certificado".
 - **Último backup**: horário do backup bem-sucedido mais recente.
@@ -38,6 +38,12 @@ Instale o runtime e prepare os arquivos antes da alteração. Salve e redefina c
 - **Versão do Python**
 - **Arquivo de entrada**: um caminho, ou `-m module_name`. A aplicação roda no virtualenv do próprio site (`~/venv`).
 - **Porta da aplicação**: igual ao Node.js, vazio significa um socket Unix. Uma aplicação Python lê o caminho em `SOCKET`, por exemplo `gunicorn --bind unix:$SOCKET app:app`.
+
+### Go / binário Linux
+
+- Caminho do executável relativo à raiz, por exemplo `app`. O aplicativo deve escutar em `127.0.0.1` na porta da variável de ambiente `PORT`; `HOST` também é definido como `127.0.0.1`.
+- O painel executa o binário pelo systemd como a conta do site, na raiz e sem argumentos de linha de comando. O Nginx encaminha HTTP a uma porta TCP atribuída automaticamente (não a um socket Unix).
+- A porta atual aparece na visão geral. Você pode alterar o caminho do executável e a RAM máxima; a conta do site precisa conseguir executar o novo arquivo.
 
 ### Proxy reverso
 

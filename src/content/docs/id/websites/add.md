@@ -10,12 +10,13 @@ Dari halaman [Websites](/websites/), gulir ke formulir **Add website** di bagian
 ## Kolom yang perlu diisi
 
 - **Name**: huruf kecil, angka, dan tanda hubung, maksimal 31 karakter. Nama ini juga menjadi nama akun sistem (SSH/SFTP) dan nama direktori home.
-- **Type**: PHP, Node.js, Python, Static, atau Reverse proxy — lihat detail setiap jenis di [Ikhtisar Websites](/websites/).
+- **Type**: PHP, Node.js, Python, Go / biner Linux, Static, atau Reverse proxy — lihat detail setiap jenis di [Ikhtisar Websites](/websites/).
 - **Domain**: satu domain, misalnya `example.com`. Atur `www` dan domain tambahan setelahnya di tab Overview.
 - Kolom khusus tiap jenis:
   - **PHP**: versi PHP (hanya versi yang sudah terpasang melalui [Services](/services/) yang ditampilkan).
   - **Node.js**: versi Node.js, file entri (misalnya `server.js`).
   - **Python**: versi Python, file entri atau modul (`-m myapp`).
+  - **Go / biner Linux**: Jalur executable relatif terhadap akar situs, misalnya `app`. Aplikasi harus mendengarkan pada `127.0.0.1` di port dari variabel lingkungan `PORT`; `HOST` juga diatur ke `127.0.0.1`.
   - **Reverse proxy**: alamat upstream (HTTP atau HTTPS) tujuan penerusan permintaan.
 
 ## Akun SSH/SFTP
@@ -34,9 +35,18 @@ Klik **Create and apply**. Panel akan:
 2. Membuat direktori home dan direktori web (`htdocs`, atau direktori yang Anda tentukan).
 3. Membuat konfigurasi Nginx dan langsung menerapkannya (`nginx -t` dijalankan sebelum reload).
 4. Untuk PHP: menyiapkan pool PHP-FPM khusus untuk website tersebut.
-5. Untuk Node.js/Python: membuat layanan systemd khusus yang otomatis berjalan bersama server.
+5. Untuk Node.js/Python/Go: membuat layanan systemd khusus yang otomatis berjalan bersama server.
 
 Jika ada yang salah (misalnya nama sudah dipakai, atau versi PHP belum terpasang), panel menampilkan kesalahan langsung pada formulir dan tidak membuat apa pun.
+
+## Deploy executable Go atau Linux
+
+Sejak Mini Panel 1.3.8, pilih jenis ini untuk aplikasi HTTP yang sudah dikompilasi; panel tidak mengompilasi kode sumber.
+
+1. Build executable untuk arsitektur Linux server (amd64 untuk x86-64, arm64 untuk ARM64). Unggah ke akar situs dengan pengelola berkas dan beri akun situs izin eksekusi, misalnya `0700`.
+2. Buka Ikhtisar dan klik Terapkan untuk memulai layanan. Jika gagal, periksa Log → Aplikasi. Arahkan domain ke server lalu terbitkan sertifikat pada tab SSL.
+
+Panel menjalankan executable melalui systemd sebagai akun situs, di akar situs tanpa argumen baris perintah. Nginx meneruskan HTTP ke port TCP yang dialokasikan otomatis (bukan soket Unix).
 
 ## Langkah berikutnya
 

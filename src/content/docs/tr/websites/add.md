@@ -10,12 +10,13 @@ description: Yeni bir web sitesi oluşturun, türünü ve temel ayarlarını se�
 ## Doldurulacak alanlar
 
 - **Ad**: küçük harfler, rakamlar ve tire; en fazla 31 karakter. Bu aynı zamanda sistem hesabı adı (SSH/SFTP) ve ana dizin adı olur.
-- **Tür**: PHP, Node.js, Python, Statik veya Ters proxy — her türün ayrıntıları için [Web siteleri genel bakış](/websites/) sayfasına bakın.
+- **Tür**: PHP, Node.js, Python, Go / Linux ikili dosyası, Statik veya Ters proxy — her türün ayrıntıları için [Web siteleri genel bakış](/websites/) sayfasına bakın.
 - **Alan adı**: tek bir alan adı, ör. `example.com`. `www` ve ek alan adlarını daha sonra Genel Bakış sekmesinde yapılandırın.
 - Türe özgü alanlar:
   - **PHP**: PHP sürümü (yalnızca [Hizmetler](/services/) üzerinden önceden kurulmuş sürümler listelenir).
   - **Node.js**: Node.js sürümü, giriş dosyası (ör. `server.js`).
   - **Python**: Python sürümü, giriş dosyası veya modül (`-m myapp`).
+  - **Go / Linux ikili dosyası**: Site köküne göre yürütülebilir dosyanın yolu, örneğin `app`. Uygulama `PORT` ortam değişkenindeki bağlantı noktasında `127.0.0.1` adresini dinlemelidir; `HOST` da `127.0.0.1` olarak ayarlanır.
   - **Ters proxy**: isteklerin yönlendirileceği upstream adresi (HTTP veya HTTPS).
 
 ## SSH/SFTP hesabı
@@ -34,9 +35,18 @@ Parola **yalnızca bir kez**, oluşturma işleminden hemen sonraki sonuç sayfas
 2. Ana dizini ve web dizinini (`htdocs` veya belirttiğiniz dizin) oluşturur.
 3. Nginx yapılandırmasını üretir ve hemen uygular (yeniden yüklemeden önce `nginx -t` çalıştırılır).
 4. PHP için: web sitesine özel bir PHP-FPM havuzu hazırlar.
-5. Node.js/Python için: sunucuyla birlikte otomatik başlayan özel bir systemd hizmeti oluşturur.
+5. Node.js/Python/Go için: sunucuyla birlikte otomatik başlayan özel bir systemd hizmeti oluşturur.
 
 Bir sorun varsa (ör. ad zaten alınmışsa veya PHP sürümü kurulu değilse), panel hatayı doğrudan formda bildirir ve hiçbir şey oluşturmaz.
+
+## Go veya Linux yürütülebilir dosyasını dağıtma
+
+Mini Panel 1.3.8’den itibaren derlenmiş HTTP uygulamaları için bu türü seçin; panel kaynak kodunu derlemez.
+
+1. Dosyayı sunucunun Linux mimarisi için derleyin (x86-64 için amd64, ARM64 için arm64). Dosya yöneticisiyle site köküne yükleyin ve site hesabına çalıştırma izni verin, örneğin `0700`.
+2. Genel Bakış sekmesini açıp hizmeti başlatmak için Uygula’ya tıklayın. Başlamazsa Günlükler → Uygulama bölümünü kontrol edin. Alan adını sunucuya yönlendirin ve SSL sekmesinden sertifika alın.
+
+Panel dosyayı site hesabıyla, site kökünde ve komut satırı argümanı olmadan systemd altında çalıştırır. Nginx HTTP’yi otomatik atanan TCP bağlantı noktasına iletir (Unix soketi değil).
 
 ## Sonraki adımlar
 

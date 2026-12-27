@@ -10,7 +10,7 @@ description: 웹사이트를 확인하고 Mini Panel이 지원하는 사이트 �
 ## 각 웹사이트에 표시되는 정보
 
 - **이름**: 웹사이트의 시스템 이름입니다(SSH/SFTP 계정 이름과 홈 디렉터리 이름으로 사용됩니다).
-- **유형**: PHP, Node.js, Python, 정적 사이트 또는 리버스 프록시.
+- **유형**: PHP, Node.js, Python, Go / Linux 바이너리, 정적 사이트 또는 리버스 프록시.
 - **도메인**: 기본 도메인입니다. 추가 도메인은 "+N개의 다른 도메인"으로 접혀서 표시됩니다.
 - **세부 정보**: 런타임 버전(PHP 8.4, Node 22 등) 또는 업스트림 주소(리버스 프록시의 경우).
 - **SSL**: TLS 인증서가 설치되어 있는지 여부입니다.
@@ -22,6 +22,7 @@ description: 웹사이트를 확인하고 Mini Panel이 지원하는 사이트 �
 | **PHP** | WordPress, Laravel, 직접 작성한 PHP 코드 | `htdocs` (PHP 프레임워크를 사용하는 경우 `public`) |
 | **Node.js** | 상시 실행되는 Node 앱(Express, Next.js 등) | 생성 시 선택한 디렉터리 |
 | **Python** | 자체 virtualenv에서 실행되는 Flask, Django, FastAPI | 생성 시 선택한 디렉터리 |
+| **Go / Linux 바이너리** | Go 등으로 컴파일한 Linux HTTP 앱을 웹사이트 서비스로 실행합니다. | 생성 시 선택한 디렉터리 |
 | **정적 사이트** | 서버 측 처리가 없는 일반 HTML/CSS/JS | `htdocs` |
 | **리버스 프록시** | 요청을 다른 주소(다른 호스트/포트에서 실행 중인 앱)로 전달 | 해당 없음 |
 

@@ -10,7 +10,7 @@ description: 网站列表以及 Mini Panel 支持的网站类型。
 ## 每个网站显示的信息
 
 - **名称**：网站的系统名称，同时用作 SSH/SFTP 账户名和主目录名。
-- **类型**：PHP、Node.js、Python、静态或反向代理。
+- **类型**：PHP、Node.js、Python、Go / Linux 二进制程序、静态或反向代理。
 - **域名**：主域名；其他域名会折叠为"+N 个其他域名"。
 - **详情**：运行时版本（PHP 8.4、Node 22 等）或上游地址（反向代理）。
 - **SSL**：是否已安装 TLS 证书。
@@ -22,6 +22,7 @@ description: 网站列表以及 Mini Panel 支持的网站类型。
 | **PHP** | WordPress、Laravel、自定义 PHP 代码 | `htdocs`（使用 PHP 框架时为 `public`） |
 | **Node.js** | 长期运行的 Node 应用（Express、Next.js 等） | 创建时选择的目录 |
 | **Python** | Flask、Django、FastAPI，运行在各自的虚拟环境中 | 创建时选择的目录 |
+| **Go / Linux 二进制程序** | 将编译好的 Go 或其他 Linux HTTP 应用作为网站服务运行。 | 创建时选择的目录 |
 | **静态** | 纯 HTML/CSS/JS，无服务端处理 | `htdocs` |
 | **反向代理** | 将请求转发到另一个地址（运行在其他主机或端口上的应用） | 不适用 |
 

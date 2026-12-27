@@ -7,7 +7,7 @@ Mini Panel (`mpn`) คือแผงผู้ดูแลเว็บเซิ�
 
 ## Mini Panel จัดการอะไรได้บ้าง
 
-- **เว็บไซต์**: PHP, Node.js, Python, static, reverse proxy — แต่ละประเภทมีแท็บการตั้งค่าของตัวเอง
+- **เว็บไซต์**: PHP, Node.js, Python, Go / ไบนารี Linux, static, reverse proxy — แต่ละประเภทมีแท็บการตั้งค่าของตัวเอง
 - **ฐานข้อมูล**: MariaDB, MySQL หรือ PostgreSQL โดยมีบัญชีเฉพาะสำหรับแต่ละฐานข้อมูล และเข้าถึงผ่านเบราว์เซอร์ได้ด้วย phpMyAdmin หรือ Adminer
 - **Redis / Memcached**: Redis และ Memcached ที่ใช้ซ็อกเก็ตส่วนตัว แยกผู้ใช้ของแต่ละไซต์ และกำหนดขีดจำกัดหน่วยความจำได้
 - **อีเมล**: Postfix + Dovecot + OpenDKIM พร้อมเว็บเมลแยกตามโดเมน

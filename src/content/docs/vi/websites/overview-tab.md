@@ -1,6 +1,6 @@
 ---
 title: Tab Tổng quan
-description: Trạng thái, cấu hình PHP/Node.js/Python và các tuỳ chọn của website.
+description: Trạng thái, cấu hình PHP/Node.js/Python/Go và các tuỳ chọn của website.
 ---
 
 Mở một website từ trang [Website](/vi/websites/) để vào tab **Tổng quan** — tab mặc định của trang chi tiết website.
@@ -19,7 +19,7 @@ Website giữ nguyên tên miền, TLS, tài khoản hệ thống, tệp, cơ s�
 
 ## Thông tin trạng thái
 
-- **Trạng thái**: Đang chạy / Đã dừng (với Node.js, Python — PHP và static luôn "chạy" vì chạy qua nginx/PHP-FPM dùng chung).
+- **Trạng thái**: Đang chạy / Đã dừng (với Node.js, Python và Go — PHP và static luôn "chạy" vì chạy qua nginx/PHP-FPM dùng chung).
 - **Dung lượng đĩa**: tổng dung lượng thư mục home của website. Với thư mục rất lớn, panel chỉ báo "quá lớn để đo nhanh" để tránh treo trang.
 - **Chứng chỉ SSL**: còn bao nhiêu ngày, hoặc "Chưa có chứng chỉ".
 - **Bản sao lưu gần nhất**: thời điểm sao lưu thành công gần nhất.
@@ -44,6 +44,12 @@ Website giữ nguyên tên miền, TLS, tài khoản hệ thống, tệp, cơ s�
 - **Phiên bản Python**
 - **Tệp khởi động**: đường dẫn hoặc `-m tên_module`. Chạy trong virtualenv riêng (`~/venv`) của website.
 - **Cổng ứng dụng**: như Node.js, để trống là dùng socket Unix. Ứng dụng Python đọc đường dẫn từ biến `SOCKET`, ví dụ `gunicorn --bind unix:$SOCKET app:app`.
+
+### Go / binary Linux
+
+- Đường dẫn tệp thực thi tương đối với thư mục gốc, ví dụ `app`. Ứng dụng phải lắng nghe trên `127.0.0.1` tại cổng trong biến môi trường `PORT`; biến `HOST` cũng được đặt là `127.0.0.1`.
+- Panel chạy tệp thực thi bằng systemd dưới tài khoản riêng của website, tại thư mục gốc, không truyền tham số dòng lệnh. Nginx chuyển tiếp HTTP đến cổng TCP tự cấp, không dùng socket Unix.
+- Cổng hiện tại được hiển thị trong tab Tổng quan. Có thể đổi đường dẫn tệp thực thi và RAM tối đa; đảm bảo tài khoản website có quyền chạy tệp mới.
 
 ### Reverse proxy
 

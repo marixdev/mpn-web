@@ -1,6 +1,6 @@
 ---
 title: 概览标签页
-description: 网站的状态、PHP/Node.js/Python 设置及各项选项。
+description: 网站的状态、PHP/Node.js/Python/Go 设置及各项选项。
 ---
 
 从[网站](/zh/websites/)页面打开一个网站，即可进入**概览**标签页，这是网站详情页的默认标签页。
@@ -13,7 +13,7 @@ description: 网站的状态、PHP/Node.js/Python 设置及各项选项。
 
 ## 状态信息
 
-- **状态**：运行中 / 已停止（适用于 Node.js 和 Python。PHP 和静态网站始终显示为"运行中"，因为它们由共享的 nginx/PHP-FPM 提供服务）。
+- **状态**：运行中 / 已停止（适用于 Node.js、Python 和 Go。PHP 和静态网站始终显示为"运行中"，因为它们由共享的 nginx/PHP-FPM 提供服务）。
 - **磁盘占用**：网站主目录的总大小。对于非常大的目录，面板会显示"过大，无法快速计算"，以免页面卡住。
 - **SSL 证书**：剩余天数，或"无证书"。
 - **最近一次备份**：最近一次成功备份的时间。
@@ -38,6 +38,12 @@ description: 网站的状态、PHP/Node.js/Python 设置及各项选项。
 - **Python 版本**
 - **入口文件**：一个路径，或 `-m module_name`。应用在网站自身的虚拟环境（`~/venv`）中运行。
 - **应用端口**：与 Node.js 相同，留空即使用 Unix 套接字。Python 应用从 `SOCKET` 读取路径，例如 `gunicorn --bind unix:$SOCKET app:app`。
+
+### Go / Linux 二进制程序
+
+- 相对于网站根目录的可执行文件路径，例如 `app`。应用必须使用环境变量 `PORT` 中的端口监听 `127.0.0.1`，`HOST` 也设置为 `127.0.0.1`。
+- 面板以网站账户身份通过 systemd 在网站根目录运行程序，不传递命令行参数。Nginx 将 HTTP 转发至自动分配的 TCP 端口（不是 Unix 套接字）。
+- 当前端口显示在概览中。可修改可执行文件路径与最大 RAM；确保网站账户有权执行新文件。
 
 ### 反向代理
 

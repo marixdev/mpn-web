@@ -10,12 +10,13 @@ Scrollen Sie auf der Seite [Websites](/websites/) zum Formular **Website hinzuf�
 ## Auszufüllende Felder
 
 - **Name**: Kleinbuchstaben, Zahlen und Bindestriche, maximal 31 Zeichen. Der Name wird auch als Name des Systemkontos (SSH/SFTP) und als Name des Home-Verzeichnisses verwendet.
-- **Typ**: PHP, Node.js, Python, Statisch oder Reverse-Proxy. Details zu jedem Typ finden Sie in der [Übersicht der Websites](/websites/).
+- **Typ**: PHP, Node.js, Python, Go / Linux-Binärdatei, Statisch oder Reverse-Proxy. Details zu jedem Typ finden Sie in der [Übersicht der Websites](/websites/).
 - **Domain**: eine Domain, z. B. `example.com`. `www` und weitere Domains konfigurieren Sie anschließend im Tab „Übersicht“.
 - Typspezifische Felder:
   - **PHP**: PHP-Version (es werden nur Versionen angezeigt, die bereits über [Dienste](/services/) installiert wurden).
   - **Node.js**: Node.js-Version, Einstiegsdatei (z. B. `server.js`).
   - **Python**: Python-Version, Einstiegsdatei oder Modul (`-m myapp`).
+  - **Go / Linux-Binärdatei**: Pfad zur ausführbaren Datei relativ zum Stammordner, z. B. `app`. Die Anwendung muss auf `127.0.0.1` am Port aus der Umgebungsvariablen `PORT` lauschen; `HOST` ist ebenfalls auf `127.0.0.1` gesetzt.
   - **Reverse-Proxy**: Upstream-Adresse (HTTP oder HTTPS), an die Anfragen weitergeleitet werden.
 
 ## SSH/SFTP-Konto
@@ -34,9 +35,18 @@ Klicken Sie auf **Erstellen und anwenden**. Das Panel führt folgende Schritte a
 2. Das Home-Verzeichnis und das Web-Verzeichnis werden erstellt (`htdocs` oder das von Ihnen angegebene Verzeichnis).
 3. Die Nginx-Konfiguration wird erzeugt und sofort angewendet (vor dem Neuladen wird `nginx -t` ausgeführt).
 4. Bei PHP: Für die Website wird ein eigener PHP-FPM-Pool bereitgestellt.
-5. Bei Node.js/Python: Es wird ein eigener systemd-Dienst erstellt, der automatisch mit dem Server startet.
+5. Bei Node.js/Python/Go: Es wird ein eigener systemd-Dienst erstellt, der automatisch mit dem Server startet.
 
 Tritt ein Fehler auf (z. B. weil der Name bereits vergeben ist oder die PHP-Version nicht installiert ist), zeigt das Panel den Fehler direkt im Formular an und erstellt nichts.
+
+## Go- oder Linux-Anwendung bereitstellen
+
+Seit Mini Panel 1.3.8 ist dieser Typ für kompilierte HTTP-Anwendungen verfügbar; das Panel kompiliert keinen Quellcode.
+
+1. Kompilieren Sie die Datei für die Linux-Architektur des Servers (amd64 für x86-64, arm64 für ARM64). Laden Sie sie mit dem Dateimanager in den Website-Stammordner hoch und geben Sie dem Website-Konto Ausführungsrechte, z. B. `0700`.
+2. Öffnen Sie die Übersicht und klicken Sie auf Anwenden, um den Dienst zu starten. Prüfen Sie bei Problemen Protokolle → App. Verweisen Sie die Domain auf den Server und stellen Sie im SSL-Tab ein Zertifikat aus.
+
+Das Panel führt die Datei unter systemd als Website-Konto im Stammordner ohne Befehlszeilenargumente aus. Nginx leitet HTTP an einen automatisch zugewiesenen TCP-Port weiter (kein Unix-Socket).
 
 ## Nächste Schritte
 

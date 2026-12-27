@@ -10,12 +10,13 @@ Desde la página de [Sitios web](/websites/), desplázate hasta el formulario **
 ## Campos que debes rellenar
 
 - **Nombre**: letras minúsculas, números y guiones, hasta 31 caracteres. También se convierte en el nombre de la cuenta del sistema (SSH/SFTP) y en el nombre del directorio personal.
-- **Tipo**: PHP, Node.js, Python, Estático o Proxy inverso. Consulta los detalles de cada tipo en [Descripción general de los sitios web](/websites/).
+- **Tipo**: PHP, Node.js, Python, Go / binario Linux, Estático o Proxy inverso. Consulta los detalles de cada tipo en [Descripción general de los sitios web](/websites/).
 - **Dominio**: un dominio, por ejemplo `example.com`. Configura `www` y los dominios adicionales después, en la pestaña Resumen.
 - Campos específicos de cada tipo:
   - **PHP**: versión de PHP (solo aparecen las versiones ya instaladas desde [Servicios](/services/)).
   - **Node.js**: versión de Node.js y archivo de entrada (por ejemplo, `server.js`).
   - **Python**: versión de Python y archivo o módulo de entrada (`-m myapp`).
+  - **Go / binario Linux**: Ruta del ejecutable relativa a la raíz, por ejemplo `app`. La aplicación debe escuchar en `127.0.0.1` en el puerto de la variable de entorno `PORT`; `HOST` también se establece en `127.0.0.1`.
   - **Proxy inverso**: dirección upstream (HTTP o HTTPS) a la que se reenviarán las solicitudes.
 
 ## Cuenta SSH/SFTP
@@ -34,9 +35,18 @@ Haz clic en **Crear y aplicar**. El panel hará lo siguiente:
 2. Creará el directorio personal y el directorio web (`htdocs`, o el directorio que hayas indicado).
 3. Generará la configuración de Nginx y la aplicará de inmediato (`nginx -t` se ejecuta antes de recargar).
 4. Para PHP: aprovisionará un pool de PHP-FPM dedicado para el sitio web.
-5. Para Node.js/Python: creará un servicio de systemd dedicado que se inicia automáticamente con el servidor.
+5. Para Node.js/Python/Go: creará un servicio de systemd dedicado que se inicia automáticamente con el servidor.
 
 Si algo falla (por ejemplo, el nombre ya está en uso o la versión de PHP no está instalada), el panel muestra el error en el propio formulario y no crea nada.
+
+## Desplegar un ejecutable Go o Linux
+
+Desde Mini Panel 1.3.8, elige este tipo para una aplicación HTTP compilada; el panel no compila el código fuente.
+
+1. Compila el ejecutable para la arquitectura Linux del servidor (amd64 para x86-64, arm64 para ARM64). Súbelo a la raíz del sitio con el gestor de archivos y concede permiso de ejecución a la cuenta del sitio, por ejemplo `0700`.
+2. Abre Resumen y pulsa Aplicar para iniciar el servicio. Si falla, consulta Registros → Aplicación. Apunta el dominio al servidor y emite un certificado en la pestaña SSL.
+
+El panel ejecuta el binario con systemd como la cuenta del sitio, en la raíz y sin argumentos de línea de comandos. Nginx reenvía HTTP a un puerto TCP asignado automáticamente (no a un socket Unix).
 
 ## Siguientes pasos
 

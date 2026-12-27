@@ -7,7 +7,7 @@ Mini Panel (`mpn`), Go ile yazılmış ve tek bir ikili dosya olarak dağıtıla
 
 ## Mini Panel neleri yönetir
 
-- **Web siteleri**: PHP, Node.js, Python, statik siteler ve ters vekil sunucu (reverse proxy). Her türün kendi ayar sekmesi vardır.
+- **Web siteleri**: PHP, Node.js, Python, Go / Linux ikili dosyası, statik siteler ve ters vekil sunucu (reverse proxy). Her türün kendi ayar sekmesi vardır.
 - **Veritabanları**: MariaDB, MySQL veya PostgreSQL. Her veritabanı için ayrı bir hesap bulunur ve phpMyAdmin ya da Adminer ile tarayıcıdan erişilebilir.
 - **Redis / Memcached**: Özel soketler, ayrı site kullanıcıları ve yapılandırılabilir bellek sınırlarıyla Redis ve Memcached.
 - **E-posta**: Postfix + Dovecot + OpenDKIM ve alan adı başına web posta.

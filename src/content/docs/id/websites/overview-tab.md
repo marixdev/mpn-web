@@ -1,6 +1,6 @@
 ---
 title: Tab Ringkasan
-description: Status, pengaturan PHP/Node.js/Python, dan opsi untuk sebuah website.
+description: Status, pengaturan PHP/Node.js/Python/Go, dan opsi untuk sebuah website.
 ---
 
 Buka sebuah website dari halaman [Websites](/websites/) untuk masuk ke tab **Ringkasan**, yaitu tab bawaan pada halaman detail website.
@@ -13,7 +13,7 @@ Pasang runtime dan siapkan berkas aplikasi terlebih dahulu. Simpan salinan konfi
 
 ## Informasi status
 
-- **Status**: Berjalan / Berhenti (untuk Node.js dan Python. Situs PHP dan statis selalu "berjalan" karena dilayani oleh nginx/PHP-FPM bersama).
+- **Status**: Berjalan / Berhenti (untuk Node.js, Python, dan Go. Situs PHP dan statis selalu "berjalan" karena dilayani oleh nginx/PHP-FPM bersama).
 - **Penggunaan disk**: total ukuran direktori home website. Untuk direktori yang sangat besar, panel menampilkan "terlalu besar untuk diukur dengan cepat" agar halaman tidak macet.
 - **Sertifikat SSL**: sisa hari, atau "Tidak ada sertifikat".
 - **Pencadangan terakhir**: waktu pencadangan berhasil yang paling baru.
@@ -38,6 +38,12 @@ Pasang runtime dan siapkan berkas aplikasi terlebih dahulu. Simpan salinan konfi
 - **Versi Python**
 - **File entri**: sebuah path, atau `-m module_name`. Aplikasi berjalan dalam virtualenv milik website itu sendiri (`~/venv`).
 - **Port aplikasi**: sama seperti Node.js, kosong berarti Unix socket. Aplikasi Python membaca path dari `SOCKET`, misalnya `gunicorn --bind unix:$SOCKET app:app`.
+
+### Go / biner Linux
+
+- Jalur executable relatif terhadap akar situs, misalnya `app`. Aplikasi harus mendengarkan pada `127.0.0.1` di port dari variabel lingkungan `PORT`; `HOST` juga diatur ke `127.0.0.1`.
+- Panel menjalankan executable melalui systemd sebagai akun situs, di akar situs tanpa argumen baris perintah. Nginx meneruskan HTTP ke port TCP yang dialokasikan otomatis (bukan soket Unix).
+- Port saat ini ditampilkan di Ikhtisar. Jalur executable dan RAM maksimum dapat diubah; pastikan akun situs dapat menjalankan berkas baru.
 
 ### Reverse proxy
 

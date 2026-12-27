@@ -1,6 +1,6 @@
 ---
 title: Pestaña Resumen
-description: Estado, ajustes de PHP/Node.js/Python y opciones de un sitio web.
+description: Estado, ajustes de PHP/Node.js/Python/Go y opciones de un sitio web.
 ---
 
 Abre un sitio web desde la página [Sitios web](/websites/) para acceder a la pestaña **Resumen**, la pestaña predeterminada de la página de detalles del sitio web.
@@ -13,7 +13,7 @@ Instala el entorno y prepara los archivos de la aplicación antes del cambio. Gu
 
 ## Información de estado
 
-- **Estado**: En ejecución / Detenido (para Node.js y Python. Los sitios PHP y estáticos siempre están "en ejecución" porque los sirve el nginx/PHP-FPM compartido).
+- **Estado**: En ejecución / Detenido (para Node.js, Python y Go. Los sitios PHP y estáticos siempre están "en ejecución" porque los sirve el nginx/PHP-FPM compartido).
 - **Uso de disco**: tamaño total del directorio personal del sitio web. En directorios muy grandes, el panel muestra "demasiado grande para medirlo rápidamente" para que la página no se bloquee.
 - **Certificado SSL**: días restantes, o "Sin certificado".
 - **Última copia de seguridad**: hora de la última copia de seguridad correcta más reciente.
@@ -38,6 +38,12 @@ Instala el entorno y prepara los archivos de la aplicación antes del cambio. Gu
 - **Versión de Python**
 - **Archivo de entrada**: una ruta, o `-m module_name`. La aplicación se ejecuta en el virtualenv propio del sitio web (`~/venv`).
 - **Puerto de la aplicación**: igual que para Node.js; vacío significa un socket Unix. Una aplicación Python lee la ruta desde `SOCKET`, por ejemplo `gunicorn --bind unix:$SOCKET app:app`.
+
+### Go / binario Linux
+
+- Ruta del ejecutable relativa a la raíz, por ejemplo `app`. La aplicación debe escuchar en `127.0.0.1` en el puerto de la variable de entorno `PORT`; `HOST` también se establece en `127.0.0.1`.
+- El panel ejecuta el binario con systemd como la cuenta del sitio, en la raíz y sin argumentos de línea de comandos. Nginx reenvía HTTP a un puerto TCP asignado automáticamente (no a un socket Unix).
+- El puerto actual aparece en Resumen. Puedes cambiar la ruta del ejecutable y la RAM máxima; asegúrate de que la cuenta del sitio pueda ejecutar el archivo nuevo.
 
 ### Proxy inverso
 

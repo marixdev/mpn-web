@@ -10,7 +10,7 @@ Ang pahinang **Websites** ang pangunahing pahina ng panel — inililista nito an
 ## Impormasyong ipinapakita para sa bawat website
 
 - **Name**: ang system name ng website (ginagamit bilang pangalan ng SSH/SFTP account at pangalan ng home directory).
-- **Type**: PHP, Node.js, Python, Static o Reverse proxy.
+- **Type**: PHP, Node.js, Python, Go / Linux binary, Static o Reverse proxy.
 - **Domain**: ang pangunahing domain; ang mga karagdagang domain ay pinagsasama sa "+N other domains".
 - **Details**: ang bersyon ng runtime (PHP 8.4, Node 22...) o ang upstream address (para sa reverse proxy).
 - **SSL**: kung may naka-install na TLS certificate.
@@ -22,6 +22,7 @@ Ang pahinang **Websites** ang pangunahing pahina ng panel — inililista nito an
 | **PHP** | WordPress, Laravel, custom na PHP code | `htdocs` (o `public` kapag gumagamit ng PHP framework) |
 | **Node.js** | Mga Node app na patuloy na tumatakbo (Express, Next.js...) | ang direktoryong pinili noong ginawa |
 | **Python** | Flask, Django, FastAPI, na tumatakbo sa sarili nilang virtualenv | ang direktoryong pinili noong ginawa |
+| **Go / Linux binary** | Magpatakbo ng na-compile na Go o ibang Linux HTTP app bilang serbisyo ng website. | ang direktoryong pinili noong ginawa |
 | **Static** | Payak na HTML/CSS/JS, walang server-side processing | `htdocs` |
 | **Reverse proxy** | Nagpapasa ng mga request sa ibang address (isang app na tumatakbo sa ibang host/port) | hindi naaangkop |
 

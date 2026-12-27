@@ -10,12 +10,13 @@ Na página [Sites](/websites/), role até o formulário **Adicionar site** no fi
 ## Campos a preencher
 
 - **Nome**: letras minúsculas, números e hifens, com até 31 caracteres. Ele também se torna o nome da conta do sistema (SSH/SFTP) e o nome do diretório home.
-- **Tipo**: PHP, Node.js, Python, Estático ou Proxy reverso. Veja os detalhes de cada tipo na [Visão geral de sites](/websites/).
+- **Tipo**: PHP, Node.js, Python, Go / binário Linux, Estático ou Proxy reverso. Veja os detalhes de cada tipo na [Visão geral de sites](/websites/).
 - **Domínio**: um domínio, por exemplo `example.com`. Configure o `www` e domínios adicionais depois, na aba Visão geral.
 - Campos específicos de cada tipo:
   - **PHP**: versão do PHP (somente as versões já instaladas em [Serviços](/services/) aparecem na lista).
   - **Node.js**: versão do Node.js, arquivo de entrada (por exemplo, `server.js`).
   - **Python**: versão do Python, arquivo de entrada ou módulo (`-m myapp`).
+  - **Go / binário Linux**: Caminho do executável relativo à raiz, por exemplo `app`. O aplicativo deve escutar em `127.0.0.1` na porta da variável de ambiente `PORT`; `HOST` também é definido como `127.0.0.1`.
   - **Proxy reverso**: endereço do upstream (HTTP ou HTTPS) para o qual as requisições serão encaminhadas.
 
 ## Conta SSH/SFTP
@@ -34,9 +35,18 @@ Clique em **Criar e aplicar**. O painel irá:
 2. Criar o diretório home e o diretório web (`htdocs`, ou o diretório que você especificou).
 3. Gerar a configuração do Nginx e aplicá-la imediatamente (o `nginx -t` é executado antes do reload).
 4. Para PHP: provisionar um pool PHP-FPM dedicado para o site.
-5. Para Node.js/Python: criar um serviço systemd dedicado, que inicia automaticamente com o servidor.
+5. Para Node.js/Python/Go: criar um serviço systemd dedicado, que inicia automaticamente com o servidor.
 
 Se algo estiver errado (por exemplo, o nome já está em uso ou a versão do PHP não está instalada), o painel exibe o erro diretamente no formulário e não cria nada.
+
+## Implantar um executável Go ou Linux
+
+Desde o Mini Panel 1.3.8, escolha este tipo para um aplicativo HTTP compilado; o painel não compila o código-fonte.
+
+1. Compile o executável para a arquitetura Linux do servidor (amd64 para x86-64, arm64 para ARM64). Envie-o à raiz do site pelo gerenciador de arquivos e conceda permissão de execução à conta do site, por exemplo `0700`.
+2. Abra a visão geral e clique em Aplicar para iniciar o serviço. Se falhar, verifique Logs → Aplicativo. Aponte o domínio ao servidor e emita um certificado na aba SSL.
+
+O painel executa o binário pelo systemd como a conta do site, na raiz e sem argumentos de linha de comando. O Nginx encaminha HTTP a uma porta TCP atribuída automaticamente (não a um socket Unix).
 
 ## Próximos passos
 

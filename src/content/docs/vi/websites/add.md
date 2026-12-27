@@ -10,12 +10,13 @@ Từ trang [Website](/vi/websites/), cuộn xuống form **Thêm website** ở c
 ## Các trường cần điền
 
 - **Tên**: chữ thường, số và dấu gạch ngang, tối đa 31 ký tự. Đây cũng sẽ là tên tài khoản hệ thống (SSH/SFTP) và tên thư mục home.
-- **Loại**: PHP, Node.js, Python, Static hoặc Reverse proxy — xem chi tiết từng loại ở [Tổng quan Website](/vi/websites/).
+- **Loại**: PHP, Node.js, Python, Go / binary Linux, Static hoặc Reverse proxy — xem chi tiết từng loại ở [Tổng quan Website](/vi/websites/).
 - **Tên miền**: một tên miền, ví dụ `example.com`. Cấu hình `www` và các tên miền phụ thực hiện sau trong tab Tổng quan.
 - Các trường riêng theo loại:
   - **PHP**: phiên bản PHP (chỉ hiện các phiên bản đã cài qua [Dịch vụ](/vi/services/)).
   - **Node.js**: phiên bản Node.js, tệp khởi động (ví dụ `server.js`).
   - **Python**: phiên bản Python, tệp khởi động hoặc module (`-m myapp`).
+  - **Go / binary Linux**: Đường dẫn tệp thực thi tương đối với thư mục gốc, ví dụ `app`. Ứng dụng phải lắng nghe trên `127.0.0.1` tại cổng trong biến môi trường `PORT`; biến `HOST` cũng được đặt là `127.0.0.1`.
   - **Reverse proxy**: địa chỉ đích (HTTP hoặc HTTPS) để chuyển tiếp request.
 
 ## Tài khoản SSH/SFTP
@@ -34,9 +35,18 @@ Nhấn **Tạo và áp dụng**. Panel sẽ:
 2. Tạo thư mục home và thư mục web (`htdocs` hoặc thư mục bạn chỉ định).
 3. Sinh cấu hình Nginx và áp dụng ngay (`nginx -t` trước khi reload).
 4. Với PHP: cấp sẵn pool PHP-FPM riêng cho website.
-5. Với Node.js/Python: tạo service systemd riêng, tự khởi động cùng máy chủ.
+5. Với Node.js/Python/Go: tạo service systemd riêng, tự khởi động cùng máy chủ.
 
 Nếu có lỗi (ví dụ tên đã tồn tại, phiên bản PHP chưa cài), panel báo lỗi ngay trên form, không tạo gì cả.
+
+## Triển khai Go hoặc binary Linux
+
+Từ Mini Panel 1.3.8, chọn loại này cho ứng dụng HTTP đã biên dịch; panel không tự biên dịch mã nguồn.
+
+1. Biên dịch tệp thực thi phù hợp với kiến trúc Linux của máy chủ (amd64 cho x86-64, arm64 cho ARM64). Tải tệp lên thư mục gốc bằng trình quản lý tệp và cấp quyền thực thi cho tài khoản website, ví dụ quyền `0700`.
+2. Mở tab Tổng quan, nhấn Áp dụng để khởi động dịch vụ. Nếu không chạy, xem Nhật ký → Ứng dụng. Trỏ DNS về máy chủ rồi cấp chứng chỉ trong tab SSL.
+
+Panel chạy tệp thực thi bằng systemd dưới tài khoản riêng của website, tại thư mục gốc, không truyền tham số dòng lệnh. Nginx chuyển tiếp HTTP đến cổng TCP tự cấp, không dùng socket Unix.
 
 ## Bước tiếp theo
 

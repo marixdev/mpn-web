@@ -7,7 +7,7 @@ Mini Panel (`mpn`) là panel quản trị máy chủ web, viết bằng Go, ch�
 
 ## Mini Panel quản lý gì
 
-- **Website**: PHP, Node.js, Python, static, reverse proxy — mỗi loại một tab cấu hình riêng.
+- **Website**: PHP, Node.js, Python, Go / binary Linux, static, reverse proxy — mỗi loại một tab cấu hình riêng.
 - **Cơ sở dữ liệu**: MariaDB, MySQL hoặc PostgreSQL, mỗi cơ sở dữ liệu có tài khoản riêng; quản lý trên trình duyệt qua phpMyAdmin hoặc Adminer.
 - **Redis / Memcached**: Redis và Memcached chạy riêng theo tài khoản website, dùng socket riêng và giới hạn RAM tuỳ chỉnh.
 - **Email**: Postfix + Dovecot + OpenDKIM, webmail riêng theo từng tên miền.

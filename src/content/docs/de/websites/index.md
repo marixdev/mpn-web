@@ -10,7 +10,7 @@ Die Seite **Websites** ist die Hauptseite des Panels – sie listet alle Website
 ## Für jede Website angezeigte Informationen
 
 - **Name**: der Systemname der Website (wird als SSH/SFTP-Kontoname und als Name des Home-Verzeichnisses verwendet).
-- **Typ**: PHP, Node.js, Python, Statisch oder Reverse-Proxy.
+- **Typ**: PHP, Node.js, Python, Go / Linux-Binärdatei, Statisch oder Reverse-Proxy.
 - **Domain**: die primäre Domain; weitere Domains werden zu „+N weitere Domains" zusammengefasst.
 - **Details**: die Laufzeitversion (PHP 8.4, Node 22 ...) oder die Upstream-Adresse (beim Reverse-Proxy).
 - **SSL**: ob ein TLS-Zertifikat installiert ist.
@@ -22,6 +22,7 @@ Die Seite **Websites** ist die Hauptseite des Panels – sie listet alle Website
 | **PHP** | WordPress, Laravel, individueller PHP-Code | `htdocs` (oder `public`, wenn ein PHP-Framework verwendet wird) |
 | **Node.js** | Dauerhaft laufende Node-Apps (Express, Next.js ...) | das bei der Erstellung gewählte Verzeichnis |
 | **Python** | Flask, Django, FastAPI, die in einer eigenen virtuellen Umgebung (virtualenv) laufen | das bei der Erstellung gewählte Verzeichnis |
+| **Go / Linux-Binärdatei** | Eine kompilierte Go- oder andere Linux-HTTP-Anwendung als Website-Dienst ausführen. | das bei der Erstellung gewählte Verzeichnis |
 | **Statisch** | Reines HTML/CSS/JS, keine serverseitige Verarbeitung | `htdocs` |
 | **Reverse-Proxy** | Leitet Anfragen an eine andere Adresse weiter (eine App, die auf einem anderen Host/Port läuft) | nicht zutreffend |
 

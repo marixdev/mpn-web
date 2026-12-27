@@ -1,6 +1,6 @@
 ---
 title: Registerkarte „Übersicht"
-description: Status, PHP-/Node.js-/Python-Einstellungen und Optionen für eine Website.
+description: Status, PHP-/Node.js-/Python/Go-Einstellungen und Optionen für eine Website.
 ---
 
 Öffnen Sie eine Website über die Seite [Websites](/websites/), um zur Registerkarte **Übersicht** zu gelangen, der Standardregisterkarte der Website-Detailseite.
@@ -13,7 +13,7 @@ Installieren Sie die Laufzeit und bereiten Sie die Anwendungsdateien vor. Sicher
 
 ## Statusinformationen
 
-- **Status**: Läuft / Gestoppt (für Node.js und Python. PHP- und statische Websites „laufen" immer, da sie vom gemeinsam genutzten nginx/PHP-FPM ausgeliefert werden).
+- **Status**: Läuft / Gestoppt (für Node.js, Python und Go. PHP- und statische Websites „laufen" immer, da sie vom gemeinsam genutzten nginx/PHP-FPM ausgeliefert werden).
 - **Speicherplatznutzung**: Gesamtgröße des Home-Verzeichnisses der Website. Bei sehr großen Verzeichnissen zeigt das Panel „zu groß für eine schnelle Messung" an, damit die Seite nicht hängen bleibt.
 - **SSL-Zertifikat**: verbleibende Tage oder „Kein Zertifikat".
 - **Letztes Backup**: Zeitpunkt des letzten erfolgreichen Backups.
@@ -38,6 +38,12 @@ Installieren Sie die Laufzeit und bereiten Sie die Anwendungsdateien vor. Sicher
 - **Python-Version**
 - **Einstiegsdatei**: ein Pfad oder `-m module_name`. Die App läuft in der eigenen virtuellen Umgebung (virtualenv) der Website (`~/venv`).
 - **Anwendungsport**: wie bei Node.js bedeutet leer einen Unix-Socket. Eine Python-App liest den Pfad aus `SOCKET`, zum Beispiel `gunicorn --bind unix:$SOCKET app:app`.
+
+### Go / Linux-Binärdatei
+
+- Pfad zur ausführbaren Datei relativ zum Stammordner, z. B. `app`. Die Anwendung muss auf `127.0.0.1` am Port aus der Umgebungsvariablen `PORT` lauschen; `HOST` ist ebenfalls auf `127.0.0.1` gesetzt.
+- Das Panel führt die Datei unter systemd als Website-Konto im Stammordner ohne Befehlszeilenargumente aus. Nginx leitet HTTP an einen automatisch zugewiesenen TCP-Port weiter (kein Unix-Socket).
+- Der aktuelle Port steht in der Übersicht. Sie können den Dateipfad und den maximalen RAM ändern; das Website-Konto muss die neue Datei ausführen können.
 
 ### Reverse-Proxy
 

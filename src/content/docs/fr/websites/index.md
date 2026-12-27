@@ -10,7 +10,7 @@ La page **Sites web** est la page principale du panneau : elle liste tous les si
 ## Informations affichées pour chaque site web
 
 - **Nom** : le nom système du site web (utilisé comme nom de compte SSH/SFTP et nom du répertoire personnel).
-- **Type** : PHP, Node.js, Python, Statique ou Proxy inverse.
+- **Type** : PHP, Node.js, Python, Go / binaire Linux, Statique ou Proxy inverse.
 - **Domaine** : le domaine principal ; les domaines supplémentaires sont regroupés sous « +N autres domaines ».
 - **Détails** : la version du runtime (PHP 8.4, Node 22...) ou l'adresse en amont (pour le proxy inverse).
 - **SSL** : indique si un certificat TLS est installé.
@@ -22,6 +22,7 @@ La page **Sites web** est la page principale du panneau : elle liste tous les si
 | **PHP** | WordPress, Laravel, code PHP personnalisé | `htdocs` (ou `public` avec un framework PHP) |
 | **Node.js** | Applications Node de longue durée (Express, Next.js...) | le répertoire choisi à la création |
 | **Python** | Flask, Django, FastAPI, exécutés dans leur propre virtualenv | le répertoire choisi à la création |
+| **Go / binaire Linux** | Exécuter une application HTTP compilée pour Linux, en Go ou dans un autre langage, comme service du site. | le répertoire choisi à la création |
 | **Statique** | HTML/CSS/JS simple, sans traitement côté serveur | `htdocs` |
 | **Proxy inverse** | Transmet les requêtes à une autre adresse (une application exécutée sur un autre hôte ou port) | non applicable |
 

@@ -10,12 +10,13 @@ Mula sa pahina ng [Websites](/websites/), mag-scroll sa form na **Add website** 
 ## Mga field na pupunan
 
 - **Pangalan**: maliliit na titik, numero at gitling, hanggang 31 character. Ito rin ang magiging pangalan ng system account (SSH/SFTP) at pangalan ng home directory.
-- **Uri**: PHP, Node.js, Python, Static o Reverse proxy — tingnan ang mga detalye ng bawat uri sa [Websites overview](/websites/).
+- **Uri**: PHP, Node.js, Python, Go / Linux binary, Static o Reverse proxy — tingnan ang mga detalye ng bawat uri sa [Websites overview](/websites/).
 - **Domain**: isang domain, hal. `example.com`. I-configure ang `www` at mga karagdagang domain pagkatapos sa tab na Overview.
 - Mga field na partikular sa uri:
   - **PHP**: bersyon ng PHP (ang mga bersyon lamang na naka-install na sa pamamagitan ng [Services](/services/) ang nakalista).
   - **Node.js**: bersyon ng Node.js, entry file (hal. `server.js`).
   - **Python**: bersyon ng Python, entry file o module (`-m myapp`).
+  - **Go / Linux binary**: Path ng executable na relative sa document root, halimbawa `app`. Dapat makinig ang app sa `127.0.0.1` sa port mula sa environment variable na `PORT`; nakatakda rin ang `HOST` sa `127.0.0.1`.
   - **Reverse proxy**: upstream address (HTTP o HTTPS) kung saan ipapasa ang mga request.
 
 ## SSH/SFTP account
@@ -34,9 +35,18 @@ I-click ang **Create and apply**. Gagawin ng panel ang sumusunod:
 2. Gagawa ng home directory at web directory (`htdocs`, o ang direktoryong tinukoy mo).
 3. Bubuo ng configuration ng Nginx at agad itong ilalapat (tumatakbo ang `nginx -t` bago mag-reload).
 4. Para sa PHP: maghahanda ng dedikadong PHP-FPM pool para sa website.
-5. Para sa Node.js/Python: gagawa ng dedikadong systemd service na awtomatikong magsisimula kasabay ng server.
+5. Para sa Node.js/Python/Go: gagawa ng dedikadong systemd service na awtomatikong magsisimula kasabay ng server.
 
 Kung may mali (hal. gamit na ang pangalan, o hindi naka-install ang bersyon ng PHP), iuulat ng panel ang error mismo sa form at walang gagawin.
+
+## Mag-deploy ng Go o Linux executable
+
+Mula sa Mini Panel 1.3.8, piliin ang uring ito para sa na-compile na HTTP app; hindi kino-compile ng panel ang source code.
+
+1. I-build ang executable para sa Linux architecture ng server (amd64 para sa x86-64, arm64 para sa ARM64). I-upload ito sa document root gamit ang File Manager at bigyan ng execute permission ang website account, halimbawa `0700`.
+2. Buksan ang Overview at i-click ang Apply para simulan ang service. Kung hindi ito gumana, tingnan ang Logs → App. Ituro ang domain sa server at mag-issue ng certificate sa SSL tab.
+
+Pinapatakbo ng panel ang executable sa systemd bilang website account, sa document root, nang walang command-line arguments. Ipinapasa ng Nginx ang HTTP sa awtomatikong itinalagang TCP port (hindi Unix socket).
 
 ## Mga susunod na hakbang
 

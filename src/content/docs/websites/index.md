@@ -10,7 +10,7 @@ The **Websites** page is the panel's main page — it lists every website curren
 ## Information shown for each website
 
 - **Name**: the website's system name (used as the SSH/SFTP account name and home directory name).
-- **Type**: PHP, Node.js, Python, Static or Reverse proxy.
+- **Type**: PHP, Node.js, Python, Go / Linux binary, Static or Reverse proxy.
 - **Domain**: the primary domain; extra domains collapse into "+N other domains".
 - **Details**: the runtime version (PHP 8.4, Node 22...) or the upstream address (for reverse proxy).
 - **SSL**: whether a TLS certificate is installed.
@@ -22,6 +22,7 @@ The **Websites** page is the panel's main page — it lists every website curren
 | **PHP** | WordPress, Laravel, custom PHP code | `htdocs` (or `public` when using a PHP framework) |
 | **Node.js** | Long-running Node apps (Express, Next.js...) | the directory chosen at creation |
 | **Python** | Flask, Django, FastAPI, running in their own virtualenv | the directory chosen at creation |
+| **Go / Linux binary** | Run a compiled Go or other Linux HTTP application as a website service. | the directory chosen at creation |
 | **Static** | Plain HTML/CSS/JS, no server-side processing | `htdocs` |
 | **Reverse proxy** | Forwards requests to another address (an app running on a different host/port) | not applicable |
 

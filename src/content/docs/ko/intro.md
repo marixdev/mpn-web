@@ -7,7 +7,7 @@ Mini Panel(`mpn`)은 Go로 작성되어 단일 바이너리로 배포되는 웹 
 
 ## Mini Panel이 관리하는 항목
 
-- **웹사이트**: PHP, Node.js, Python, 정적 사이트, 리버스 프록시 — 각 유형마다 고유한 설정 탭이 있습니다.
+- **웹사이트**: PHP, Node.js, Python, Go / Linux 바이너리, 정적 사이트, 리버스 프록시 — 각 유형마다 고유한 설정 탭이 있습니다.
 - **데이터베이스**: MariaDB, MySQL 또는 PostgreSQL을 지원하며, 데이터베이스마다 전용 계정을 두고 phpMyAdmin 또는 Adminer를 통해 브라우저에서 접근할 수 있습니다.
 - **Redis / Memcached**: 비공개 소켓, 분리된 사이트 사용자, 설정 가능한 메모리 제한을 갖춘 Redis와 Memcached.
 - **이메일**: Postfix + Dovecot + OpenDKIM, 도메인별 웹메일 제공.

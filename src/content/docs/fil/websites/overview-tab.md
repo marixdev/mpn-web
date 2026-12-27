@@ -1,6 +1,6 @@
 ---
 title: Tab ng Overview
-description: Status, mga setting ng PHP/Node.js/Python at mga opsyon para sa isang website.
+description: Status, mga setting ng PHP/Node.js/Python/Go at mga opsyon para sa isang website.
 ---
 
 Magbukas ng website mula sa pahina ng [Websites](/websites/) para mapunta sa tab na **Overview**, ang default na tab ng pahina ng detalye ng website.
@@ -13,7 +13,7 @@ I-install muna ang runtime at ihanda ang mga file ng app. I-save at i-reset muna
 
 ## Impormasyon ng status
 
-- **Status**: Running / Stopped (para sa Node.js at Python. Ang PHP at mga static na site ay laging "running" dahil pinagsisilbihan sila ng shared na nginx/PHP-FPM).
+- **Status**: Running / Stopped (para sa Node.js, Python at Go. Ang PHP at mga static na site ay laging "running" dahil pinagsisilbihan sila ng shared na nginx/PHP-FPM).
 - **Paggamit ng disk**: kabuuang laki ng home directory ng website. Para sa napakalalaking directory, ipinapakita ng panel ang "too large to measure quickly" para hindi mag-hang ang pahina.
 - **SSL certificate**: natitirang araw, o "No certificate".
 - **Pinakahuling backup**: oras ng pinakahuling matagumpay na backup.
@@ -38,6 +38,12 @@ I-install muna ang runtime at ihanda ang mga file ng app. I-save at i-reset muna
 - **Bersyon ng Python**
 - **Entry file**: isang path, o `-m module_name`. Tumatakbo ang app sa sariling virtualenv ng website (`~/venv`).
 - **Port ng application**: gaya ng sa Node.js, ang walang laman ay nangangahulugang Unix socket. Binabasa ng Python app ang path mula sa `SOCKET`, halimbawa `gunicorn --bind unix:$SOCKET app:app`.
+
+### Go / Linux binary
+
+- Path ng executable na relative sa document root, halimbawa `app`. Dapat makinig ang app sa `127.0.0.1` sa port mula sa environment variable na `PORT`; nakatakda rin ang `HOST` sa `127.0.0.1`.
+- Pinapatakbo ng panel ang executable sa systemd bilang website account, sa document root, nang walang command-line arguments. Ipinapasa ng Nginx ang HTTP sa awtomatikong itinalagang TCP port (hindi Unix socket).
+- Makikita ang kasalukuyang port sa Overview. Maaaring baguhin ang executable path at maximum RAM; tiyaking maaaring patakbuhin ng site account ang bagong file.
 
 ### Reverse proxy
 

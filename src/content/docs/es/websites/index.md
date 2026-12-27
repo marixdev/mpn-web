@@ -10,7 +10,7 @@ La página **Sitios web** es la página principal del panel: muestra todos los s
 ## Información que se muestra de cada sitio web
 
 - **Nombre**: el nombre de sistema del sitio web (se usa como nombre de la cuenta SSH/SFTP y del directorio personal).
-- **Tipo**: PHP, Node.js, Python, Estático o Proxy inverso.
+- **Tipo**: PHP, Node.js, Python, Go / binario Linux, Estático o Proxy inverso.
 - **Dominio**: el dominio principal; los dominios adicionales se agrupan como "+N dominios más".
 - **Detalles**: la versión del entorno de ejecución (PHP 8.4, Node 22...) o la dirección upstream (en el caso del proxy inverso).
 - **SSL**: indica si hay un certificado TLS instalado.
@@ -22,6 +22,7 @@ La página **Sitios web** es la página principal del panel: muestra todos los s
 | **PHP** | WordPress, Laravel, código PHP personalizado | `htdocs` (o `public` cuando se usa un framework de PHP) |
 | **Node.js** | Aplicaciones Node de larga duración (Express, Next.js...) | el directorio elegido al crearlo |
 | **Python** | Flask, Django, FastAPI, ejecutados en su propio virtualenv | el directorio elegido al crearlo |
+| **Go / binario Linux** | Ejecuta una aplicación HTTP compilada para Linux, en Go u otro lenguaje, como servicio del sitio. | el directorio elegido al crearlo |
 | **Estático** | HTML/CSS/JS simples, sin procesamiento en el servidor | `htdocs` |
 | **Proxy inverso** | Reenvía las solicitudes a otra dirección (una aplicación que se ejecuta en otro host o puerto) | no aplica |
 

@@ -1,6 +1,6 @@
 ---
 title: Onglet Vue d'ensemble
-description: État, paramètres PHP/Node.js/Python et options d'un site web.
+description: État, paramètres PHP/Node.js/Python/Go et options d'un site web.
 ---
 
 Ouvrez un site web depuis la page [Sites web](/websites/) pour accéder à l'onglet **Vue d'ensemble**, l'onglet par défaut de la page de détail d'un site web.
@@ -13,7 +13,7 @@ Installez l’environnement requis et préparez les fichiers. Sauvegardez puis r
 
 ## Informations d'état
 
-- **État** : En cours d'exécution / Arrêté (pour Node.js et Python. Les sites PHP et statiques sont toujours « en cours d'exécution », car ils sont servis par le nginx/PHP-FPM partagé).
+- **État** : En cours d'exécution / Arrêté (pour Node.js, Python et Go. Les sites PHP et statiques sont toujours « en cours d'exécution », car ils sont servis par le nginx/PHP-FPM partagé).
 - **Utilisation du disque** : taille totale du répertoire personnel du site web. Pour les très gros répertoires, le panneau affiche « trop volumineux pour être mesuré rapidement » afin que la page ne se bloque pas.
 - **Certificat SSL** : nombre de jours restants, ou « Aucun certificat ».
 - **Dernière sauvegarde** : heure de la dernière sauvegarde réussie.
@@ -38,6 +38,12 @@ Installez l’environnement requis et préparez les fichiers. Sauvegardez puis r
 - **Version de Python**
 - **Fichier d'entrée** : un chemin, ou `-m module_name`. L'application s'exécute dans l'environnement virtuel propre au site web (`~/venv`).
 - **Port de l'application** : comme pour Node.js, vide signifie un socket Unix. Une application Python lit le chemin depuis `SOCKET`, par exemple `gunicorn --bind unix:$SOCKET app:app`.
+
+### Go / binaire Linux
+
+- Chemin de l’exécutable relatif à la racine, par exemple `app`. L’application doit écouter sur `127.0.0.1` au port de la variable d’environnement `PORT` ; `HOST` vaut aussi `127.0.0.1`.
+- Le panel exécute le binaire sous systemd avec le compte du site, à la racine et sans arguments en ligne de commande. Nginx transmet HTTP à un port TCP attribué automatiquement (pas de socket Unix).
+- Le port actuel est affiché dans la vue d’ensemble. Vous pouvez modifier le chemin de l’exécutable et la RAM maximale ; le compte du site doit pouvoir exécuter le nouveau fichier.
 
 ### Proxy inverse
 

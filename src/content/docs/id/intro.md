@@ -7,7 +7,7 @@ Mini Panel (`mpn`) adalah panel admin server web yang ditulis dalam Go dan dikir
 
 ## Yang dikelola Mini Panel
 
-- **Situs web**: PHP, Node.js, Python, statis, reverse proxy — setiap jenis memiliki tab pengaturannya sendiri.
+- **Situs web**: PHP, Node.js, Python, Go / biner Linux, statis, reverse proxy — setiap jenis memiliki tab pengaturannya sendiri.
 - **Database**: MariaDB, MySQL, atau PostgreSQL, dengan akun khusus untuk setiap database dan akses melalui browser lewat phpMyAdmin atau Adminer.
 - **Redis / Memcached**: Redis dan Memcached dengan socket privat, pengguna situs terpisah, dan batas memori yang dapat dikonfigurasi.
 - **Email**: Postfix + Dovecot + OpenDKIM, dengan webmail per domain.

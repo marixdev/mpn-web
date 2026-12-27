@@ -5,7 +5,7 @@ description: Crie um novo site, escolha o tipo e as configurações básicas.
 
 Na página [Sites](/websites/), role até o formulário **Adicionar site** no final, ou acesse diretamente `/sites/new`.
 
-![Formulário de adicionar site com os campos nome, tipo e domínio](../../../../assets/screenshots/pt-BR/sites-new.png)
+![Adicionar um site — PHP, Node.js, Python, Go, Estático, Proxy reverso](../../../../assets/screenshots/pt-BR/sites-new.png)
 
 ## Campos a preencher
 

@@ -5,7 +5,7 @@ description: Buat website baru, pilih jenisnya, dan atur pengaturan dasarnya.
 
 Dari halaman [Websites](/websites/), gulir ke formulir **Add website** di bagian bawah, atau langsung buka `/sites/new`.
 
-![Formulir tambah website dengan kolom nama, jenis, dan domain](../../../../assets/screenshots/id/sites-new.png)
+![Menambahkan website — PHP, Node.js, Python, Go, Statis, Proxy balik](../../../../assets/screenshots/id/sites-new.png)
 
 ## Kolom yang perlu diisi
 

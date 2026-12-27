@@ -5,7 +5,7 @@ description: Create a new website, choose its type and basic settings.
 
 From the [Websites](/websites/) page, scroll to the **Add website** form at the bottom, or go directly to `/sites/new`.
 
-![Add website form with name, type and domain fields](../../../assets/screenshots/en/sites-new.png)
+![Adding a website — PHP, Node.js, Python, Go, Static, Reverse proxy](../../../assets/screenshots/en/sites-new.png)
 
 ## Fields to fill in
 

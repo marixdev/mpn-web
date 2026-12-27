@@ -5,7 +5,7 @@ description: Yeni bir web sitesi oluşturun, türünü ve temel ayarlarını se�
 
 [Web siteleri](/websites/) sayfasında en alttaki **Web sitesi ekle** formuna kaydırın veya doğrudan `/sites/new` adresine gidin.
 
-![Ad, tür ve alan adı alanlarını içeren web sitesi ekleme formu](../../../../assets/screenshots/tr/sites-new.png)
+![Web sitesi ekleme — PHP, Node.js, Python, Go, Statik, Ters proxy](../../../../assets/screenshots/tr/sites-new.png)
 
 ## Doldurulacak alanlar
 

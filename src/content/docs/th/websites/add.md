@@ -5,7 +5,7 @@ description: สร้างเว็บไซต์ใหม่ เลือก
 
 จากหน้า [Websites](/websites/) เลื่อนลงไปที่ฟอร์ม **Add website** ด้านล่างสุด หรือไปที่ `/sites/new` โดยตรง
 
-![ฟอร์มเพิ่มเว็บไซต์ที่มีช่องชื่อ ประเภท และโดเมน](../../../../assets/screenshots/th/sites-new.png)
+![การเพิ่มเว็บไซต์ — PHP, Node.js, Python, Go, สแตติก, รีเวิร์สพร็อกซี](../../../../assets/screenshots/th/sites-new.png)
 
 ## ช่องที่ต้องกรอก
 

@@ -5,7 +5,7 @@ description: "在 Mini Panel 中创建新网站：选择 PHP、Node.js、Python�
 
 在[网站](/zh/websites/)页面底部找到**添加网站**表单并向下滚动，或直接访问 `/sites/new`。
 
-![添加网站表单，包含名称、类型和域名字段](../../../../assets/screenshots/zh/sites-new.png)
+![添加网站 — PHP, Node.js, Python, Go, 静态, 反向代理](../../../../assets/screenshots/zh/sites-new.png)
 
 ## 需要填写的字段
 

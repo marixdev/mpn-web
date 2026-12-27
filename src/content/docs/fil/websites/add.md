@@ -5,7 +5,7 @@ description: Gumawa ng bagong website, piliin ang uri nito at ang mga pangunahin
 
 Mula sa pahina ng [Websites](/websites/), mag-scroll sa form na **Add website** sa ibaba, o direktang pumunta sa `/sites/new`.
 
-![Form ng pagdaragdag ng website na may mga field para sa pangalan, uri at domain](../../../../assets/screenshots/fil/sites-new.png)
+![Pagdaragdag ng website — PHP, Node.js, Python, Go, Static, Reverse proxy](../../../../assets/screenshots/fil/sites-new.png)
 
 ## Mga field na pupunan
 

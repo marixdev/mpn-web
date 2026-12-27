@@ -5,7 +5,7 @@ description: 新しいウェブサイトを作成し、タイプと基本設定�
 
 [ウェブサイト](/websites/)ページから、下部にある**ウェブサイトを追加**フォームまでスクロールするか、`/sites/new` に直接アクセスします。
 
-![名前、タイプ、ドメインの各フィールドを含むウェブサイト追加フォーム](../../../../assets/screenshots/ja/sites-new.png)
+![ウェブサイトの追加 — PHP, Node.js, Python, Go, 静的, リバースプロキシ](../../../../assets/screenshots/ja/sites-new.png)
 
 ## 入力するフィールド
 

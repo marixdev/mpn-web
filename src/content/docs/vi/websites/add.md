@@ -5,7 +5,7 @@ description: Tạo một website mới, chọn loại và cấu hình cơ bản.
 
 Từ trang [Website](/vi/websites/), cuộn xuống form **Thêm website** ở cuối trang, hoặc vào trực tiếp `/sites/new`.
 
-![Form thêm website mới với các trường tên, loại, tên miền](../../../../assets/screenshots/vi/sites-new.png)
+![Thêm website — PHP, Node.js, Python, Go, Tĩnh, Proxy ngược](../../../../assets/screenshots/vi/sites-new.png)
 
 ## Các trường cần điền
 

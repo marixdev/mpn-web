@@ -5,7 +5,7 @@ description: Erstellen Sie eine neue Website und wählen Sie Typ und Grundeinste
 
 Scrollen Sie auf der Seite [Websites](/websites/) zum Formular **Website hinzufügen** am Ende der Seite oder rufen Sie direkt `/sites/new` auf.
 
-![Formular „Website hinzufügen“ mit den Feldern Name, Typ und Domain](../../../../assets/screenshots/de/sites-new.png)
+![Eine Website hinzufügen — PHP, Node.js, Python, Go, Statisch, Reverse-Proxy](../../../../assets/screenshots/de/sites-new.png)
 
 ## Auszufüllende Felder
 

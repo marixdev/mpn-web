@@ -5,7 +5,7 @@ description: 새 웹사이트를 만들고 유형과 기본 설정을 선택합�
 
 [웹사이트](/websites/) 페이지에서 하단의 **웹사이트 추가** 양식으로 스크롤하거나 `/sites/new`로 바로 이동합니다.
 
-![이름, 유형, 도메인 필드가 있는 웹사이트 추가 양식](../../../../assets/screenshots/ko/sites-new.png)
+![웹사이트 추가 — PHP, Node.js, Python, Go, 정적, 리버스 프록시](../../../../assets/screenshots/ko/sites-new.png)
 
 ## 입력할 필드
 

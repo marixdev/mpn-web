@@ -5,7 +5,7 @@ description: Créez un nouveau site web, choisissez son type et ses paramètres 
 
 Depuis la page [Sites web](/websites/), faites défiler jusqu'au formulaire **Ajouter un site web** en bas de page, ou accédez directement à `/sites/new`.
 
-![Formulaire d'ajout de site web avec les champs nom, type et domaine](../../../../assets/screenshots/fr/sites-new.png)
+![Ajouter un site web — PHP, Node.js, Python, Go, Statique, Proxy inverse](../../../../assets/screenshots/fr/sites-new.png)
 
 ## Champs à remplir
 

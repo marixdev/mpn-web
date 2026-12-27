@@ -5,7 +5,7 @@ description: Crea un nuevo sitio web, elige su tipo y la configuración básica.
 
 Desde la página de [Sitios web](/websites/), desplázate hasta el formulario **Añadir sitio web** al final de la página, o ve directamente a `/sites/new`.
 
-![Formulario para añadir un sitio web con los campos de nombre, tipo y dominio](../../../../assets/screenshots/es/sites-new.png)
+![Añadir un sitio web — PHP, Node.js, Python, Go, Estático, Proxy inverso](../../../../assets/screenshots/es/sites-new.png)
 
 ## Campos que debes rellenar
 

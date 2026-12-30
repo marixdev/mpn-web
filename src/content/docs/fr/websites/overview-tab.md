@@ -74,3 +74,23 @@ Désactivez un cache depuis ce même onglet Vue d'ensemble lorsque le site n'en 
 ## WHOIS et expiration du domaine
 
 Ouvrez WHOIS à côté du lien du site. Si le registre fournit une date, le panneau affiche les jours restants et épingle un avertissement à 30 jours ou moins. Activez les alertes Site web dans Telegram pour recevoir des rappels à 30, 7 et 1 jours, puis à l’expiration.
+
+## Compatibilité ionCube (1.5.0)
+
+Mini Panel 1.5.0 affiche la disponibilité lors du choix de PHP et dans les extensions PHP de la vue d’ensemble du site. L’activation exige un contrôle de compatibilité. Le tableau décrit la validation du candidat, pas une garantie du fournisseur. Conservez SELinux enforcing ; Alpine reste expérimental.
+
+PHP reste utilisable sans ionCube. Choisissez une version compatible si votre application en a besoin. Le chargeur compatible est absent ou a échoué au contrôle d’exécution.
+
+| Système | Architecture | Vérifié (PHP) | Conditionnel / à vérifier (PHP) | Indisponible (PHP) |
+| --- | --- | --- | --- | --- |
+| Debian 12/13; Ubuntu 22.04/24.04/26.04 | amd64 / arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 (AlmaLinux, Rocky Linux, CentOS Stream) | amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9/10 | arm64 | — | 7.3–7.4, 8.1–8.5 | 5.6, 7.0–7.2, 8.0 |
+| Alpine Linux (experimental) | amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine Linux (experimental) | arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+- Aucun chargeur compatible PHP 8.0 inclus.
+- Aucun chargeur compatible Alpine ARM64 (musl) inclus.
+- Aucun chargeur Alpine compatible PHP 5.6 ou 7.0 inclus.
+- L'ancien chargeur ARM64 est incompatible avec SELinux enforcing sur EL9/10.
+

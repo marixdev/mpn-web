@@ -74,3 +74,23 @@ description: 网站的状态、PHP/Node.js/Python/Go 设置及各项选项。
 ## WHOIS 与域名到期
 
 点击打开网站按钮旁的 WHOIS。注册局提供到期日期时，面板会显示剩余天数，并在剩余不超过 30 天时固定显示警告。在 Telegram 启用网站告警后，可在剩余 30、7、1 天及到期时接收提醒。
+
+## ionCube 兼容性 (1.5.0)
+
+Mini Panel 1.5.0 在选择 PHP 和网站概览的 PHP 扩展中显示 ionCube 可用性。只有通过兼容性检查才能启用加载器。下表是候选版本的验证结果，不是上游支持承诺。请保持 SELinux enforcing；Alpine 仍属实验性支持。
+
+PHP 仍可在没有 ionCube 的情况下使用。若应用需要它，请选择兼容版本。 兼容加载器缺失或未通过运行时检查。
+
+| 操作系统 | 架构 | 已验证 (PHP) | 有条件 / 待验证 (PHP) | 不可用 (PHP) |
+| --- | --- | --- | --- | --- |
+| Debian 12/13; Ubuntu 22.04/24.04/26.04 | amd64 / arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 (AlmaLinux, Rocky Linux, CentOS Stream) | amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9/10 | arm64 | — | 7.3–7.4, 8.1–8.5 | 5.6, 7.0–7.2, 8.0 |
+| Alpine Linux (experimental) | amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine Linux (experimental) | arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+- 未捆绑兼容 PHP 8.0 的加载器。
+- 未捆绑兼容 Alpine ARM64 (musl) 的加载器。
+- 未捆绑兼容 Alpine PHP 5.6 或 7.0 的加载器。
+- 旧版 ARM64 加载器与 EL9/10 的 SELinux 强制模式不兼容。
+

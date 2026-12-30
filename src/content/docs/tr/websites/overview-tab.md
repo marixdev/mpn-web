@@ -74,3 +74,23 @@ Site artık ihtiyaç duymadığında önbelleği aynı Genel Bakış sekmesinden
 ## WHOIS ve alan adı süresi
 
 Siteyi aç düğmesinin yanındaki WHOIS seçeneğini açın. Kayıt kuruluşunun verisinde bitiş tarihi varsa panel kalan günleri gösterir ve 30 gün veya daha az kaldığında uyarıyı sabitler. Telegram’da web sitesi uyarılarını açarak 30, 7 ve 1 gün kala ve süre dolduğunda bildirim alın.
+
+## ionCube uyumluluğu (1.5.0)
+
+Mini Panel 1.5.0, PHP seçiminde ve site genel bakışındaki PHP uzantılarında kullanılabilirliği gösterir. Etkinleştirme uyumluluk denetiminden sonra mümkündür. Tablo sürüm adayının doğrulamasıdır, üretici garantisi değildir. SELinux enforcing açık kalmalıdır; Alpine deneyseldir.
+
+PHP, ionCube olmadan kullanılabilir. Uygulamanız gerektiriyorsa uyumlu bir sürüm seçin. Uyumlu yükleyici eksik veya çalışma zamanı denetimini geçemedi.
+
+| İşletim sistemi | Mimari | Doğrulandı (PHP) | Koşullu / doğrulama bekliyor (PHP) | Kullanılamıyor (PHP) |
+| --- | --- | --- | --- | --- |
+| Debian 12/13; Ubuntu 22.04/24.04/26.04 | amd64 / arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 (AlmaLinux, Rocky Linux, CentOS Stream) | amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9/10 | arm64 | — | 7.3–7.4, 8.1–8.5 | 5.6, 7.0–7.2, 8.0 |
+| Alpine Linux (experimental) | amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine Linux (experimental) | arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+- Uyumlu PHP 8.0 yükleyicisi pakete dahil değil.
+- Uyumlu Alpine ARM64 (musl) yükleyicisi pakete dahil değil.
+- PHP 5.6 veya 7.0 için uyumlu Alpine yükleyicisi dahil değil.
+- Eski ARM64 yükleyicisi EL9/10 üzerinde SELinux enforcing ile uyumsuz.
+

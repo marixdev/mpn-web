@@ -74,3 +74,24 @@ Desactiva una caché desde la misma pestaña Resumen cuando el sitio web ya no l
 ## WHOIS y vencimiento del dominio
 
 Abre WHOIS junto al botón para abrir el sitio. Si el registro publica el vencimiento, Mini Panel muestra los días restantes y fija un aviso desde los 30 días. Activa las alertas de sitios web en Telegram para recibir avisos a los 30, 7 y 1 días y al vencer.
+
+## Compatibilidad de ionCube (1.5.0)
+
+Mini Panel 1.5.0 muestra la disponibilidad al elegir PHP y en las extensiones PHP de la vista general del sitio. Solo permite activar tras verificar la compatibilidad. La tabla describe la validación del candidato, no una garantía del proveedor. Mantenga SELinux enforcing; Alpine sigue siendo experimental.
+
+PHP sigue disponible sin ionCube. Seleccione una versión compatible si su aplicación lo requiere. Falta el cargador compatible o no superó la comprobación de ejecución.
+
+| Sistema operativo | Arquitectura | Verificado (PHP) | Condicional / pendiente (PHP) | No disponible (PHP) |
+| --- | --- | --- | --- | --- |
+| Debian 12/13; Ubuntu 22.04/24.04/26.04 | amd64 / arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 (AlmaLinux, Rocky Linux, CentOS Stream) | amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9 | arm64 | 8.1–8.2 | 8.3–8.5 | 5.6, 7.0–7.4, 8.0 |
+| EL 10 | arm64 | — | 8.1–8.5 | 5.6, 7.0–7.4, 8.0 |
+| Alpine Linux (experimental) | amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine Linux (experimental) | arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+- No se incluye un cargador compatible con PHP 8.0.
+- No se incluye un cargador compatible con Alpine ARM64 (musl).
+- No se incluye un cargador Alpine compatible con PHP 5.6 o 7.0.
+- El cargador ARM64 antiguo es incompatible con SELinux enforcing en EL9/10.
+

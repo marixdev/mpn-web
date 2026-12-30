@@ -74,3 +74,24 @@ I-off ang cache mula sa parehong tab na Overview kapag hindi na ito kailangan ng
 ## WHOIS at pag-expire ng domain
 
 Buksan ang WHOIS sa tabi ng link ng website. Kung may petsa mula sa registry, makikita ang nalalabing araw at may nakapirming babala kapag 30 araw o mas kaunti. I-enable ang mga alerto ng Website sa Telegram para sa mga paalala sa 30, 7 at 1 araw at sa pag-expire.
+
+## Compatibility ng ionCube (1.5.0)
+
+Ipinapakita ng Mini Panel 1.5.0 ang availability sa pagpili ng PHP at sa PHP Extensions ng Website Overview. Maaari lamang i-enable pagkatapos ng compatibility check. Ang talahanayan ay resulta ng verification ng release candidate, hindi garantiya ng vendor. Panatilihin ang SELinux enforcing; experimental pa rin ang Alpine.
+
+Magagamit pa rin ang PHP nang walang ionCube. Pumili ng compatible na bersyon kung kailangan ito ng application. Wala ang compatible na loader o nabigo ito sa runtime check.
+
+| Operating system | Arkitektura | Na-verify (PHP) | May kondisyon / hinihintay ang beripikasyon (PHP) | Hindi available (PHP) |
+| --- | --- | --- | --- | --- |
+| Debian 12/13; Ubuntu 22.04/24.04/26.04 | amd64 / arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 (AlmaLinux, Rocky Linux, CentOS Stream) | amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9 | arm64 | 8.1–8.2 | 8.3–8.5 | 5.6, 7.0–7.4, 8.0 |
+| EL 10 | arm64 | — | 8.1–8.5 | 5.6, 7.0–7.4, 8.0 |
+| Alpine Linux (experimental) | amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine Linux (experimental) | arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+- Walang kasamang compatible na PHP 8.0 loader.
+- Walang kasamang compatible na Alpine ARM64 (musl) loader.
+- Walang kasamang compatible na Alpine loader para sa PHP 5.6 o 7.0.
+- Hindi compatible ang lumang ARM64 loader sa SELinux enforcing sa EL9/10.
+

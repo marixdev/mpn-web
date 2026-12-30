@@ -80,3 +80,24 @@ Turn a cache off from the same Overview tab when the site no longer needs it.
 ## WHOIS and domain expiry
 
 Select **WHOIS** next to **Open website** for registration information published by the registry. When an expiry date is available, the panel shows the remaining days next to the domain and pins a warning at 30 days or fewer. In [Telegram alerts](/notify/), enable **Website** to get reminders at 30, 7, and 1 days and at expiry.
+
+## ionCube compatibility (1.5.0)
+
+Mini Panel 1.5.0 shows ionCube availability when selecting PHP and in Website Overview → PHP Extensions. A loader is staged where available and can be enabled only after compatibility checks; this is not a guarantee for all systems or patched PHP builds. The table is the release-candidate verification matrix, not an upstream vendor support promise. Keep SELinux enforcing. Alpine support remains experimental.
+
+PHP can still be used without ionCube. Select a compatible version if your application requires it. The compatible loader is missing or failed the runtime check.
+
+| Operating system | Architecture | Verified (PHP) | Conditional / pending verification (PHP) | Unavailable (PHP) |
+| --- | --- | --- | --- | --- |
+| Debian 12/13; Ubuntu 22.04/24.04/26.04 | amd64 / arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 (AlmaLinux, Rocky Linux, CentOS Stream) | amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9 | arm64 | 8.1–8.2 | 8.3–8.5 | 5.6, 7.0–7.4, 8.0 |
+| EL 10 | arm64 | — | 8.1–8.5 | 5.6, 7.0–7.4, 8.0 |
+| Alpine Linux (experimental) | amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine Linux (experimental) | arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+- No compatible PHP 8.0 loader is bundled.
+- No compatible Alpine ARM64 (musl) loader is bundled.
+- No compatible Alpine loader for PHP 5.6 or 7.0 is bundled.
+- The legacy ARM64 loader is incompatible with enforcing SELinux on EL9/10.
+

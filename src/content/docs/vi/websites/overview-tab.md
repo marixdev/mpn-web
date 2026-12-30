@@ -80,3 +80,24 @@ Tắt bộ nhớ đệm tại chính tab Tổng quan khi website không còn c�
 ## WHOIS và hạn tên miền
 
 Nhấn **WHOIS** cạnh **Mở website** để xem thông tin đăng ký do registry cung cấp. Khi có ngày hết hạn, Mini Panel hiện số ngày còn lại cạnh tên miền và ghim cảnh báo từ 30 ngày trở xuống. Bật nhóm cảnh báo **Website** trong [Telegram](/vi/notify/) để nhận nhắc ở các mốc 30, 7, 1 ngày và khi hết hạn.
+
+## Khả năng tương thích ionCube (1.5.0)
+
+Mini Panel 1.5.0 hiển thị khả năng sử dụng ionCube khi chọn PHP và tại Tổng quan website → PHP Extensions. Loader được cài sẵn nếu có và chỉ có thể bật khi vượt qua kiểm tra tương thích; không bảo đảm mọi bản PHP đã vá hoặc mọi hệ thống. Bảng dưới đây ghi nhận kết quả kiểm thử ứng viên phát hành, không phải cam kết hỗ trợ của nhà cung cấp. Giữ SELinux ở chế độ enforcing. Alpine vẫn là thử nghiệm.
+
+Vẫn có thể dùng PHP mà không cần ionCube. Hãy chọn phiên bản tương thích nếu ứng dụng yêu cầu. Loader tương thích chưa có hoặc không vượt qua kiểm tra runtime.
+
+| Hệ điều hành | Kiến trúc | Đã xác minh (PHP) | Có điều kiện / chờ xác minh (PHP) | Không hỗ trợ (PHP) |
+| --- | --- | --- | --- | --- |
+| Debian 12/13; Ubuntu 22.04/24.04/26.04 | amd64 / arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 (AlmaLinux, Rocky Linux, CentOS Stream) | amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9 | arm64 | 8.1–8.2 | 8.3–8.5 | 5.6, 7.0–7.4, 8.0 |
+| EL 10 | arm64 | — | 8.1–8.5 | 5.6, 7.0–7.4, 8.0 |
+| Alpine Linux (experimental) | amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine Linux (experimental) | arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+- Bộ cài không có loader tương thích PHP 8.0.
+- Bộ cài không có loader tương thích Alpine ARM64 (musl).
+- Bộ cài không có loader Alpine tương thích PHP 5.6 hoặc 7.0.
+- Loader ARM64 cũ không tương thích SELinux enforcing trên EL9/10.
+

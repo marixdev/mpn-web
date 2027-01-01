@@ -4,7 +4,7 @@ description: WordPressまたはPHPフレームワークをインストールし�
 ---
 
 :::note
-Alpine のフルメモリプロファイル（公称 512 MiB 以上）は、Nginx または Apache ハイブリッド、ネイティブまたはソースビルド PHP で WordPress マネージャーとワンクリック PHP アプリをサポートします（最低要件：WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2）。PHP 8.1/8.2 は必要に応じて検証済み intl モジュールを使用します。Composer には 1 GiB を推奨します。旧 PHP は互換性専用で、依存関係の安全性チェックは回避しません。SSH/SFTP はサイトごとに有効化します。
+Alpine のフルメモリプロファイル（公称 512 MiB 以上）は、Nginx または Apache ハイブリッド、ネイティブまたはソースビルド PHP で WordPress マネージャーとワンクリック PHP アプリをサポートします（最低要件：WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.2; phpBB ≥7.2）。PHP 8.1/8.2 は必要に応じて検証済み intl モジュールを使用します。Composer には 1 GiB を推奨します。旧 PHP は互換性専用で、依存関係の安全性チェックは回避しません。SSH/SFTP はサイトごとに有効化します。
 :::
 
 ## アプリケーションのインストール

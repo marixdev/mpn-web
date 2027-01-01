@@ -4,7 +4,7 @@ description: Install WordPress or a PHP framework, manage plugins, themes and up
 ---
 
 :::note
-Alpine's full memory profile (nominal 512 MiB or more) supports the WordPress manager and one-click PHP applications on Nginx or Apache hybrid, with native or source-built PHP subject to each application's minimum (WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2). PHP 8.1/8.2 use a verified intl add-on when required. Composer applications are recommended to have 1 GiB RAM. Older PHP versions are for compatibility only; the installer does not bypass dependency security checks. SSH/SFTP is enabled separately per site.
+Alpine's full memory profile (nominal 512 MiB or more) supports the WordPress manager and one-click PHP applications on Nginx or Apache hybrid, with native or source-built PHP subject to each application's minimum (WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.2; phpBB ≥7.2). PHP 8.1/8.2 use a verified intl add-on when required. Composer applications are recommended to have 1 GiB RAM. Older PHP versions are for compatibility only; the installer does not bypass dependency security checks. SSH/SFTP is enabled separately per site.
 :::
 
 ## Installing an application

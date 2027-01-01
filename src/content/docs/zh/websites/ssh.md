@@ -4,7 +4,7 @@ description: 启用 SSH/SFTP 登录，重置密码并恢复面板密钥。
 ---
 
 :::note
-Alpine 完整内存配置（标称 512 MiB 或以上）支持在 Nginx 或 Apache 混合模式下使用原生或源码构建的 PHP 运行 WordPress 管理器及一键 PHP 应用，须满足各应用最低要求（WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2）。PHP 8.1/8.2 必要时安装经过验证的 intl 模块。Composer 应用建议 1 GiB。旧版 PHP 仅用于兼容，不跳过依赖安全检查。SSH/SFTP 按网站单独启用。
+Alpine 完整内存配置（标称 512 MiB 或以上）支持在 Nginx 或 Apache 混合模式下使用原生或源码构建的 PHP 运行 WordPress 管理器及一键 PHP 应用，须满足各应用最低要求（WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.2; phpBB ≥7.2）。PHP 8.1/8.2 必要时安装经过验证的 intl 模块。Composer 应用建议 1 GiB。旧版 PHP 仅用于兼容，不跳过依赖安全检查。SSH/SFTP 按网站单独启用。
 :::
 
 SSH/SFTP 是[概览](/zh/websites/overview-tab/)标签页中的一张卡片，而不是独立的标签页。旧地址 `/sites/<name>/ssh` 仍然有效，会自动跳转到概览。

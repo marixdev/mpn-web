@@ -4,7 +4,7 @@ description: Instale o WordPress ou um framework PHP e gerencie plugins, temas e
 ---
 
 :::note
-O perfil completo Alpine (512 MiB nominais ou mais) suporta o gerenciador WordPress e aplicativos PHP com um clique em Nginx ou Apache híbrido, com PHP nativo ou compilado conforme os mínimos (WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2). PHP 8.1/8.2 usam intl verificado quando necessário. Recomenda-se 1 GiB para Composer. PHP antigo é apenas para compatibilidade; as verificações de segurança não são ignoradas. SSH/SFTP é habilitado por site.
+O perfil completo Alpine (512 MiB nominais ou mais) suporta o gerenciador WordPress e aplicativos PHP com um clique em Nginx ou Apache híbrido, com PHP nativo ou compilado conforme os mínimos (WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.2; phpBB ≥7.2). PHP 8.1/8.2 usam intl verificado quando necessário. Recomenda-se 1 GiB para Composer. PHP antigo é apenas para compatibilidade; as verificações de segurança não são ignoradas. SSH/SFTP é habilitado por site.
 :::
 
 ## Instalando um aplicativo

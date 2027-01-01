@@ -4,7 +4,7 @@ description: SSH/SFTP 로그인을 켜고, 비밀번호를 재설정하고, 패�
 ---
 
 :::note
-Alpine 전체 메모리 프로필(정격 512 MiB 이상)은 Nginx 또는 Apache 하이브리드 및 네이티브 또는 소스 빌드 PHP로 WordPress 관리자와 원클릭 PHP 앱을 지원합니다(최소 요구 사항: WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2). PHP 8.1/8.2는 필요 시 검증된 intl 모듈을 사용합니다. Composer에는 1 GiB를 권장합니다. 구형 PHP는 호환성용이며 종속성 보안 검사를 건너뛰지 않습니다. SSH/SFTP는 사이트별로 활성화합니다.
+Alpine 전체 메모리 프로필(정격 512 MiB 이상)은 Nginx 또는 Apache 하이브리드 및 네이티브 또는 소스 빌드 PHP로 WordPress 관리자와 원클릭 PHP 앱을 지원합니다(최소 요구 사항: WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.2; phpBB ≥7.2). PHP 8.1/8.2는 필요 시 검증된 intl 모듈을 사용합니다. Composer에는 1 GiB를 권장합니다. 구형 PHP는 호환성용이며 종속성 보안 검사를 건너뛰지 않습니다. SSH/SFTP는 사이트별로 활성화합니다.
 :::
 
 SSH/SFTP는 별도의 탭이 아니라 [개요](/websites/overview-tab/) 탭에 있는 카드입니다. 이전 주소 `/sites/<name>/ssh`도 계속 작동하며 개요로 리디렉션됩니다.

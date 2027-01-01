@@ -19,7 +19,7 @@ jobs:
           set -eu
           for dir in '' vi/ zh/ ja/ ko/ de/ fr/ es/ pt-br/ id/ ru/ tr/ th/ fil/; do
             test -s "dist/${dir}install/index.html"
-            grep -Fq "CodeIgniter/CakePHP ≥8.1" "dist/${dir}websites/wordpress/index.html"
+            grep -Fq "CodeIgniter/CakePHP ≥8.2" "dist/${dir}websites/wordpress/index.html"
             if grep -Fq 'site publish -apply' "dist/${dir}install/index.html"; then exit 1; fi
           done
           if grep -Fq 'Automated uninstall is not supported on Alpine' dist/install/index.html; then exit 1; fi

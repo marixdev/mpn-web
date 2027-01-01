@@ -3,6 +3,10 @@ title: Log
 description: Lihat dan cari log akses, log error, dan log aplikasi dari sebuah website.
 ---
 
+:::note
+Layanan latar belakang systemd, vHost mentah, dan petunjuk log systemd berlaku untuk Debian/Ubuntu dan EL, bukan Alpine. Gunakan log situs yang tersedia di Alpine. Hanya administrator global yang boleh mengedit vHost mentah.
+:::
+
 Tab **Logs** menampilkan baris-baris terakhir dari log website, dengan baris terbaru berada di bagian bawah. Tab ini hanya bisa dibaca: tidak ada yang dapat diedit atau dihapus di sini.
 
 ## Jenis log

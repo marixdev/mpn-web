@@ -3,6 +3,10 @@ title: Services d'arrière-plan
 description: Maintenez le programme de longue durée d'un site web, tel qu'un worker de file d'attente ou un planificateur, en cours d'exécution sous systemd avec le compte propre du site.
 ---
 
+:::note
+Les services systemd en arrière-plan, les vHosts bruts et les instructions de journaux systemd concernent Debian/Ubuntu et EL, pas Alpine. Sur Alpine, utiliser les journaux disponibles du site. Seuls les administrateurs globaux peuvent modifier les vHosts bruts.
+:::
+
 ![L'onglet Arrière-plan](../../../../assets/screenshots/fr/site-background.png)
 
 L'onglet **Arrière-plan** ajoute des programmes que systemd maintient en cours d'exécution pour le site web, comme un worker de file d'attente (`php artisan queue:work`), un planificateur ou un petit serveur Node.js. Utilisez [Cron](/websites/cron/) pour les tâches qui s'exécutent selon un calendrier puis s'arrêtent.

@@ -3,6 +3,10 @@ title: Hintergrunddienste
 description: Hält das dauerhaft laufende Programm einer Website, etwa einen Queue-Worker oder Scheduler, unter systemd als eigenes Konto der Website am Laufen.
 ---
 
+:::note
+Systemd-Hintergrunddienste, rohe vHosts und systemd-Protokollanweisungen gelten für Debian/Ubuntu und EL, nicht Alpine. Unter Alpine verfügbare Website-Protokolle nutzen. Rohe vHosts dürfen nur globale Administratoren bearbeiten.
+:::
+
 ![Der Tab „Background"](../../../../assets/screenshots/de/site-background.png)
 
 Auf dem Tab **Background** fügen Sie Programme hinzu, die systemd für die Website dauerhaft am Laufen hält, zum Beispiel einen Queue-Worker (`php artisan queue:work`), einen Scheduler oder einen kleinen Node.js-Server. Für Aufgaben, die nach einem Zeitplan laufen und dann enden, verwenden Sie [Cron](/websites/cron/).

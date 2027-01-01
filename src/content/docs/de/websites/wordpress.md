@@ -3,6 +3,10 @@ title: WordPress- und PHP-Anwendungen
 description: WordPress oder ein PHP-Framework installieren sowie Plugins, Themes und Updates verwalten.
 ---
 
+:::note
+Der WordPress-Installer unterstützt unter Alpine natives PHP 8.3–8.5. Andere App-Installer und der WordPress-Manager sind in Alpine 1.5.0 nicht unterstützt. SSH/SFTP wird pro Website separat aktiviert.
+:::
+
 ## Eine Anwendung installieren
 
 Für eine PHP-Website können Sie entweder beim Erstellen ([Website hinzufügen](/websites/add/)) oder später im Tab „Übersicht“ eine Anwendung auswählen, die das Panel herunterlädt und konfiguriert:

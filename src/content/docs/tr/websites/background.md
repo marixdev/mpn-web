@@ -3,6 +3,10 @@ title: Arka plan hizmetleri
 description: Bir web sitesinin kuyruk işçisi veya zamanlayıcı gibi uzun süre çalışan programını, systemd altında web sitesinin kendi hesabıyla çalışır durumda tutun.
 ---
 
+:::note
+Systemd arka plan hizmetleri, ham vHost ve systemd günlük talimatları Debian/Ubuntu ve EL içindir, Alpine için değildir. Alpine'da mevcut site günlüklerini kullanın. Ham vHost'u yalnızca genel yöneticiler düzenleyebilir.
+:::
+
 ![Arka Plan sekmesi](../../../../assets/screenshots/tr/site-background.png)
 
 **Arka Plan** sekmesi, systemd'nin web sitesi için sürekli çalışır durumda tuttuğu programları ekler; örneğin bir kuyruk işçisi (`php artisan queue:work`), bir zamanlayıcı veya küçük bir Node.js sunucusu. Belirli bir zamanlamada çalışıp duran işler için [Cron](/websites/cron/) kullanın.

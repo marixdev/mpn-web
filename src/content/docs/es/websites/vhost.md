@@ -3,6 +3,10 @@ title: vHost personalizado
 description: Consulta y edita a mano la configuración de Nginx de un sitio web.
 ---
 
+:::note
+Los servicios en segundo plano de systemd, vHosts sin procesar e instrucciones de registros systemd se aplican a Debian/Ubuntu y EL, no Alpine. Use los registros disponibles del sitio en Alpine. Solo administradores globales pueden editar vHosts sin procesar.
+:::
+
 La pestaña **vHost** muestra la configuración completa de Nginx del sitio web y permite reescribirla cuando necesitas reglas de reescritura, cabeceras o ubicaciones especiales.
 
 ## Predeterminada y personalizada

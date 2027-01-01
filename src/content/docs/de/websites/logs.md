@@ -3,6 +3,10 @@ title: Protokolle
 description: Zugriffs-, Fehler- und Anwendungsprotokolle einer Website anzeigen und durchsuchen.
 ---
 
+:::note
+Systemd-Hintergrunddienste, rohe vHosts und systemd-Protokollanweisungen gelten für Debian/Ubuntu und EL, nicht Alpine. Unter Alpine verfügbare Website-Protokolle nutzen. Rohe vHosts dürfen nur globale Administratoren bearbeiten.
+:::
+
 Der Tab **Logs** zeigt die letzten Zeilen der Protokolle der Website, die neuesten stehen unten. Er ist schreibgeschützt: Hier kann nichts bearbeitet oder gelöscht werden.
 
 ## Protokolltypen

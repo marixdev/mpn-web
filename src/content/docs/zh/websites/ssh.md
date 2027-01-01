@@ -3,6 +3,10 @@ title: SSH/SFTP
 description: 启用 SSH/SFTP 登录，重置密码并恢复面板密钥。
 ---
 
+:::note
+Alpine 的 WordPress 安装器支持原生 PHP 8.3–8.5；其他应用安装器和 WordPress 管理器在 Alpine 1.5.0 中暂不支持。SSH/SFTP 按网站单独启用。
+:::
+
 SSH/SFTP 是[概览](/zh/websites/overview-tab/)标签页中的一张卡片，而不是独立的标签页。旧地址 `/sites/<name>/ssh` 仍然有效，会自动跳转到概览。
 
 可用于通过命令行或 SFTP 软件上传文件和管理网站。

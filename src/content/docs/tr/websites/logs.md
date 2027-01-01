@@ -3,6 +3,10 @@ title: Günlükler
 description: Bir web sitesinin erişim, hata ve uygulama günlüklerini görüntüleyin ve arayın.
 ---
 
+:::note
+Systemd arka plan hizmetleri, ham vHost ve systemd günlük talimatları Debian/Ubuntu ve EL içindir, Alpine için değildir. Alpine'da mevcut site günlüklerini kullanın. Ham vHost'u yalnızca genel yöneticiler düzenleyebilir.
+:::
+
 **Günlükler** sekmesi, web sitesinin günlüklerinin son satırlarını gösterir; en yeni satır en altta yer alır. Sekme salt okunurdur: burada hiçbir şey düzenlenemez veya silinemez.
 
 ## Günlük türleri

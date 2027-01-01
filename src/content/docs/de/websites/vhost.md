@@ -3,6 +3,10 @@ title: Benutzerdefinierter vHost
 description: Die Nginx-Konfiguration einer Website anzeigen und von Hand bearbeiten.
 ---
 
+:::note
+Systemd-Hintergrunddienste, rohe vHosts und systemd-Protokollanweisungen gelten für Debian/Ubuntu und EL, nicht Alpine. Unter Alpine verfügbare Website-Protokolle nutzen. Rohe vHosts dürfen nur globale Administratoren bearbeiten.
+:::
+
 Der Tab **vHost** zeigt die vollständige Nginx-Konfiguration der Website und ermöglicht es, sie umzuschreiben, wenn Sie Rewrite-Regeln, Header oder spezielle Locations benötigen.
 
 ## Standard und benutzerdefiniert

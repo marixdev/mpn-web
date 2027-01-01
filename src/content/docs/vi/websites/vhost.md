@@ -3,6 +3,10 @@ title: vHost tuỳ chỉnh
 description: "Xem và tự sửa cấu hình Nginx của một website, biết giới hạn của cấu hình viết tay và cách trả về mặc định."
 ---
 
+:::note
+Dịch vụ nền systemd, vhost tùy chỉnh thô và hướng dẫn log systemd áp dụng cho Debian/Ubuntu và EL, không áp dụng cho Alpine. Trên Alpine dùng log website hiện có. Chỉnh sửa vhost thô trên hệ hỗ trợ chỉ dành cho quản trị viên toàn cục.
+:::
+
 Tab **vHost** hiển thị toàn bộ cấu hình Nginx của website và cho phép bạn tự viết lại khi cần quy tắc rewrite, header hoặc location đặc biệt.
 
 ## Mặc định và tuỳ chỉnh

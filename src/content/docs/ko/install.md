@@ -3,6 +3,10 @@ title: 설치
 description: "하나의 명령으로 Debian, Ubuntu, AlmaLinux 또는 Rocky Linux VPS에 Mini Panel을 설치한 다음 제자리에서 업데이트합니다."
 ---
 
+:::note
+Alpine 3.25: curl이 없으면 `apk add curl`을 실행하세요. root로 `mpn site publish -apply`를 실행하고 공급자 방화벽에서 80/443을 허용하면 웹사이트가 공개됩니다. 패널 포트는 2610으로 고정됩니다. 업데이트 전 백업하세요. 바이너리 롤백은 전체 데이터 복원이 아닙니다. Alpine 자동 제거는 지원되지 않습니다.
+:::
+
 ## 1.5.0 지원 및 제한
 
 - 최소 RAM 256 MiB, 512 MiB 권장. 256 MiB에서는 정적 사이트, 리버스 프록시, PHP, SQLite CLI를 제공하며 DB 관리, 무거운 서비스와 백그라운드 앱은 숨깁니다. 128 MiB는 공식 지원하지 않습니다.

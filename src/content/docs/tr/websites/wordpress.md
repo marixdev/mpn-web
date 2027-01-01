@@ -3,6 +3,10 @@ title: WordPress ve PHP uygulamaları
 description: WordPress veya bir PHP çatısı kurun; eklentileri, temaları ve güncellemeleri yönetin.
 ---
 
+:::note
+Alpine WordPress yükleyicisi yerel PHP 8.3–8.5 destekler. Diğer uygulama yükleyicileri ve WordPress yöneticisi Alpine 1.5.0'da desteklenmez. SSH/SFTP site bazında ayrı açılır.
+:::
+
 ## Bir uygulama kurma
 
 Bir PHP web sitesi için, ister oluştururken ([Web sitesi ekleme](/websites/add/)) ister daha sonra Genel Bakış sekmesinden, panelin indirip yapılandıracağı bir uygulama seçebilirsiniz:

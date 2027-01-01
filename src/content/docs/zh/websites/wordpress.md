@@ -3,6 +3,10 @@ title: WordPress 与 PHP 应用
 description: 安装 WordPress 或 PHP 框架，管理插件、主题和更新。
 ---
 
+:::note
+Alpine 的 WordPress 安装器支持原生 PHP 8.3–8.5；其他应用安装器和 WordPress 管理器在 Alpine 1.5.0 中暂不支持。SSH/SFTP 按网站单独启用。
+:::
+
 ## 安装应用
 
 对于 PHP 网站，无论是在创建时（[添加网站](/zh/websites/add/)），还是之后在概览标签页中，您都可以选择一个应用，由面板下载并完成配置：

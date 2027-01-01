@@ -3,6 +3,10 @@ title: Servicios en segundo plano
 description: Mantén en ejecución el programa de larga duración de un sitio web, como un worker de colas o un planificador, bajo systemd con la cuenta propia del sitio web.
 ---
 
+:::note
+Los servicios en segundo plano de systemd, vHosts sin procesar e instrucciones de registros systemd se aplican a Debian/Ubuntu y EL, no Alpine. Use los registros disponibles del sitio en Alpine. Solo administradores globales pueden editar vHosts sin procesar.
+:::
+
 ![The Background tab](../../../../assets/screenshots/es/site-background.png)
 
 La pestaña **Background** añade programas que systemd mantiene en ejecución para el sitio web, como un worker de colas (`php artisan queue:work`), un planificador o un pequeño servidor Node.js. Usa [Cron](/websites/cron/) para las tareas que se ejecutan según un horario y después terminan.

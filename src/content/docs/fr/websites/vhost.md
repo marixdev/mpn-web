@@ -3,6 +3,10 @@ title: Hôte virtuel personnalisé
 description: Afficher et modifier à la main la configuration Nginx d'un site web.
 ---
 
+:::note
+Les services systemd en arrière-plan, les vHosts bruts et les instructions de journaux systemd concernent Debian/Ubuntu et EL, pas Alpine. Sur Alpine, utiliser les journaux disponibles du site. Seuls les administrateurs globaux peuvent modifier les vHosts bruts.
+:::
+
 L'onglet **vHost** affiche la configuration Nginx complète du site web et vous permet de la réécrire lorsque vous avez besoin de règles de réécriture, d'en-têtes ou de locations spécifiques.
 
 ## Par défaut et personnalisé

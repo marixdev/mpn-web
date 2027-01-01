@@ -3,6 +3,10 @@ title: 安装
 description: 用一条命令在您的 VPS 上安装 Mini Panel。
 ---
 
+:::note
+Alpine 3.25：若没有 curl，请运行 `apk add curl`。以 root 身份运行 `mpn site publish -apply` 并在服务商防火墙中放行 80/443 后即可公开网站。面板固定使用 2610 端口。升级前请备份；回滚二进制文件不等于恢复全部数据。Alpine 暂不支持自动卸载。
+:::
+
 ## 1.5.0 支持范围和限制
 
 - 最低 RAM 256 MiB，建议 512 MiB。256 MiB 配置提供静态站、反向代理、PHP 和 SQLite CLI；隐藏数据库管理、重型服务及后台应用。128 MiB 不在正式支持范围。

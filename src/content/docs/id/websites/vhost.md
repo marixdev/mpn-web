@@ -3,6 +3,10 @@ title: vHost Kustom
 description: Lihat dan ubah konfigurasi Nginx sebuah situs web secara manual.
 ---
 
+:::note
+Layanan latar belakang systemd, vHost mentah, dan petunjuk log systemd berlaku untuk Debian/Ubuntu dan EL, bukan Alpine. Gunakan log situs yang tersedia di Alpine. Hanya administrator global yang boleh mengedit vHost mentah.
+:::
+
 Tab **vHost** menampilkan konfigurasi Nginx lengkap milik situs web dan memungkinkan Anda menulis ulang konfigurasi tersebut saat Anda membutuhkan aturan rewrite, header, atau location khusus.
 
 ## Default dan kustom

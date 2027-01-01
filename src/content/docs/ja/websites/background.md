@@ -3,6 +3,10 @@ title: バックグラウンドサービス
 description: キューワーカーやスケジューラーなど、ウェブサイトの長時間実行プログラムを、そのウェブサイト自身のアカウントで systemd の管理下に置いて動かし続けます。
 ---
 
+:::note
+systemd バックグラウンドサービス、nginx の生 vHost 設定、systemd ログ手順は Debian/Ubuntu と EL 向けで、Alpine には適用されません。Alpine では利用可能なサイトログを使います。生 vHost の編集は全体管理者専用です。
+:::
+
 ![バックグラウンドタブ](../../../../assets/screenshots/ja/site-background.png)
 
 **バックグラウンド**タブでは、キューワーカー(`php artisan queue:work`)、スケジューラー、小規模な Node.js サーバーなど、systemd がウェブサイトのために動かし続けるプログラムを追加できます。スケジュールに従って実行し、終了するジョブには [Cron](/websites/cron/) を使用してください。

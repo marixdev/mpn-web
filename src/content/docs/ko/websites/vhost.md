@@ -3,6 +3,10 @@ title: 사용자 지정 vHost
 description: 웹사이트의 Nginx 구성을 직접 확인하고 편집합니다.
 ---
 
+:::note
+systemd 백그라운드 서비스, 원시 vHost 및 systemd 로그 안내는 Debian/Ubuntu 및 EL용이며 Alpine에는 적용되지 않습니다. Alpine에서 제공되는 웹사이트 로그를 사용하세요. 원시 vHost 편집은 전역 관리자만 가능합니다.
+:::
+
 **vHost** 탭에는 웹사이트의 전체 Nginx 구성이 표시되며, 재작성(rewrite) 규칙, 헤더 또는 특수 location이 필요할 때 이를 직접 수정할 수 있습니다.
 
 ## 기본값과 사용자 지정

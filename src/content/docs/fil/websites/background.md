@@ -3,6 +3,10 @@ title: Mga serbisyo sa background
 description: Panatilihing tumatakbo sa ilalim ng systemd ang pangmatagalang program ng isang website, gaya ng queue worker o scheduler, bilang sariling account ng website.
 ---
 
+:::note
+Ang systemd background services, raw vHost at mga gabay sa systemd logs ay para sa Debian/Ubuntu at EL, hindi Alpine. Gamitin ang available website logs sa Alpine. Global administrator lang ang maaaring mag-edit ng raw vHost.
+:::
+
 ![Ang tab na Background](../../../../assets/screenshots/fil/site-background.png)
 
 Ang tab na **Background** ay nagdaragdag ng mga program na pinananatiling tumatakbo ng systemd para sa website, gaya ng queue worker (`php artisan queue:work`), scheduler o maliit na Node.js server. Gamitin ang [Cron](/websites/cron/) para sa mga trabahong tumatakbo ayon sa iskedyul at pagkatapos ay humihinto.

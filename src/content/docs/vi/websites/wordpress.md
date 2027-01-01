@@ -3,6 +3,10 @@ title: WordPress và mã nguồn
 description: Cài WordPress hoặc framework PHP, quản lý plugin, giao diện và cập nhật.
 ---
 
+:::note
+Trên Alpine, trình cài WordPress tích hợp hỗ trợ PHP gốc 8.3–8.5. Các trình cài ứng dụng khác và trình quản lý WordPress chưa được hỗ trợ trên Alpine 1.5.0. SSH/SFTP được bật riêng theo website.
+:::
+
 ## Cài mã nguồn
 
 Với website PHP, khi tạo mới ([Thêm website](/vi/websites/add/)) hoặc sau đó ở tab Tổng quan, bạn có thể chọn mã nguồn để panel tải về và cấu hình sẵn:

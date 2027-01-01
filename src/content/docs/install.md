@@ -3,6 +3,10 @@ title: Installation
 description: "Install Mini Panel on a Debian, Ubuntu, AlmaLinux or Rocky Linux VPS with one command, then update it in place."
 ---
 
+:::note
+Alpine 3.25: install `curl` with `apk add curl` if needed. To publish websites on 80/443, run `mpn site publish -apply` as root and allow those ports in the provider firewall. The panel port is fixed at 2610. Back up before upgrading; binary rollback is not a full data rollback. Automated uninstall is not supported on Alpine.
+:::
+
 ## 1.5.0 support and limits
 
 - Minimum 256 MiB RAM; 512 MiB recommended. At 256 MiB, static/reverse proxy/PHP and the SQLite CLI are available; database management, heavy services and background applications are hidden. 128 MiB is best effort, unsupported.

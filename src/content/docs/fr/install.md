@@ -3,6 +3,10 @@ title: Installation
 description: "Installez Mini Panel sur un VPS Debian, Ubuntu, AlmaLinux ou Rocky Linux avec une seule commande, puis mettez-le à jour sur place."
 ---
 
+:::note
+Alpine 3.25 : installer curl avec `apk add curl` si nécessaire. Publier les sites sur 80/443 avec `mpn site publish -apply` en root et autoriser ces ports dans le pare-feu du fournisseur. Le port du panneau reste 2610. Sauvegarder avant la mise à jour ; le retour au binaire précédent ne restaure pas toutes les données. La désinstallation automatique est indisponible sur Alpine.
+:::
+
 ## Support et limites de 1.5.0
 
 - 256 Mio de RAM au minimum ; 512 Mio recommandés. À 256 Mio, sites statiques, proxy inverse, PHP et CLI SQLite ; gestion des bases, services lourds et applications en arrière-plan masqués. 128 Mio non pris en charge officiellement.

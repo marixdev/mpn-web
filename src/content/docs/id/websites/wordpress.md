@@ -3,6 +3,10 @@ title: Aplikasi WordPress dan PHP
 description: Instal WordPress atau framework PHP, kelola plugin, tema, dan pembaruan.
 ---
 
+:::note
+Pada Alpine, penginstal WordPress mendukung PHP native 8.3–8.5. Penginstal aplikasi lain dan pengelola WordPress belum didukung pada Alpine 1.5.0. SSH/SFTP diaktifkan terpisah per situs.
+:::
+
 ## Menginstal aplikasi
 
 Untuk situs web PHP, baik saat membuatnya ([Menambahkan situs web](/websites/add/)) maupun nanti dari tab Overview, Anda dapat memilih aplikasi yang akan diunduh dan dikonfigurasi oleh panel:

@@ -3,6 +3,10 @@ title: Mga WordPress at PHP application
 description: Mag-install ng WordPress o PHP framework, at pamahalaan ang mga plugin, theme at update.
 ---
 
+:::note
+Sa Alpine, native PHP 8.3–8.5 ang suportado ng WordPress installer. Hindi suportado ang ibang app installer at WordPress manager sa Alpine 1.5.0. Hiwalay na i-enable ang SSH/SFTP kada website.
+:::
+
 ## Pag-install ng application
 
 Para sa isang PHP website, maaari kang pumili ng application na idodownload at iko-configure ng panel, kapag ginagawa ito ([Pagdaragdag ng website](/websites/add/)) o mamaya mula sa tab na Overview:

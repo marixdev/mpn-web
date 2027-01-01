@@ -3,6 +3,10 @@ title: บริการเบื้องหลัง
 description: ให้โปรแกรมที่ทำงานยาวนานของเว็บไซต์ เช่น queue worker หรือตัวตั้งเวลา ทำงานต่อเนื่องภายใต้ systemd ด้วยบัญชีของเว็บไซต์เอง
 ---
 
+:::note
+บริการเบื้องหลัง systemd, vHost ดิบ และคำแนะนำ log systemd ใช้กับ Debian/Ubuntu และ EL ไม่ใช่ Alpine ให้ใช้ log เว็บไซต์ที่มีอยู่บน Alpine เฉพาะผู้ดูแลระบบส่วนกลางแก้ไข vHost ดิบได้
+:::
+
 ![แท็บเบื้องหลัง](../../../../assets/screenshots/th/site-background.png)
 
 แท็บ **Background** ใช้เพิ่มโปรแกรมที่ systemd คอยดูแลให้ทำงานต่อเนื่องสำหรับเว็บไซต์ เช่น queue worker (`php artisan queue:work`), ตัวตั้งเวลา หรือเซิร์ฟเวอร์ Node.js ขนาดเล็ก ใช้ [Cron](/websites/cron/) สำหรับงานที่รันตามกำหนดเวลาแล้วหยุดทำงาน

@@ -3,6 +3,10 @@ title: SSH/SFTP
 description: Enable SSH/SFTP login, reset the password and restore the panel's key.
 ---
 
+:::note
+On Alpine, the built-in WordPress installer supports native PHP 8.3–8.5. Other app installers and the WordPress manager are not part of Alpine support in 1.5.0. SSH/SFTP is enabled separately per site.
+:::
+
 SSH/SFTP is a card in the [Overview](/websites/overview-tab/) tab, not a tab of its own. The old address `/sites/<name>/ssh` still works and redirects to the Overview.
 
 Use it to upload files and manage the website from the command line or SFTP software.

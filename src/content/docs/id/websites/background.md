@@ -3,6 +3,10 @@ title: Layanan latar belakang
 description: Jaga agar program berjalan lama milik sebuah situs web, seperti queue worker atau scheduler, tetap berjalan di bawah systemd sebagai akun milik situs web itu sendiri.
 ---
 
+:::note
+Layanan latar belakang systemd, vHost mentah, dan petunjuk log systemd berlaku untuk Debian/Ubuntu dan EL, bukan Alpine. Gunakan log situs yang tersedia di Alpine. Hanya administrator global yang boleh mengedit vHost mentah.
+:::
+
 ![Tab Background](../../../../assets/screenshots/id/site-background.png)
 
 Tab **Background** menambahkan program yang dijaga systemd agar tetap berjalan untuk situs web, seperti queue worker (`php artisan queue:work`), scheduler, atau server Node.js kecil. Gunakan [Cron](/websites/cron/) untuk pekerjaan yang berjalan sesuai jadwal lalu berhenti.

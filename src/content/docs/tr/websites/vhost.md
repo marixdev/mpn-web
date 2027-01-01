@@ -3,6 +3,10 @@ title: Özel vHost
 description: Bir web sitesinin Nginx yapılandırmasını elle görüntüleyin ve düzenleyin.
 ---
 
+:::note
+Systemd arka plan hizmetleri, ham vHost ve systemd günlük talimatları Debian/Ubuntu ve EL içindir, Alpine için değildir. Alpine'da mevcut site günlüklerini kullanın. Ham vHost'u yalnızca genel yöneticiler düzenleyebilir.
+:::
+
 **vHost** sekmesi, web sitesinin tam Nginx yapılandırmasını gösterir ve yeniden yazma kuralları, üstbilgiler (header) veya özel konumlar (location) gerektiğinde bunu yeniden yazmanıza olanak tanır.
 
 ## Varsayılan ve özel

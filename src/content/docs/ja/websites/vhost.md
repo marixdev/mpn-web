@@ -3,6 +3,10 @@ title: カスタム vHost
 description: Webサイトの Nginx 設定を手動で表示・編集します。
 ---
 
+:::note
+systemd バックグラウンドサービス、nginx の生 vHost 設定、systemd ログ手順は Debian/Ubuntu と EL 向けで、Alpine には適用されません。Alpine では利用可能なサイトログを使います。生 vHost の編集は全体管理者専用です。
+:::
+
 **vHost** タブには、Webサイトの Nginx 設定全体が表示されます。リライトルール、ヘッダー、特殊なロケーションが必要な場合に、この設定を書き換えることができます。
 
 ## デフォルトとカスタム

@@ -3,6 +3,10 @@ title: Dịch vụ nền
 description: Giữ chương trình chạy lâu dài của website, như bộ xử lý hàng đợi hoặc bộ lập lịch, luôn chạy bằng systemd dưới tài khoản riêng của website.
 ---
 
+:::note
+Dịch vụ nền systemd, vhost tùy chỉnh thô và hướng dẫn log systemd áp dụng cho Debian/Ubuntu và EL, không áp dụng cho Alpine. Trên Alpine dùng log website hiện có. Chỉnh sửa vhost thô trên hệ hỗ trợ chỉ dành cho quản trị viên toàn cục.
+:::
+
 ![Tab Dịch vụ nền](../../../../assets/screenshots/vi/site-background.png)
 
 Tab **Dịch vụ nền** thêm các chương trình mà systemd giữ cho luôn chạy, ví dụ bộ xử lý hàng đợi (`php artisan queue:work`), bộ lập lịch hoặc một máy chủ Node.js nhỏ. Việc chạy theo lịch rồi dừng thì dùng [Cron](/vi/websites/cron/).

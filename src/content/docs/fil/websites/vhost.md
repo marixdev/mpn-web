@@ -3,6 +3,10 @@ title: Custom vHost
 description: Tingnan at i-edit nang mano-mano ang Nginx configuration ng isang website.
 ---
 
+:::note
+Ang systemd background services, raw vHost at mga gabay sa systemd logs ay para sa Debian/Ubuntu at EL, hindi Alpine. Gamitin ang available website logs sa Alpine. Global administrator lang ang maaaring mag-edit ng raw vHost.
+:::
+
 Ipinapakita ng tab na **vHost** ang buong Nginx configuration ng website at hinahayaan kang isulat itong muli kapag kailangan mo ng mga rewrite rule, header o espesyal na location.
 
 ## Default at custom

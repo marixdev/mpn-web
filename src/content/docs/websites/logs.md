@@ -3,6 +3,10 @@ title: Logs
 description: View and search a website's access, error and application logs.
 ---
 
+:::note
+Systemd background services, raw custom vhosts and the systemd log instructions apply to Debian/Ubuntu and EL, not Alpine. On Alpine, use the available website logs. Raw custom vhost editing on supported systems is restricted to global administrators.
+:::
+
 The **Logs** tab shows the last lines of the website's logs, newest at the bottom. It is read-only: nothing can be edited or deleted here.
 
 ## Log types

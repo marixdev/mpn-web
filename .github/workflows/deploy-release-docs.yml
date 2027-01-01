@@ -1,0 +1,83 @@
+name: Deploy official 1.5.0 website documentation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-release-docs.yml', 'src/content/docs/**', 'public/install.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mpanel-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require published official release
+        run: |
+          set -euo pipefail
+          curl -fsSL https://api.github.com/repos/marixdev/mini-panel/releases/tags/v1.5.0 | jq -e '(.draft == false) and (.prerelease == false) and ([.assets[].name] | contains(["SHA256SUMS","SHA256SUMS.minisig","mpn_linux_amd64","mpn_linux_arm64"]))'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build website
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          npm run build
+          test -s dist/index.html
+          test -s dist/install.sh
+          test -s dist/vi/security/index.html
+      - name: Deploy over verified SSH
+        env:
+          SSH_KEY: ${{ secrets.MPN_PRODUCTION_SSH_KEY }}
+          SSH_HOST_KEYS: ${{ secrets.MPN_PRODUCTION_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          : "${SSH_KEY:?Configure MPN_PRODUCTION_SSH_KEY in the production environment}"
+          : "${SSH_HOST_KEYS:?Configure MPN_PRODUCTION_KNOWN_HOSTS in the production environment}"
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$work/key"
+          printf '%s\n' "$SSH_HOST_KEYS" > "$work/known_hosts"
+          cat > "$work/config" <<CONFIG
+          Host mpn-production
+            HostName c.mpanel.biz
+            User root
+            IdentityFile $work/key
+            UserKnownHostsFile $work/known_hosts
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            BatchMode yes
+            ConnectTimeout 15
+          CONFIG
+          ssh -F "$work/config" mpn-production 'test -d /home/mpanelweb/htdocs && command -v rsync >/dev/null'
+          remote=$(ssh -F "$work/config" mpn-production 'mktemp -d /tmp/mpn-deploy.XXXXXXXX')
+          [[ "$remote" =~ ^/tmp/mpn-deploy\.[A-Za-z0-9]+$ ]]
+          trap 'ssh -F "$work/config" mpn-production "rm -r -- $remote" || true; rm -rf "$work"' EXIT
+          rsync -rz --delay-updates -e "ssh -F $work/config" dist/ "mpn-production:$remote/site/"
+          ssh -F "$work/config" mpn-production bash -s -- "$remote" <<'REMOTE'
+          set -euo pipefail
+          stage=$1
+          docroot=/home/mpanelweb/htdocs
+          owner=$(stat -c "%u:%g" "$docroot")
+          exec 9>/run/lock/mpanel-production.lock
+          flock -n 9
+          test -s "$stage/site/index.html"
+          # Versioned assets arrive before the HTML that references them. Keep files managed by other services.
+          rsync -r --chown="$owner" --delay-updates --exclude='*.html' "$stage/site/" "$docroot/"
+          rsync -r --chown="$owner" --delay-updates --include='*/' --include='*.html' --exclude='*' "$stage/site/" "$docroot/"
+          curl -fkSs --resolve mpanel.biz:443:127.0.0.1 https://mpanel.biz/vi/security/ > "$stage/security.html"
+          grep -Fq 'Tên panel sau proxy' "$stage/security.html"
+          curl -fkSs --resolve mpanel.biz:443:127.0.0.1 https://mpanel.biz/install.sh > "$stage/install.sh"
+          grep -Fq 'Alpine requires signed Mini Panel 1.5.0 or newer' "$stage/install.sh"
+          REMOTE

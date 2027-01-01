@@ -3,6 +3,10 @@ title: Cài đặt
 description: "Cài Mini Panel lên VPS Debian, Ubuntu, AlmaLinux hoặc Rocky Linux chỉ bằng một lệnh, và cập nhật khi có bản mới."
 ---
 
+:::note
+Alpine 3.25: nếu thiếu curl, chạy `apk add curl`. Để công khai website trên 80/443, chạy `mpn site publish -apply` với quyền root và mở cổng tương ứng trên tường lửa nhà cung cấp. Panel cố định cổng 2610. Sao lưu trước khi nâng cấp; phục hồi chương trình không phải phục hồi toàn bộ dữ liệu. Chưa hỗ trợ gỡ cài đặt tự động trên Alpine.
+:::
+
 ## Hỗ trợ và giới hạn của 1.5.0
 
 - RAM tối thiểu 256 MiB; khuyến nghị 512 MiB. Ở 256 MiB có website tĩnh, reverse proxy, PHP và CLI SQLite; quản lý cơ sở dữ liệu, dịch vụ nặng và ứng dụng nền bị ẩn. 128 MiB chỉ cố gắng hoạt động, không hỗ trợ chính thức.

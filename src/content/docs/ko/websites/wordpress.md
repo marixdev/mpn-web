@@ -3,6 +3,10 @@ title: WordPress 및 PHP 애플리케이션
 description: WordPress 또는 PHP 프레임워크를 설치하고 플러그인, 테마, 업데이트를 관리합니다.
 ---
 
+:::note
+Alpine WordPress 설치기는 네이티브 PHP 8.3–8.5를 지원합니다. 다른 앱 설치기 및 WordPress 관리자는 Alpine 1.5.0에서 지원되지 않습니다. SSH/SFTP는 사이트별로 별도 활성화합니다.
+:::
+
 ## 애플리케이션 설치
 
 PHP 웹사이트의 경우, 웹사이트를 만들 때([웹사이트 추가](/websites/add/)) 또는 나중에 개요 탭에서 패널이 다운로드하고 구성할 애플리케이션을 선택할 수 있습니다.

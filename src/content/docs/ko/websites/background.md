@@ -3,6 +3,10 @@ title: 백그라운드 서비스
 description: 큐 워커나 스케줄러처럼 웹사이트에서 오래 실행되는 프로그램을 웹사이트 자체 계정으로 systemd에서 계속 실행합니다.
 ---
 
+:::note
+systemd 백그라운드 서비스, 원시 vHost 및 systemd 로그 안내는 Debian/Ubuntu 및 EL용이며 Alpine에는 적용되지 않습니다. Alpine에서 제공되는 웹사이트 로그를 사용하세요. 원시 vHost 편집은 전역 관리자만 가능합니다.
+:::
+
 ![The Background tab](../../../../assets/screenshots/ko/site-background.png)
 
 **백그라운드** 탭에서는 큐 워커(`php artisan queue:work`), 스케줄러, 작은 Node.js 서버처럼 systemd가 웹사이트를 위해 계속 실행해 주는 프로그램을 추가합니다. 일정에 따라 실행되고 끝나는 작업에는 [Cron](/websites/cron/)을 사용하세요.

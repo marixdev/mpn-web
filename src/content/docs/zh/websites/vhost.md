@@ -3,6 +3,10 @@ title: 自定义 vHost
 description: "手动查看和编辑网站的 Nginx 配置，了解手写配置的限制以及如何恢复默认配置。"
 ---
 
+:::note
+systemd 后台服务、原始 vHost 配置和 systemd 日志说明适用于 Debian/Ubuntu 和 EL，不适用于 Alpine。在 Alpine 上使用可用的网站日志。仅全局管理员可编辑原始 vHost。
+:::
+
 **vHost** 标签页显示网站完整的 Nginx 配置。当您需要重写规则、响应头或特殊 location 时，可以在此重写配置。
 
 ## 面板生成与自定义配置

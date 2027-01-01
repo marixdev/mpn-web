@@ -3,6 +3,10 @@ title: SSH/SFTP
 description: Aktifkan login SSH/SFTP, atur ulang kata sandi, dan pulihkan kunci panel.
 ---
 
+:::note
+Pada Alpine, penginstal WordPress mendukung PHP native 8.3–8.5. Penginstal aplikasi lain dan pengelola WordPress belum didukung pada Alpine 1.5.0. SSH/SFTP diaktifkan terpisah per situs.
+:::
+
 SSH/SFTP adalah kartu di tab [Overview](/websites/overview-tab/), bukan tab tersendiri. Alamat lama `/sites/<name>/ssh` masih berfungsi dan mengarahkan ke Overview.
 
 Gunakan kartu ini untuk mengunggah file dan mengelola situs web dari command line atau perangkat lunak SFTP.

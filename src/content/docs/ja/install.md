@@ -3,6 +3,10 @@ title: インストール
 description: "Debian、Ubuntu、AlmaLinux、Rocky Linux の VPS に Mini Panel をワンコマンドでインストールし、その場でアップデートします。"
 ---
 
+:::note
+Alpine 3.25：curl がなければ `apk add curl` を実行します。root で `mpn site publish -apply` を実行し、プロバイダーのファイアウォールで 80/443 を許可するとサイトを公開できます。パネルは 2610 固定です。更新前にバックアップしてください。バイナリの巻き戻しはデータ全体の復元ではありません。Alpine の自動アンインストールは未対応です。
+:::
+
 ## 1.5.0 の対応範囲と制限
 
 - RAM 最小 256 MiB、512 MiB 推奨。256 MiB では静的サイト、リバースプロキシ、PHP、SQLite CLI を利用でき、DB 管理や重いサービス、バックグラウンドアプリは非表示。128 MiB は正式サポート外。

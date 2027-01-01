@@ -3,6 +3,10 @@ title: Background services
 description: Keep a website's long-running program, such as a queue worker or scheduler, running under systemd as the website's own account.
 ---
 
+:::note
+Systemd background services, raw custom vhosts and the systemd log instructions apply to Debian/Ubuntu and EL, not Alpine. On Alpine, use the available website logs. Raw custom vhost editing on supported systems is restricted to global administrators.
+:::
+
 ![The Background tab](../../../assets/screenshots/en/site-background.png)
 
 The **Background** tab adds programs that systemd keeps running for the website, such as a queue worker (`php artisan queue:work`), a scheduler or a small Node.js server. Use [Cron](/websites/cron/) for jobs that run on a schedule and then stop.

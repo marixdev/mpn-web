@@ -3,6 +3,10 @@ title: Mga Log
 description: Tingnan at hanapin ang access, error at application log ng isang website.
 ---
 
+:::note
+Ang systemd background services, raw vHost at mga gabay sa systemd logs ay para sa Debian/Ubuntu at EL, hindi Alpine. Gamitin ang available website logs sa Alpine. Global administrator lang ang maaaring mag-edit ng raw vHost.
+:::
+
 Ipinapakita ng tab na **Mga Log** ang mga huling linya ng mga log ng website, kung saan nasa ibaba ang pinakabago. Read-only ito: walang maaaring i-edit o burahin dito.
 
 ## Mga uri ng log

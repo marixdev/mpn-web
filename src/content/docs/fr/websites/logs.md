@@ -3,6 +3,10 @@ title: Journaux
 description: Consultez et recherchez les journaux d'accès, d'erreurs et d'application d'un site web.
 ---
 
+:::note
+Les services systemd en arrière-plan, les vHosts bruts et les instructions de journaux systemd concernent Debian/Ubuntu et EL, pas Alpine. Sur Alpine, utiliser les journaux disponibles du site. Seuls les administrateurs globaux peuvent modifier les vHosts bruts.
+:::
+
 L'onglet **Journaux** affiche les dernières lignes des journaux du site web, les plus récentes en bas. Il est en lecture seule : rien ne peut être modifié ni supprimé ici.
 
 ## Types de journaux

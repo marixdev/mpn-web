@@ -335,7 +335,7 @@ cat <<EOF
   If your provider has a firewall, open TCP ports 80, 443 and $MPN_PORT.
 EOF
 if [ "$MPN_FAMILY" = alpine ]; then
-  printf '%s\n' "  Alpine: enable website publishing in Panel before using public 80/443. SSH/SFTP is separate."
+  printf '%s\n' "  Alpine: run mpn site publish -apply as root before using public 80/443. SSH/SFTP is separate."
 fi
 if [ "$MPN_FAMILY" = el ]; then
   cat <<EOF

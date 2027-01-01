@@ -3,6 +3,10 @@ title: 后台服务
 description: 用 systemd 以网站自身账户持续运行网站的长期程序，例如队列工作进程或调度程序。
 ---
 
+:::note
+systemd 后台服务、原始 vHost 配置和 systemd 日志说明适用于 Debian/Ubuntu 和 EL，不适用于 Alpine。在 Alpine 上使用可用的网站日志。仅全局管理员可编辑原始 vHost。
+:::
+
 ![后台服务标签页](../../../../assets/screenshots/zh/site-background.png)
 
 **后台服务**标签页用于添加由 systemd 保持运行的程序，例如队列工作进程（`php artisan queue:work`）、调度程序或小型 Node.js 服务器。按计划运行后即结束的任务请使用[计划任务](/zh/websites/cron/)。

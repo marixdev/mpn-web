@@ -3,6 +3,10 @@ title: SSH/SFTP
 description: Bật đăng nhập SSH/SFTP, đặt lại mật khẩu và khoá của bảng điều khiển.
 ---
 
+:::note
+Trên Alpine, trình cài WordPress tích hợp hỗ trợ PHP gốc 8.3–8.5. Các trình cài ứng dụng khác và trình quản lý WordPress chưa được hỗ trợ trên Alpine 1.5.0. SSH/SFTP được bật riêng theo website.
+:::
+
 SSH/SFTP là một thẻ trong tab [Tổng quan](/vi/websites/overview-tab/), không phải tab riêng. Địa chỉ cũ `/sites/<tên>/ssh` vẫn dùng được và chuyển về Tổng quan.
 
 Dùng để tải tệp lên và quản lý website bằng dòng lệnh hoặc phần mềm SFTP.

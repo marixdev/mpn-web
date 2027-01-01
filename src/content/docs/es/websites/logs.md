@@ -3,6 +3,10 @@ title: Registros
 description: Consulta y busca en los registros de acceso, de errores y de aplicación de un sitio web.
 ---
 
+:::note
+Los servicios en segundo plano de systemd, vHosts sin procesar e instrucciones de registros systemd se aplican a Debian/Ubuntu y EL, no Alpine. Use los registros disponibles del sitio en Alpine. Solo administradores globales pueden editar vHosts sin procesar.
+:::
+
 La pestaña **Registros** muestra las últimas líneas de los registros del sitio web, con las más recientes al final. Es de solo lectura: aquí no se puede editar ni eliminar nada.
 
 ## Tipos de registro

@@ -1,0 +1,27 @@
+name: Verify release documentation build
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-release-docs.yml', 'src/content/docs/**', 'public/install.sh']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build documentation before publishing
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          npm run build
+          test -s dist/index.html
+          test -s dist/install.sh
+          test -s dist/vi/security/index.html

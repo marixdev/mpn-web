@@ -7,7 +7,7 @@ hero:
   tagline: Patakbuhin ang mga website, database, email at SSL mula sa isang magaan na panel na isinulat sa Go. Isang executable, walang container, at hindi kailangan ng PHP para sa mismong panel.
   actions:
     - text: I-install na ngayon
-      link: /install/
+      link: /fil/install/
       variant: primary
     - text: Subukan ang live demo
       link: https://demo.mpanel.biz
@@ -25,6 +25,15 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 	<li><strong>x86_64 / arm64</strong><span>Mga sinusuportahang CPU</span></li>
 </ul>
 
+<section class="lp-section lp-resource" aria-labelledby="lp-resource">
+	<div class="lp-head"><h2 id="lp-resource">Mga profile ng resources</h2></div>
+	<div class="lp-reqs lp-resource-grid">
+		<div><h3>256 MiB · Compact</h3><p>Static sites, reverse proxy, PHP-FPM at SQLite CLI; naka-disable ang mabibigat na serbisyo at database management.</p></div>
+		<div><h3>512 MiB+ · Inirerekomenda</h3><p>Matipid na settings para sa Nginx 1.30.9, PHP at database; ikabit ang opsyonal na serbisyo kung kailangan.</p></div>
+	</div>
+	<p class="lp-resource-footnote">128 MiB.</p>
+</section>
+
 <section class="lp-section" aria-labelledby="lp-features">
 	<div class="lp-head">
 		<span class="lp-eyebrow">// mga feature</span>
@@ -32,70 +41,90 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<p>Mag-configure ng HTTPS, mamahala ng mga database at email, mag-back up ng mga website, at subaybayan ang server nang hindi umaalis sa panel.</p>
 	</div>
 	<div class="lp-features">
-		<a class="lp-feature" href="/websites/">
+		<a class="lp-feature" href="/fil/websites/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Mga Website</h3>
-			<p>PHP, Node.js, Python, mga static na site o reverse proxy, bawat isa ay may sariling cron job, log at terminal.</p>
+			<p>Static, PHP, Node.js, Python, Go, reverse proxy at Apache hybrid kung suportado. Baguhin ang site type nang hindi muling gumagawa.</p>
 		</a>
-		<a class="lp-feature" href="/websites/databases/">
+		<a class="lp-feature" href="/fil/websites/databases/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Mga Database</h3>
 			<p>MariaDB, MySQL o PostgreSQL, na may nakalaang account para sa bawat database at access sa browser sa pamamagitan ng phpMyAdmin o Adminer.</p>
 		</a>
-		<a class="lp-feature" href="/websites/ssl/">
+		<a class="lp-feature" href="/fil/websites/ssl/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>SSL</h3>
 			<p>Mga certificate ng Let’s Encrypt na may awtomatikong pag-renew, o mag-install ng sarili mo.</p>
 		</a>
-		<a class="lp-feature" href="/email/">
+		<a class="lp-feature" href="/fil/email/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Email</h3>
 			<p>Mail para sa iyong mga domain gamit ang Postfix, Dovecot at OpenDKIM, kasama ang webmail.</p>
 		</a>
-		<a class="lp-feature" href="/websites/backups/">
+		<a class="lp-feature" href="/fil/websites/backups/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Mga Backup</h3>
-			<p>Gabi-gabing backup, pitong pinakabago ang iniingatan, at kinokopya sa labas ng server papunta sa Google Drive, S3, B2, SFTP, WebDAV o FTP.</p>
+			<p>Signed backups kasama ang consistent SQLite snapshots; restore at off-site copies.</p>
 		</a>
-		<a class="lp-feature" href="/firewall/">
+		<a class="lp-feature" href="/fil/firewall/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Firewall</h3>
 			<p>Pag-block ng mga port at IP gamit ang nftables. Nananatiling bukas ang SSH at ang port ng panel bilang default.</p>
 		</a>
-		<a class="lp-feature" href="/security/">
+		<a class="lp-feature" href="/fil/security/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Seguridad</h3>
 			<p>ModSecurity at fail2ban, kasama ang opsyonal na YARA scan na nag-uulat ng mga kahina-hinalang PHP at JavaScript nang hindi nagbubura ng mga file.</p>
 		</a>
-		<a class="lp-feature" href="/monitor/">
+		<a class="lp-feature" href="/fil/monitor/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Pagmo-monitor</h3>
 			<p>CPU, memory, disk at trapiko ng network sa real time.</p>
 		</a>
-		<a class="lp-feature" href="/websites/files/">
+		<a class="lp-feature" href="/fil/websites/files/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Mga file &amp; terminal</h3>
 			<p>Isang file manager at terminal sa browser, parehong limitado sa sariling system account ng website.</p>
 		</a>
-		<a class="lp-feature" href="/users/">
+		<a class="lp-feature" href="/fil/users/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Mga user &amp; aktibidad</h3>
 			<p>Bigyan ng access ang ibang tao sa mga piling website, at tingnan sa activity log kung sino ang gumawa ng ano.</p>
 		</a>
-		<a class="lp-feature" href="/notify/">
+		<a class="lp-feature" href="/fil/notify/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Mga alerto sa Telegram</h3>
 			<p>Makatanggap ng mensahe kapag may problema ang server o website, para sa isang makina o marami.</p>
 		</a>
-		<a class="lp-feature" href="/websites/overview-tab/">
+		<a class="lp-feature" href="/fil/websites/overview-tab/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Caching kada site</h3>
-			<p>Redis at Memcached na may mga pribadong socket, hiwalay na user ng site at mga limitasyon sa memory na maaaring i-configure.</p>
+			<p>Redis-compatible cache at Memcached kada site kung suportado, may memory limits.</p>
 		</a>
-		<a class="lp-feature" href="/install/#uninstalling">
+		<a class="lp-feature" href="/fil/install/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Mag-backup bago mag-uninstall</h3>
-			<p>Alisin ang panel at ang mga component na pinamamahalaan nito, na may opsyong i-back up muna ang bawat website.</p>
+			<p>Awtomatikong uninstall na may opsyonal na backup sa suportadong systemd hosts.</p>
+		</a>
+		<a class="lp-feature" href="/fil/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>PHP at runtime controls</h3>
+			<p>PHP 5.6, 7.0–8.5 (suportadong branches), Node.js 18/20/22/24/26, PHP extensions kada site at ionCube kung compatible.</p>
+		</a>
+		<a class="lp-feature" href="/fil/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Pamamahala ng SQLite</h3>
+			<p>Embedded database na walang daemon. Gumawa, mag-edit at magtanggal ng data; import/export ng CSV, JSON at limitadong INSERT SQL.</p>
+		</a>
+		<a class="lp-feature" href="/fil/tools/local-dns/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M5 17v-5h14v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>DNS at secondary servers</h3>
+			<p>Pamahalaan ang Cloudflare at authoritative Local DNS zones, na may hiwalay na DNS Agent para sa secondary servers.</p>
+		</a>
+		<a class="lp-feature" href="/fil/account-settings/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Two-factor protection</h3>
+			<p>TOTP para sa login lamang o karagdagang verification sa piniling sensitibong aksyon.</p>
 		</a>
 	</div>
 </section>
@@ -136,6 +165,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		</TabItem>
 		<TabItem label="Telegram">
 			![Ang pahina ng mga alerto sa Telegram](../../../assets/screenshots/fil/notify.png)
+		</TabItem>
+		<TabItem label="DNS at secondary servers">
+			![DNS at secondary servers](../../../assets/screenshots/fil/local-dns.webp)
+		</TabItem>
+		<TabItem label="Mga Database">
+			![Mga Database](../../../assets/screenshots/fil/site-databases.png)
 		</TabItem>
 	</Tabs>
 </section>
@@ -199,7 +234,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
-				<li>Alpine Linux 3.25 (OpenRC)</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -212,13 +247,14 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			</ul>
 		</div>
 	</div>
+	<p class="lp-resource-footnote">Gumagamit ang Alpine Linux 3.25 (amd64/arm64) ng OpenRC at native musl packages. Nakapirmi ang HTTPS panel sa 2610; opsyonal ang public website (80/443) at hiwalay ang SSH/SFTP. Walang MySQL o PageSpeed sa Alpine; available ang MariaDB, PostgreSQL at Valkey (Redis protocol) sa full profile.</p>
 </section>
 
 <section class="lp-cta" aria-labelledby="lp-cta">
 	<h2 id="lp-cta">Handa ka na bang i-set up ang iyong server?</h2>
 	<p>Sundin ang gabay sa pag-install, o subukan muna ang bawat pahina ng panel sa live demo. Hindi ito nangangailangan ng server.</p>
 	<div class="lp-actions">
-		<a class="lp-btn lp-btn-primary" href="/install/">I-install na ngayon<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-primary" href="/fil/install/">I-install na ngayon<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">Subukan ang live demo</a>
 		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
 		<a class="lp-btn lp-btn-secondary" href="https://ko-fi.com/marixdev" target="_blank" rel="noopener noreferrer">Suportahan ang Mini Panel sa Ko-fi</a>
@@ -226,9 +262,3 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
-
-## Suporta at limitasyon ng 1.5.0
-
-- Minimum 256 MiB RAM; 512 MiB ang inirerekomenda. Sa 256 MiB: static, reverse proxy, PHP at SQLite CLI; nakatago ang pamamahala ng database, mabibigat na serbisyo at background app. Hindi opisyal na suportado ang 128 MiB.
-- Gumagamit ang Alpine Linux 3.25 (amd64/arm64) ng OpenRC at native musl packages. Nakapirmi ang HTTPS panel sa 2610; opsyonal ang public website (80/443) at hiwalay ang SSH/SFTP. Walang MySQL o PageSpeed sa Alpine; available ang MariaDB, PostgreSQL at Valkey (Redis protocol) sa full profile.
-

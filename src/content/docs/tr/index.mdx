@@ -7,7 +7,7 @@ hero:
   tagline: Web sitelerini, veritabanlarını, e-postaları ve SSL'i Go ile yazılmış hafif bir panelden yönetin. Tek bir çalıştırılabilir dosya, konteyner yok, panelin kendisi için PHP gerekmez.
   actions:
     - text: Hemen kurun
-      link: /install/
+      link: /tr/install/
       variant: primary
     - text: Canlı demoyu deneyin
       link: https://demo.mpanel.biz
@@ -25,6 +25,15 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 	<li><strong>x86_64 / arm64</strong><span>Desteklenen işlemciler</span></li>
 </ul>
 
+<section class="lp-section lp-resource" aria-labelledby="lp-resource">
+	<div class="lp-head"><h2 id="lp-resource">Kaynak profilleri</h2></div>
+	<div class="lp-reqs lp-resource-grid">
+		<div><h3>256 MiB · Kompakt</h3><p>Statik siteler, ters proxy, PHP-FPM ve SQLite CLI; ağır hizmetler ve veritabanı yönetimi kapalıdır.</p></div>
+		<div><h3>512 MiB+ · Önerilen</h3><p>Nginx 1.30.9, PHP ve veritabanları için ekonomik ayarlar; isteğe bağlı hizmetleri gerektiğinde kurun.</p></div>
+	</div>
+	<p class="lp-resource-footnote">128 MiB resmen desteklenmez.</p>
+</section>
+
 <section class="lp-section" aria-labelledby="lp-features">
 	<div class="lp-head">
 		<span class="lp-eyebrow">// özellikler</span>
@@ -32,70 +41,90 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<p>Panelden çıkmadan HTTPS yapılandırın, veritabanlarını ve e-postaları yönetin, web sitelerini yedekleyin ve sunucuyu izleyin.</p>
 	</div>
 	<div class="lp-features">
-		<a class="lp-feature" href="/websites/">
+		<a class="lp-feature" href="/tr/websites/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Web siteleri</h3>
-			<p>PHP, Node.js, Python, statik siteler veya ters proxy; her birinin kendi cron görevleri, günlükleri ve terminali vardır.</p>
+			<p>Statik, PHP, Node.js, Python, Go, ters proxy ve destekleniyorsa Apache hybrid. Siteyi yeniden oluşturmadan türünü değiştirin.</p>
 		</a>
-		<a class="lp-feature" href="/websites/databases/">
+		<a class="lp-feature" href="/tr/websites/databases/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Veritabanları</h3>
 			<p>MariaDB, MySQL veya PostgreSQL; her veritabanı için ayrı bir hesap ve phpMyAdmin ya da Adminer üzerinden tarayıcı erişimi.</p>
 		</a>
-		<a class="lp-feature" href="/websites/ssl/">
+		<a class="lp-feature" href="/tr/websites/ssl/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>SSL</h3>
 			<p>Otomatik yenilenen Let’s Encrypt sertifikaları ya da kendi sertifikanızı kurma imkânı.</p>
 		</a>
-		<a class="lp-feature" href="/email/">
+		<a class="lp-feature" href="/tr/email/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>E-posta</h3>
 			<p>Alan adlarınız için Postfix, Dovecot ve OpenDKIM ile e-posta, ayrıca web posta.</p>
 		</a>
-		<a class="lp-feature" href="/websites/backups/">
+		<a class="lp-feature" href="/tr/websites/backups/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Yedeklemeler</h3>
-			<p>Gece yedekleri, en son yedi yedek saklanır ve Google Drive, S3, B2, SFTP, WebDAV veya FTP'ye sunucu dışına kopyalanır.</p>
+			<p>Tutarlı SQLite anlık görüntüleri içeren imzalı yedekler; geri yükleme ve harici kopyalar.</p>
 		</a>
-		<a class="lp-feature" href="/firewall/">
+		<a class="lp-feature" href="/tr/firewall/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Güvenlik duvarı</h3>
 			<p>nftables ile port ve IP engelleme. SSH ve panel portu varsayılan olarak açık kalır.</p>
 		</a>
-		<a class="lp-feature" href="/security/">
+		<a class="lp-feature" href="/tr/security/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Güvenlik</h3>
 			<p>ModSecurity ve fail2ban, ayrıca dosyaları silmeden şüpheli PHP ve JavaScript kodlarını raporlayan isteğe bağlı YARA taramaları.</p>
 		</a>
-		<a class="lp-feature" href="/monitor/">
+		<a class="lp-feature" href="/tr/monitor/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>İzleme</h3>
 			<p>CPU, bellek, disk ve ağ trafiği gerçek zamanlı olarak.</p>
 		</a>
-		<a class="lp-feature" href="/websites/files/">
+		<a class="lp-feature" href="/tr/websites/files/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Dosyalar &amp; terminal</h3>
 			<p>İkisi de web sitesinin kendi sistem hesabıyla sınırlı olan, tarayıcı tabanlı bir dosya yöneticisi ve terminal.</p>
 		</a>
-		<a class="lp-feature" href="/users/">
+		<a class="lp-feature" href="/tr/users/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Kullanıcılar &amp; etkinlik</h3>
 			<p>Başkalarına seçtiğiniz web sitelerine erişim verin ve etkinlik günlüğünde kimin ne yaptığını görün.</p>
 		</a>
-		<a class="lp-feature" href="/notify/">
+		<a class="lp-feature" href="/tr/notify/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Telegram uyarıları</h3>
 			<p>Bir sunucuda veya web sitesinde sorun olduğunda, tek makine ya da birçok makine için mesaj alın.</p>
 		</a>
-		<a class="lp-feature" href="/websites/overview-tab/">
+		<a class="lp-feature" href="/tr/websites/overview-tab/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Siteye özel önbellekleme</h3>
-			<p>Özel soketler, ayrı site kullanıcıları ve yapılandırılabilir bellek sınırlarıyla Redis ve Memcached.</p>
+			<p>Desteklendiğinde siteye özel Redis uyumlu önbellek ve Memcached, bellek sınırlarıyla.</p>
 		</a>
-		<a class="lp-feature" href="/install/#uninstalling">
+		<a class="lp-feature" href="/tr/install/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Kaldırmadan önce yedekleme</h3>
-			<p>Paneli ve yönettiği bileşenleri kaldırın; önce her web sitesini yedekleme seçeneğiyle.</p>
+			<p>Desteklenen systemd sunucularında isteğe bağlı yedekli otomatik kaldırma.</p>
+		</a>
+		<a class="lp-feature" href="/tr/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>PHP ve çalışma ortamları</h3>
+			<p>PHP 5.6, 7.0–8.5 (desteklenen dallar), Node.js 18/20/22/24/26, siteye özel PHP uzantıları ve uyumluysa ionCube.</p>
+		</a>
+		<a class="lp-feature" href="/tr/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SQLite yönetimi</h3>
+			<p>Daemon gerektirmeyen gömülü veritabanı. Veri oluşturun, düzenleyin, silin; CSV, JSON ve sınırlı INSERT SQL içe/dışa aktarın.</p>
+		</a>
+		<a class="lp-feature" href="/tr/tools/local-dns/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M5 17v-5h14v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>DNS ve ikincil sunucular</h3>
+			<p>Cloudflare ve yetkili Local DNS bölgelerini, ikincil sunucular için ayrı DNS Agent ile yönetin.</p>
+		</a>
+		<a class="lp-feature" href="/tr/account-settings/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>İki faktörlü koruma</h3>
+			<p>TOTP'yi yalnız girişte veya seçilen hassas işlemlerde ek doğrulama için kullanın.</p>
 		</a>
 	</div>
 </section>
@@ -136,6 +165,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		</TabItem>
 		<TabItem label="Telegram">
 			![Telegram uyarıları sayfası](../../../assets/screenshots/tr/notify.png)
+		</TabItem>
+		<TabItem label="DNS ve ikincil sunucular">
+			![DNS ve ikincil sunucular](../../../assets/screenshots/tr/local-dns.webp)
+		</TabItem>
+		<TabItem label="Veritabanları">
+			![Veritabanları](../../../assets/screenshots/tr/site-databases.png)
 		</TabItem>
 	</Tabs>
 </section>
@@ -199,7 +234,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
-				<li>Alpine Linux 3.25 (OpenRC)</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -212,13 +247,14 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			</ul>
 		</div>
 	</div>
+	<p class="lp-resource-footnote">Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) isteğe bağlı, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.</p>
 </section>
 
 <section class="lp-cta" aria-labelledby="lp-cta">
 	<h2 id="lp-cta">Sunucunuzu kurmaya hazır mısınız?</h2>
 	<p>Kurulum kılavuzunu izleyin ya da önce panelin her sayfasını canlı demoda deneyin. Sunucu gerektirmez.</p>
 	<div class="lp-actions">
-		<a class="lp-btn lp-btn-primary" href="/install/">Hemen kurun<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-primary" href="/tr/install/">Hemen kurun<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">Canlı demoyu deneyin</a>
 		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
 		<a class="lp-btn lp-btn-secondary" href="https://ko-fi.com/marixdev" target="_blank" rel="noopener noreferrer">Mini Panel’i Ko-fi’de destekle</a>
@@ -226,9 +262,3 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
-
-## 1.5.0 desteği ve sınırları
-
-- En az 256 MiB RAM; 512 MiB önerilir. 256 MiB'de statik site, ters proxy, PHP ve SQLite CLI vardır; veritabanı yönetimi, ağır hizmetler ve arka plan uygulamaları gizlenir. 128 MiB resmen desteklenmez.
-- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) isteğe bağlı, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
-

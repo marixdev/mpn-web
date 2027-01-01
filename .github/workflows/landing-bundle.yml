@@ -1,0 +1,41 @@
+name: Build reviewed landing and docs bundle
+on:
+  push:
+    branches: [publish/landing-1.5.0]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build all locales
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          npm run build
+          python3 scripts/tests/landing.py
+          test -s dist/install.sh
+          sh -n dist/install.sh
+      - name: Create deployment archive
+        run: |
+          tar -czf website.tar.gz -C dist .
+          sha256sum website.tar.gz > website.tar.gz.sha256
+      - name: Publish static deployment bundle (not a Mini Panel binary release)
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Website deployment bundle ${{ github.sha }}
+          tag_name: website-${{ github.sha }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          files: |
+            website.tar.gz
+            website.tar.gz.sha256

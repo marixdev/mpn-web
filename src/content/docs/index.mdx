@@ -25,6 +25,15 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 	<li><strong>x86_64 / arm64</strong><span>Supported CPUs</span></li>
 </ul>
 
+<section class="lp-section lp-resource" aria-labelledby="lp-resource">
+	<div class="lp-head"><h2 id="lp-resource">Resource profiles</h2></div>
+	<div class="lp-reqs lp-resource-grid">
+		<div><h3>256 MiB · Compact</h3><p>Static sites, reverse proxy, PHP-FPM and SQLite CLI; heavy services and database management are disabled.</p></div>
+		<div><h3>512 MiB+ · Recommended</h3><p>Economy tuning for Nginx 1.30.9, PHP and databases; install optional services as needed.</p></div>
+	</div>
+	<p class="lp-resource-footnote">128 MiB is best effort, unsupported.</p>
+</section>
+
 <section class="lp-section" aria-labelledby="lp-features">
 	<div class="lp-head">
 		<span class="lp-eyebrow">// features</span>
@@ -35,7 +44,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<a class="lp-feature" href="/websites/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Websites</h3>
-			<p>PHP, Node.js, Python, static sites or a reverse proxy, each with its own cron jobs, logs and terminal.</p>
+			<p>Static, PHP, Node.js, Python, Go, reverse proxy and Apache hybrid where supported. Change website type without recreating the site.</p>
 		</a>
 		<a class="lp-feature" href="/websites/databases/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
@@ -55,7 +64,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<a class="lp-feature" href="/websites/backups/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Backups</h3>
-			<p>Nightly backups, the seven most recent kept, copied off-site to Google Drive, S3, B2, SFTP, WebDAV or FTP.</p>
+			<p>Signed backups, including consistent SQLite snapshots; restore and off-site copies to supported destinations.</p>
 		</a>
 		<a class="lp-feature" href="/firewall/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
@@ -90,12 +99,32 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<a class="lp-feature" href="/websites/overview-tab/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Per-site caching</h3>
-			<p>Redis and Memcached with private sockets, separate site users and configurable memory limits.</p>
+			<p>Per-site Redis-compatible caching and Memcached where supported, with memory limits.</p>
 		</a>
 		<a class="lp-feature" href="/install/#uninstalling">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Backup before uninstalling</h3>
-			<p>Remove the panel and its managed components, with an option to back up every website first.</p>
+			<p>Automatic uninstall with optional backup on supported systemd hosts.</p>
+		</a>
+		<a class="lp-feature" href="/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>PHP &amp; runtime controls</h3>
+			<p>PHP 5.6, 7.0–8.5 (supported branches), Node.js 18/20/22/24/26, per-site PHP extensions and optional ionCube where compatible.</p>
+		</a>
+		<a class="lp-feature" href="/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SQLite management</h3>
+			<p>Embedded database without a daemon. Create, edit and delete data; import and export CSV, JSON and bounded INSERT SQL.</p>
+		</a>
+		<a class="lp-feature" href="/tools/local-dns/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M5 17v-5h14v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>DNS &amp; secondary servers</h3>
+			<p>Manage Cloudflare and authoritative Local DNS zones, with a separate DNS Agent for secondary servers.</p>
+		</a>
+		<a class="lp-feature" href="/account-settings/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Two-factor protection</h3>
+			<p>Use TOTP for login only, or protect selected sensitive actions with additional verification.</p>
 		</a>
 	</div>
 </section>
@@ -136,6 +165,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		</TabItem>
 		<TabItem label="Telegram">
 			![The Telegram alerts page](../../assets/screenshots/en/notify.png)
+		</TabItem>
+		<TabItem label="DNS &amp; secondary servers">
+			![DNS &amp; secondary servers](../../assets/screenshots/en/local-dns.webp)
+		</TabItem>
+		<TabItem label="Databases">
+			![Databases](../../assets/screenshots/en/site-databases.png)
 		</TabItem>
 	</Tabs>
 </section>
@@ -199,7 +234,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
-				<li>Alpine Linux 3.25 (OpenRC)</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -212,6 +247,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			</ul>
 		</div>
 	</div>
+	<p class="lp-resource-footnote">Alpine Linux 3.25 (amd64/arm64) uses OpenRC and native musl packages. HTTPS Panel port 2610 is fixed; public website access (80/443) is opt-in, and SSH/SFTP is separate. MySQL and PageSpeed are not available on Alpine; MariaDB, PostgreSQL and Valkey (Redis protocol) are available on the full profile.</p>
 </section>
 
 <section class="lp-cta" aria-labelledby="lp-cta">
@@ -226,9 +262,3 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
-
-## 1.5.0 support and limits
-
-- Minimum 256 MiB RAM; 512 MiB recommended. At 256 MiB, static/reverse proxy/PHP and the SQLite CLI are available; database management, heavy services and background applications are hidden. 128 MiB is best effort, unsupported.
-- Alpine Linux 3.25 (amd64/arm64) uses OpenRC and native musl packages. HTTPS Panel port 2610 is fixed; public website access (80/443) is opt-in, and SSH/SFTP is separate. MySQL and PageSpeed are not available on Alpine; MariaDB, PostgreSQL and Valkey (Redis protocol) are available on the full profile.
-

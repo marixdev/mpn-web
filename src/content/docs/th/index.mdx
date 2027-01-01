@@ -7,7 +7,7 @@ hero:
   tagline: รันเว็บไซต์ ฐานข้อมูล อีเมล และ SSL จากแผงควบคุมขนาดเบาที่เขียนด้วย Go ใช้ไฟล์ปฏิบัติการเพียงไฟล์เดียว ไม่ต้องใช้คอนเทนเนอร์ และตัวแผงเองไม่ต้องใช้ PHP
   actions:
     - text: ติดตั้งเลย
-      link: /install/
+      link: /th/install/
       variant: primary
     - text: ลองใช้เดโมออนไลน์
       link: https://demo.mpanel.biz
@@ -25,6 +25,15 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 	<li><strong>x86_64 / arm64</strong><span>CPU ที่รองรับ</span></li>
 </ul>
 
+<section class="lp-section lp-resource" aria-labelledby="lp-resource">
+	<div class="lp-head"><h2 id="lp-resource">โปรไฟล์ทรัพยากร</h2></div>
+	<div class="lp-reqs lp-resource-grid">
+		<div><h3>256 MiB · กะทัดรัด</h3><p>เว็บสแตติก reverse proxy PHP-FPM และ SQLite CLI ปิดบริการหนักและการจัดการฐานข้อมูล</p></div>
+		<div><h3>512 MiB+ · แนะนำ</h3><p>ตั้งค่า Nginx 1.30.9 PHP และฐานข้อมูลแบบประหยัด ติดตั้งบริการเสริมตามความจำเป็น</p></div>
+	</div>
+	<p class="lp-resource-footnote">128 MiB ไม่รองรับอย่างเป็นทางการ</p>
+</section>
+
 <section class="lp-section" aria-labelledby="lp-features">
 	<div class="lp-head">
 		<span class="lp-eyebrow">// features</span>
@@ -32,70 +41,90 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<p>ตั้งค่า HTTPS จัดการฐานข้อมูลและอีเมล สำรองข้อมูลเว็บไซต์ และเฝ้าดูเซิร์ฟเวอร์ได้โดยไม่ต้องออกจากแผงควบคุม</p>
 	</div>
 	<div class="lp-features">
-		<a class="lp-feature" href="/websites/">
+		<a class="lp-feature" href="/th/websites/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>เว็บไซต์</h3>
-			<p>PHP, Node.js, Python, เว็บไซต์แบบสแตติก หรือ reverse proxy โดยแต่ละเว็บไซต์มี cron job บันทึก และเทอร์มินัลของตัวเอง</p>
+			<p>เว็บสแตติก PHP Node.js Python Go reverse proxy และ Apache hybrid เมื่อรองรับ เปลี่ยนประเภทเว็บไซต์โดยไม่สร้างใหม่</p>
 		</a>
-		<a class="lp-feature" href="/websites/databases/">
+		<a class="lp-feature" href="/th/websites/databases/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>ฐานข้อมูล</h3>
 			<p>MariaDB, MySQL หรือ PostgreSQL โดยมีบัญชีเฉพาะสำหรับแต่ละฐานข้อมูล และเข้าถึงผ่านเบราว์เซอร์ด้วย phpMyAdmin หรือ Adminer</p>
 		</a>
-		<a class="lp-feature" href="/websites/ssl/">
+		<a class="lp-feature" href="/th/websites/ssl/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>SSL</h3>
 			<p>ใบรับรอง Let’s Encrypt พร้อมการต่ออายุอัตโนมัติ หรือติดตั้งใบรับรองของคุณเอง</p>
 		</a>
-		<a class="lp-feature" href="/email/">
+		<a class="lp-feature" href="/th/email/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>อีเมล</h3>
 			<p>อีเมลสำหรับโดเมนของคุณด้วย Postfix, Dovecot และ OpenDKIM พร้อมเว็บเมล</p>
 		</a>
-		<a class="lp-feature" href="/websites/backups/">
+		<a class="lp-feature" href="/th/websites/backups/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>การสำรองข้อมูล</h3>
-			<p>สำรองข้อมูลทุกคืน เก็บไว้ 7 ชุดล่าสุด และคัดลอกไปยังที่เก็บนอกเซิร์ฟเวอร์ ได้แก่ Google Drive, S3, B2, SFTP, WebDAV หรือ FTP</p>
+			<p>สำรองข้อมูลพร้อมลายเซ็น รวม snapshot SQLite ที่สอดคล้อง กู้คืนและส่งสำเนาภายนอก</p>
 		</a>
-		<a class="lp-feature" href="/firewall/">
+		<a class="lp-feature" href="/th/firewall/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>ไฟร์วอลล์</h3>
 			<p>จัดการพอร์ตและบล็อก IP ด้วย nftables โดยพอร์ต SSH และพอร์ตของแผงควบคุมจะเปิดไว้ตามค่าเริ่มต้น</p>
 		</a>
-		<a class="lp-feature" href="/security/">
+		<a class="lp-feature" href="/th/security/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>ความปลอดภัย</h3>
 			<p>ModSecurity และ fail2ban พร้อมการสแกน YARA แบบเลือกเปิดได้ ซึ่งรายงาน PHP และ JavaScript ที่น่าสงสัยโดยไม่ลบไฟล์</p>
 		</a>
-		<a class="lp-feature" href="/monitor/">
+		<a class="lp-feature" href="/th/monitor/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>การตรวจสอบ</h3>
 			<p>CPU หน่วยความจำ ดิสก์ และทราฟฟิกเครือข่ายแบบเรียลไทม์</p>
 		</a>
-		<a class="lp-feature" href="/websites/files/">
+		<a class="lp-feature" href="/th/websites/files/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>ไฟล์และเทอร์มินัล</h3>
 			<p>ตัวจัดการไฟล์และเทอร์มินัลบนเบราว์เซอร์ ซึ่งจำกัดอยู่ในบัญชีระบบของเว็บไซต์นั้นเท่านั้น</p>
 		</a>
-		<a class="lp-feature" href="/users/">
+		<a class="lp-feature" href="/th/users/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>ผู้ใช้และกิจกรรม</h3>
 			<p>ให้ผู้อื่นเข้าถึงเว็บไซต์ที่คุณเลือก และดูว่าใครทำอะไรได้จากบันทึกกิจกรรม</p>
 		</a>
-		<a class="lp-feature" href="/notify/">
+		<a class="lp-feature" href="/th/notify/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>การแจ้งเตือนผ่าน Telegram</h3>
 			<p>รับข้อความเมื่อเซิร์ฟเวอร์หรือเว็บไซต์มีปัญหา ไม่ว่าจะเป็นเครื่องเดียวหรือหลายเครื่อง</p>
 		</a>
-		<a class="lp-feature" href="/websites/overview-tab/">
+		<a class="lp-feature" href="/th/websites/overview-tab/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>แคชแยกตามเว็บไซต์</h3>
-			<p>Redis และ Memcached ผ่านซ็อกเก็ตส่วนตัว พร้อมผู้ใช้แยกของแต่ละเว็บไซต์และกำหนดขีดจำกัดหน่วยความจำได้</p>
+			<p>แคชที่เข้ากันได้กับ Redis และ Memcached รายเว็บไซต์เมื่อรองรับ พร้อมจำกัด RAM</p>
 		</a>
-		<a class="lp-feature" href="/install/#uninstalling">
+		<a class="lp-feature" href="/th/install/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>สำรองข้อมูลก่อนถอนการติดตั้ง</h3>
-			<p>ลบแผงควบคุมและคอมโพเนนต์ที่แผงจัดการ โดยมีตัวเลือกให้สำรองข้อมูลทุกเว็บไซต์ก่อน</p>
+			<p>ถอนการติดตั้งอัตโนมัติพร้อมตัวเลือกสำรองข้อมูลบน systemd ที่รองรับ</p>
+		</a>
+		<a class="lp-feature" href="/th/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>PHP และรันไทม์</h3>
+			<p>PHP 5.6, 7.0–8.5 (สาขาที่รองรับ), Node.js 18/20/22/24/26, ส่วนขยาย PHP รายเว็บไซต์ และ ionCube เมื่อรองรับ</p>
+		</a>
+		<a class="lp-feature" href="/th/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>จัดการ SQLite</h3>
+			<p>ฐานข้อมูลฝังตัวไม่ต้องมี daemon สร้าง แก้ไข ลบข้อมูล นำเข้า/ส่งออก CSV JSON และ INSERT SQL แบบจำกัด</p>
+		</a>
+		<a class="lp-feature" href="/th/tools/local-dns/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M5 17v-5h14v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>DNS และเซิร์ฟเวอร์รอง</h3>
+			<p>จัดการ Cloudflare และโซน Local DNS แบบ authoritative พร้อม DNS Agent แยกสำหรับเซิร์ฟเวอร์รอง</p>
+		</a>
+		<a class="lp-feature" href="/th/account-settings/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>การป้องกันสองขั้นตอน</h3>
+			<p>ใช้ TOTP สำหรับเข้าสู่ระบบเท่านั้น หรือยืนยันเพิ่มเติมสำหรับการกระทำสำคัญที่เลือก</p>
 		</a>
 	</div>
 </section>
@@ -136,6 +165,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		</TabItem>
 		<TabItem label="Telegram">
 			![หน้าการแจ้งเตือนผ่าน Telegram](../../../assets/screenshots/th/notify.png)
+		</TabItem>
+		<TabItem label="DNS และเซิร์ฟเวอร์รอง">
+			![DNS และเซิร์ฟเวอร์รอง](../../../assets/screenshots/th/local-dns.webp)
+		</TabItem>
+		<TabItem label="ฐานข้อมูล">
+			![ฐานข้อมูล](../../../assets/screenshots/th/site-databases.png)
 		</TabItem>
 	</Tabs>
 </section>
@@ -199,7 +234,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
-				<li>Alpine Linux 3.25 (OpenRC)</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -212,13 +247,14 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			</ul>
 		</div>
 	</div>
+	<p class="lp-resource-footnote">Alpine Linux 3.25 (amd64/arm64) ใช้ OpenRC และแพ็กเกจ musl โดยกำเนิด HTTPS ของแผงคงที่พอร์ต 2610 การเผยแพร่เว็บ (80/443) เป็นตัวเลือก SSH/SFTP แยกต่างหาก ไม่มี MySQL และ PageSpeed บน Alpine; MariaDB, PostgreSQL และ Valkey (โปรโตคอล Redis) มีในโปรไฟล์เต็ม</p>
 </section>
 
 <section class="lp-cta" aria-labelledby="lp-cta">
 	<h2 id="lp-cta">พร้อมตั้งค่าเซิร์ฟเวอร์ของคุณหรือยัง</h2>
 	<p>ทำตามคู่มือการติดตั้ง หรือลองใช้ทุกหน้าของแผงควบคุมในเดโมออนไลน์ก่อนก็ได้ โดยไม่ต้องมีเซิร์ฟเวอร์</p>
 	<div class="lp-actions">
-		<a class="lp-btn lp-btn-primary" href="/install/">ติดตั้งเลย<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-primary" href="/th/install/">ติดตั้งเลย<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">ลองใช้เดโมออนไลน์</a>
 		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
 		<a class="lp-btn lp-btn-secondary" href="https://ko-fi.com/marixdev" target="_blank" rel="noopener noreferrer">สนับสนุน Mini Panel ผ่าน Ko-fi</a>
@@ -226,9 +262,3 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
-
-## การรองรับและข้อจำกัดของ 1.5.0
-
-- RAM ขั้นต่ำ 256 MiB แนะนำ 512 MiB ที่ 256 MiB รองรับเว็บสแตติก reverse proxy PHP และ SQLite CLI ไม่แสดงการจัดการฐานข้อมูล บริการหนัก และแอปเบื้องหลัง 128 MiB ไม่รองรับอย่างเป็นทางการ
-- Alpine Linux 3.25 (amd64/arm64) ใช้ OpenRC และแพ็กเกจ musl โดยกำเนิด HTTPS ของแผงคงที่พอร์ต 2610 การเผยแพร่เว็บ (80/443) เป็นตัวเลือก SSH/SFTP แยกต่างหาก ไม่มี MySQL และ PageSpeed บน Alpine; MariaDB, PostgreSQL และ Valkey (โปรโตคอล Redis) มีในโปรไฟล์เต็ม
-

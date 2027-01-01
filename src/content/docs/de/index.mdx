@@ -7,7 +7,7 @@ hero:
   tagline: Betreiben Sie Websites, Datenbanken, E-Mail und SSL über ein schlankes, in Go geschriebenes Panel. Eine ausführbare Datei, keine Container, für das Panel selbst ist kein PHP nötig.
   actions:
     - text: Jetzt installieren
-      link: /install/
+      link: /de/install/
       variant: primary
     - text: Live-Demo ausprobieren
       link: https://demo.mpanel.biz
@@ -25,6 +25,15 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 	<li><strong>x86_64 / arm64</strong><span>Unterstützte CPUs</span></li>
 </ul>
 
+<section class="lp-section lp-resource" aria-labelledby="lp-resource">
+	<div class="lp-head"><h2 id="lp-resource">Ressourcenprofile</h2></div>
+	<div class="lp-reqs lp-resource-grid">
+		<div><h3>256 MiB · Kompakt</h3><p>Statische Websites, Reverse-Proxy, PHP-FPM und SQLite-CLI; schwere Dienste und Datenbankverwaltung sind deaktiviert.</p></div>
+		<div><h3>512 MiB+ · Empfohlen</h3><p>Sparsame Einstellungen für Nginx 1.30.9, PHP und Datenbanken; optionale Dienste nach Bedarf installieren.</p></div>
+	</div>
+	<p class="lp-resource-footnote">128 MiB werden nicht offiziell unterstützt.</p>
+</section>
+
 <section class="lp-section" aria-labelledby="lp-features">
 	<div class="lp-head">
 		<span class="lp-eyebrow">// features</span>
@@ -32,70 +41,90 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		<p>Richten Sie HTTPS ein, verwalten Sie Datenbanken und E-Mail, sichern Sie Websites und überwachen Sie den Server, ohne das Panel zu verlassen.</p>
 	</div>
 	<div class="lp-features">
-		<a class="lp-feature" href="/websites/">
+		<a class="lp-feature" href="/de/websites/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Websites</h3>
-			<p>PHP, Node.js, Python, statische Websites oder ein Reverse-Proxy, jeweils mit eigenen Cronjobs, Logs und Terminal.</p>
+			<p>Statische Websites, PHP, Node.js, Python, Go, Reverse-Proxy und Apache-Hybrid auf unterstützten Systemen. Website-Typ ohne Neuerstellung ändern.</p>
 		</a>
-		<a class="lp-feature" href="/websites/databases/">
+		<a class="lp-feature" href="/de/websites/databases/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Datenbanken</h3>
 			<p>MariaDB, MySQL oder PostgreSQL, mit einem eigenen Konto für jede Datenbank und Browserzugriff über phpMyAdmin oder Adminer.</p>
 		</a>
-		<a class="lp-feature" href="/websites/ssl/">
+		<a class="lp-feature" href="/de/websites/ssl/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>SSL</h3>
 			<p>Let’s-Encrypt-Zertifikate mit automatischer Erneuerung oder installieren Sie Ihr eigenes.</p>
 		</a>
-		<a class="lp-feature" href="/email/">
+		<a class="lp-feature" href="/de/email/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>E-Mail</h3>
 			<p>E-Mail für Ihre Domains mit Postfix, Dovecot und OpenDKIM, dazu Webmail.</p>
 		</a>
-		<a class="lp-feature" href="/websites/backups/">
+		<a class="lp-feature" href="/de/websites/backups/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Backups</h3>
-			<p>Nächtliche Backups, die sieben neuesten bleiben erhalten, und werden extern auf Google Drive, S3, B2, SFTP, WebDAV oder FTP kopiert.</p>
+			<p>Signierte Backups einschließlich konsistenter SQLite-Snapshots; Wiederherstellung und externe Kopien.</p>
 		</a>
-		<a class="lp-feature" href="/firewall/">
+		<a class="lp-feature" href="/de/firewall/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Firewall</h3>
 			<p>Ports und IP-Sperren mit nftables. SSH und der Panel-Port bleiben standardmäßig offen.</p>
 		</a>
-		<a class="lp-feature" href="/security/">
+		<a class="lp-feature" href="/de/security/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Sicherheit</h3>
 			<p>ModSecurity und fail2ban, dazu optionale YARA-Scans, die verdächtiges PHP und JavaScript melden, ohne Dateien zu löschen.</p>
 		</a>
-		<a class="lp-feature" href="/monitor/">
+		<a class="lp-feature" href="/de/monitor/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Überwachung</h3>
 			<p>CPU, Arbeitsspeicher, Festplatte und Netzwerkverkehr in Echtzeit.</p>
 		</a>
-		<a class="lp-feature" href="/websites/files/">
+		<a class="lp-feature" href="/de/websites/files/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Dateien &amp; Terminal</h3>
 			<p>Ein Datei-Manager und ein Terminal im Browser, beide auf das eigene Systemkonto der Website beschränkt.</p>
 		</a>
-		<a class="lp-feature" href="/users/">
+		<a class="lp-feature" href="/de/users/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Benutzer &amp; Aktivität</h3>
 			<p>Geben Sie anderen Personen Zugriff auf ausgewählte Websites und sehen Sie im Aktivitätsprotokoll, wer was getan hat.</p>
 		</a>
-		<a class="lp-feature" href="/notify/">
+		<a class="lp-feature" href="/de/notify/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Telegram-Benachrichtigungen</h3>
 			<p>Erhalten Sie eine Nachricht, wenn ein Server oder eine Website ein Problem hat, für eine oder mehrere Maschinen.</p>
 		</a>
-		<a class="lp-feature" href="/websites/overview-tab/">
+		<a class="lp-feature" href="/de/websites/overview-tab/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Caching pro Website</h3>
-			<p>Redis und Memcached mit privaten Sockets, separaten Website-Benutzern und konfigurierbaren Speicherlimits.</p>
+			<p>Redis-kompatibler Cache und Memcached pro Website auf unterstützten Systemen, mit Speicherlimits.</p>
 		</a>
-		<a class="lp-feature" href="/install/#uninstalling">
+		<a class="lp-feature" href="/de/install/">
 			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
 			<h3>Backup vor der Deinstallation</h3>
-			<p>Entfernen Sie das Panel und seine verwalteten Komponenten, optional mit einem vorherigen Backup aller Websites.</p>
+			<p>Automatische Deinstallation mit optionaler Sicherung auf unterstützten systemd-Systemen.</p>
+		</a>
+		<a class="lp-feature" href="/de/websites/overview-tab/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>PHP- und Laufzeitsteuerung</h3>
+			<p>PHP 5.6, 7.0–8.5 (unterstützte Zweige), Node.js 18/20/22/24/26, PHP-Erweiterungen pro Website und ionCube bei Kompatibilität.</p>
+		</a>
+		<a class="lp-feature" href="/de/websites/databases/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>SQLite-Verwaltung</h3>
+			<p>Eingebettete Datenbank ohne Daemon. Daten erstellen, bearbeiten und löschen; CSV, JSON und begrenztes INSERT-SQL importieren/exportieren.</p>
+		</a>
+		<a class="lp-feature" href="/de/tools/local-dns/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M5 17v-5h14v5"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>DNS und Sekundärserver</h3>
+			<p>Cloudflare und autoritative Local-DNS-Zonen verwalten, mit eigenem DNS-Agenten für Sekundärserver.</p>
+		</a>
+		<a class="lp-feature" href="/de/account-settings/">
+			<div class="lp-feature-top"><span class="lp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><svg class="lp-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+			<h3>Zwei-Faktor-Schutz</h3>
+			<p>TOTP nur für Anmeldung oder zusätzliche Bestätigung ausgewählter sensibler Aktionen.</p>
 		</a>
 	</div>
 </section>
@@ -136,6 +165,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 		</TabItem>
 		<TabItem label="Telegram">
 			![Die Seite für Telegram-Benachrichtigungen](../../../assets/screenshots/de/notify.png)
+		</TabItem>
+		<TabItem label="DNS und Sekundärserver">
+			![DNS und Sekundärserver](../../../assets/screenshots/de/local-dns.webp)
+		</TabItem>
+		<TabItem label="Datenbanken">
+			![Datenbanken](../../../assets/screenshots/de/site-databases.png)
 		</TabItem>
 	</Tabs>
 </section>
@@ -199,7 +234,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
-				<li>Alpine Linux 3.25 (OpenRC)</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -212,13 +247,14 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			</ul>
 		</div>
 	</div>
+	<p class="lp-resource-footnote">Alpine Linux 3.25 (amd64/arm64) nutzt OpenRC und musl-Pakete. HTTPS-Panel fest auf 2610; öffentliche Websites (80/443) optional, SSH/SFTP separat. MySQL und PageSpeed fehlen auf Alpine; MariaDB, PostgreSQL und Valkey (Redis-Protokoll) stehen im vollständigen Profil bereit.</p>
 </section>
 
 <section class="lp-cta" aria-labelledby="lp-cta">
 	<h2 id="lp-cta">Bereit, Ihren Server einzurichten?</h2>
 	<p>Folgen Sie der Installationsanleitung oder probieren Sie zuerst jede Seite des Panels in der Live-Demo aus. Dafür ist kein Server nötig.</p>
 	<div class="lp-actions">
-		<a class="lp-btn lp-btn-primary" href="/install/">Jetzt installieren<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+		<a class="lp-btn lp-btn-primary" href="/de/install/">Jetzt installieren<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 		<a class="lp-btn lp-btn-secondary" href="https://demo.mpanel.biz">Live-Demo ausprobieren</a>
 		<a class="lp-btn lp-btn-secondary" href="https://github.com/marixdev/mini-panel">GitHub</a>
 		<a class="lp-btn lp-btn-secondary" href="https://ko-fi.com/marixdev" target="_blank" rel="noopener noreferrer">Mini Panel auf Ko-fi unterstützen</a>
@@ -226,9 +262,3 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
-
-## Unterstützung und Grenzen in 1.5.0
-
-- Mindestens 256 MiB RAM; 512 MiB empfohlen. Bei 256 MiB: statische Websites, Reverse-Proxy, PHP und SQLite-CLI; Datenbankverwaltung, schwere Dienste und Hintergrund-Apps sind ausgeblendet. 128 MiB werden nicht offiziell unterstützt.
-- Alpine Linux 3.25 (amd64/arm64) nutzt OpenRC und musl-Pakete. HTTPS-Panel fest auf 2610; öffentliche Websites (80/443) optional, SSH/SFTP separat. MySQL und PageSpeed fehlen auf Alpine; MariaDB, PostgreSQL und Valkey (Redis-Protokoll) stehen im vollständigen Profil bereit.
-

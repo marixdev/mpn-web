@@ -4,7 +4,7 @@ description: WordPress veya bir PHP çatısı kurun; eklentileri, temaları ve g
 ---
 
 :::note
-Alpine tam bellek profili (nominal 512 MiB veya üzeri), yerel PHP 8.3–8.5 ve Nginx ile WordPress yöneticisini ve tek tıklamayla PHP uygulamalarını (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) destekler. Composer tabanlı uygulamalar için 1 GiB önerilir. Bu yükleyiciler kaynaktan derlenmiş eski PHP ve Apache hibrit modunu desteklemez. SSH/SFTP site bazında ayrı açılır.
+Alpine tam bellek profili (nominal 512 MiB veya üzeri), Nginx veya Apache hibrit üzerinde yerel ya da kaynaktan derlenmiş PHP ile WordPress yöneticisini ve tek tıklamalı PHP uygulamalarını destekler (minimum: WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2). PHP 8.1/8.2 gerektiğinde doğrulanmış intl modülünü kullanır. Composer için 1 GiB önerilir. Eski PHP sadece uyumluluk içindir; güvenlik denetimleri atlanmaz. SSH/SFTP site bazında açılır.
 :::
 
 ## Bir uygulama kurma

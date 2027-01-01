@@ -4,7 +4,7 @@ description: Activez la connexion SSH/SFTP, réinitialisez le mot de passe et re
 ---
 
 :::note
-Sur Alpine, le profil mémoire complet (512 MiB nominaux ou plus) prend en charge le gestionnaire WordPress et les applications PHP en un clic (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) avec PHP natif 8.3–8.5 et Nginx. 1 GiB est recommandé pour les applications Composer. Ces installateurs ne prennent pas en charge les anciennes versions PHP compilées depuis les sources ni Apache hybride. SSH/SFTP s’active séparément par site.
+Le profil complet Alpine (512 MiB nominaux ou plus) prend en charge le gestionnaire WordPress et les applications PHP en un clic sur Nginx ou Apache hybride, avec PHP natif ou compilé selon les minima (WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2). PHP 8.1/8.2 utilisent un module intl vérifié au besoin. 1 GiB est recommandé pour Composer. Les anciennes versions PHP servent à la compatibilité ; les contrôles de sécurité restent actifs. SSH/SFTP s’active séparément par site.
 :::
 
 SSH/SFTP est une carte de l'onglet [Vue d'ensemble](/websites/overview-tab/), et non un onglet à part entière. L'ancienne adresse `/sites/<name>/ssh` fonctionne toujours et redirige vers la vue d'ensemble.

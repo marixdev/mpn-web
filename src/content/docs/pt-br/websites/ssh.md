@@ -4,7 +4,7 @@ description: Ative o login SSH/SFTP, redefina a senha e restaure a chave do pain
 ---
 
 :::note
-No Alpine, o perfil de memória completo (512 MiB nominais ou mais) suporta o gerenciador WordPress e aplicativos PHP com um clique (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) com PHP nativo 8.3–8.5 e Nginx. Recomenda-se 1 GiB para aplicativos Composer. Estes instaladores não suportam PHP legado compilado do código-fonte nem Apache híbrido. SSH/SFTP é habilitado separadamente por site.
+O perfil completo Alpine (512 MiB nominais ou mais) suporta o gerenciador WordPress e aplicativos PHP com um clique em Nginx ou Apache híbrido, com PHP nativo ou compilado conforme os mínimos (WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2). PHP 8.1/8.2 usam intl verificado quando necessário. Recomenda-se 1 GiB para Composer. PHP antigo é apenas para compatibilidade; as verificações de segurança não são ignoradas. SSH/SFTP é habilitado por site.
 :::
 
 SSH/SFTP é um card na aba [Visão geral](/websites/overview-tab/), não uma aba própria. O endereço antigo `/sites/<name>/ssh` continua funcionando e redireciona para a Visão geral.

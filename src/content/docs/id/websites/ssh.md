@@ -4,7 +4,7 @@ description: Aktifkan login SSH/SFTP, atur ulang kata sandi, dan pulihkan kunci 
 ---
 
 :::note
-Pada Alpine, profil memori penuh (nominal 512 MiB atau lebih) mendukung pengelola WordPress dan aplikasi PHP sekali klik (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) dengan PHP native 8.3–8.5 dan Nginx. Disarankan 1 GiB untuk aplikasi berbasis Composer. Penginstal ini tidak mendukung PHP lama yang dikompilasi dari sumber atau Apache hybrid. SSH/SFTP diaktifkan terpisah per situs.
+Profil penuh Alpine (nominal 512 MiB atau lebih) mendukung pengelola WordPress dan aplikasi PHP sekali klik dengan Nginx atau Apache hybrid, PHP native atau hasil kompilasi sesuai versi minimum (WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2). PHP 8.1/8.2 memakai modul intl terverifikasi bila diperlukan. Disarankan 1 GiB untuk Composer. PHP lama hanya untuk kompatibilitas; pemeriksaan keamanan dependensi tidak dilewati. SSH/SFTP diaktifkan per situs.
 :::
 
 SSH/SFTP adalah kartu di tab [Overview](/websites/overview-tab/), bukan tab tersendiri. Alamat lama `/sites/<name>/ssh` masih berfungsi dan mengarahkan ke Overview.

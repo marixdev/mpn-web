@@ -4,7 +4,7 @@ description: Enable SSH/SFTP login, reset the password and restore the panel's k
 ---
 
 :::note
-On Alpine, the full memory profile (nominal 512 MiB or more) supports the WordPress manager and one-click PHP applications (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) with native PHP 8.3–8.5 and Nginx. For Composer-based applications, 1 GiB is recommended. Legacy source-built PHP and Apache hybrid are not supported by these installers on Alpine. SSH/SFTP is enabled separately per site.
+Alpine's full memory profile (nominal 512 MiB or more) supports the WordPress manager and one-click PHP applications on Nginx or Apache hybrid, with native or source-built PHP subject to each application's minimum (WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2). PHP 8.1/8.2 use a verified intl add-on when required. Composer applications are recommended to have 1 GiB RAM. Older PHP versions are for compatibility only; the installer does not bypass dependency security checks. SSH/SFTP is enabled separately per site.
 :::
 
 SSH/SFTP is a card in the [Overview](/websites/overview-tab/) tab, not a tab of its own. The old address `/sites/<name>/ssh` still works and redirects to the Overview.

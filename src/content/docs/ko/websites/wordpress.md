@@ -4,7 +4,7 @@ description: WordPress 또는 PHP 프레임워크를 설치하고 플러그인, 
 ---
 
 :::note
-Alpine의 전체 메모리 프로필(정격 512 MiB 이상)은 네이티브 PHP 8.3–8.5 및 Nginx에서 WordPress 관리자와 원클릭 PHP 앱(WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB)을 지원합니다. Composer 기반 앱에는 1 GiB를 권장합니다. 이러한 설치기는 소스에서 빌드한 구형 PHP 및 Apache 하이브리드를 지원하지 않습니다. SSH/SFTP는 사이트별로 별도 활성화합니다.
+Alpine 전체 메모리 프로필(정격 512 MiB 이상)은 Nginx 또는 Apache 하이브리드 및 네이티브 또는 소스 빌드 PHP로 WordPress 관리자와 원클릭 PHP 앱을 지원합니다(최소 요구 사항: WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2). PHP 8.1/8.2는 필요 시 검증된 intl 모듈을 사용합니다. Composer에는 1 GiB를 권장합니다. 구형 PHP는 호환성용이며 종속성 보안 검사를 건너뛰지 않습니다. SSH/SFTP는 사이트별로 활성화합니다.
 :::
 
 ## 애플리케이션 설치

@@ -4,7 +4,7 @@ description: เปิดใช้งานการเข้าสู่ระ�
 ---
 
 :::note
-โปรไฟล์หน่วยความจำเต็มของ Alpine (512 MiB ขึ้นไปตามค่าที่ระบุ) รองรับตัวจัดการ WordPress และแอป PHP แบบคลิกเดียว (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) ด้วย PHP native 8.3–8.5 และ Nginx แนะนำ 1 GiB สำหรับแอปที่ใช้ Composer ตัวติดตั้งเหล่านี้ไม่รองรับ PHP รุ่นเก่าที่คอมไพล์จากซอร์สหรือ Apache hybrid เปิด SSH/SFTP แยกตามเว็บไซต์
+โปรไฟล์เต็มของ Alpine (512 MiB ขึ้นไปตามค่าที่ระบุ) รองรับตัวจัดการ WordPress และแอป PHP แบบคลิกเดียวบน Nginx หรือ Apache hybrid ด้วย PHP native หรือที่คอมไพล์จากซอร์สตามรุ่นขั้นต่ำ (WordPress ≥7.4; Laravel/Yii ≥8.2; CodeIgniter/CakePHP ≥8.1; phpBB ≥7.2) PHP 8.1/8.2 ใช้โมดูล intl ที่ตรวจสอบแล้วเมื่อจำเป็น แนะนำ 1 GiB สำหรับ Composer PHP เก่าใช้เพื่อความเข้ากันได้เท่านั้น ไม่ข้ามการตรวจสอบความปลอดภัย เปิด SSH/SFTP แยกตามเว็บไซต์
 :::
 
 SSH/SFTP เป็นการ์ดในแท็บ [Overview](/websites/overview-tab/) ไม่ใช่แท็บแยกต่างหาก ที่อยู่เดิม `/sites/<name>/ssh` ยังใช้งานได้และจะเปลี่ยนเส้นทางไปยัง Overview

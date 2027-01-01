@@ -1,7 +1,7 @@
 name: Verify release documentation build
 on:
   push:
-    branches: [main]
+    branches: [main, fix/alpine-modsecurity-docs]
     paths: ['.github/workflows/verify-release-docs.yml', 'src/content/docs/**', 'public/install.sh']
 permissions:
   contents: read

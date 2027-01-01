@@ -7,7 +7,7 @@ import pathlib
 import subprocess
 import tempfile
 
-repo = pathlib.Path(__file__).resolve().parents[1]
+repo = pathlib.Path(__file__).resolve().parents[2]
 source = (repo / "public/install.sh") if (repo / "public/install.sh").exists() else repo / "release-installer-test-input.sh"
 original = source.read_text()
 

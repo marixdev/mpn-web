@@ -4,15 +4,15 @@ description: "Cài Mini Panel lên VPS Debian, Ubuntu, AlmaLinux hoặc Rocky Li
 ---
 
 :::note
-Alpine 3.25: nếu thiếu curl, chạy `apk add curl`. Website mặc định công khai qua IPv4 và IPv6 (80/443); mở các cổng tương ứng trên tường lửa nhà cung cấp. Panel cố định cổng 2610. Sao lưu trước khi nâng cấp; phục hồi chương trình không phải phục hồi toàn bộ dữ liệu. Chưa hỗ trợ gỡ cài đặt tự động trên Alpine.
+Alpine 3.25: nếu thiếu curl, chạy `apk add curl`. Website mặc định công khai qua IPv4 và IPv6 (80/443); mở các cổng tương ứng trên tường lửa nhà cung cấp. Panel cố định cổng 2610. Sao lưu trước khi nâng cấp; phục hồi chương trình không phải phục hồi toàn bộ dữ liệu. Alpine hỗ trợ gỡ Mini Panel từ trang Cập nhật hoặc bằng lệnh `mpn uninstall`, có tùy chọn sao lưu website trước. Hãy xuất dữ liệu email và DNS riêng trước khi gỡ.
 :::
 
 ## Hỗ trợ và giới hạn của 1.5.0
 
 - RAM tối thiểu 256 MiB; khuyến nghị 512 MiB. Ở 256 MiB có website tĩnh, reverse proxy, PHP và CLI SQLite; quản lý cơ sở dữ liệu, dịch vụ nặng và ứng dụng nền bị ẩn. 128 MiB chỉ cố gắng hoạt động, không hỗ trợ chính thức.
-- Alpine Linux 3.25 (amd64/arm64) dùng OpenRC và gói musl gốc. Panel HTTPS cố định cổng 2610; website mặc định công khai (80/443), SSH/SFTP độc lập. Alpine chưa có MySQL và PageSpeed; MariaDB, PostgreSQL và Valkey (giao thức Redis) có trên cấu hình đầy đủ.
+- Alpine Linux 3.25 (amd64/arm64) dùng OpenRC và gói musl gốc. Panel HTTPS cố định cổng 2610; website mặc định công khai (80/443), SSH/SFTP độc lập. Alpine chưa có MySQL; MariaDB, PostgreSQL và Valkey (giao thức Redis) có trên cấu hình đầy đủ.
 - Sửa nhận diện RAM trên systemd: giới hạn bộ nhớ của tiến trình Panel không còn làm ẩn tính năng trên VPS đủ RAM.
-- Nginx 1.30.9 trên mọi họ hệ điều hành. PageSpeed có trên Debian/Ubuntu và EL; ModSecurity là tùy chọn. Giữ SELinux ở chế độ enforcing.
+- Nginx 1.30.9 trên mọi họ hệ điều hành. PageSpeed có trên Debian/Ubuntu, EL và Alpine amd64/arm64 với cấu hình RAM đầy đủ (từ 512 MiB danh định); ModSecurity là tùy chọn. Giữ SELinux ở chế độ enforcing.
 
 ## Yêu cầu
 
@@ -33,7 +33,7 @@ Bộ cài sẽ:
 
 1. Kiểm tra hệ điều hành và kiến trúc, dừng lại nếu không được hỗ trợ.
 2. Tải chương trình `mpn` từ [bản phát hành mới nhất trên GitHub](https://github.com/marixdev/mini-panel/releases/latest) rồi kiểm tra. `SHA256SUMS` chỉ được tin sau khi chữ ký minisign của nó được xác minh bằng khóa phát hành (dùng `openssl`, không tải thêm gì), sau đó chương trình phải khớp mã SHA-256. Thiếu hoặc sai chữ ký, hoặc không khớp, thì bộ cài dừng và không cài gì.
-3. Nginx 1.30.9 trên mọi họ hệ điều hành. PageSpeed có trên Debian/Ubuntu và EL; ModSecurity là tùy chọn. Giữ SELinux ở chế độ enforcing.
+3. Nginx 1.30.9 trên mọi họ hệ điều hành. PageSpeed có trên Debian/Ubuntu, EL và Alpine amd64/arm64 với cấu hình RAM đầy đủ (từ 512 MiB danh định); ModSecurity là tùy chọn. Giữ SELinux ở chế độ enforcing.
 4. Cài panel thành hai dịch vụ: `mpn-web` (không có quyền root, nghe trên socket Unix mà chỉ Nginx mở được) và `mpn-root` (helper có quyền root), cùng chứng chỉ TLS tự ký để panel chạy HTTPS ngay từ đầu.
 5. In ra hướng dẫn và **liên kết thiết lập**, dạng `https://<ip-của-bạn>:2610/setup?t=…`. Liên kết có khoá dùng một lần để tạo tài khoản quản trị.
 

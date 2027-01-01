@@ -4,14 +4,14 @@ description: "I-install ang Mini Panel sa isang Debian, Ubuntu, AlmaLinux o Rock
 ---
 
 :::note
-Alpine 3.25: patakbuhin ang `apk add curl` kung wala ang curl. Public ang mga website sa IPv4 at IPv6 (80/443) bilang default; payagan ang mga port sa firewall ng provider. Fixed ang panel port 2610. Mag-backup bago mag-update; hindi buong data rollback ang binary rollback. Hindi suportado ang awtomatikong uninstall sa Alpine.
+Alpine 3.25: patakbuhin ang `apk add curl` kung wala ang curl. Public ang mga website sa IPv4 at IPv6 (80/443) bilang default; payagan ang mga port sa firewall ng provider. Fixed ang panel port 2610. Mag-backup bago mag-update; hindi buong data rollback ang binary rollback. Sinusuportahan ng Alpine ang pag-uninstall ng Mini Panel mula sa Update page o `mpn uninstall`, na may opsyong mag-backup muna ng mga website. I-export nang hiwalay ang email at DNS bago mag-uninstall.
 :::
 
 ## Suporta at limitasyon ng 1.5.0
 
 - Minimum 256 MiB RAM; 512 MiB ang inirerekomenda. Sa 256 MiB: static, reverse proxy, PHP at SQLite CLI; nakatago ang pamamahala ng database, mabibigat na serbisyo at background app. Hindi opisyal na suportado ang 128 MiB.
-- Gumagamit ang Alpine Linux 3.25 (amd64/arm64) ng OpenRC at native musl packages. Nakapirmi ang HTTPS panel sa 2610; public ang website (80/443) bilang default at hiwalay ang SSH/SFTP. Walang MySQL o PageSpeed sa Alpine; available ang MariaDB, PostgreSQL at Valkey (Redis protocol) sa full profile.
-- Nginx 1.30.9 sa lahat ng pamilya. PageSpeed sa Debian/Ubuntu at EL; opsyonal ang ModSecurity. Panatilihing enforcing ang SELinux.
+- Gumagamit ang Alpine Linux 3.25 (amd64/arm64) ng OpenRC at native musl packages. Nakapirmi ang HTTPS panel sa 2610; public ang website (80/443) bilang default at hiwalay ang SSH/SFTP. Walang MySQL sa Alpine; available ang MariaDB, PostgreSQL at Valkey (Redis protocol) sa full profile.
+- Nginx 1.30.9 sa lahat ng pamilya. PageSpeed sa Debian/Ubuntu, EL at Alpine amd64/arm64 na may full memory profile (nominal na 512 MiB pataas); opsyonal ang ModSecurity. Panatilihing enforcing ang SELinux.
 
 ## Mga Kinakailangan
 
@@ -32,7 +32,7 @@ Gagawin ng installer ang mga sumusunod:
 
 1. Susuriin ang operating system at arkitektura, at titigil kung hindi ito suportado.
 2. I-download ang programang `mpn` mula sa [pinakabagong GitHub release](https://github.com/marixdev/mini-panel/releases/latest) at susuriin ito. Pinagkakatiwalaan lamang ang `SHA256SUMS` kapag na-verify na ang minisign signature nito gamit ang release key (gamit ang `openssl`, walang karagdagang dina-download), pagkatapos ay dapat tumugma ang programa sa SHA-256 nito. Ang nawawala o maling signature, o hindi pagtutugma, ay magpapahinto sa installer at walang mai-install.
-3. Nginx 1.30.9 sa lahat ng pamilya. PageSpeed sa Debian/Ubuntu at EL; opsyonal ang ModSecurity. Panatilihing enforcing ang SELinux.
+3. Nginx 1.30.9 sa lahat ng pamilya. PageSpeed sa Debian/Ubuntu, EL at Alpine amd64/arm64 na may full memory profile (nominal na 512 MiB pataas); opsyonal ang ModSecurity. Panatilihing enforcing ang SELinux.
 4. I-install ang panel bilang dalawang serbisyo, ang `mpn-web` (walang pribilehiyo, nakikinig sa isang Unix socket na si Nginx lamang ang makakabukas) at ang `mpn-root` (ang pribilehiyadong helper), na may self-signed na TLS certificate upang maghatid ng HTTPS ang panel mula sa simula.
 5. Ipi-print ang mga tagubilin at ang **setup link**, sa anyong `https://<your-ip>:2610/setup?t=…`. Ang link ay may dalang one-time key para sa paggawa ng administrator account.
 

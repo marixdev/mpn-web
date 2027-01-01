@@ -6,11 +6,13 @@ description: "Instale o Mini Panel em uma VPS Debian, Ubuntu, AlmaLinux ou Rocky
 ## Suporte e limites de 1.5.0
 
 - RAM mínima de 256 MiB; 512 MiB recomendados. Em 256 MiB: sites estáticos, proxy reverso, PHP e CLI SQLite; gerenciamento de bancos, serviços pesados e apps em segundo plano ficam ocultos. 128 MiB sem suporte oficial.
-- Alpine Linux 3.25 (amd64/arm64) usa OpenRC e pacotes musl nativos. HTTPS do painel fixo em 2610; publicação web (80/443) ativa por padrão, SSH/SFTP separado. MySQL e PageSpeed indisponíveis no Alpine; MariaDB, PostgreSQL e Valkey (protocolo Redis) no perfil completo.
+- Alpine Linux 3.25 (amd64/arm64) usa OpenRC e pacotes musl nativos. HTTPS do painel fixo em 2610; publicação web (80/443) ativa por padrão, SSH/SFTP separado. MySQL indisponível no Alpine; MariaDB, PostgreSQL e Valkey (protocolo Redis) no perfil completo.
 - Correção da detecção de RAM no systemd: limites por processo não ocultam mais recursos indevidamente.
 
 Os sites são públicos por padrão em IPv4 e IPv6 (80/443); libere essas portas no firewall do provedor.
-- Nginx 1.30.9 em todas as famílias. PageSpeed no Debian/Ubuntu e EL; ModSecurity opcional. Mantenha SELinux enforcing.
+- Nginx 1.30.9 em todas as famílias. PageSpeed no Debian/Ubuntu, EL e Alpine amd64/arm64 com o perfil de memória completo (512 MiB nominais ou mais); ModSecurity opcional. Mantenha SELinux enforcing.
+
+Alpine permite desinstalar o Mini Panel pela página de atualização ou com `mpn uninstall`, com backup opcional dos sites antes da remoção. Exporte e-mail e DNS separadamente.
 
 ## Requisitos
 
@@ -31,7 +33,7 @@ O instalador irá:
 
 1. Verificar o sistema operacional e a arquitetura, e parar se não forem compatíveis.
 2. Baixar o programa `mpn` da [última versão no GitHub](https://github.com/marixdev/mini-panel/releases/latest) e verificá-lo. O `SHA256SUMS` só é considerado confiável depois que sua assinatura minisign é verificada com a chave da versão (usando `openssl`, sem baixar nada adicional); em seguida, o programa deve corresponder ao seu SHA-256. Uma assinatura ausente ou incorreta, ou uma divergência, interrompe o instalador e nada é instalado.
-3. Nginx 1.30.9 em todas as famílias. PageSpeed no Debian/Ubuntu e EL; ModSecurity opcional. Mantenha SELinux enforcing.
+3. Nginx 1.30.9 em todas as famílias. PageSpeed no Debian/Ubuntu, EL e Alpine amd64/arm64 com o perfil de memória completo (512 MiB nominais ou mais); ModSecurity opcional. Mantenha SELinux enforcing.
 4. Instalar o painel como dois serviços, `mpn-web` (sem privilégios, escutando apenas em um socket Unix que somente o Nginx pode abrir) e `mpn-root` (o auxiliar privilegiado), com um certificado TLS autoassinado para que o painel sirva HTTPS desde o início.
 5. Exibir as instruções e o **link de configuração**, no formato `https://<your-ip>:2610/setup?t=…`. O link contém uma chave de uso único para criar a conta de administrador.
 

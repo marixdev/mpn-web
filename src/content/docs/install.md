@@ -4,15 +4,15 @@ description: "Install Mini Panel on a Debian, Ubuntu, AlmaLinux or Rocky Linux V
 ---
 
 :::note
-Alpine 3.25: install `curl` with `apk add curl` if needed. Websites are public by default on IPv4 and IPv6 (80/443); allow those ports in the provider firewall. The panel port is fixed at 2610. Back up before upgrading; binary rollback is not a full data rollback. Automated uninstall is not supported on Alpine.
+Alpine 3.25: install `curl` with `apk add curl` if needed. Websites are public by default on IPv4 and IPv6 (80/443); allow those ports in the provider firewall. The panel port is fixed at 2610. Back up before upgrading; binary rollback is not a full data rollback. Alpine supports uninstalling Mini Panel from the Update page or with `mpn uninstall`, with a website-backup option. Export mail and DNS separately before uninstalling.
 :::
 
 ## 1.5.0 support and limits
 
 - Minimum 256 MiB RAM; 512 MiB recommended. At 256 MiB, static/reverse proxy/PHP and the SQLite CLI are available; database management, heavy services and background applications are hidden. 128 MiB is best effort, unsupported.
-- Alpine Linux 3.25 (amd64/arm64) uses OpenRC and native musl packages. HTTPS Panel port 2610 is fixed; websites are public by default (80/443), and SSH/SFTP is separate. MySQL and PageSpeed are not available on Alpine; MariaDB, PostgreSQL and Valkey (Redis protocol) are available on the full profile.
+- Alpine Linux 3.25 (amd64/arm64) uses OpenRC and native musl packages. HTTPS Panel port 2610 is fixed; websites are public by default (80/443), and SSH/SFTP is separate. MySQL is not available on Alpine; MariaDB, PostgreSQL and Valkey (Redis protocol) are available on the full profile.
 - Fixed RAM detection on systemd: per-process memory limits no longer hide features on otherwise sufficiently sized VPSs.
-- Nginx 1.30.9 on all families. PageSpeed is available on Debian/Ubuntu and EL; ModSecurity is optional. Keep SELinux enforcing.
+- Nginx 1.30.9 on all families. PageSpeed is available on Debian/Ubuntu and EL, and on Alpine amd64/arm64 with the full memory profile (nominal 512 MiB or more); ModSecurity is optional. Keep SELinux enforcing.
 
 ## Requirements
 
@@ -33,7 +33,7 @@ The installer will:
 
 1. Check the operating system and architecture, and stop if they aren't supported.
 2. Download the `mpn` program from the [latest GitHub release](https://github.com/marixdev/mini-panel/releases/latest) and check it. `SHA256SUMS` is trusted only after its minisign signature is verified with the release key (using `openssl`, nothing extra is downloaded), then the program must match its SHA-256. A missing or wrong signature, or a mismatch, stops the installer and installs nothing.
-3. Nginx 1.30.9 on all families. PageSpeed is available on Debian/Ubuntu and EL; ModSecurity is optional. Keep SELinux enforcing.
+3. Nginx 1.30.9 on all families. PageSpeed is available on Debian/Ubuntu and EL, and on Alpine amd64/arm64 with the full memory profile (nominal 512 MiB or more); ModSecurity is optional. Keep SELinux enforcing.
 4. Install the panel as two services, `mpn-web` (unprivileged, listening on a Unix socket only Nginx can open) and `mpn-root` (the privileged helper), with a self-signed TLS certificate so the panel serves HTTPS from the start.
 5. Print instructions and the **setup link**, in the form `https://<your-ip>:2610/setup?t=…`. The link carries a one-time key for creating the administrator account.
 

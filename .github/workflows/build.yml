@@ -1,8 +1,8 @@
 name: Build static site
-
 on:
   workflow_dispatch:
-
+  push:
+    branches: [fix/alpine-release-parity]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -10,10 +10,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Check installation pages
+        run: |
+          set -eu
+          for dir in '' vi/ zh/ ja/ ko/ de/ fr/ es/ pt-br/ id/ ru/ tr/ th/ fil/; do
+            test -s "dist/${dir}install/index.html"
+            if grep -Fq 'site publish -apply' "dist/${dir}install/index.html"; then exit 1; fi
+          done
+          if grep -Fq 'Automated uninstall is not supported on Alpine' dist/install/index.html; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: dist

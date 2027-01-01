@@ -3,6 +3,10 @@ title: Paramètres du compte
 description: Modifier le mot de passe administrateur et activer l'authentification à deux facteurs (2FA).
 ---
 
+## Support et limites de 1.5.0
+
+- Paramètres du compte : TOTP à la connexion uniquement ou pour les actions sensibles choisies, modifiable. Les droits délégués ne sont pas réutilisés après recréation. Configuration nginx brute réservée aux administrateurs globaux ; tickets de navigateur de BD limités et expirants.
+
 ![The account settings page](../../../assets/screenshots/fr/settings.png)
 
 Ouvrez le menu **Compte** en haut, puis choisissez **Paramètres**. Cette page permet de gérer le mot de passe du compte administrateur et l'authentification à deux facteurs.

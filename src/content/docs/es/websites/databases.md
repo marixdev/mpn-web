@@ -3,6 +3,11 @@ title: Bases de datos
 description: Crea y elimina bases de datos, cambia contraseñas de bases de datos y abre phpMyAdmin o Adminer.
 ---
 
+## Soporte y límites de 1.5.0
+
+- SQLite opcional sin daemon. Instalar en Servicios; en perfil completo, Sitio → Bases de datos crea, elimina y gestiona archivos privados fuera de la raíz web. Editar filas/tablas e importar/exportar JSON, CSV y SQL INSERT literal (100 filas / 64 KiB por importación, exportación paginada). Sin SQL arbitrario ni dump completo; usar copias firmadas para restauración completa.
+- Copias con instantáneas SQLite coherentes con WAL; restauración sin sobrescribir un ID existente. En Alpine, el agente DNS usa OpenRC por separado; DNS autoritativo necesita TCP y UDP 53.
+
 La pestaña **Bases de datos** gestiona las bases de datos de un sitio web. Cada base de datos tiene su propio usuario, que solo puede acceder a esa base de datos.
 
 ## Lista

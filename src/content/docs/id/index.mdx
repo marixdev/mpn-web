@@ -20,7 +20,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 <ul class="lp-facts">
 	<li><strong>1 file</strong><span>Satu file eksekusi</span></li>
-	<li><strong>1 GB</strong><span>RAM minimum</span></li>
+	<li><strong>256 MiB</strong><span>RAM minimum</span></li>
 	<li><strong>1 perintah</strong><span>Untuk menginstal</span></li>
 	<li><strong>x86_64 / arm64</strong><span>CPU yang didukung</span></li>
 </ul>
@@ -199,6 +199,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -206,7 +207,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<h3>Server</h3>
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 atau arm64</li>
-				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>RAM 1 GB atau lebih</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>RAM 256 MiB atau lebih</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Akses root</li>
 			</ul>
 		</div>
@@ -225,3 +226,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
+
+## Dukungan dan batasan 1.5.0
+
+- RAM minimal 256 MiB; 512 MiB disarankan. Pada 256 MiB: situs statis, reverse proxy, PHP dan CLI SQLite; pengelolaan basis data, layanan berat serta aplikasi latar disembunyikan. 128 MiB tidak didukung resmi.
+- Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) opsional, SSH/SFTP terpisah. MySQL dan PageSpeed tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
+

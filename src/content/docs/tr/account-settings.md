@@ -3,6 +3,10 @@ title: Hesap ayarları
 description: Yönetici parolasını değiştirin ve iki aşamalı doğrulamayı (2FA) açın.
 ---
 
+## 1.5.0 desteği ve sınırları
+
+- Hesap ayarları: yalnız girişte TOTP veya seçilen hassas işlemleri koruma, sonradan değişebilir. Devredilen roller site yeniden oluşturulunca geçerli olmaz. Ham nginx yapılandırması yalnız global yöneticiye açık; DB tarayıcı biletleri kapsamlı ve süreli.
+
 ![Hesap ayarları sayfası](../../../assets/screenshots/tr/settings.png)
 
 Üstteki **Hesap** menüsünü açın ve **Ayarlar**'ı seçin. Bu sayfada yönetici hesabının parolası ve iki aşamalı doğrulaması yönetilir.

@@ -3,6 +3,10 @@ title: Kontoeinstellungen
 description: Ändern Sie das Admin-Passwort und aktivieren Sie die Zwei-Faktor-Authentifizierung (2FA).
 ---
 
+## Unterstützung und Grenzen in 1.5.0
+
+- Kontoeinstellungen: TOTP nur für Anmeldung oder ausgewählte sensible Aktionen, später änderbar. Delegierte Rechte gelten nicht für neu erstellte Websites. Rohe nginx-Konfiguration nur für globale Administratoren. DB-Browser-Tickets sind begrenzt und laufen ab.
+
 ![Die Seite mit den Kontoeinstellungen](../../../assets/screenshots/de/settings.png)
 
 Öffnen Sie oben das Menü **Konto** und wählen Sie **Einstellungen**. Auf dieser Seite verwalten Sie das Passwort und die Zwei-Faktor-Authentifizierung des Admin-Kontos.

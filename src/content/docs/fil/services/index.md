@@ -3,6 +3,14 @@ title: Mga Serbisyo
 description: Simulan, ihinto, i-reload at i-install ang mga component na pinamamahalaan ng Mini Panel.
 ---
 
+## Suporta at limitasyon ng 1.5.0
+
+- Minimum 256 MiB RAM; 512 MiB ang inirerekomenda. Sa 256 MiB: static, reverse proxy, PHP at SQLite CLI; nakatago ang pamamahala ng database, mabibigat na serbisyo at background app. Hindi opisyal na suportado ang 128 MiB.
+- Gumagamit ang Alpine Linux 3.25 (amd64/arm64) ng OpenRC at native musl packages. Nakapirmi ang HTTPS panel sa 2610; opsyonal ang public website (80/443) at hiwalay ang SSH/SFTP. Walang MySQL o PageSpeed sa Alpine; available ang MariaDB, PostgreSQL at Valkey (Redis protocol) sa full profile.
+- Nginx 1.30.9 sa lahat ng pamilya. PageSpeed sa Debian/Ubuntu at EL; opsyonal ang ModSecurity. Panatilihing enforcing ang SELinux.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 at Node.js 18/20/22/24/26; mga lumang bersyon para lamang sa compatibility. Website Overview → PHP Extensions: switch kada site; inihahanda ang ionCube kapag compatible at off hanggang i-enable. Hindi maaaring i-toggle ang built-in o unavailable modules.
+- Opsyonal ang SQLite, walang daemon. I-install sa Services; sa full profile, Website → Databases ay lumilikha, nagtatanggal at namamahala ng private files sa labas ng web root. Edit rows/tables, import/export JSON, CSV at literal SQL INSERT (100 row / 64 KiB bawat import, paginated export). Walang arbitrary SQL o full dump; signed backup para sa buong recovery.
+
 ![The Services page](../../../../assets/screenshots/fil/services.png)
 
 Inililista ng pahinang **Mga Serbisyo** ang mga pinamamahalaan ng Mini Panel sa server. Ang mga naka-install na component ay maaaring simulan, ihinto o i-reload mismo dito. Ang mga component na hindi pa naka-install ay maaaring i-install gamit ang isang button.

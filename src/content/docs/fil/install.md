@@ -3,10 +3,16 @@ title: Pag-install
 description: "I-install ang Mini Panel sa isang Debian, Ubuntu, AlmaLinux o Rocky Linux VPS gamit ang isang command, at pagkatapos ay i-update ito nang in place."
 ---
 
+## Suporta at limitasyon ng 1.5.0
+
+- Minimum 256 MiB RAM; 512 MiB ang inirerekomenda. Sa 256 MiB: static, reverse proxy, PHP at SQLite CLI; nakatago ang pamamahala ng database, mabibigat na serbisyo at background app. Hindi opisyal na suportado ang 128 MiB.
+- Gumagamit ang Alpine Linux 3.25 (amd64/arm64) ng OpenRC at native musl packages. Nakapirmi ang HTTPS panel sa 2610; opsyonal ang public website (80/443) at hiwalay ang SSH/SFTP. Walang MySQL o PageSpeed sa Alpine; available ang MariaDB, PostgreSQL at Valkey (Redis protocol) sa full profile.
+- Nginx 1.30.9 sa lahat ng pamilya. PageSpeed sa Debian/Ubuntu at EL; opsyonal ang ModSecurity. Panatilihing enforcing ang SELinux.
+
 ## Mga Kinakailangan
 
-- Isang VPS na may Debian 12/13, Ubuntu 22.04/24.04/26.04, o AlmaLinux, Rocky Linux, CentOS Stream 9/10; x86_64 o arm64 (aarch64) na arkitektura.
-- Hindi bababa sa 1 GB RAM.
+- Isang VPS na may Debian 12/13, Ubuntu 22.04/24.04/26.04, o AlmaLinux, Rocky Linux, CentOS Stream 9/10; x86_64 o arm64 (aarch64) na arkitektura. Alpine Linux 3.25 (OpenRC, amd64/arm64).
+- Hindi bababa sa 256 MiB RAM.
 - Root access (o `sudo`).
 - Isang pampublikong IP address; opsyonal ang domain name at maaaring idagdag sa ibang pagkakataon.
 
@@ -22,13 +28,13 @@ Gagawin ng installer ang mga sumusunod:
 
 1. Susuriin ang operating system at arkitektura, at titigil kung hindi ito suportado.
 2. I-download ang programang `mpn` mula sa [pinakabagong GitHub release](https://github.com/marixdev/mini-panel/releases/latest) at susuriin ito. Pinagkakatiwalaan lamang ang `SHA256SUMS` kapag na-verify na ang minisign signature nito gamit ang release key (gamit ang `openssl`, walang karagdagang dina-download), pagkatapos ay dapat tumugma ang programa sa SHA-256 nito. Ang nawawala o maling signature, o hindi pagtutugma, ay magpapahinto sa installer at walang mai-install.
-3. I-install ang Nginx 1.30.7 (isang naka-pin na bersyon mula sa nginx.org) kasama ang pagespeed module. Ang ModSecurity module, na binuo para sa eksaktong Nginx na ito, ay mai-install lamang kapag binuksan mo ang web application firewall sa tab na [Security](/security/), dahil mas marami itong ginagamit na RAM.
+3. Nginx 1.30.9 sa lahat ng pamilya. PageSpeed sa Debian/Ubuntu at EL; opsyonal ang ModSecurity. Panatilihing enforcing ang SELinux.
 4. I-install ang panel bilang dalawang serbisyo, ang `mpn-web` (walang pribilehiyo, nakikinig sa isang Unix socket na si Nginx lamang ang makakabukas) at ang `mpn-root` (ang pribilehiyadong helper), na may self-signed na TLS certificate upang maghatid ng HTTPS ang panel mula sa simula.
 5. Ipi-print ang mga tagubilin at ang **setup link**, sa anyong `https://<your-ip>:2610/setup?t=…`. Ang link ay may dalang one-time key para sa paggawa ng administrator account.
 
 Ilang minuto ang pag-install depende sa bilis ng network.
 
-Ang installer ay **hindi** nag-i-install ng PHP, Node.js o database. Piliin ang kailangan ng iyong mga website sa pahinang [Services](/services/) pagkatapos mag-sign in: PHP 7.0 hanggang 8.5, Node.js 18 hanggang 24, MariaDB o MySQL, phpMyAdmin.
+Bine-verify ng installer ang minisign signature ng SHA256SUMS at checksum ng binary. Opsyonal ang PHP, Node.js at database. PHP 5.6, 7.0–7.4, 8.0–8.5 at Node.js 18/20/22/24/26; mga lumang bersyon para lamang sa compatibility. Website Overview → PHP Extensions: switch kada site; inihahanda ang ionCube kapag compatible at off hanggang i-enable. Hindi maaaring i-toggle ang built-in o unavailable modules.
 
 <span id="installation-statistics"></span>
 
@@ -49,7 +55,7 @@ Ang kabuuan ay pagtatantya ng mga naitalang pag-install, hindi ng mga natatangin
 | Variable | Kahulugan |
 |---|---|
 | `MPN_VERSION` | Mag-install ng nakapirming release, tulad ng `1.0.0`. Ang default ay ang pinakabagong release. |
-| `MPN_PANEL_PORT` | HTTPS port ng panel. Ang default ay `2610`. |
+| `MPN_PANEL_PORT` | HTTPS port ng panel. Ang default ay `2610`. Alpine: 2610. |
 
 Halimbawa:
 
@@ -77,7 +83,7 @@ Ang trusted comment ng isang mahusay na signature ay nagsasabing `mpn <version>`
 
 Sa mga sistemang ito, may ilang bagay na iba ang ginagawa ng Mini Panel kumpara sa Debian at Ubuntu:
 
-- Ang Nginx 1.30.7 ay galing sa nginx.org repository at naka-lock gamit ang `dnf versionlock`, kaya hindi ito ginagalaw ng `dnf upgrade`.
+- Ang Nginx 1.30.9 ay galing sa nginx.org repository at naka-lock gamit ang `dnf versionlock`, kaya hindi ito ginagalaw ng `dnf upgrade`.
 - Ang PHP 7.4 at mas bago ay galing sa Remi repository (kailangan nito ang EPEL, na binubuksan ng installer). Ang PHP 7.0 hanggang 7.3 at ang ModSecurity module ay binuo ng proyekto at sinuri gamit ang SHA-256.
 - Ang MariaDB ay galing sa rpm.mariadb.org at ang MySQL sa repo.mysql.com. Ang bersyon 10 ay may MySQL 8.4 lamang, dahil hindi naglalathala ang repo.mysql.com ng MySQL 8.0 para dito.
 - **Nananatiling naka-on ang SELinux.** Nilalagyan ng panel ng label ang mga folder ng website, ang mga log, ang mga socket ng PHP-FPM at ang sarili nitong mga port, kaya hindi na kailangang patayin ang SELinux.

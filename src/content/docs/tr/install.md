@@ -3,10 +3,16 @@ title: Kurulum
 description: "Mini Panel'i bir Debian, Ubuntu, AlmaLinux veya Rocky Linux VPS'e tek komutla kurun, ardından yerinde güncelleyin."
 ---
 
+## 1.5.0 desteği ve sınırları
+
+- En az 256 MiB RAM; 512 MiB önerilir. 256 MiB'de statik site, ters proxy, PHP ve SQLite CLI vardır; veritabanı yönetimi, ağır hizmetler ve arka plan uygulamaları gizlenir. 128 MiB resmen desteklenmez.
+- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) isteğe bağlı, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
+- Tüm ailelerde Nginx 1.30.9. Debian/Ubuntu ve EL'de PageSpeed; ModSecurity isteğe bağlı. SELinux enforcing bırakılmalı.
+
 ## Gereksinimler
 
-- Debian 12/13, Ubuntu 22.04/24.04/26.04 veya AlmaLinux, Rocky Linux, CentOS Stream 9/10 çalıştıran bir VPS; x86_64 veya arm64 (aarch64) mimarisi.
-- En az 1 GB RAM.
+- Debian 12/13, Ubuntu 22.04/24.04/26.04 veya AlmaLinux, Rocky Linux, CentOS Stream 9/10 çalıştıran bir VPS; x86_64 veya arm64 (aarch64) mimarisi. Alpine Linux 3.25 (OpenRC, amd64/arm64).
+- En az 256 MiB RAM.
 - Root erişimi (veya `sudo`).
 - Genel bir IP adresi; alan adı isteğe bağlıdır ve daha sonra eklenebilir.
 
@@ -22,13 +28,13 @@ Kurulum programı şunları yapar:
 
 1. İşletim sistemini ve mimariyi denetler, desteklenmiyorlarsa durur.
 2. `mpn` programını [en son GitHub sürümünden](https://github.com/marixdev/mini-panel/releases/latest) indirir ve doğrular. `SHA256SUMS` dosyasına yalnızca minisign imzası sürüm anahtarıyla doğrulandıktan sonra güvenilir (`openssl` kullanılır, ek bir şey indirilmez), ardından programın SHA-256 değeri eşleşmelidir. İmzanın eksik veya yanlış olması ya da bir uyuşmazlık, kurulum programını durdurur ve hiçbir şey kurulmaz.
-3. pagespeed modülüyle birlikte Nginx 1.30.7'yi (nginx.org'dan sabitlenmiş bir sürüm) kurar. Tam olarak bu Nginx için derlenmiş ModSecurity modülü daha fazla RAM kullandığından yalnızca [Güvenlik](/security/) sekmesinde web uygulaması güvenlik duvarını açtığınızda kurulur.
+3. Tüm ailelerde Nginx 1.30.9. Debian/Ubuntu ve EL'de PageSpeed; ModSecurity isteğe bağlı. SELinux enforcing bırakılmalı.
 4. Paneli iki servis olarak kurar: `mpn-web` (yetkisiz, yalnızca Nginx'in açabildiği bir Unix soketini dinler) ve `mpn-root` (yetkili yardımcı). Panel, kendinden imzalı bir TLS sertifikasıyla baştan HTTPS sunar.
 5. Yönergeleri ve **kurulum bağlantısını** yazdırır. Bağlantı `https://<your-ip>:2610/setup?t=…` biçimindedir. Bağlantı, yönetici hesabını oluşturmak için tek kullanımlık bir anahtar taşır.
 
 Kurulum, ağ hızına bağlı olarak birkaç dakika sürer.
 
-Kurulum programı PHP, Node.js veya veritabanı **kurmaz**. Giriş yaptıktan sonra web sitelerinizin ihtiyaç duyduğunu [Servisler](/services/) sayfasından seçin: PHP 7.0 - 8.5, Node.js 18 - 24, MariaDB veya MySQL, phpMyAdmin.
+Kurulum programı SHA256SUMS minisign imzasını ve sağlama toplamını doğrular. PHP, Node.js ve veritabanları isteğe bağlıdır. PHP 5.6, 7.0–7.4, 8.0–8.5 ve Node.js 18/20/22/24/26; eski sürümler yalnız uyumluluk için. Site Genel Bakış → PHP uzantıları: site bazında aç/kapat; uyumlu ionCube hazırlanır ve etkinleştirilene kadar kapalıdır. Yerleşik veya kullanılamayan modüller değiştirilemez.
 
 <span id="installation-statistics"></span>
 
@@ -49,7 +55,7 @@ Toplam sayı, benzersiz kullanıcıların veya sunucuların değil, kaydedilen k
 | Değişken | Anlamı |
 |---|---|
 | `MPN_VERSION` | `1.0.0` gibi sabit bir sürümü kurar. Varsayılan en son sürümdür. |
-| `MPN_PANEL_PORT` | Panelin HTTPS portu. Varsayılan `2610`'dur. |
+| `MPN_PANEL_PORT` | Panelin HTTPS portu. Varsayılan `2610`'dur. Alpine: 2610. |
 
 Örnek:
 
@@ -77,7 +83,7 @@ Geçerli bir imzanın güvenilir yorumu `mpn <version>` şeklindedir. Bu anahtar
 
 Bu sistemlerde Mini Panel, Debian ve Ubuntu'dan birkaç noktada farklı çalışır:
 
-- Nginx 1.30.7, nginx.org deposundan gelir ve `dnf versionlock` ile kilitlenir, böylece `dnf upgrade` ona dokunmaz.
+- Nginx 1.30.9, nginx.org deposundan gelir ve `dnf versionlock` ile kilitlenir, böylece `dnf upgrade` ona dokunmaz.
 - PHP 7.4 ve üzeri Remi deposundan gelir (EPEL gerekir, kurulum programı bunu etkinleştirir). PHP 7.0 - 7.3 ve ModSecurity modülü proje tarafından derlenir ve SHA-256 ile doğrulanır.
 - MariaDB rpm.mariadb.org'dan, MySQL ise repo.mysql.com'dan gelir. repo.mysql.com sürüm 10 için MySQL 8.0 yayımlamadığından, sürüm 10'da yalnızca MySQL 8.4 bulunur.
 - **SELinux açık kalır.** Panel, web sitesi klasörlerini, günlükleri, PHP-FPM soketlerini ve kendi portlarını etiketler, bu nedenle SELinux'u kapatmaya gerek yoktur.

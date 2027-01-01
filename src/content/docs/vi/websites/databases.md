@@ -3,6 +3,11 @@ title: Cơ sở dữ liệu
 description: Tạo, đổi mật khẩu, xoá cơ sở dữ liệu và mở phpMyAdmin hoặc Adminer.
 ---
 
+## Hỗ trợ và giới hạn của 1.5.0
+
+- SQLite là tùy chọn và không cần daemon. Cài SQLite tại Dịch vụ; trên cấu hình đầy đủ, Website → Cơ sở dữ liệu cho tạo, xóa và quản lý tệp riêng ngoài web root. Trình quản lý HTML sửa bản ghi/bảng, nhập/xuất JSON, CSV và SQL INSERT giá trị trực tiếp (100 bản ghi / 64 KiB mỗi lần nhập; xuất theo trang). Không chạy SQL tùy ý hoặc khôi phục dump toàn bộ. Dùng sao lưu có chữ ký để phục hồi đầy đủ.
+- Sao lưu bao gồm snapshot SQLite nhất quán với WAL; khôi phục được kiểm tra và không ghi đè ID SQLite đã có. Trên Alpine, DNS Agent chạy OpenRC riêng; DNS có thẩm quyền cần TCP và UDP 53.
+
 Tab **Cơ sở dữ liệu** quản lý các cơ sở dữ liệu của website. Mỗi cơ sở dữ liệu có một người dùng riêng, chỉ truy cập được chính nó.
 
 ## Danh sách

@@ -3,6 +3,12 @@ title: Menambahkan website
 description: Buat website baru, pilih jenisnya, dan atur pengaturan dasarnya.
 ---
 
+## Dukungan dan batasan 1.5.0
+
+- RAM minimal 256 MiB; 512 MiB disarankan. Pada 256 MiB: situs statis, reverse proxy, PHP dan CLI SQLite; pengelolaan basis data, layanan berat serta aplikasi latar disembunyikan. 128 MiB tidak didukung resmi.
+- Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) opsional, SSH/SFTP terpisah. MySQL dan PageSpeed tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 dan Node.js 18/20/22/24/26; versi lama hanya untuk kompatibilitas. Ikhtisar situs → ekstensi PHP: sakelar per situs; ionCube disiapkan bila kompatibel dan nonaktif hingga diaktifkan. Modul bawaan atau tidak tersedia tidak dapat diubah.
+
 Dari halaman [Websites](/websites/), gulir ke formulir **Add website** di bagian bawah, atau langsung buka `/sites/new`.
 
 ![Menambahkan website — PHP, Node.js, Python, Go, Statis, Proxy balik](../../../../assets/screenshots/id/sites-new.png)

@@ -3,7 +3,12 @@ title: Pengantar
 description: "Apa itu Mini Panel: panel kontrol VPS ringan dalam satu binary Go untuk situs web, database, email, SSL, dan backup."
 ---
 
-Mini Panel (`mpn`) adalah panel admin server web yang ditulis dalam Go dan dikirim sebagai satu binary. Panel ini dibuat untuk mesin VPS dengan spesifikasi rendah (mulai dari RAM 1 GB), tanpa memerlukan container atau runtime Go terpisah.
+## Dukungan dan batasan 1.5.0
+
+- RAM minimal 256 MiB; 512 MiB disarankan. Pada 256 MiB: situs statis, reverse proxy, PHP dan CLI SQLite; pengelolaan basis data, layanan berat serta aplikasi latar disembunyikan. 128 MiB tidak didukung resmi.
+- Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) opsional, SSH/SFTP terpisah. MySQL dan PageSpeed tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
+
+Mini Panel (`mpn`) adalah panel admin server web yang ditulis dalam Go dan dikirim sebagai satu binary. Panel ini dibuat untuk mesin VPS dengan spesifikasi rendah (mulai dari RAM 256 MiB), tanpa memerlukan container atau runtime Go terpisah.
 
 ## Yang dikelola Mini Panel
 
@@ -21,7 +26,7 @@ Mini Panel (`mpn`) adalah panel admin server web yang ditulis dalam Go dan dikir
 
 Mini Panel ditujukan bagi orang yang mengelola satu atau beberapa VPS kecil sendiri dan ingin menjalankan situs web, database, dan email di dalamnya tanpa mengetik perintah untuk setiap tugas. Panel ini menangani pekerjaan sehari-hari: membuat situs web, menerbitkan sertifikat SSL, backup, membuka port firewall, dan membaca log.
 
-Mini Panel dirancang agar hemat memori. Panel itu sendiri tidak memerlukan MySQL maupun PHP. Instalasi memerlukan VPS dengan RAM minimal 1 GB. Kebutuhan memori sebenarnya bergantung pada situs web dan layanan yang Anda jalankan.
+Mini Panel dirancang agar hemat memori. Panel itu sendiri tidak memerlukan MySQL maupun PHP. Instalasi memerlukan VPS dengan RAM minimal 256 MiB. Kebutuhan memori sebenarnya bergantung pada situs web dan layanan yang Anda jalankan.
 
 ## Gambaran arsitektur
 

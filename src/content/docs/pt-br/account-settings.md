@@ -3,6 +3,10 @@ title: Configurações da conta
 description: Altere a senha do administrador e ative a autenticação em dois fatores (2FA).
 ---
 
+## Suporte e limites de 1.5.0
+
+- Configurações de conta: TOTP só no login ou nas ações sensíveis escolhidas, alteráveis depois. Papéis delegados não são reutilizados após recriação. Configuração nginx bruta só para administrador global. Tickets do navegador de BD têm escopo e expiração.
+
 ![The account settings page](../../../assets/screenshots/pt-BR/settings.png)
 
 Abra o menu **Conta** no topo e escolha **Configurações**. Esta página gerencia a senha e a autenticação em dois fatores da conta de administrador.

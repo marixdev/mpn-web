@@ -3,6 +3,10 @@ title: Backups
 description: Nächtliche und manuelle Backups, wie viele Kopien aufbewahrt werden, Wiederherstellung und das Kopieren von Backups vom Server zu Google Drive, S3, B2, SFTP und 50 weiteren Speicheranbietern.
 ---
 
+## Unterstützung und Grenzen in 1.5.0
+
+- Backups enthalten konsistente WAL-fähige SQLite-Snapshots; Wiederherstellung überschreibt keine bestehende ID. Auf Alpine läuft der DNS-Agent separat mit OpenRC; autoritatives DNS benötigt TCP und UDP 53.
+
 Der Tab **Backups** verwaltet die Backups der Dateien und Datenbanken einer Website.
 
 ## Automatische Backups

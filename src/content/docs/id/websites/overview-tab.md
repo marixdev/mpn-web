@@ -3,6 +3,24 @@ title: Tab Ringkasan
 description: Status, pengaturan PHP/Node.js/Python/Go, dan opsi untuk sebuah website.
 ---
 
+## Dukungan dan batasan 1.5.0
+
+- Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) opsional, SSH/SFTP terpisah. MySQL dan PageSpeed tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 dan Node.js 18/20/22/24/26; versi lama hanya untuk kompatibilitas. Ikhtisar situs → ekstensi PHP: sakelar per situs; ionCube disiapkan bila kompatibel dan nonaktif hingga diaktifkan. Modul bawaan atau tidak tersedia tidak dapat diubah.
+
+
+### ionCube (PHP)
+
+| OS / arsitektur | Terverifikasi | Bersyarat | Tidak tersedia |
+| --- | --- | --- | --- |
+| Debian 12/13, Ubuntu 22.04/24.04/26.04 · amd64/arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 · amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9/10 · arm64 | 8.1–8.2 | 8.3–8.5 | 5.6, 7.0–7.4, 8.0 |
+| Alpine 3.25 · amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine 3.25 · arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+[ionCube](https://github.com/marixdev/mini-panel/blob/main/docs/ioncube-compatibility.md)
+
 Buka sebuah website dari halaman [Websites](/websites/) untuk masuk ke tab **Ringkasan**, yaitu tab bawaan pada halaman detail website.
 
 ## Ubah jenis situs

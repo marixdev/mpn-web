@@ -3,6 +3,10 @@ title: 로컬 DNS
 description: BIND9 권한 DNS 영역을 관리하고 보조 VPS를 연결합니다.
 ---
 
+## 1.5.0 지원 및 제한
+
+- 백업에 WAL 일관성 SQLite 스냅샷이 포함되며 기존 ID를 덮어쓰지 않고 복원합니다. Alpine DNS Agent는 별도 OpenRC 서비스로 실행; 권한 DNS는 TCP/UDP 53 필요.
+
 로컬 DNS는 Mini Panel **1.4.0**부터 사용할 수 있으며 기본적으로 비활성화되어 있습니다. 관리자로 **DNS → Local DNS**를 열면 VPS에서 BIND9를 사용하여 권한 DNS를 제공할 수 있습니다. Cloudflare에서 계속 호스팅하는 영역은 **DNS → Cloudflare**를 사용하세요. [Cloudflare DNS](/ko/tools/cloudflare-dns/).
 
 ## 기본 서버 구성

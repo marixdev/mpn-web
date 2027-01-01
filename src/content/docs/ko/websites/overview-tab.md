@@ -3,6 +3,24 @@ title: 개요 탭
 description: 웹사이트의 상태, PHP/Node.js/Python/Go 설정 및 옵션.
 ---
 
+## 1.5.0 지원 및 제한
+
+- Alpine Linux 3.25(amd64/arm64)는 OpenRC 및 musl 네이티브 패키지를 사용합니다. 패널 HTTPS 2610 고정, 웹 공개(80/443)는 선택, SSH/SFTP는 별도입니다. Alpine에는 MySQL과 PageSpeed가 없으며 전체 프로필에서 MariaDB, PostgreSQL, Valkey(Redis 프로토콜)를 제공합니다.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 및 Node.js 18/20/22/24/26. 구버전은 호환성 전용. 사이트 개요 → PHP 확장에서 사이트별 전환. 호환되는 ionCube는 준비되며 활성화 전까지 꺼져 있습니다. 내장 또는 미지원 모듈은 전환할 수 없습니다.
+
+
+### ionCube (PHP)
+
+| OS / 아키텍처 | 검증됨 | 조건부 | 사용 불가 |
+| --- | --- | --- | --- |
+| Debian 12/13, Ubuntu 22.04/24.04/26.04 · amd64/arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 · amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9/10 · arm64 | 8.1–8.2 | 8.3–8.5 | 5.6, 7.0–7.4, 8.0 |
+| Alpine 3.25 · amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine 3.25 · arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+[ionCube](https://github.com/marixdev/mini-panel/blob/main/docs/ioncube-compatibility.md)
+
 [웹사이트](/websites/) 페이지에서 웹사이트를 열면 웹사이트 상세 페이지의 기본 탭인 **개요** 탭이 표시됩니다.
 
 ## 웹사이트 유형 변경

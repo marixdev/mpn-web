@@ -6,7 +6,7 @@
 # The program is installed only when SHA256SUMS of the release is signed with the release key (minisign, checked with openssl)
 # and the program matches it. Without a valid signature nothing is installed.
 #
-# Installs nginx 1.28.3 with the pagespeed module and the panel itself (ModSecurity is added when it is switched on). PHP, Node.js and the database are not installed here:
+# Installs the pinned nginx and the panel. PageSpeed is available on glibc systems only; ModSecurity is optional. PHP, Node.js and databases are not installed here:
 # pick the ones you want later on the Services page of the panel.
 #
 # Optional environment variables:
@@ -21,7 +21,7 @@ MPN_PORT="${MPN_PANEL_PORT:-2610}"
 
 # Snapshot before installing anything. Be conservative with partial/old installs.
 MPN_STATS_EXISTING=0
-if [ -e /usr/local/bin/mpn ] || [ -e /etc/systemd/system/mpn-web.service ] || [ -e /var/lib/mpn/install-statistics/recorded ]; then
+if [ -e /usr/local/bin/mpn ] || [ -e /etc/systemd/system/mpn-web.service ] || [ -e /etc/init.d/mpn-web ] || [ -e /var/lib/mpn/install-statistics/recorded ]; then
   MPN_STATS_EXISTING=1
 fi
 
@@ -164,7 +164,6 @@ case "$(uname -m)" in
   aarch64|arm64) ARCH=arm64 ;;
   *) die "unsupported CPU $(uname -m); Mini Panel needs x86_64 or arm64 (aarch64)" ;;
 esac
-command -v systemctl >/dev/null 2>&1 || die "systemd is required"
 
 [ -r /etc/os-release ] || die "cannot read /etc/os-release"
 # shellcheck disable=SC1091
@@ -173,16 +172,25 @@ command -v systemctl >/dev/null 2>&1 || die "systemd is required"
 MPN_FAMILY=debian
 case "${ID:-}:${VERSION_ID:-}" in
   ubuntu:22.04|ubuntu:24.04|ubuntu:26.04|debian:12|debian:13) ;;
+  alpine:3.25|alpine:3.25.*) MPN_FAMILY=alpine ;;
   almalinux:9|almalinux:9.*|almalinux:10|almalinux:10.*|rocky:9|rocky:9.*|rocky:10|rocky:10.*|centos:9|centos:10) MPN_FAMILY=el ;;
-  *) die "unsupported system ${PRETTY_NAME:-unknown}; supported: Ubuntu 22.04, 24.04, 26.04, Debian 12, 13, AlmaLinux, Rocky Linux and CentOS Stream 9, 10" ;;
+  *) die "unsupported system ${PRETTY_NAME:-unknown}; supported: Ubuntu 22.04, 24.04, 26.04, Debian 12, 13, AlmaLinux, Rocky Linux and CentOS Stream 9, 10, Alpine 3.25" ;;
 esac
 case "$MPN_PORT" in ''|*[!0-9]*) die "MPN_PANEL_PORT must be a number" ;; esac
+if [ "$MPN_FAMILY" = alpine ]; then
+  command -v rc-service >/dev/null 2>&1 || die "OpenRC is required on Alpine"
+  [ "$MPN_PORT" = 2610 ] || die "Alpine supports panel port 2610 only"
+else
+  command -v systemctl >/dev/null 2>&1 || die "systemd is required"
+fi
 
 if ! command -v curl >/dev/null 2>&1 || ! command -v sha256sum >/dev/null 2>&1 || ! command -v openssl >/dev/null 2>&1; then
   say "Installing curl and openssl"
   if [ "$MPN_FAMILY" = el ]; then
     # The images ship curl-minimal, which gives the curl command; asking for curl would conflict with it.
     dnf -y -q install ca-certificates coreutils openssl || die "dnf could not install coreutils and openssl"
+  elif [ "$MPN_FAMILY" = alpine ]; then
+    apk add --no-cache curl ca-certificates coreutils openssl || die "apk could not install verification tools"
   else
     DEBIAN_FRONTEND=noninteractive apt-get update -qq
     DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates coreutils openssl
@@ -242,6 +250,9 @@ tc=$(verify_minisig "$TMP/SHA256SUMS" "$TMP/SHA256SUMS.minisig") \
   || die "SHA256SUMS is not signed with the release key; nothing was installed"
 case "$tc" in "mpn "[0-9]*) ;; *) die "the signature does not name a version of mpn ($tc); nothing was installed" ;; esac
 SIGNED_VERSION=${tc#mpn }
+if [ "$MPN_FAMILY" = alpine ]; then
+  printf '%s\n' "$SIGNED_VERSION" | awk -F. 'NF==3 && $1~/^[0-9]+$/ && $2~/^[0-9]+$/ && $3~/^[0-9]+$/ && ($1>1 || ($1==1 && $2>=5)) { ok=1 } END { exit !ok }' || die "Alpine requires signed Mini Panel 1.5.0 or newer"
+fi
 if [ -n "$MPN_WANT" ] && [ "$SIGNED_VERSION" != "${MPN_WANT#v}" ]; then
   die "the signature is for $SIGNED_VERSION, not ${MPN_WANT#v}; nothing was installed"
 fi
@@ -263,6 +274,13 @@ fi
 [ "$("$TMP/mpn" version)" = "$SIGNED_VERSION" ] || die "the program says it is $("$TMP/mpn" version), the signature is for $SIGNED_VERSION; nothing was installed"
 say "Mini Panel $SIGNED_VERSION, signature and checksum OK"
 
+if [ "$MPN_FAMILY" = alpine ] && [ -e /etc/mpn-alpine-preview ]; then
+  [ "$(cat /etc/mpn-alpine-preview)" = installed ] && [ -x /usr/local/bin/mpn ] && [ -f /etc/init.d/mpn-web ] || die "existing or incomplete Alpine installation; recover or reinstall on a fresh OS"
+  say "Existing Alpine installation; use the signed updater, not a fresh install"
+  /usr/local/bin/mpn update -apply -version "$SIGNED_VERSION"
+  exit 0
+fi
+
 if [ -x /usr/local/bin/mpn ] && [ -f /etc/systemd/system/mpn-web.service ]; then
   # Already installed: replace the program only. Running the whole plan again would rewrite settings chosen since
   # (the phpMyAdmin port in mpn-web.service, for one).
@@ -280,8 +298,16 @@ if [ -x /usr/local/bin/mpn ] && [ -f /etc/systemd/system/mpn-web.service ]; then
 fi
 
 say "Installing nginx, its modules and the panel (this takes a few minutes)"
-[ "$HAVE_CLOUD" = 1 ] && install -m 0755 "$TMP/mpn-cloud" /usr/local/bin/mpn-cloud
-"$TMP/mpn" plan -engine none -panel -panel-port "$MPN_PORT" -apply
+if [ "$MPN_FAMILY" = alpine ]; then
+  if [ "$HAVE_CLOUD" = 1 ]; then
+    "$TMP/mpn" alpine-install -cloud-binary "$TMP/mpn-cloud" -apply
+  else
+    "$TMP/mpn" alpine-install -apply
+  fi
+else
+  [ "$HAVE_CLOUD" = 1 ] && install -m 0755 "$TMP/mpn-cloud" /usr/local/bin/mpn-cloud
+  "$TMP/mpn" plan -engine none -panel -panel-port "$MPN_PORT" -apply
+fi
 
 IP=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{ for (i = 1; i < NF; i++) if ($i == "src") { print $(i + 1); exit } }')
 [ -n "$IP" ] || IP="<server-ip>"
@@ -302,12 +328,15 @@ cat <<EOF
      Lost it? Run: mpn web setup-link
 
   2. Install what your websites need on the Services page:
-     PHP (7.0 to 8.5), Node.js (18 to 24), MariaDB or MySQL, phpMyAdmin.
+     Available runtimes and databases depend on the OS and RAM profile.
 
-  3. Add a website, point its domain to $IP and turn on SSL.
+  3. Add a website, check public website access, point its domain to $IP and turn on SSL.
 
   If your provider has a firewall, open TCP ports 80, 443 and $MPN_PORT.
 EOF
+if [ "$MPN_FAMILY" = alpine ]; then
+  printf '%s\n' "  Alpine: enable website publishing in Panel before using public 80/443. SSH/SFTP is separate."
+fi
 if [ "$MPN_FAMILY" = el ]; then
   cat <<EOF
   On this system firewalld was turned off: the panel manages the firewall itself (Firewall page).

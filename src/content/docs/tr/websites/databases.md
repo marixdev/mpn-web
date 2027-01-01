@@ -3,6 +3,11 @@ title: Veritabanları
 description: Veritabanlarını oluşturun ve silin, veritabanı parolalarını değiştirin, phpMyAdmin veya Adminer'ı açın.
 ---
 
+## 1.5.0 desteği ve sınırları
+
+- SQLite isteğe bağlı, daemon yok. Hizmetler'den kurun; tam profilde Site → Veritabanları, web kökü dışındaki özel dosyaları oluşturur, siler ve yönetir. Satır/tablo düzenleme, JSON, CSV ve SQL literal INSERT içe/dışa aktarma (100 satır / 64 KiB, sayfalı dışa aktarma). Serbest SQL veya tam dump yok; tam kurtarma için imzalı yedek kullanın.
+- Yedekler WAL ile tutarlı SQLite anlık görüntüleri içerir; mevcut ID üzerine yazılmaz. Alpine DNS Agent ayrı OpenRC hizmetidir; yetkili DNS TCP ve UDP 53 gerektirir.
+
 **Veritabanları** sekmesi bir web sitesinin veritabanlarını yönetir. Her veritabanının yalnızca o veritabanına erişebilen kendi kullanıcısı vardır.
 
 ## Liste

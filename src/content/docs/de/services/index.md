@@ -3,6 +3,14 @@ title: Dienste
 description: Starten, stoppen, neu laden und installieren Sie die Komponenten, die Mini Panel verwaltet.
 ---
 
+## Unterstützung und Grenzen in 1.5.0
+
+- Mindestens 256 MiB RAM; 512 MiB empfohlen. Bei 256 MiB: statische Websites, Reverse-Proxy, PHP und SQLite-CLI; Datenbankverwaltung, schwere Dienste und Hintergrund-Apps sind ausgeblendet. 128 MiB werden nicht offiziell unterstützt.
+- Alpine Linux 3.25 (amd64/arm64) nutzt OpenRC und musl-Pakete. HTTPS-Panel fest auf 2610; öffentliche Websites (80/443) optional, SSH/SFTP separat. MySQL und PageSpeed fehlen auf Alpine; MariaDB, PostgreSQL und Valkey (Redis-Protokoll) stehen im vollständigen Profil bereit.
+- Nginx 1.30.9 auf allen Familien. PageSpeed auf Debian/Ubuntu und EL; ModSecurity optional. SELinux enforcing beibehalten.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 und Node.js 18/20/22/24/26; alte Versionen nur zur Kompatibilität. Website-Übersicht → PHP-Erweiterungen: je Website schalten; ionCube bei Kompatibilität vorbereitet und zunächst deaktiviert. Integrierte oder nicht verfügbare Module sind nicht umschaltbar.
+- SQLite optional, ohne Daemon. Unter Dienste installieren; im vollständigen Profil unter Website → Datenbanken private Dateien außerhalb des Webroots erstellen, löschen und verwalten. Zeilen/Tabellen bearbeiten und JSON, CSV sowie SQL-Literal-INSERT importieren/exportieren (100 Zeilen / 64 KiB pro Import, seitenweise Export). Kein beliebiges SQL oder vollständiger Dump; signierte Backups für vollständige Wiederherstellung.
+
 ![Die Seite „Dienste"](../../../../assets/screenshots/de/services.png)
 
 Die Seite **Dienste** listet auf, was Mini Panel auf dem Server verwaltet. Installierte Komponenten können Sie hier direkt starten, stoppen oder neu laden. Komponenten, die nicht installiert sind, lassen sich mit einer Schaltfläche installieren.

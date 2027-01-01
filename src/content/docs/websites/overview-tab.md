@@ -3,6 +3,24 @@ title: Overview tab
 description: Status, PHP/Node.js/Python/Go settings and options for a website.
 ---
 
+## 1.5.0 support and limits
+
+- Alpine Linux 3.25 (amd64/arm64) uses OpenRC and native musl packages. HTTPS Panel port 2610 is fixed; public website access (80/443) is opt-in, and SSH/SFTP is separate. MySQL and PageSpeed are not available on Alpine; MariaDB, PostgreSQL and Valkey (Redis protocol) are available on the full profile.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 and Node.js 18/20/22/24/26; old versions are for compatibility only. Website Overview → PHP Extensions offers site-specific switches; ionCube is staged where compatible and is off until enabled. Unavailable and compiled-in modules cannot be toggled.
+
+
+### ionCube (PHP)
+
+| OS / architecture | Verified | Conditional | Unavailable |
+| --- | --- | --- | --- |
+| Debian 12/13, Ubuntu 22.04/24.04/26.04 · amd64/arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 · amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9/10 · arm64 | 8.1–8.2 | 8.3–8.5 | 5.6, 7.0–7.4, 8.0 |
+| Alpine 3.25 · amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine 3.25 · arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+[ionCube](https://github.com/marixdev/mini-panel/blob/main/docs/ioncube-compatibility.md)
+
 Open a website from the [Websites](/websites/) page to land on the **Overview** tab, the default tab of the website detail page.
 
 ## Change the website type

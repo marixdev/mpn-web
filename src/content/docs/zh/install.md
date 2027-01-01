@@ -3,10 +3,16 @@ title: 安装
 description: 用一条命令在您的 VPS 上安装 Mini Panel。
 ---
 
+## 1.5.0 支持范围和限制
+
+- 最低 RAM 256 MiB，建议 512 MiB。256 MiB 配置提供静态站、反向代理、PHP 和 SQLite CLI；隐藏数据库管理、重型服务及后台应用。128 MiB 不在正式支持范围。
+- Alpine Linux 3.25（amd64/arm64）使用 OpenRC 和原生 musl 软件包。面板 HTTPS 固定 2610；网站公开访问（80/443）需选择开启，SSH/SFTP 独立。Alpine 不提供 MySQL 和 PageSpeed；完整配置可用 MariaDB、PostgreSQL 和 Valkey（Redis 协议）。
+- 所有系统系列统一 Nginx 1.30.9。Debian/Ubuntu 和 EL 提供 PageSpeed；ModSecurity 可选。保持 SELinux enforcing。
+
 ## 系统要求
 
-- 运行 Debian 12/13、Ubuntu 22.04/24.04/26.04，或 AlmaLinux、Rocky Linux、CentOS Stream 9/10 的 VPS，x86_64 或 arm64（aarch64）架构。
-- 至少 1 GB 内存。
+- 运行 Debian 12/13、Ubuntu 22.04/24.04/26.04，或 AlmaLinux、Rocky Linux、CentOS Stream 9/10 的 VPS，x86_64 或 arm64（aarch64）架构。 Alpine Linux 3.25 (OpenRC, amd64/arm64).
+- 至少 256 MiB 内存。
 - Root 权限（或 `sudo`）。
 - 公网 IP 地址；域名可选，之后可以再添加。
 
@@ -22,13 +28,13 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 
 1. 检查操作系统和架构，如果不受支持则停止。
 2. 从[最新 GitHub 发布版](https://github.com/marixdev/mini-panel/releases/latest)下载 `mpn` 程序，并进行校验。只有用发布密钥验证了 `SHA256SUMS` 的 minisign 签名后才信任它（使用 `openssl`，不会额外下载任何内容），然后程序的 SHA-256 必须与之一致。签名缺失或错误，或不一致，安装程序都会停止，不安装任何内容。
-3. 安装带有 pagespeed 模块的 Nginx 1.30.7（来自 nginx.org 的固定版本）。ModSecurity 模块是为该 Nginx 版本专门编译的，只有在您于 [安全](/zh/security/) 标签页中开启Web 应用防火墙时才会安装，因为它会占用更多内存。
+3. 所有系统系列统一 Nginx 1.30.9。Debian/Ubuntu 和 EL 提供 PageSpeed；ModSecurity 可选。保持 SELinux enforcing。
 4. 将面板安装为两个服务：`mpn-web`（非特权，监听只有 Nginx 能打开的 Unix 套接字）和 `mpn-root`（特权辅助程序）。同时生成自签名 TLS 证书，使面板从一开始就通过 HTTPS 提供服务。
 5. 输出说明和**设置链接**，格式为 `https://<your-ip>:2610/setup?t=…`。该链接带有用于创建管理员账户的一次性密钥。
 
 安装耗时几分钟，具体取决于网络速度。
 
-安装程序**不会**安装 PHP、Node.js 或数据库。登录后，请在[服务](/zh/services/)页面选择网站所需的组件：PHP 7.0 至 8.5、Node.js 18 至 24、MariaDB 或 MySQL、phpMyAdmin。
+安装程序验证 SHA256SUMS 的 minisign 签名和程序校验和。PHP、Node.js 和数据库均为可选。 PHP 5.6、7.0–7.4、8.0–8.5 和 Node.js 18/20/22/24/26；旧版本仅用于兼容。网站概述 → PHP 扩展支持按网站切换；兼容时预备 ionCube，启用前默认不加载。内置或不可用模块不能切换。
 
 <span id="installation-statistics"></span>
 
@@ -49,7 +55,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 | 变量 | 含义 |
 |---|---|
 | `MPN_VERSION` | 安装指定版本，例如 `1.0.0`。默认为最新版本。 |
-| `MPN_PANEL_PORT` | 面板的 HTTPS 端口。默认为 `2610`。 |
+| `MPN_PANEL_PORT` | 面板的 HTTPS 端口。默认为 `2610`。 Alpine: 2610. |
 
 示例：
 
@@ -77,7 +83,7 @@ minisign -Vm SHA256SUMS -P RWR/zqnM9qPM+hqG8NyZykVj+a3YkFsV4sFO2zhtHGAcaTPA145/b
 
 在这些系统上，Mini Panel 与 Debian、Ubuntu 有以下不同：
 
-- Nginx 1.30.7 来自 nginx.org 软件源，并用 `dnf versionlock` 锁定版本，`dnf upgrade` 不会更换它。
+- Nginx 1.30.9 来自 nginx.org 软件源，并用 `dnf versionlock` 锁定版本，`dnf upgrade` 不会更换它。
 - PHP 7.4 及以上来自 Remi 软件源（需要 EPEL，安装程序会自动启用）。PHP 7.0 至 7.3 和 ModSecurity 模块由本项目自行构建，并校验 SHA-256。
 - MariaDB 来自 rpm.mariadb.org，MySQL 来自 repo.mysql.com。版本 10 只有 MySQL 8.4，因为 repo.mysql.com 没有为它发布 MySQL 8.0。
 - **SELinux 保持开启。** 面板会为网站目录、日志、PHP-FPM 套接字和面板端口设置标签，无需关闭 SELinux。

@@ -3,7 +3,12 @@ title: Giriş
 description: "Mini Panel nedir: web siteleri, veritabanları, e-posta, SSL ve yedeklemeler için tek bir Go ikili dosyasından oluşan, hafif bir VPS kontrol paneli."
 ---
 
-Mini Panel (`mpn`), Go ile yazılmış ve tek bir ikili dosya olarak dağıtılan bir web sunucusu yönetim panelidir. Düşük donanımlı VPS makineleri (1 GB RAM'den başlayarak) için tasarlanmıştır ve konteyner ya da ayrı bir Go çalışma zamanı gerektirmez.
+## 1.5.0 desteği ve sınırları
+
+- En az 256 MiB RAM; 512 MiB önerilir. 256 MiB'de statik site, ters proxy, PHP ve SQLite CLI vardır; veritabanı yönetimi, ağır hizmetler ve arka plan uygulamaları gizlenir. 128 MiB resmen desteklenmez.
+- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) isteğe bağlı, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
+
+Mini Panel (`mpn`), Go ile yazılmış ve tek bir ikili dosya olarak dağıtılan bir web sunucusu yönetim panelidir. Düşük donanımlı VPS makineleri (256 MiB RAM'den başlayarak) için tasarlanmıştır ve konteyner ya da ayrı bir Go çalışma zamanı gerektirmez.
 
 ## Mini Panel neleri yönetir
 
@@ -21,7 +26,7 @@ Mini Panel (`mpn`), Go ile yazılmış ve tek bir ikili dosya olarak dağıtıla
 
 Mini Panel, kendi bir veya birkaç küçük VPS makinesini yöneten ve her işlem için komut yazmadan bu makinelerde web siteleri, veritabanları ve e-posta barındırmak isteyen kişiler içindir. Panel günlük işleri üstlenir: web sitesi oluşturma, SSL sertifikası alma, yedekleme, güvenlik duvarı portlarını açma ve günlükleri okuma.
 
-Mini Panel az bellek kullanacak şekilde tasarlanmıştır. Panelin kendisi için MySQL ya da PHP gerekmez. Kurulum için en az 1 GB RAM'e sahip bir VPS gerekir. Gerçek bellek ihtiyacı, çalıştırdığınız web sitelerine ve hizmetlere bağlıdır.
+Mini Panel az bellek kullanacak şekilde tasarlanmıştır. Panelin kendisi için MySQL ya da PHP gerekmez. Kurulum için en az 256 MiB RAM'e sahip bir VPS gerekir. Gerçek bellek ihtiyacı, çalıştırdığınız web sitelerine ve hizmetlere bağlıdır.
 
 ## Mimariye genel bakış
 

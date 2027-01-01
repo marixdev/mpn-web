@@ -3,6 +3,11 @@ title: Basis Data
 description: Buat dan hapus basis data, ubah kata sandi basis data, serta buka phpMyAdmin atau Adminer.
 ---
 
+## Dukungan dan batasan 1.5.0
+
+- SQLite opsional tanpa daemon. Pasang di Services; pada profil lengkap, Situs → Database membuat, menghapus dan mengelola berkas privat di luar web root. Edit baris/tabel dan impor/ekspor JSON, CSV, SQL INSERT literal (100 baris / 64 KiB per impor, ekspor per halaman). Tanpa SQL bebas atau dump penuh; gunakan cadangan bertanda tangan untuk pemulihan penuh.
+- Cadangan mencakup snapshot SQLite konsisten dengan WAL; pemulihan tidak menimpa ID yang ada. Di Alpine, DNS Agent memakai OpenRC terpisah; DNS otoritatif perlu TCP dan UDP 53.
+
 Tab **Databases** mengelola basis data milik sebuah situs web. Setiap basis data memiliki penggunanya sendiri, yang hanya dapat mengakses basis data tersebut.
 
 ## Daftar

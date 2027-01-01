@@ -3,6 +3,24 @@ title: Genel Bakış sekmesi
 description: Bir web sitesi için durum, PHP/Node.js/Python/Go ayarları ve seçenekler.
 ---
 
+## 1.5.0 desteği ve sınırları
+
+- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) isteğe bağlı, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 ve Node.js 18/20/22/24/26; eski sürümler yalnız uyumluluk için. Site Genel Bakış → PHP uzantıları: site bazında aç/kapat; uyumlu ionCube hazırlanır ve etkinleştirilene kadar kapalıdır. Yerleşik veya kullanılamayan modüller değiştirilemez.
+
+
+### ionCube (PHP)
+
+| OS / mimari | Doğrulandı | Koşullu | Kullanılamaz |
+| --- | --- | --- | --- |
+| Debian 12/13, Ubuntu 22.04/24.04/26.04 · amd64/arm64 | 5.6, 7.0–7.4, 8.1–8.2 | 8.3–8.5 | 8.0 |
+| EL 9/10 · amd64 | 5.6, 7.0–7.4, 8.1–8.2, 8.4 | 8.3, 8.5 | 8.0 |
+| EL 9/10 · arm64 | 8.1–8.2 | 8.3–8.5 | 5.6, 7.0–7.4, 8.0 |
+| Alpine 3.25 · amd64 | 7.1–7.4, 8.1–8.5 | — | 5.6, 7.0, 8.0 |
+| Alpine 3.25 · arm64 | — | — | 5.6, 7.0–7.4, 8.0–8.5 |
+
+[ionCube](https://github.com/marixdev/mini-panel/blob/main/docs/ioncube-compatibility.md)
+
 Web sitesi ayrıntı sayfasının varsayılan sekmesi olan **Genel Bakış** sekmesine ulaşmak için [Web siteleri](/websites/) sayfasından bir web sitesi açın.
 
 ## Site türünü değiştirme

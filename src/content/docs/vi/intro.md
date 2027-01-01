@@ -3,7 +3,12 @@ title: Giới thiệu
 description: "Mini Panel là bảng điều khiển VPS gọn nhẹ trong một tệp Go, quản lý website, cơ sở dữ liệu, email, SSL và sao lưu."
 ---
 
-Mini Panel (`mpn`) là panel quản trị máy chủ web, viết bằng Go, chạy dưới dạng một binary duy nhất. Thiết kế cho VPS cấu hình thấp (từ 1 GB RAM), không cần container hay môi trường chạy Go cài riêng.
+## Hỗ trợ và giới hạn của 1.5.0
+
+- RAM tối thiểu 256 MiB; khuyến nghị 512 MiB. Ở 256 MiB có website tĩnh, reverse proxy, PHP và CLI SQLite; quản lý cơ sở dữ liệu, dịch vụ nặng và ứng dụng nền bị ẩn. 128 MiB chỉ cố gắng hoạt động, không hỗ trợ chính thức.
+- Alpine Linux 3.25 (amd64/arm64) dùng OpenRC và gói musl gốc. Panel HTTPS cố định cổng 2610; công khai website (80/443) là tùy chọn riêng, SSH/SFTP độc lập. Alpine chưa có MySQL và PageSpeed; MariaDB, PostgreSQL và Valkey (giao thức Redis) có trên cấu hình đầy đủ.
+
+Mini Panel (`mpn`) là panel quản trị máy chủ web, viết bằng Go, chạy dưới dạng một binary duy nhất. Thiết kế cho VPS cấu hình thấp (từ 256 MiB RAM), không cần container hay môi trường chạy Go cài riêng.
 
 ## Mini Panel quản lý gì
 
@@ -21,7 +26,7 @@ Mini Panel (`mpn`) là panel quản trị máy chủ web, viết bằng Go, ch�
 
 Mini Panel dành cho người tự quản một hoặc vài VPS nhỏ và muốn chạy website, cơ sở dữ liệu, email trên đó mà không phải gõ lệnh cho từng việc. Panel lo các việc lặp lại hằng ngày: tạo website, cấp SSL, sao lưu, mở cổng tường lửa, xem nhật ký.
 
-Mini Panel được thiết kế để dùng ít tài nguyên. Bản thân panel không cần MySQL hay PHP để chạy. VPS cần tối thiểu 1 GB RAM để cài đặt. Lượng RAM cần khi vận hành phụ thuộc vào các website và dịch vụ bạn bật.
+Mini Panel được thiết kế để dùng ít tài nguyên. Bản thân panel không cần MySQL hay PHP để chạy. VPS cần tối thiểu 256 MiB RAM để cài đặt. Lượng RAM cần khi vận hành phụ thuộc vào các website và dịch vụ bạn bật.
 
 ## Kiến trúc tổng quan
 

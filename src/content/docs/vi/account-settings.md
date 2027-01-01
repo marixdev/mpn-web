@@ -3,6 +3,10 @@ title: Cài đặt tài khoản
 description: Đổi mật khẩu quản trị và bật xác thực hai bước (2FA).
 ---
 
+## Hỗ trợ và giới hạn của 1.5.0
+
+- Cài đặt tài khoản cho phép dùng TOTP chỉ đăng nhập hoặc bảo vệ các thao tác nhạy cảm được chọn, có thể thay đổi về sau. Quyền được cấp không áp dụng lại khi tạo lại website. Cấu hình nginx thô chỉ dành cho quản trị viên toàn cục. Vé trình quản lý DB giới hạn phạm vi và thời hạn.
+
 ![Trang Cài đặt tài khoản](../../../assets/screenshots/vi/settings.png)
 
 Mở menu **Tài khoản** ở góc trên, chọn **Cài đặt**. Trang này quản lý mật khẩu và xác thực hai bước của tài khoản quản trị.

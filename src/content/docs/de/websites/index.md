@@ -3,6 +3,12 @@ title: Übersicht der Websites
 description: Zeigen Sie Ihre Websites an und erfahren Sie, welche Website-Typen Mini Panel unterstützt.
 ---
 
+## Unterstützung und Grenzen in 1.5.0
+
+- Mindestens 256 MiB RAM; 512 MiB empfohlen. Bei 256 MiB: statische Websites, Reverse-Proxy, PHP und SQLite-CLI; Datenbankverwaltung, schwere Dienste und Hintergrund-Apps sind ausgeblendet. 128 MiB werden nicht offiziell unterstützt.
+- Alpine Linux 3.25 (amd64/arm64) nutzt OpenRC und musl-Pakete. HTTPS-Panel fest auf 2610; öffentliche Websites (80/443) optional, SSH/SFTP separat. MySQL und PageSpeed fehlen auf Alpine; MariaDB, PostgreSQL und Valkey (Redis-Protokoll) stehen im vollständigen Profil bereit.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 und Node.js 18/20/22/24/26; alte Versionen nur zur Kompatibilität. Website-Übersicht → PHP-Erweiterungen: je Website schalten; ionCube bei Kompatibilität vorbereitet und zunächst deaktiviert. Integrierte oder nicht verfügbare Module sind nicht umschaltbar.
+
 Die Seite **Websites** ist die Hauptseite des Panels – sie listet alle Websites auf, die aktuell auf dem Server laufen.
 
 ![Websites-Listenseite mit einer laufenden PHP-Website, demo-com](../../../../assets/screenshots/de/websites.png)

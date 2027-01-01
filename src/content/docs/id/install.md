@@ -3,10 +3,16 @@ title: Instalasi
 description: "Instal Mini Panel di VPS Debian, Ubuntu, AlmaLinux atau Rocky Linux dengan satu perintah, lalu perbarui di tempat."
 ---
 
+## Dukungan dan batasan 1.5.0
+
+- RAM minimal 256 MiB; 512 MiB disarankan. Pada 256 MiB: situs statis, reverse proxy, PHP dan CLI SQLite; pengelolaan basis data, layanan berat serta aplikasi latar disembunyikan. 128 MiB tidak didukung resmi.
+- Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) opsional, SSH/SFTP terpisah. MySQL dan PageSpeed tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
+- Nginx 1.30.9 di semua keluarga. PageSpeed pada Debian/Ubuntu dan EL; ModSecurity opsional. Pertahankan SELinux enforcing.
+
 ## Persyaratan
 
-- VPS yang menjalankan Debian 12/13, Ubuntu 22.04/24.04/26.04, atau AlmaLinux, Rocky Linux, CentOS Stream 9/10; arsitektur x86_64 atau arm64 (aarch64).
-- Minimal RAM 1 GB.
+- VPS yang menjalankan Debian 12/13, Ubuntu 22.04/24.04/26.04, atau AlmaLinux, Rocky Linux, CentOS Stream 9/10; arsitektur x86_64 atau arm64 (aarch64). Alpine Linux 3.25 (OpenRC, amd64/arm64).
+- Minimal RAM 256 MiB.
 - Akses root (atau `sudo`).
 - Alamat IP publik; nama domain bersifat opsional dan dapat ditambahkan nanti.
 
@@ -22,13 +28,13 @@ Installer akan:
 
 1. Memeriksa sistem operasi dan arsitektur, lalu berhenti jika tidak didukung.
 2. Mengunduh program `mpn` dari [rilis GitHub terbaru](https://github.com/marixdev/mini-panel/releases/latest) dan memeriksanya. `SHA256SUMS` hanya dipercaya setelah tanda tangan minisign-nya diverifikasi dengan kunci rilis (menggunakan `openssl`, tanpa mengunduh tambahan apa pun), lalu program harus cocok dengan SHA-256-nya. Tanda tangan yang hilang atau salah, atau ketidakcocokan, akan menghentikan installer dan tidak ada yang diinstal.
-3. Menginstal Nginx 1.30.7 (versi tetap dari nginx.org) dengan modul pagespeed. Modul ModSecurity, yang dibangun untuk Nginx yang sama persis, hanya diinstal saat Anda mengaktifkan web application firewall di tab [Security](/security/), karena modul ini menggunakan lebih banyak RAM.
+3. Nginx 1.30.9 di semua keluarga. PageSpeed pada Debian/Ubuntu dan EL; ModSecurity opsional. Pertahankan SELinux enforcing.
 4. Menginstal panel sebagai dua layanan, `mpn-web` (tanpa hak istimewa, mendengarkan pada Unix socket yang hanya dapat dibuka Nginx) dan `mpn-root` (helper berhak istimewa), dengan sertifikat TLS self-signed sehingga panel melayani HTTPS sejak awal.
 5. Menampilkan petunjuk dan **tautan penyiapan**, dalam bentuk `https://<your-ip>:2610/setup?t=…`. Tautan ini membawa kunci sekali pakai untuk membuat akun administrator.
 
 Instalasi memakan waktu beberapa menit tergantung kecepatan jaringan.
 
-Installer **tidak** menginstal PHP, Node.js atau database. Pilih yang dibutuhkan situs web Anda di halaman [Services](/services/) setelah masuk: PHP 7.0 hingga 8.5, Node.js 18 hingga 24, MariaDB atau MySQL, phpMyAdmin.
+Installer memverifikasi tanda tangan minisign SHA256SUMS dan checksum program. PHP, Node.js dan database opsional. PHP 5.6, 7.0–7.4, 8.0–8.5 dan Node.js 18/20/22/24/26; versi lama hanya untuk kompatibilitas. Ikhtisar situs → ekstensi PHP: sakelar per situs; ionCube disiapkan bila kompatibel dan nonaktif hingga diaktifkan. Modul bawaan atau tidak tersedia tidak dapat diubah.
 
 <span id="installation-statistics"></span>
 
@@ -49,7 +55,7 @@ Total ini merupakan perkiraan instalasi yang tercatat, bukan jumlah pengguna ata
 | Variabel | Arti |
 |---|---|
 | `MPN_VERSION` | Instal rilis tertentu, seperti `1.0.0`. Defaultnya adalah rilis terbaru. |
-| `MPN_PANEL_PORT` | Port HTTPS panel. Defaultnya adalah `2610`. |
+| `MPN_PANEL_PORT` | Port HTTPS panel. Defaultnya adalah `2610`. Alpine: 2610. |
 
 Contoh:
 
@@ -77,7 +83,7 @@ Komentar tepercaya dari tanda tangan yang valid berbunyi `mpn <version>`. Kunci 
 
 Pada sistem ini Mini Panel melakukan beberapa hal secara berbeda dari Debian dan Ubuntu:
 
-- Nginx 1.30.7 berasal dari repositori nginx.org dan dikunci dengan `dnf versionlock`, sehingga `dnf upgrade` tidak menyentuhnya.
+- Nginx 1.30.9 berasal dari repositori nginx.org dan dikunci dengan `dnf versionlock`, sehingga `dnf upgrade` tidak menyentuhnya.
 - PHP 7.4 dan yang lebih baru berasal dari repositori Remi (memerlukan EPEL, yang diaktifkan oleh installer). PHP 7.0 hingga 7.3 dan modul ModSecurity dibangun oleh proyek dan diperiksa dengan SHA-256.
 - MariaDB berasal dari rpm.mariadb.org dan MySQL dari repo.mysql.com. Versi 10 hanya memiliki MySQL 8.4, karena repo.mysql.com tidak menerbitkan MySQL 8.0 untuknya.
 - **SELinux tetap aktif.** Panel melabeli folder situs web, log, socket PHP-FPM, dan port miliknya sendiri, sehingga tidak perlu mematikan SELinux.

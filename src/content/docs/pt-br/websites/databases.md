@@ -3,6 +3,11 @@ title: Bancos de dados
 description: Crie e exclua bancos de dados, altere senhas de bancos de dados e abra o phpMyAdmin ou o Adminer.
 ---
 
+## Suporte e limites de 1.5.0
+
+- SQLite opcional, sem daemon. Instale em Serviços; no perfil completo, Site → Bancos de dados cria, exclui e gerencia arquivos privados fora da raiz web. Editar linhas/tabelas, importar/exportar JSON, CSV e SQL INSERT literal (100 linhas / 64 KiB por importação, exportação paginada). Sem SQL arbitrário ou dump completo; use backups assinados para recuperação integral.
+- Backups incluem snapshots SQLite consistentes com WAL; restauração não sobrescreve ID existente. No Alpine, DNS Agent usa OpenRC separado; DNS autoritativo requer TCP e UDP 53.
+
 A aba **Bancos de dados** gerencia os bancos de dados de um site. Cada banco de dados tem seu próprio usuário, que acessa somente esse banco.
 
 ## Lista

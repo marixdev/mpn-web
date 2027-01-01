@@ -3,6 +3,11 @@ title: Mga Database
 description: Gumawa at magtanggal ng mga database, baguhin ang mga password ng database, at buksan ang phpMyAdmin o Adminer.
 ---
 
+## Suporta at limitasyon ng 1.5.0
+
+- Opsyonal ang SQLite, walang daemon. I-install sa Services; sa full profile, Website → Databases ay lumilikha, nagtatanggal at namamahala ng private files sa labas ng web root. Edit rows/tables, import/export JSON, CSV at literal SQL INSERT (100 row / 64 KiB bawat import, paginated export). Walang arbitrary SQL o full dump; signed backup para sa buong recovery.
+- May consistent WAL-aware SQLite snapshot ang backup; hindi ino-overwrite ang umiiral na ID sa restore. Sa Alpine, hiwalay na OpenRC service ang DNS Agent; kailangan ng TCP at UDP 53 ang authoritative DNS.
+
 Pinamamahalaan ng tab na **Databases** ang mga database ng isang website. Bawat database ay may sariling user, na maaari lamang mag-access sa database na iyon.
 
 ## Listahan

@@ -20,7 +20,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 <ul class="lp-facts">
 	<li><strong>파일 1개</strong><span>단일 실행 파일</span></li>
-	<li><strong>1 GB</strong><span>최소 RAM</span></li>
+	<li><strong>256 MiB</strong><span>최소 RAM</span></li>
 	<li><strong>명령어 1개</strong><span>설치용</span></li>
 	<li><strong>x86_64 / arm64</strong><span>지원 CPU</span></li>
 </ul>
@@ -199,6 +199,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -206,7 +207,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<h3>서버</h3>
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 또는 arm64</li>
-				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>RAM 1 GB 이상</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>RAM 256 MiB 이상</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Root 권한</li>
 			</ul>
 		</div>
@@ -225,3 +226,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
+
+## 1.5.0 지원 및 제한
+
+- 최소 RAM 256 MiB, 512 MiB 권장. 256 MiB에서는 정적 사이트, 리버스 프록시, PHP, SQLite CLI를 제공하며 DB 관리, 무거운 서비스와 백그라운드 앱은 숨깁니다. 128 MiB는 공식 지원하지 않습니다.
+- Alpine Linux 3.25(amd64/arm64)는 OpenRC 및 musl 네이티브 패키지를 사용합니다. 패널 HTTPS 2610 고정, 웹 공개(80/443)는 선택, SSH/SFTP는 별도입니다. Alpine에는 MySQL과 PageSpeed가 없으며 전체 프로필에서 MariaDB, PostgreSQL, Valkey(Redis 프로토콜)를 제공합니다.
+

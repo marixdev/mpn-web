@@ -3,6 +3,10 @@ title: Mga Backup
 description: Gabi-gabing at manual na mga backup, ilang kopya ang itinatago, pag-restore, at pagkopya ng mga backup palabas ng server papunta sa Google Drive, S3, B2, SFTP at 50 pang storage provider.
 ---
 
+## Suporta at limitasyon ng 1.5.0
+
+- May consistent WAL-aware SQLite snapshot ang backup; hindi ino-overwrite ang umiiral na ID sa restore. Sa Alpine, hiwalay na OpenRC service ang DNS Agent; kailangan ng TCP at UDP 53 ang authoritative DNS.
+
 Pinamamahalaan ng tab na **Mga Backup** ang mga backup ng mga file at database ng isang website.
 
 ## Mga awtomatikong backup

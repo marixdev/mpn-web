@@ -3,7 +3,12 @@ title: 简介
 description: "Mini Panel 是一款单文件的轻量级 VPS 控制面板，用 Go 编写，可管理网站、数据库、邮件、SSL 和备份。"
 ---
 
-Mini Panel（`mpn`）是一个用 Go 编写的网站服务器管理面板，以单个二进制文件发布。它专为低配 VPS 设计（最低 1 GB 内存），无需容器，也无需另行安装 Go 运行环境。
+## 1.5.0 支持范围和限制
+
+- 最低 RAM 256 MiB，建议 512 MiB。256 MiB 配置提供静态站、反向代理、PHP 和 SQLite CLI；隐藏数据库管理、重型服务及后台应用。128 MiB 不在正式支持范围。
+- Alpine Linux 3.25（amd64/arm64）使用 OpenRC 和原生 musl 软件包。面板 HTTPS 固定 2610；网站公开访问（80/443）需选择开启，SSH/SFTP 独立。Alpine 不提供 MySQL 和 PageSpeed；完整配置可用 MariaDB、PostgreSQL 和 Valkey（Redis 协议）。
+
+Mini Panel（`mpn`）是一个用 Go 编写的网站服务器管理面板，以单个二进制文件发布。它专为低配 VPS 设计（最低 256 MiB 内存），无需容器，也无需另行安装 Go 运行环境。
 
 ## Mini Panel 管理的内容
 
@@ -21,7 +26,7 @@ Mini Panel（`mpn`）是一个用 Go 编写的网站服务器管理面板，以�
 
 Mini Panel 面向自己管理一台或几台小型 VPS 的用户，让您无需为每项操作输入命令，就能在上面运行网站、数据库和邮箱。面板负责日常重复的工作：创建网站、签发 SSL 证书、备份、开放防火墙端口和查看日志。
 
-Mini Panel 注重降低资源占用，面板本身无需 MySQL 或 PHP。安装要求 VPS 至少配备 1 GB 内存，实际所需内存取决于运行的网站和服务。
+Mini Panel 注重降低资源占用，面板本身无需 MySQL 或 PHP。安装要求 VPS 至少配备 256 MiB 内存，实际所需内存取决于运行的网站和服务。
 
 ## 架构概览
 

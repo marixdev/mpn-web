@@ -3,6 +3,10 @@ title: DNS lokal
 description: Kelola zona DNS otoritatif dengan BIND9 dan sambungkan VPS sekunder.
 ---
 
+## Dukungan dan batasan 1.5.0
+
+- Cadangan mencakup snapshot SQLite konsisten dengan WAL; pemulihan tidak menimpa ID yang ada. Di Alpine, DNS Agent memakai OpenRC terpisah; DNS otoritatif perlu TCP dan UDP 53.
+
 DNS lokal tersedia mulai Mini Panel **1.4.0** dan dinonaktifkan secara default. Sebagai administrator, buka **DNS → Local DNS** untuk menjalankan DNS otoritatif dengan BIND9 pada VPS Anda. Untuk zona yang tetap dihosting Cloudflare, gunakan **DNS → Cloudflare**. [Cloudflare DNS](/id/tools/cloudflare-dns/).
 
 ## Konfigurasi server primer

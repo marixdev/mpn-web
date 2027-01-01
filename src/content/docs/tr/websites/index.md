@@ -3,6 +3,12 @@ title: Web siteleri genel bakış
 description: Web sitelerinizi görüntüleyin ve Mini Panel'in hangi site türlerini desteklediğini öğrenin.
 ---
 
+## 1.5.0 desteği ve sınırları
+
+- En az 256 MiB RAM; 512 MiB önerilir. 256 MiB'de statik site, ters proxy, PHP ve SQLite CLI vardır; veritabanı yönetimi, ağır hizmetler ve arka plan uygulamaları gizlenir. 128 MiB resmen desteklenmez.
+- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) isteğe bağlı, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 ve Node.js 18/20/22/24/26; eski sürümler yalnız uyumluluk için. Site Genel Bakış → PHP uzantıları: site bazında aç/kapat; uyumlu ionCube hazırlanır ve etkinleştirilene kadar kapalıdır. Yerleşik veya kullanılamayan modüller değiştirilemez.
+
 Panelin ana sayfası **Web Siteleri** sayfasıdır — sunucuda şu anda çalışan tüm web sitelerini listeler.
 
 ![Çalışan tek bir PHP web sitesi (demo-com) bulunan web siteleri listesi sayfası](../../../../assets/screenshots/tr/websites.png)

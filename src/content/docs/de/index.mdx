@@ -20,7 +20,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 <ul class="lp-facts">
 	<li><strong>1 Datei</strong><span>Einzelne ausführbare Datei</span></li>
-	<li><strong>1 GB</strong><span>Minimaler RAM</span></li>
+	<li><strong>256 MiB</strong><span>Minimaler RAM</span></li>
 	<li><strong>1 Befehl</strong><span>Zur Installation</span></li>
 	<li><strong>x86_64 / arm64</strong><span>Unterstützte CPUs</span></li>
 </ul>
@@ -199,6 +199,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -206,7 +207,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<h3>Server</h3>
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 oder arm64</li>
-				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1 GB RAM oder mehr</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>256 MiB RAM oder mehr</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Root-Zugriff</li>
 			</ul>
 		</div>
@@ -225,3 +226,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
+
+## Unterstützung und Grenzen in 1.5.0
+
+- Mindestens 256 MiB RAM; 512 MiB empfohlen. Bei 256 MiB: statische Websites, Reverse-Proxy, PHP und SQLite-CLI; Datenbankverwaltung, schwere Dienste und Hintergrund-Apps sind ausgeblendet. 128 MiB werden nicht offiziell unterstützt.
+- Alpine Linux 3.25 (amd64/arm64) nutzt OpenRC und musl-Pakete. HTTPS-Panel fest auf 2610; öffentliche Websites (80/443) optional, SSH/SFTP separat. MySQL und PageSpeed fehlen auf Alpine; MariaDB, PostgreSQL und Valkey (Redis-Protokoll) stehen im vollständigen Profil bereit.
+

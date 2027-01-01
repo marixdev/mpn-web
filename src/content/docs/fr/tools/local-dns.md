@@ -3,6 +3,10 @@ title: DNS local
 description: Gérez des zones DNS faisant autorité avec BIND9 et associez un VPS secondaire.
 ---
 
+## Support et limites de 1.5.0
+
+- Sauvegardes avec instantanés SQLite cohérents via WAL ; restauration sans écraser un ID existant. Sur Alpine, agent DNS séparé sous OpenRC ; DNS autoritatif exige TCP et UDP 53.
+
 Le DNS local est disponible depuis Mini Panel **1.4.0** et désactivé par défaut. En tant qu’administrateur, ouvrez **DNS → Local DNS** pour fournir un DNS faisant autorité avec BIND9 sur votre VPS. Pour les zones restant hébergées sur Cloudflare, utilisez **DNS → Cloudflare**. [Cloudflare DNS](/fr/tools/cloudflare-dns/).
 
 ## Configurer le serveur primaire

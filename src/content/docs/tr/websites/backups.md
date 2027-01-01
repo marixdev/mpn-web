@@ -3,6 +3,10 @@ title: Yedekler
 description: Gecelik ve manuel yedekler, kaç kopyanın saklandığı, geri yükleme ve yedekleri sunucudan Google Drive, S3, B2, SFTP ve 50 diğer depolama sağlayıcısına kopyalama.
 ---
 
+## 1.5.0 desteği ve sınırları
+
+- Yedekler WAL ile tutarlı SQLite anlık görüntüleri içerir; mevcut ID üzerine yazılmaz. Alpine DNS Agent ayrı OpenRC hizmetidir; yetkili DNS TCP ve UDP 53 gerektirir.
+
 **Yedekler** sekmesi, bir web sitesinin dosyalarının ve veritabanlarının yedeklerini yönetir.
 
 ## Otomatik yedekler

@@ -3,7 +3,12 @@ title: Einführung
 description: "Was Mini Panel ist: ein leichtgewichtiges VPS-Control-Panel in einer einzigen Go-Binärdatei für Websites, Datenbanken, E-Mail, SSL und Backups."
 ---
 
-Mini Panel (`mpn`) ist ein in Go geschriebenes Admin-Panel für Webserver, das als einzelne Binärdatei ausgeliefert wird. Es wurde für VPS-Maschinen mit geringen Ressourcen entwickelt (ab 1 GB RAM) und benötigt weder Container noch eine separate Go-Laufzeitumgebung.
+## Unterstützung und Grenzen in 1.5.0
+
+- Mindestens 256 MiB RAM; 512 MiB empfohlen. Bei 256 MiB: statische Websites, Reverse-Proxy, PHP und SQLite-CLI; Datenbankverwaltung, schwere Dienste und Hintergrund-Apps sind ausgeblendet. 128 MiB werden nicht offiziell unterstützt.
+- Alpine Linux 3.25 (amd64/arm64) nutzt OpenRC und musl-Pakete. HTTPS-Panel fest auf 2610; öffentliche Websites (80/443) optional, SSH/SFTP separat. MySQL und PageSpeed fehlen auf Alpine; MariaDB, PostgreSQL und Valkey (Redis-Protokoll) stehen im vollständigen Profil bereit.
+
+Mini Panel (`mpn`) ist ein in Go geschriebenes Admin-Panel für Webserver, das als einzelne Binärdatei ausgeliefert wird. Es wurde für VPS-Maschinen mit geringen Ressourcen entwickelt (ab 256 MiB RAM) und benötigt weder Container noch eine separate Go-Laufzeitumgebung.
 
 ## Was Mini Panel verwaltet
 
@@ -21,7 +26,7 @@ Mini Panel (`mpn`) ist ein in Go geschriebenes Admin-Panel für Webserver, das a
 
 Mini Panel richtet sich an Personen, die selbst einen oder einige kleine VPS betreiben und darauf Websites, Datenbanken und E-Mail hosten möchten, ohne für jede Aufgabe Befehle eintippen zu müssen. Das Panel übernimmt die alltägliche Arbeit: Websites anlegen, SSL-Zertifikate ausstellen, Backups, Firewall-Ports öffnen und Logs lesen.
 
-Mini Panel ist darauf ausgelegt, wenig Arbeitsspeicher zu verbrauchen. Das Panel selbst benötigt weder MySQL noch PHP. Für die Installation ist ein VPS mit mindestens 1 GB RAM erforderlich. Der tatsächliche Speicherbedarf hängt von den Websites und Diensten ab, die Sie betreiben.
+Mini Panel ist darauf ausgelegt, wenig Arbeitsspeicher zu verbrauchen. Das Panel selbst benötigt weder MySQL noch PHP. Für die Installation ist ein VPS mit mindestens 256 MiB RAM erforderlich. Der tatsächliche Speicherbedarf hängt von den Websites und Diensten ab, die Sie betreiben.
 
 ## Architekturübersicht
 

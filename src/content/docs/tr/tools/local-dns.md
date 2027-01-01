@@ -3,6 +3,10 @@ title: Yerel DNS
 description: BIND9 ile yetkili DNS bölgelerini yönetin ve ikincil VPS bağlayın.
 ---
 
+## 1.5.0 desteği ve sınırları
+
+- Yedekler WAL ile tutarlı SQLite anlık görüntüleri içerir; mevcut ID üzerine yazılmaz. Alpine DNS Agent ayrı OpenRC hizmetidir; yetkili DNS TCP ve UDP 53 gerektirir.
+
 Yerel DNS, Mini Panel **1.4.0** sürümünden itibaren kullanılabilir ve varsayılan olarak kapalıdır. Yönetici olarak **DNS → Local DNS** bölümünü açıp VPS’nizde BIND9 ile yetkili DNS hizmeti sunabilirsiniz. Cloudflare’da barındırılmaya devam eden bölgeler için **DNS → Cloudflare** bölümünü kullanın. [Cloudflare DNS](/tr/tools/cloudflare-dns/).
 
 ## Birincil sunucuyu yapılandırma

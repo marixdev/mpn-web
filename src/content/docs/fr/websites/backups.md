@@ -3,6 +3,10 @@ title: Sauvegardes
 description: Sauvegardes nocturnes et manuelles, nombre de copies conservées, restauration, et copie des sauvegardes hors du serveur vers Google Drive, S3, B2, SFTP et 50 autres fournisseurs de stockage.
 ---
 
+## Support et limites de 1.5.0
+
+- Sauvegardes avec instantanés SQLite cohérents via WAL ; restauration sans écraser un ID existant. Sur Alpine, agent DNS séparé sous OpenRC ; DNS autoritatif exige TCP et UDP 53.
+
 L'onglet **Sauvegardes** gère les sauvegardes des fichiers et des bases de données d'un site web.
 
 ## Sauvegardes automatiques

@@ -3,6 +3,10 @@ title: DNS ในเครื่อง
 description: จัดการโซน DNS แบบ authoritative ด้วย BIND9 และเชื่อม VPS รอง
 ---
 
+## การรองรับและข้อจำกัดของ 1.5.0
+
+- สำรองข้อมูลรวม snapshot SQLite ที่สอดคล้องกับ WAL การกู้คืนไม่เขียนทับ ID เดิม DNS Agent บน Alpine เป็นบริการ OpenRC แยกต่างหาก DNS authoritative ต้องใช้ TCP และ UDP 53
+
 DNS ในเครื่องมีตั้งแต่ Mini Panel **1.4.0** และปิดไว้ตามค่าเริ่มต้น เข้าสู่ระบบในฐานะผู้ดูแลแล้วเปิด **DNS → Local DNS** เพื่อให้บริการ DNS แบบ authoritative ด้วย BIND9 บน VPS ของคุณ สำหรับโซนที่ยังใช้ Cloudflare ให้ใช้ **DNS → Cloudflare** [Cloudflare DNS](/th/tools/cloudflare-dns/).
 
 ## ตั้งค่าเซิร์ฟเวอร์หลัก

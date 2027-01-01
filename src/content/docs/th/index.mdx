@@ -20,7 +20,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 <ul class="lp-facts">
 	<li><strong>1 ไฟล์</strong><span>ไฟล์ปฏิบัติการเดียว</span></li>
-	<li><strong>1 GB</strong><span>RAM ขั้นต่ำ</span></li>
+	<li><strong>256 MiB</strong><span>RAM ขั้นต่ำ</span></li>
 	<li><strong>1 คำสั่ง</strong><span>เพื่อติดตั้ง</span></li>
 	<li><strong>x86_64 / arm64</strong><span>CPU ที่รองรับ</span></li>
 </ul>
@@ -199,6 +199,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -206,7 +207,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<h3>เซิร์ฟเวอร์</h3>
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 หรือ arm64</li>
-				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>RAM 1 GB ขึ้นไป</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>RAM 256 MiB ขึ้นไป</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>สิทธิ์ root</li>
 			</ul>
 		</div>
@@ -225,3 +226,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
+
+## การรองรับและข้อจำกัดของ 1.5.0
+
+- RAM ขั้นต่ำ 256 MiB แนะนำ 512 MiB ที่ 256 MiB รองรับเว็บสแตติก reverse proxy PHP และ SQLite CLI ไม่แสดงการจัดการฐานข้อมูล บริการหนัก และแอปเบื้องหลัง 128 MiB ไม่รองรับอย่างเป็นทางการ
+- Alpine Linux 3.25 (amd64/arm64) ใช้ OpenRC และแพ็กเกจ musl โดยกำเนิด HTTPS ของแผงคงที่พอร์ต 2610 การเผยแพร่เว็บ (80/443) เป็นตัวเลือก SSH/SFTP แยกต่างหาก ไม่มี MySQL และ PageSpeed บน Alpine; MariaDB, PostgreSQL และ Valkey (โปรโตคอล Redis) มีในโปรไฟล์เต็ม
+

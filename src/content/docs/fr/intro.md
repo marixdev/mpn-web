@@ -3,7 +3,12 @@ title: Introduction
 description: "Qu'est-ce que Mini Panel : un panneau de contrôle VPS léger, dans un seul binaire Go, pour les sites web, les bases de données, les e-mails, le SSL et les sauvegardes."
 ---
 
-Mini Panel (`mpn`) est un panneau d'administration de serveur web écrit en Go et livré sous la forme d'un seul binaire. Il est conçu pour les VPS aux ressources limitées (à partir de 1 Go de RAM), sans conteneurs ni environnement d'exécution Go séparé.
+## Support et limites de 1.5.0
+
+- 256 Mio de RAM au minimum ; 512 Mio recommandés. À 256 Mio, sites statiques, proxy inverse, PHP et CLI SQLite ; gestion des bases, services lourds et applications en arrière-plan masqués. 128 Mio non pris en charge officiellement.
+- Alpine Linux 3.25 (amd64/arm64) utilise OpenRC et des paquets musl natifs. HTTPS du panneau sur 2610 fixe ; publication web (80/443) facultative, SSH/SFTP distinct. MySQL et PageSpeed absents sur Alpine ; MariaDB, PostgreSQL et Valkey (protocole Redis) sur le profil complet.
+
+Mini Panel (`mpn`) est un panneau d'administration de serveur web écrit en Go et livré sous la forme d'un seul binaire. Il est conçu pour les VPS aux ressources limitées (à partir de 256 MiB de RAM), sans conteneurs ni environnement d'exécution Go séparé.
 
 ## Ce que Mini Panel gère
 
@@ -21,7 +26,7 @@ Mini Panel (`mpn`) est un panneau d'administration de serveur web écrit en Go e
 
 Mini Panel s'adresse aux personnes qui gèrent elles-mêmes un ou quelques petits VPS et veulent y héberger des sites web, des bases de données et des e-mails sans taper de commandes pour chaque tâche. Le panneau prend en charge le travail courant : création de sites web, émission de certificats SSL, sauvegardes, ouverture de ports du pare-feu et lecture des journaux.
 
-Mini Panel est conçu pour consommer peu de mémoire. Le panneau lui-même n'a besoin ni de MySQL ni de PHP. L'installation nécessite un VPS avec au moins 1 Go de RAM. Les besoins réels en mémoire dépendent des sites web et des services que vous exécutez.
+Mini Panel est conçu pour consommer peu de mémoire. Le panneau lui-même n'a besoin ni de MySQL ni de PHP. L'installation nécessite un VPS avec au moins 256 MiB de RAM. Les besoins réels en mémoire dépendent des sites web et des services que vous exécutez.
 
 ## Aperçu de l'architecture
 

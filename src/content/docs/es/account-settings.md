@@ -3,6 +3,10 @@ title: Configuración de la cuenta
 description: Cambia la contraseña de administrador y activa la autenticación de dos factores (2FA).
 ---
 
+## Soporte y límites de 1.5.0
+
+- Ajustes de cuenta: TOTP solo para acceso o acciones sensibles elegidas, modificables. Los roles delegados no se reutilizan tras recrear un sitio. Configuración nginx sin procesar solo para administradores globales. Los tickets del navegador de BD son limitados y caducan.
+
 ![The account settings page](../../../assets/screenshots/es/settings.png)
 
 Abre el menú **Account** en la parte superior y elige **Settings**. Esta página gestiona la contraseña de la cuenta de administrador y la autenticación de dos factores.

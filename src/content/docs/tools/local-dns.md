@@ -3,6 +3,10 @@ title: Local DNS
 description: Serve authoritative DNS zones from Mini Panel and pair a secondary DNS Agent.
 ---
 
+## 1.5.0 support and limits
+
+- Backups include consistent WAL-aware SQLite snapshots; restore is verified and does not replace an existing SQLite ID. On Alpine, the DNS Agent is a separate OpenRC service; authoritative DNS requires TCP and UDP 53.
+
 Local DNS is available from Mini Panel **1.4.0** and starts disabled. Open **DNS → Local DNS** as an administrator to run authoritative BIND9 from your VPS. To manage zones that remain hosted by Cloudflare, use [DNS → Cloudflare](/tools/cloudflare-dns/).
 
 ## Configure the primary

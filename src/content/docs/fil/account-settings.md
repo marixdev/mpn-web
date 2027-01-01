@@ -3,6 +3,10 @@ title: Mga setting ng account
 description: Palitan ang password ng admin at i-on ang two-factor authentication (2FA).
 ---
 
+## Suporta at limitasyon ng 1.5.0
+
+- Account settings: TOTP sa login lamang o piling sensitibong aksyon, mababago sa kalaunan. Hindi muling nalalapat ang delegated role sa recreated site. Raw nginx config para lamang sa global admin. Limitado at nag-e-expire ang DB browser ticket.
+
 ![The account settings page](../../../assets/screenshots/fil/settings.png)
 
 Buksan ang menu na **Account** sa itaas at piliin ang **Settings**. Dito pinamamahalaan ang password at two-factor authentication ng admin account.

@@ -3,6 +3,10 @@ title: Sao lưu
 description: Sao lưu hằng đêm và sao lưu ngay, chọn số bản giữ lại, khôi phục, và chép bản sao lưu ra Google Drive, S3, B2, SFTP cùng hơn 50 nơi lưu trữ khác.
 ---
 
+## Hỗ trợ và giới hạn của 1.5.0
+
+- Sao lưu bao gồm snapshot SQLite nhất quán với WAL; khôi phục được kiểm tra và không ghi đè ID SQLite đã có. Trên Alpine, DNS Agent chạy OpenRC riêng; DNS có thẩm quyền cần TCP và UDP 53.
+
 Tab **Sao lưu** quản lý bản sao lưu tệp và cơ sở dữ liệu của website.
 
 ## Sao lưu tự động

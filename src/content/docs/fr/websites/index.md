@@ -3,6 +3,12 @@ title: Aperçu des sites web
 description: Consultez vos sites web et découvrez les types de sites pris en charge par Mini Panel.
 ---
 
+## Support et limites de 1.5.0
+
+- 256 Mio de RAM au minimum ; 512 Mio recommandés. À 256 Mio, sites statiques, proxy inverse, PHP et CLI SQLite ; gestion des bases, services lourds et applications en arrière-plan masqués. 128 Mio non pris en charge officiellement.
+- Alpine Linux 3.25 (amd64/arm64) utilise OpenRC et des paquets musl natifs. HTTPS du panneau sur 2610 fixe ; publication web (80/443) facultative, SSH/SFTP distinct. MySQL et PageSpeed absents sur Alpine ; MariaDB, PostgreSQL et Valkey (protocole Redis) sur le profil complet.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 et Node.js 18/20/22/24/26 ; anciennes versions pour compatibilité uniquement. Vue d’ensemble → extensions PHP : réglages par site ; ionCube préparé si compatible, désactivé jusqu’à activation. Modules intégrés ou indisponibles non commutables.
+
 La page **Sites web** est la page principale du panneau : elle liste tous les sites web actuellement en cours d'exécution sur le serveur.
 
 ![Page de liste des sites web avec un site PHP en cours d'exécution, demo-com](../../../../assets/screenshots/fr/websites.png)

@@ -3,6 +3,10 @@ title: Copias de seguridad
 description: Copias de seguridad nocturnas y manuales, cuántas copias se conservan, cómo restaurarlas y cómo copiarlas fuera del servidor a Google Drive, S3, B2, SFTP y otros 50 proveedores de almacenamiento.
 ---
 
+## Soporte y límites de 1.5.0
+
+- Copias con instantáneas SQLite coherentes con WAL; restauración sin sobrescribir un ID existente. En Alpine, el agente DNS usa OpenRC por separado; DNS autoritativo necesita TCP y UDP 53.
+
 La pestaña **Backups** gestiona las copias de seguridad de los archivos y las bases de datos de un sitio web.
 
 ## Copias automáticas

@@ -3,6 +3,10 @@ title: ローカル DNS
 description: BIND9 で権威 DNS ゾーンを管理し、セカンダリ VPS を登録します。
 ---
 
+## 1.5.0 の対応範囲と制限
+
+- バックアップは WAL に対応した一貫性のある SQLite スナップショットを含み、既存 ID を上書きせず復元。Alpine の DNS Agent は独立した OpenRC サービス。権威 DNS は TCP/UDP 53 が必要。
+
 ローカル DNS は Mini Panel **1.4.0** 以降で利用でき、初期状態では無効です。管理者として **DNS → Local DNS** を開くと、VPS 上の BIND9 で権威 DNS を提供できます。Cloudflare で引き続きホストするゾーンは **DNS → Cloudflare** を使用します。 [Cloudflare DNS](/ja/tools/cloudflare-dns/).
 
 ## プライマリサーバーの設定

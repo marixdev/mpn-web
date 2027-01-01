@@ -3,6 +3,11 @@ title: 数据库
 description: 创建、修改密码和删除数据库，并打开 phpMyAdmin 或 Adminer。
 ---
 
+## 1.5.0 支持范围和限制
+
+- SQLite 可选，无守护进程。在服务中安装；完整配置下，网站 → 数据库可创建、删除和管理 Web 根目录之外的私有文件。编辑行/表，导入/导出 JSON、CSV 及字面值 SQL INSERT（每次导入 100 行 / 64 KiB，分页导出）。不执行任意 SQL 或还原完整 dump；完整恢复请使用签名备份。
+- 备份包含 WAL 一致的 SQLite 快照；恢复不覆盖现有 ID。Alpine 的 DNS Agent 独立运行于 OpenRC；权威 DNS 需要 TCP/UDP 53。
+
 **数据库**标签页用于管理网站的数据库。每个数据库都有自己的用户，该用户只能访问该数据库。
 
 ## 列表

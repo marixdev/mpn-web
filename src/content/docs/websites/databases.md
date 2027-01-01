@@ -3,6 +3,11 @@ title: Databases
 description: Create and delete databases, change database passwords, and open phpMyAdmin or Adminer.
 ---
 
+## 1.5.0 support and limits
+
+- SQLite is optional and has no daemon. Install SQLite in Services; on the full profile, Websites → Databases can create, delete and manage site-owned files outside the public web root. The native manager edits rows and tables, imports/exports JSON, CSV and literal INSERT SQL (100 rows / 64 KiB per import; paginated export). SQL cannot run arbitrary commands or restore a complete dump. Use signed backups for full database recovery.
+- Backups include consistent WAL-aware SQLite snapshots; restore is verified and does not replace an existing SQLite ID. On Alpine, the DNS Agent is a separate OpenRC service; authoritative DNS requires TCP and UDP 53.
+
 The **Databases** tab manages a website's databases. Each database has its own user, which can access only that database.
 
 ## List

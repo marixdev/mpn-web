@@ -3,6 +3,11 @@ title: Datenbanken
 description: Datenbanken erstellen und löschen, Datenbankpasswörter ändern und phpMyAdmin oder Adminer öffnen.
 ---
 
+## Unterstützung und Grenzen in 1.5.0
+
+- SQLite optional, ohne Daemon. Unter Dienste installieren; im vollständigen Profil unter Website → Datenbanken private Dateien außerhalb des Webroots erstellen, löschen und verwalten. Zeilen/Tabellen bearbeiten und JSON, CSV sowie SQL-Literal-INSERT importieren/exportieren (100 Zeilen / 64 KiB pro Import, seitenweise Export). Kein beliebiges SQL oder vollständiger Dump; signierte Backups für vollständige Wiederherstellung.
+- Backups enthalten konsistente WAL-fähige SQLite-Snapshots; Wiederherstellung überschreibt keine bestehende ID. Auf Alpine läuft der DNS-Agent separat mit OpenRC; autoritatives DNS benötigt TCP und UDP 53.
+
 Auf dem Tab **Datenbanken** verwalten Sie die Datenbanken einer Website. Jede Datenbank hat einen eigenen Benutzer, der nur auf diese Datenbank zugreifen kann.
 
 ## Liste

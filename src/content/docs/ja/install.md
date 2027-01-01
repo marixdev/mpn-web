@@ -3,10 +3,16 @@ title: インストール
 description: "Debian、Ubuntu、AlmaLinux、Rocky Linux の VPS に Mini Panel をワンコマンドでインストールし、その場でアップデートします。"
 ---
 
+## 1.5.0 の対応範囲と制限
+
+- RAM 最小 256 MiB、512 MiB 推奨。256 MiB では静的サイト、リバースプロキシ、PHP、SQLite CLI を利用でき、DB 管理や重いサービス、バックグラウンドアプリは非表示。128 MiB は正式サポート外。
+- Alpine Linux 3.25（amd64/arm64）は OpenRC と musl ネイティブパッケージを使用。パネル HTTPS は 2610 固定、Web 公開（80/443）は任意、SSH/SFTP は別設定。Alpine では MySQL と PageSpeed は非対応。完全プロファイルで MariaDB、PostgreSQL、Valkey（Redis プロトコル）を利用可能。
+- 全 OS 系統で Nginx 1.30.9。PageSpeed は Debian/Ubuntu と EL、ModSecurity は任意。SELinux enforcing を維持。
+
 ## 要件
 
-- Debian 12/13、Ubuntu 22.04/24.04/26.04、または AlmaLinux、Rocky Linux、CentOS Stream 9/10 を実行している VPS。アーキテクチャは x86_64 または arm64 (aarch64)。
-- 1 GB 以上の RAM。
+- Debian 12/13、Ubuntu 22.04/24.04/26.04、または AlmaLinux、Rocky Linux、CentOS Stream 9/10 を実行している VPS。アーキテクチャは x86_64 または arm64 (aarch64)。 Alpine Linux 3.25 (OpenRC, amd64/arm64).
+- 256 MiB 以上の RAM。
 - root アクセス (または `sudo`)。
 - パブリック IP アドレス。ドメイン名は任意で、後から追加できます。
 
@@ -22,13 +28,13 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 
 1. オペレーティングシステムとアーキテクチャを確認し、サポート対象外であれば停止します。
 2. [最新の GitHub リリース](https://github.com/marixdev/mini-panel/releases/latest)から `mpn` プログラムをダウンロードして検証します。`SHA256SUMS` は、リリースキーで minisign 署名が検証された場合にのみ信頼されます (`openssl` を使用し、追加のものはダウンロードしません)。そのうえで、プログラムが SHA-256 と一致する必要があります。署名がない、または誤っている場合や不一致の場合、インストーラーは停止し、何もインストールしません。
-3. pagespeed モジュール付きの Nginx 1.30.7 (nginx.org のバージョン固定版) をインストールします。この Nginx 専用にビルドされた ModSecurity モジュールは、RAM を多く使用するため、[Security](/security/) タブで Web アプリケーションファイアウォールを有効にしたときにのみインストールされます。
+3. 全 OS 系統で Nginx 1.30.9。PageSpeed は Debian/Ubuntu と EL、ModSecurity は任意。SELinux enforcing を維持。
 4. パネルを 2 つのサービスとしてインストールします。`mpn-web` (非特権で、Nginx のみが開ける Unix ソケットでのみ待ち受け) と `mpn-root` (特権ヘルパー) です。自己署名 TLS 証明書を使用するため、パネルは最初から HTTPS で提供されます。
 5. 手順と **セットアップリンク** を表示します。形式は `https://<your-ip>:2610/setup?t=…` です。このリンクには、管理者アカウントを作成するための一度限りのキーが含まれています。
 
 インストールには、ネットワーク速度に応じて数分かかります。
 
-インストーラーは PHP、Node.js、データベースを**インストールしません**。サインイン後、[Services](/services/) ページで、ウェブサイトに必要なものを選択してください。PHP 7.0〜8.5、Node.js 18〜24、MariaDB または MySQL、phpMyAdmin が利用できます。
+インストーラーは SHA256SUMS の minisign 署名とチェックサムを検証します。PHP、Node.js、DB は任意です。 PHP 5.6、7.0–7.4、8.0–8.5、Node.js 18/20/22/24/26。旧版は互換性用。サイト概要 → PHP 拡張でサイト別に切替。互換性がある ionCube は準備され、有効化するまで無効。組み込み・未対応モジュールは切替不可。
 
 <span id="installation-statistics"></span>
 
@@ -49,7 +55,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 | 変数 | 意味 |
 |---|---|
 | `MPN_VERSION` | `1.0.0` など、固定のリリースをインストールします。デフォルトは最新リリースです。 |
-| `MPN_PANEL_PORT` | パネルの HTTPS ポート。デフォルトは `2610` です。 |
+| `MPN_PANEL_PORT` | パネルの HTTPS ポート。デフォルトは `2610` です。 Alpine: 2610. |
 
 例:
 
@@ -77,7 +83,7 @@ minisign -Vm SHA256SUMS -P RWR/zqnM9qPM+hqG8NyZykVj+a3YkFsV4sFO2zhtHGAcaTPA145/b
 
 これらのシステムでは、Mini Panel は Debian や Ubuntu といくつか異なる動作をします。
 
-- Nginx 1.30.7 は nginx.org リポジトリから取得され、`dnf versionlock` でロックされるため、`dnf upgrade` では変更されません。
+- Nginx 1.30.9 は nginx.org リポジトリから取得され、`dnf versionlock` でロックされるため、`dnf upgrade` では変更されません。
 - PHP 7.4 以降は Remi リポジトリから取得されます (EPEL が必要で、インストーラーが有効にします)。PHP 7.0〜7.3 と ModSecurity モジュールはプロジェクトによってビルドされ、SHA-256 で検証されます。
 - MariaDB は rpm.mariadb.org から、MySQL は repo.mysql.com から取得されます。バージョン 10 では、repo.mysql.com が MySQL 8.0 を提供していないため、MySQL 8.4 のみとなります。
 - **SELinux は有効のままです。** パネルはウェブサイトのフォルダ、ログ、PHP-FPM ソケット、自身のポートにラベルを付けるため、SELinux を無効にする必要はありません。

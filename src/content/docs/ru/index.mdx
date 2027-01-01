@@ -20,7 +20,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 <ul class="lp-facts">
 	<li><strong>1 файл</strong><span>Единый исполняемый файл</span></li>
-	<li><strong>1 ГБ</strong><span>Минимум ОЗУ</span></li>
+	<li><strong>256 МиБ</strong><span>Минимум ОЗУ</span></li>
 	<li><strong>1 команда</strong><span>Для установки</span></li>
 	<li><strong>x86_64 / arm64</strong><span>Поддерживаемые процессоры</span></li>
 </ul>
@@ -199,6 +199,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Debian 12 / 13</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ubuntu 22.04 / 24.04 / 26.04</li>
+				<li>Alpine Linux 3.25 (OpenRC)</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>AlmaLinux / Rocky Linux / CentOS Stream 9 / 10</li>
 			</ul>
 		</div>
@@ -206,7 +207,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 			<h3>Сервер</h3>
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>x86_64 или arm64</li>
-				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1 ГБ ОЗУ или больше</li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>256 МиБ ОЗУ или больше</li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Доступ root</li>
 			</ul>
 		</div>
@@ -225,3 +226,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 </section>
 
 </div>
+
+## Поддержка и ограничения 1.5.0
+
+- Минимум 256 МиБ ОЗУ, рекомендуется 512 МиБ. При 256 МиБ доступны статика, обратный прокси, PHP и CLI SQLite; управление БД, тяжёлые службы и фоновые приложения скрыты. 128 МиБ официально не поддерживается.
+- Alpine Linux 3.25 (amd64/arm64) использует OpenRC и нативные musl-пакеты. HTTPS панели — фиксированный 2610; публикация сайтов (80/443) опциональна, SSH/SFTP отдельно. MySQL и PageSpeed на Alpine отсутствуют; MariaDB, PostgreSQL и Valkey (протокол Redis) доступны в полном профиле.
+

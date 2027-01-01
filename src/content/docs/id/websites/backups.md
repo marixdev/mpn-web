@@ -3,6 +3,10 @@ title: Pencadangan
 description: Pencadangan malam hari dan manual, jumlah salinan yang disimpan, pemulihan, serta menyalin cadangan dari server ke Google Drive, S3, B2, SFTP, dan 50 penyedia penyimpanan lainnya.
 ---
 
+## Dukungan dan batasan 1.5.0
+
+- Cadangan mencakup snapshot SQLite konsisten dengan WAL; pemulihan tidak menimpa ID yang ada. Di Alpine, DNS Agent memakai OpenRC terpisah; DNS otoritatif perlu TCP dan UDP 53.
+
 Tab **Backups** mengelola pencadangan file dan database sebuah situs web.
 
 ## Pencadangan otomatis

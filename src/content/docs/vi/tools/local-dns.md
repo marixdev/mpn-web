@@ -3,6 +3,10 @@ title: Local DNS
 description: Tạo zone DNS có thẩm quyền và ghép VPS phụ bằng DNS Agent trong Mini Panel.
 ---
 
+## Hỗ trợ và giới hạn của 1.5.0
+
+- Sao lưu bao gồm snapshot SQLite nhất quán với WAL; khôi phục được kiểm tra và không ghi đè ID SQLite đã có. Trên Alpine, DNS Agent chạy OpenRC riêng; DNS có thẩm quyền cần TCP và UDP 53.
+
 Local DNS có từ Mini Panel **1.4.0** và mặc định tắt. Đăng nhập quản trị viên rồi vào **DNS → Local DNS** để phục vụ DNS bằng BIND9 trên VPS của bạn. Với zone vẫn dùng nameserver của Cloudflare, dùng [DNS → Cloudflare](/vi/tools/cloudflare-dns/).
 
 ## Cấu hình máy chính

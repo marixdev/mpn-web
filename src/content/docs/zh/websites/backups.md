@@ -3,6 +3,10 @@ title: 备份
 description: 每晚备份和立即备份、设置保留份数、恢复，以及把备份复制到 Google Drive、S3、B2、SFTP 和另外 50 多种存储。
 ---
 
+## 1.5.0 支持范围和限制
+
+- 备份包含 WAL 一致的 SQLite 快照；恢复不覆盖现有 ID。Alpine 的 DNS Agent 独立运行于 OpenRC；权威 DNS 需要 TCP/UDP 53。
+
 **备份**标签页用于管理网站文件和数据库的备份。
 
 ## 自动备份

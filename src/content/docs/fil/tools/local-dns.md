@@ -3,6 +3,10 @@ title: Lokal na DNS
 description: Maghatid ng authoritative DNS gamit ang BIND9 at magpares ng pangalawang VPS.
 ---
 
+## Suporta at limitasyon ng 1.5.0
+
+- May consistent WAL-aware SQLite snapshot ang backup; hindi ino-overwrite ang umiiral na ID sa restore. Sa Alpine, hiwalay na OpenRC service ang DNS Agent; kailangan ng TCP at UDP 53 ang authoritative DNS.
+
 Available ang lokal na DNS mula sa Mini Panel **1.4.0** at naka-disable bilang default. Bilang administrator, buksan ang **DNS → Local DNS** para maghatid ng authoritative DNS gamit ang BIND9 sa iyong VPS. Para sa mga zone na nananatiling naka-host sa Cloudflare, gamitin ang **DNS → Cloudflare**. [Cloudflare DNS](/fil/tools/cloudflare-dns/).
 
 ## I-set up ang pangunahing server

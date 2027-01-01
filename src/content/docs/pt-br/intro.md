@@ -3,7 +3,12 @@ title: Introdução
 description: "O que é o Mini Panel: um painel de controle leve para VPS, em um único binário Go, para sites, bancos de dados, e-mail, SSL e backups."
 ---
 
-O Mini Panel (`mpn`) é um painel de administração de servidor web escrito em Go e distribuído como um único binário. Ele foi feito para VPS de baixa especificação (a partir de 1 GB de RAM), sem exigir contêineres nem um runtime Go separado.
+## Suporte e limites de 1.5.0
+
+- RAM mínima de 256 MiB; 512 MiB recomendados. Em 256 MiB: sites estáticos, proxy reverso, PHP e CLI SQLite; gerenciamento de bancos, serviços pesados e apps em segundo plano ficam ocultos. 128 MiB sem suporte oficial.
+- Alpine Linux 3.25 (amd64/arm64) usa OpenRC e pacotes musl nativos. HTTPS do painel fixo em 2610; publicação web (80/443) opcional, SSH/SFTP separado. MySQL e PageSpeed indisponíveis no Alpine; MariaDB, PostgreSQL e Valkey (protocolo Redis) no perfil completo.
+
+O Mini Panel (`mpn`) é um painel de administração de servidor web escrito em Go e distribuído como um único binário. Ele foi feito para VPS de baixa especificação (a partir de 256 MiB de RAM), sem exigir contêineres nem um runtime Go separado.
 
 ## O que o Mini Panel gerencia
 
@@ -21,7 +26,7 @@ O Mini Panel (`mpn`) é um painel de administração de servidor web escrito em 
 
 O Mini Panel é para quem administra por conta própria uma ou algumas VPS pequenas e quer hospedar sites, bancos de dados e e-mail nelas sem digitar comandos a cada tarefa. O painel cuida do trabalho do dia a dia: criar sites, emitir certificados SSL, fazer backups, abrir portas do firewall e ler logs.
 
-O Mini Panel foi projetado para usar pouca memória. O painel em si não precisa de MySQL nem de PHP. A instalação exige uma VPS com pelo menos 1 GB de RAM. A necessidade real de memória depende dos sites e serviços que você executa.
+O Mini Panel foi projetado para usar pouca memória. O painel em si não precisa de MySQL nem de PHP. A instalação exige uma VPS com pelo menos 256 MiB de RAM. A necessidade real de memória depende dos sites e serviços que você executa.
 
 ## Visão geral da arquitetura
 

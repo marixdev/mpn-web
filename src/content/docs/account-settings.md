@@ -3,6 +3,10 @@ title: Account settings
 description: Change the admin password and turn on two-factor authentication (2FA).
 ---
 
+## 1.5.0 support and limits
+
+- Account settings allows login-only TOTP or protection of selected sensitive actions; users can change the selection later. Delegated roles do not carry over to recreated websites. Raw custom nginx configuration is global-admin-only. Database browser tickets are scoped and expiring.
+
 ![The account settings page](../../assets/screenshots/en/settings.png)
 
 Open the **Account** menu at the top and choose **Settings**. This page manages the admin account's password and two-factor authentication.

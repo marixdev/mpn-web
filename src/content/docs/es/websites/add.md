@@ -3,6 +3,12 @@ title: Añadir un sitio web
 description: Crea un nuevo sitio web, elige su tipo y la configuración básica.
 ---
 
+## Soporte y límites de 1.5.0
+
+- RAM mínima 256 MiB; 512 MiB recomendados. Con 256 MiB: sitios estáticos, proxy inverso, PHP y CLI SQLite; se ocultan la gestión de bases, servicios pesados y aplicaciones en segundo plano. 128 MiB sin soporte oficial.
+- Alpine Linux 3.25 (amd64/arm64) usa OpenRC y paquetes musl nativos. Panel HTTPS fijo en 2610; publicación web (80/443) opcional y SSH/SFTP independiente. MySQL y PageSpeed no están disponibles en Alpine; MariaDB, PostgreSQL y Valkey (protocolo Redis) sí en el perfil completo.
+- PHP 5.6, 7.0–7.4, 8.0–8.5 y Node.js 18/20/22/24/26; versiones antiguas solo por compatibilidad. Resumen del sitio → extensiones PHP permite activar por sitio; ionCube se prepara cuando es compatible y permanece desactivado hasta activarlo. Los módulos integrados o no disponibles no se pueden cambiar.
+
 Desde la página de [Sitios web](/websites/), desplázate hasta el formulario **Añadir sitio web** al final de la página, o ve directamente a `/sites/new`.
 
 ![Añadir un sitio web — PHP, Node.js, Python, Go, Estático, Proxy inverso](../../../../assets/screenshots/es/sites-new.png)

@@ -3,6 +3,10 @@ title: Pengaturan akun
 description: Ubah kata sandi admin dan aktifkan autentikasi dua faktor (2FA).
 ---
 
+## Dukungan dan batasan 1.5.0
+
+- Pengaturan akun: TOTP hanya login atau tindakan sensitif yang dipilih, dapat diubah. Peran delegasi tidak berlaku kembali saat situs dibuat ulang. Konfigurasi nginx mentah hanya untuk admin global; tiket browser basis data terbatas dan kedaluwarsa.
+
 ![The account settings page](../../../assets/screenshots/id/settings.png)
 
 Buka menu **Account** di bagian atas lalu pilih **Settings**. Halaman ini mengelola kata sandi dan autentikasi dua faktor untuk akun admin.

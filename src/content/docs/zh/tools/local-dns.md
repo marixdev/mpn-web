@@ -3,6 +3,10 @@ title: 本地 DNS
 description: 使用 BIND9 管理权威 DNS 区域并连接辅助 VPS。
 ---
 
+## 1.5.0 支持范围和限制
+
+- 备份包含 WAL 一致的 SQLite 快照；恢复不覆盖现有 ID。Alpine 的 DNS Agent 独立运行于 OpenRC；权威 DNS 需要 TCP/UDP 53。
+
 本地 DNS 从 Mini Panel **1.4.0** 开始提供，默认关闭。以管理员身份打开 **DNS → Local DNS**，即可在 VPS 上使用 BIND9 提供权威 DNS 服务。仍由 Cloudflare 托管的区域请使用 **DNS → Cloudflare**。 [Cloudflare DNS](/zh/tools/cloudflare-dns/).
 
 ## 配置主服务器

@@ -2,7 +2,7 @@ name: Build static site
 on:
   workflow_dispatch:
   push:
-    branches: [fix/alpine-release-parity]
+    branches: [fix/alpine-release-parity, fix/alpine-php-apps]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,6 +19,7 @@ jobs:
           set -eu
           for dir in '' vi/ zh/ ja/ ko/ de/ fr/ es/ pt-br/ id/ ru/ tr/ th/ fil/; do
             test -s "dist/${dir}install/index.html"
+            grep -Fq "CodeIgniter, CakePHP, Yii, phpBB" "dist/${dir}websites/wordpress/index.html"
             if grep -Fq 'site publish -apply' "dist/${dir}install/index.html"; then exit 1; fi
           done
           if grep -Fq 'Automated uninstall is not supported on Alpine' dist/install/index.html; then exit 1; fi

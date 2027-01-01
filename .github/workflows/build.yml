@@ -2,7 +2,7 @@ name: Build static site
 on:
   workflow_dispatch:
   push:
-    branches: [fix/alpine-release-parity, fix/alpine-php-apps]
+    branches: [main, fix/alpine-release-parity, fix/alpine-php-apps]
 jobs:
   build:
     runs-on: ubuntu-latest

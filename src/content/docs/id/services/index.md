@@ -6,7 +6,7 @@ description: Mulai, hentikan, muat ulang, dan instal komponen yang dikelola Mini
 ## Dukungan dan batasan 1.5.0
 
 - RAM minimal 256 MiB; 512 MiB disarankan. Pada 256 MiB: situs statis, reverse proxy, PHP dan CLI SQLite; pengelolaan basis data, layanan berat serta aplikasi latar disembunyikan. 128 MiB tidak didukung resmi.
-- Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) opsional, SSH/SFTP terpisah. MySQL dan PageSpeed tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
+- Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) aktif secara bawaan, SSH/SFTP terpisah. MySQL dan PageSpeed tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
 - Nginx 1.30.9 di semua keluarga. PageSpeed pada Debian/Ubuntu dan EL; ModSecurity opsional. Pertahankan SELinux enforcing.
 - PHP 5.6, 7.0–7.4, 8.0–8.5 dan Node.js 18/20/22/24/26; versi lama hanya untuk kompatibilitas. Ikhtisar situs → ekstensi PHP: sakelar per situs; ionCube disiapkan bila kompatibel dan nonaktif hingga diaktifkan. Modul bawaan atau tidak tersedia tidak dapat diubah.
 - SQLite opsional tanpa daemon. Pasang di Services; pada profil lengkap, Situs → Database membuat, menghapus dan mengelola berkas privat di luar web root. Edit baris/tabel dan impor/ekspor JSON, CSV, SQL INSERT literal (100 baris / 64 KiB per impor, ekspor per halaman). Tanpa SQL bebas atau dump penuh; gunakan cadangan bertanda tangan untuk pemulihan penuh.

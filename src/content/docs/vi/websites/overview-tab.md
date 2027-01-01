@@ -5,7 +5,7 @@ description: Trạng thái, cấu hình PHP/Node.js/Python/Go và các tuỳ ch�
 
 ## Hỗ trợ và giới hạn của 1.5.0
 
-- Alpine Linux 3.25 (amd64/arm64) dùng OpenRC và gói musl gốc. Panel HTTPS cố định cổng 2610; công khai website (80/443) là tùy chọn riêng, SSH/SFTP độc lập. Alpine chưa có MySQL và PageSpeed; MariaDB, PostgreSQL và Valkey (giao thức Redis) có trên cấu hình đầy đủ.
+- Alpine Linux 3.25 (amd64/arm64) dùng OpenRC và gói musl gốc. Panel HTTPS cố định cổng 2610; website mặc định công khai (80/443), SSH/SFTP độc lập. Alpine chưa có MySQL và PageSpeed; MariaDB, PostgreSQL và Valkey (giao thức Redis) có trên cấu hình đầy đủ.
 - PHP 5.6, 7.0–7.4, 8.0–8.5 và Node.js 18/20/22/24/26; bản cũ chỉ để tương thích. Tổng quan website → Tiện ích PHP cho bật/tắt theo website; ionCube được chuẩn bị khi tương thích, mặc định không tải cho tới khi bật. Module tích hợp sẵn hoặc không khả dụng không thể bật/tắt.
 
 

@@ -4,13 +4,14 @@ description: "Debian、Ubuntu、AlmaLinux、Rocky Linux の VPS に Mini Panel �
 ---
 
 :::note
-Alpine 3.25：curl がなければ `apk add curl` を実行します。root で `mpn site publish -apply` を実行し、プロバイダーのファイアウォールで 80/443 を許可するとサイトを公開できます。パネルは 2610 固定です。更新前にバックアップしてください。バイナリの巻き戻しはデータ全体の復元ではありません。Alpine の自動アンインストールは未対応です。
+Alpine 3.25：curl がなければ `apk add curl` を実行します。サイトは既定で IPv4 と IPv6（80/443）に公開されます。プロバイダーのファイアウォールでこれらのポートを許可してください。パネルは 2610 固定です。更新前にバックアップしてください。バイナリの巻き戻しはデータ全体の復元ではありません。Alpine の自動アンインストールは未対応です。
 :::
 
 ## 1.5.0 の対応範囲と制限
 
 - RAM 最小 256 MiB、512 MiB 推奨。256 MiB では静的サイト、リバースプロキシ、PHP、SQLite CLI を利用でき、DB 管理や重いサービス、バックグラウンドアプリは非表示。128 MiB は正式サポート外。
-- Alpine Linux 3.25（amd64/arm64）は OpenRC と musl ネイティブパッケージを使用。パネル HTTPS は 2610 固定、Web 公開（80/443）は任意、SSH/SFTP は別設定。Alpine では MySQL と PageSpeed は非対応。完全プロファイルで MariaDB、PostgreSQL、Valkey（Redis プロトコル）を利用可能。
+- Alpine Linux 3.25（amd64/arm64）は OpenRC と musl ネイティブパッケージを使用。パネル HTTPS は 2610 固定、Web 公開（80/443）は既定で有効、SSH/SFTP は別設定。Alpine では MySQL と PageSpeed は非対応。完全プロファイルで MariaDB、PostgreSQL、Valkey（Redis プロトコル）を利用可能。
+- systemd の RAM 検出を修正し、個別プロセスの制限で機能が誤って非表示になる問題を解消。
 - 全 OS 系統で Nginx 1.30.9。PageSpeed は Debian/Ubuntu と EL、ModSecurity は任意。SELinux enforcing を維持。
 
 ## 要件

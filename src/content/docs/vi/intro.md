@@ -6,7 +6,7 @@ description: "Mini Panel là bảng điều khiển VPS gọn nhẹ trong một 
 ## Hỗ trợ và giới hạn của 1.5.0
 
 - RAM tối thiểu 256 MiB; khuyến nghị 512 MiB. Ở 256 MiB có website tĩnh, reverse proxy, PHP và CLI SQLite; quản lý cơ sở dữ liệu, dịch vụ nặng và ứng dụng nền bị ẩn. 128 MiB chỉ cố gắng hoạt động, không hỗ trợ chính thức.
-- Alpine Linux 3.25 (amd64/arm64) dùng OpenRC và gói musl gốc. Panel HTTPS cố định cổng 2610; công khai website (80/443) là tùy chọn riêng, SSH/SFTP độc lập. Alpine chưa có MySQL và PageSpeed; MariaDB, PostgreSQL và Valkey (giao thức Redis) có trên cấu hình đầy đủ.
+- Alpine Linux 3.25 (amd64/arm64) dùng OpenRC và gói musl gốc. Panel HTTPS cố định cổng 2610; website mặc định công khai (80/443), SSH/SFTP độc lập. Alpine chưa có MySQL và PageSpeed; MariaDB, PostgreSQL và Valkey (giao thức Redis) có trên cấu hình đầy đủ.
 
 Mini Panel (`mpn`) là panel quản trị máy chủ web, viết bằng Go, chạy dưới dạng một binary duy nhất. Thiết kế cho VPS cấu hình thấp (từ 256 MiB RAM), không cần container hay môi trường chạy Go cài riêng.
 

@@ -4,13 +4,14 @@ description: "Cài Mini Panel lên VPS Debian, Ubuntu, AlmaLinux hoặc Rocky Li
 ---
 
 :::note
-Alpine 3.25: nếu thiếu curl, chạy `apk add curl`. Để công khai website trên 80/443, chạy `mpn site publish -apply` với quyền root và mở cổng tương ứng trên tường lửa nhà cung cấp. Panel cố định cổng 2610. Sao lưu trước khi nâng cấp; phục hồi chương trình không phải phục hồi toàn bộ dữ liệu. Chưa hỗ trợ gỡ cài đặt tự động trên Alpine.
+Alpine 3.25: nếu thiếu curl, chạy `apk add curl`. Website mặc định công khai qua IPv4 và IPv6 (80/443); mở các cổng tương ứng trên tường lửa nhà cung cấp. Panel cố định cổng 2610. Sao lưu trước khi nâng cấp; phục hồi chương trình không phải phục hồi toàn bộ dữ liệu. Chưa hỗ trợ gỡ cài đặt tự động trên Alpine.
 :::
 
 ## Hỗ trợ và giới hạn của 1.5.0
 
 - RAM tối thiểu 256 MiB; khuyến nghị 512 MiB. Ở 256 MiB có website tĩnh, reverse proxy, PHP và CLI SQLite; quản lý cơ sở dữ liệu, dịch vụ nặng và ứng dụng nền bị ẩn. 128 MiB chỉ cố gắng hoạt động, không hỗ trợ chính thức.
-- Alpine Linux 3.25 (amd64/arm64) dùng OpenRC và gói musl gốc. Panel HTTPS cố định cổng 2610; công khai website (80/443) là tùy chọn riêng, SSH/SFTP độc lập. Alpine chưa có MySQL và PageSpeed; MariaDB, PostgreSQL và Valkey (giao thức Redis) có trên cấu hình đầy đủ.
+- Alpine Linux 3.25 (amd64/arm64) dùng OpenRC và gói musl gốc. Panel HTTPS cố định cổng 2610; website mặc định công khai (80/443), SSH/SFTP độc lập. Alpine chưa có MySQL và PageSpeed; MariaDB, PostgreSQL và Valkey (giao thức Redis) có trên cấu hình đầy đủ.
+- Sửa nhận diện RAM trên systemd: giới hạn bộ nhớ của tiến trình Panel không còn làm ẩn tính năng trên VPS đủ RAM.
 - Nginx 1.30.9 trên mọi họ hệ điều hành. PageSpeed có trên Debian/Ubuntu và EL; ModSecurity là tùy chọn. Giữ SELinux ở chế độ enforcing.
 
 ## Yêu cầu

@@ -4,13 +4,14 @@ description: "Install Mini Panel on a Debian, Ubuntu, AlmaLinux or Rocky Linux V
 ---
 
 :::note
-Alpine 3.25: install `curl` with `apk add curl` if needed. To publish websites on 80/443, run `mpn site publish -apply` as root and allow those ports in the provider firewall. The panel port is fixed at 2610. Back up before upgrading; binary rollback is not a full data rollback. Automated uninstall is not supported on Alpine.
+Alpine 3.25: install `curl` with `apk add curl` if needed. Websites are public by default on IPv4 and IPv6 (80/443); allow those ports in the provider firewall. The panel port is fixed at 2610. Back up before upgrading; binary rollback is not a full data rollback. Automated uninstall is not supported on Alpine.
 :::
 
 ## 1.5.0 support and limits
 
 - Minimum 256 MiB RAM; 512 MiB recommended. At 256 MiB, static/reverse proxy/PHP and the SQLite CLI are available; database management, heavy services and background applications are hidden. 128 MiB is best effort, unsupported.
-- Alpine Linux 3.25 (amd64/arm64) uses OpenRC and native musl packages. HTTPS Panel port 2610 is fixed; public website access (80/443) is opt-in, and SSH/SFTP is separate. MySQL and PageSpeed are not available on Alpine; MariaDB, PostgreSQL and Valkey (Redis protocol) are available on the full profile.
+- Alpine Linux 3.25 (amd64/arm64) uses OpenRC and native musl packages. HTTPS Panel port 2610 is fixed; websites are public by default (80/443), and SSH/SFTP is separate. MySQL and PageSpeed are not available on Alpine; MariaDB, PostgreSQL and Valkey (Redis protocol) are available on the full profile.
+- Fixed RAM detection on systemd: per-process memory limits no longer hide features on otherwise sufficiently sized VPSs.
 - Nginx 1.30.9 on all families. PageSpeed is available on Debian/Ubuntu and EL; ModSecurity is optional. Keep SELinux enforcing.
 
 ## Requirements

@@ -6,7 +6,7 @@ description: "Mini Panel nedir: web siteleri, veritabanları, e-posta, SSL ve ye
 ## 1.5.0 desteği ve sınırları
 
 - En az 256 MiB RAM; 512 MiB önerilir. 256 MiB'de statik site, ters proxy, PHP ve SQLite CLI vardır; veritabanı yönetimi, ağır hizmetler ve arka plan uygulamaları gizlenir. 128 MiB resmen desteklenmez.
-- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) isteğe bağlı, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
+- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) varsayılan olarak açık, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
 
 Mini Panel (`mpn`), Go ile yazılmış ve tek bir ikili dosya olarak dağıtılan bir web sunucusu yönetim panelidir. Düşük donanımlı VPS makineleri (256 MiB RAM'den başlayarak) için tasarlanmıştır ve konteyner ya da ayrı bir Go çalışma zamanı gerektirmez.
 

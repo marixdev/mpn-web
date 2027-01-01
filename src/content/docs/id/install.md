@@ -4,13 +4,14 @@ description: "Instal Mini Panel di VPS Debian, Ubuntu, AlmaLinux atau Rocky Linu
 ---
 
 :::note
-Alpine 3.25: jalankan `apk add curl` jika belum ada curl. Publikasikan situs di 80/443 dengan `mpn site publish -apply` sebagai root dan izinkan port tersebut di firewall penyedia. Port panel tetap 2610. Cadangkan sebelum memperbarui; rollback biner bukan pemulihan semua data. Uninstall otomatis belum didukung pada Alpine.
+Alpine 3.25: jalankan `apk add curl` jika belum ada curl. Situs tersedia secara publik melalui IPv4 dan IPv6 (80/443) secara bawaan; izinkan port tersebut di firewall penyedia. Port panel tetap 2610. Cadangkan sebelum memperbarui; rollback biner bukan pemulihan semua data. Uninstall otomatis belum didukung pada Alpine.
 :::
 
 ## Dukungan dan batasan 1.5.0
 
 - RAM minimal 256 MiB; 512 MiB disarankan. Pada 256 MiB: situs statis, reverse proxy, PHP dan CLI SQLite; pengelolaan basis data, layanan berat serta aplikasi latar disembunyikan. 128 MiB tidak didukung resmi.
-- Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) opsional, SSH/SFTP terpisah. MySQL dan PageSpeed tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
+- Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) aktif secara bawaan, SSH/SFTP terpisah. MySQL dan PageSpeed tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
+- Perbaikan deteksi RAM systemd: batas memori proses tidak lagi menyembunyikan fitur secara keliru.
 - Nginx 1.30.9 di semua keluarga. PageSpeed pada Debian/Ubuntu dan EL; ModSecurity opsional. Pertahankan SELinux enforcing.
 
 ## Persyaratan

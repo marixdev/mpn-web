@@ -4,13 +4,14 @@ description: "하나의 명령으로 Debian, Ubuntu, AlmaLinux 또는 Rocky Linu
 ---
 
 :::note
-Alpine 3.25: curl이 없으면 `apk add curl`을 실행하세요. root로 `mpn site publish -apply`를 실행하고 공급자 방화벽에서 80/443을 허용하면 웹사이트가 공개됩니다. 패널 포트는 2610으로 고정됩니다. 업데이트 전 백업하세요. 바이너리 롤백은 전체 데이터 복원이 아닙니다. Alpine 자동 제거는 지원되지 않습니다.
+Alpine 3.25: curl이 없으면 `apk add curl`을 실행하세요. 웹사이트는 기본적으로 IPv4 및 IPv6(80/443)에 공개됩니다. 공급자 방화벽에서 해당 포트를 허용하세요. 패널 포트는 2610으로 고정됩니다. 업데이트 전 백업하세요. 바이너리 롤백은 전체 데이터 복원이 아닙니다. Alpine 자동 제거는 지원되지 않습니다.
 :::
 
 ## 1.5.0 지원 및 제한
 
 - 최소 RAM 256 MiB, 512 MiB 권장. 256 MiB에서는 정적 사이트, 리버스 프록시, PHP, SQLite CLI를 제공하며 DB 관리, 무거운 서비스와 백그라운드 앱은 숨깁니다. 128 MiB는 공식 지원하지 않습니다.
-- Alpine Linux 3.25(amd64/arm64)는 OpenRC 및 musl 네이티브 패키지를 사용합니다. 패널 HTTPS 2610 고정, 웹 공개(80/443)는 선택, SSH/SFTP는 별도입니다. Alpine에는 MySQL과 PageSpeed가 없으며 전체 프로필에서 MariaDB, PostgreSQL, Valkey(Redis 프로토콜)를 제공합니다.
+- Alpine Linux 3.25(amd64/arm64)는 OpenRC 및 musl 네이티브 패키지를 사용합니다. 패널 HTTPS 2610 고정, 웹 공개(80/443)는 기본 활성화, SSH/SFTP는 별도입니다. Alpine에는 MySQL과 PageSpeed가 없으며 전체 프로필에서 MariaDB, PostgreSQL, Valkey(Redis 프로토콜)를 제공합니다.
+- systemd RAM 감지 오류를 수정하여 개별 프로세스 제한 때문에 기능이 숨겨지지 않도록 했습니다.
 - 모든 계열에서 Nginx 1.30.9. PageSpeed는 Debian/Ubuntu 및 EL에서 제공, ModSecurity는 선택. SELinux enforcing 유지.
 
 ## 요구 사항

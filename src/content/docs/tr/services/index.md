@@ -6,7 +6,7 @@ description: Mini Panel'in yönettiği bileşenleri başlatın, durdurun, yenide
 ## 1.5.0 desteği ve sınırları
 
 - En az 256 MiB RAM; 512 MiB önerilir. 256 MiB'de statik site, ters proxy, PHP ve SQLite CLI vardır; veritabanı yönetimi, ağır hizmetler ve arka plan uygulamaları gizlenir. 128 MiB resmen desteklenmez.
-- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) isteğe bağlı, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
+- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) varsayılan olarak açık, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
 - Tüm ailelerde Nginx 1.30.9. Debian/Ubuntu ve EL'de PageSpeed; ModSecurity isteğe bağlı. SELinux enforcing bırakılmalı.
 - PHP 5.6, 7.0–7.4, 8.0–8.5 ve Node.js 18/20/22/24/26; eski sürümler yalnız uyumluluk için. Site Genel Bakış → PHP uzantıları: site bazında aç/kapat; uyumlu ionCube hazırlanır ve etkinleştirilene kadar kapalıdır. Yerleşik veya kullanılamayan modüller değiştirilemez.
 - SQLite isteğe bağlı, daemon yok. Hizmetler'den kurun; tam profilde Site → Veritabanları, web kökü dışındaki özel dosyaları oluşturur, siler ve yönetir. Satır/tablo düzenleme, JSON, CSV ve SQL literal INSERT içe/dışa aktarma (100 satır / 64 KiB, sayfalı dışa aktarma). Serbest SQL veya tam dump yok; tam kurtarma için imzalı yedek kullanın.

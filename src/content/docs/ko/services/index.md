@@ -6,7 +6,7 @@ description: Mini Panel이 관리하는 구성 요소를 시작, 중지, 다시 
 ## 1.5.0 지원 및 제한
 
 - 최소 RAM 256 MiB, 512 MiB 권장. 256 MiB에서는 정적 사이트, 리버스 프록시, PHP, SQLite CLI를 제공하며 DB 관리, 무거운 서비스와 백그라운드 앱은 숨깁니다. 128 MiB는 공식 지원하지 않습니다.
-- Alpine Linux 3.25(amd64/arm64)는 OpenRC 및 musl 네이티브 패키지를 사용합니다. 패널 HTTPS 2610 고정, 웹 공개(80/443)는 선택, SSH/SFTP는 별도입니다. Alpine에는 MySQL과 PageSpeed가 없으며 전체 프로필에서 MariaDB, PostgreSQL, Valkey(Redis 프로토콜)를 제공합니다.
+- Alpine Linux 3.25(amd64/arm64)는 OpenRC 및 musl 네이티브 패키지를 사용합니다. 패널 HTTPS 2610 고정, 웹 공개(80/443)는 기본 활성화, SSH/SFTP는 별도입니다. Alpine에는 MySQL과 PageSpeed가 없으며 전체 프로필에서 MariaDB, PostgreSQL, Valkey(Redis 프로토콜)를 제공합니다.
 - 모든 계열에서 Nginx 1.30.9. PageSpeed는 Debian/Ubuntu 및 EL에서 제공, ModSecurity는 선택. SELinux enforcing 유지.
 - PHP 5.6, 7.0–7.4, 8.0–8.5 및 Node.js 18/20/22/24/26. 구버전은 호환성 전용. 사이트 개요 → PHP 확장에서 사이트별 전환. 호환되는 ionCube는 준비되며 활성화 전까지 꺼져 있습니다. 내장 또는 미지원 모듈은 전환할 수 없습니다.
 - SQLite는 선택 사항이며 데몬이 없습니다. 서비스에서 설치한 뒤 전체 프로필의 사이트 → 데이터베이스에서 웹 루트 외부의 전용 파일 생성·삭제·관리. 행/테이블 편집 및 JSON, CSV, 리터럴 SQL INSERT 가져오기/내보내기(가져오기당 100행 / 64 KiB, 페이지별 내보내기). 임의 SQL·전체 덤프 복원 불가; 전체 복구에는 서명 백업 사용.

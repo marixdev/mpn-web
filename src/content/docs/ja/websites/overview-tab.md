@@ -5,7 +5,7 @@ description: ウェブサイトのステータス、PHP/Node.js/Python/Go の設
 
 ## 1.5.0 の対応範囲と制限
 
-- Alpine Linux 3.25（amd64/arm64）は OpenRC と musl ネイティブパッケージを使用。パネル HTTPS は 2610 固定、Web 公開（80/443）は任意、SSH/SFTP は別設定。Alpine では MySQL と PageSpeed は非対応。完全プロファイルで MariaDB、PostgreSQL、Valkey（Redis プロトコル）を利用可能。
+- Alpine Linux 3.25（amd64/arm64）は OpenRC と musl ネイティブパッケージを使用。パネル HTTPS は 2610 固定、Web 公開（80/443）は既定で有効、SSH/SFTP は別設定。Alpine では MySQL と PageSpeed は非対応。完全プロファイルで MariaDB、PostgreSQL、Valkey（Redis プロトコル）を利用可能。
 - PHP 5.6、7.0–7.4、8.0–8.5、Node.js 18/20/22/24/26。旧版は互換性用。サイト概要 → PHP 拡張でサイト別に切替。互換性がある ionCube は準備され、有効化するまで無効。組み込み・未対応モジュールは切替不可。
 
 

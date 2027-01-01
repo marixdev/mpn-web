@@ -6,7 +6,10 @@ description: "Instale o Mini Panel em uma VPS Debian, Ubuntu, AlmaLinux ou Rocky
 ## Suporte e limites de 1.5.0
 
 - RAM mínima de 256 MiB; 512 MiB recomendados. Em 256 MiB: sites estáticos, proxy reverso, PHP e CLI SQLite; gerenciamento de bancos, serviços pesados e apps em segundo plano ficam ocultos. 128 MiB sem suporte oficial.
-- Alpine Linux 3.25 (amd64/arm64) usa OpenRC e pacotes musl nativos. HTTPS do painel fixo em 2610; publicação web (80/443) opcional, SSH/SFTP separado. MySQL e PageSpeed indisponíveis no Alpine; MariaDB, PostgreSQL e Valkey (protocolo Redis) no perfil completo.
+- Alpine Linux 3.25 (amd64/arm64) usa OpenRC e pacotes musl nativos. HTTPS do painel fixo em 2610; publicação web (80/443) ativa por padrão, SSH/SFTP separado. MySQL e PageSpeed indisponíveis no Alpine; MariaDB, PostgreSQL e Valkey (protocolo Redis) no perfil completo.
+- Correção da detecção de RAM no systemd: limites por processo não ocultam mais recursos indevidamente.
+
+Os sites são públicos por padrão em IPv4 e IPv6 (80/443); libere essas portas no firewall do provedor.
 - Nginx 1.30.9 em todas as famílias. PageSpeed no Debian/Ubuntu e EL; ModSecurity opcional. Mantenha SELinux enforcing.
 
 ## Requisitos

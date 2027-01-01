@@ -5,7 +5,7 @@ description: État, paramètres PHP/Node.js/Python/Go et options d'un site web.
 
 ## Support et limites de 1.5.0
 
-- Alpine Linux 3.25 (amd64/arm64) utilise OpenRC et des paquets musl natifs. HTTPS du panneau sur 2610 fixe ; publication web (80/443) facultative, SSH/SFTP distinct. MySQL et PageSpeed absents sur Alpine ; MariaDB, PostgreSQL et Valkey (protocole Redis) sur le profil complet.
+- Alpine Linux 3.25 (amd64/arm64) utilise OpenRC et des paquets musl natifs. HTTPS du panneau sur 2610 fixe ; publication web (80/443) activée par défaut, SSH/SFTP distinct. MySQL et PageSpeed absents sur Alpine ; MariaDB, PostgreSQL et Valkey (protocole Redis) sur le profil complet.
 - PHP 5.6, 7.0–7.4, 8.0–8.5 et Node.js 18/20/22/24/26 ; anciennes versions pour compatibilité uniquement. Vue d’ensemble → extensions PHP : réglages par site ; ionCube préparé si compatible, désactivé jusqu’à activation. Modules intégrés ou indisponibles non commutables.
 
 

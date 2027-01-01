@@ -6,7 +6,7 @@ description: "Mini Panel 是一款单文件的轻量级 VPS 控制面板，用 G
 ## 1.5.0 支持范围和限制
 
 - 最低 RAM 256 MiB，建议 512 MiB。256 MiB 配置提供静态站、反向代理、PHP 和 SQLite CLI；隐藏数据库管理、重型服务及后台应用。128 MiB 不在正式支持范围。
-- Alpine Linux 3.25（amd64/arm64）使用 OpenRC 和原生 musl 软件包。面板 HTTPS 固定 2610；网站公开访问（80/443）需选择开启，SSH/SFTP 独立。Alpine 不提供 MySQL 和 PageSpeed；完整配置可用 MariaDB、PostgreSQL 和 Valkey（Redis 协议）。
+- Alpine Linux 3.25（amd64/arm64）使用 OpenRC 和原生 musl 软件包。面板 HTTPS 固定 2610；网站默认公开（80/443），SSH/SFTP 独立。Alpine 不提供 MySQL 和 PageSpeed；完整配置可用 MariaDB、PostgreSQL 和 Valkey（Redis 协议）。
 
 Mini Panel（`mpn`）是一个用 Go 编写的网站服务器管理面板，以单个二进制文件发布。它专为低配 VPS 设计（最低 256 MiB 内存），无需容器，也无需另行安装 Go 运行环境。
 

@@ -4,13 +4,14 @@ description: "Installez Mini Panel sur un VPS Debian, Ubuntu, AlmaLinux ou Rocky
 ---
 
 :::note
-Alpine 3.25 : installer curl avec `apk add curl` si nécessaire. Publier les sites sur 80/443 avec `mpn site publish -apply` en root et autoriser ces ports dans le pare-feu du fournisseur. Le port du panneau reste 2610. Sauvegarder avant la mise à jour ; le retour au binaire précédent ne restaure pas toutes les données. La désinstallation automatique est indisponible sur Alpine.
+Alpine 3.25 : installer curl avec `apk add curl` si nécessaire. Les sites sont publics par défaut en IPv4 et IPv6 (80/443) ; autoriser ces ports dans le pare-feu du fournisseur. Le port du panneau reste 2610. Sauvegarder avant la mise à jour ; le retour au binaire précédent ne restaure pas toutes les données. La désinstallation automatique est indisponible sur Alpine.
 :::
 
 ## Support et limites de 1.5.0
 
 - 256 Mio de RAM au minimum ; 512 Mio recommandés. À 256 Mio, sites statiques, proxy inverse, PHP et CLI SQLite ; gestion des bases, services lourds et applications en arrière-plan masqués. 128 Mio non pris en charge officiellement.
-- Alpine Linux 3.25 (amd64/arm64) utilise OpenRC et des paquets musl natifs. HTTPS du panneau sur 2610 fixe ; publication web (80/443) facultative, SSH/SFTP distinct. MySQL et PageSpeed absents sur Alpine ; MariaDB, PostgreSQL et Valkey (protocole Redis) sur le profil complet.
+- Alpine Linux 3.25 (amd64/arm64) utilise OpenRC et des paquets musl natifs. HTTPS du panneau sur 2610 fixe ; publication web (80/443) activée par défaut, SSH/SFTP distinct. MySQL et PageSpeed absents sur Alpine ; MariaDB, PostgreSQL et Valkey (protocole Redis) sur le profil complet.
+- Correction de la détection RAM sous systemd : les limites par processus ne masquent plus les fonctionnalités à tort.
 - Nginx 1.30.9 sur toutes les familles. PageSpeed sur Debian/Ubuntu et EL ; ModSecurity facultatif. Conserver SELinux en mode enforcing.
 
 ## Prérequis

@@ -4,13 +4,13 @@ description: "I-install ang Mini Panel sa isang Debian, Ubuntu, AlmaLinux o Rock
 ---
 
 :::note
-Alpine 3.25: patakbuhin ang `apk add curl` kung wala ang curl. I-publish ang mga website sa 80/443 gamit ang `mpn site publish -apply` bilang root at payagan ang mga port sa firewall ng provider. Fixed ang panel port 2610. Mag-backup bago mag-update; hindi buong data rollback ang binary rollback. Hindi suportado ang awtomatikong uninstall sa Alpine.
+Alpine 3.25: patakbuhin ang `apk add curl` kung wala ang curl. Public ang mga website sa IPv4 at IPv6 (80/443) bilang default; payagan ang mga port sa firewall ng provider. Fixed ang panel port 2610. Mag-backup bago mag-update; hindi buong data rollback ang binary rollback. Hindi suportado ang awtomatikong uninstall sa Alpine.
 :::
 
 ## Suporta at limitasyon ng 1.5.0
 
 - Minimum 256 MiB RAM; 512 MiB ang inirerekomenda. Sa 256 MiB: static, reverse proxy, PHP at SQLite CLI; nakatago ang pamamahala ng database, mabibigat na serbisyo at background app. Hindi opisyal na suportado ang 128 MiB.
-- Gumagamit ang Alpine Linux 3.25 (amd64/arm64) ng OpenRC at native musl packages. Nakapirmi ang HTTPS panel sa 2610; opsyonal ang public website (80/443) at hiwalay ang SSH/SFTP. Walang MySQL o PageSpeed sa Alpine; available ang MariaDB, PostgreSQL at Valkey (Redis protocol) sa full profile.
+- Gumagamit ang Alpine Linux 3.25 (amd64/arm64) ng OpenRC at native musl packages. Nakapirmi ang HTTPS panel sa 2610; public ang website (80/443) bilang default at hiwalay ang SSH/SFTP. Walang MySQL o PageSpeed sa Alpine; available ang MariaDB, PostgreSQL at Valkey (Redis protocol) sa full profile.
 - Nginx 1.30.9 sa lahat ng pamilya. PageSpeed sa Debian/Ubuntu at EL; opsyonal ang ModSecurity. Panatilihing enforcing ang SELinux.
 
 ## Mga Kinakailangan

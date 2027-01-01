@@ -6,7 +6,7 @@ description: "O que é o Mini Panel: um painel de controle leve para VPS, em um 
 ## Suporte e limites de 1.5.0
 
 - RAM mínima de 256 MiB; 512 MiB recomendados. Em 256 MiB: sites estáticos, proxy reverso, PHP e CLI SQLite; gerenciamento de bancos, serviços pesados e apps em segundo plano ficam ocultos. 128 MiB sem suporte oficial.
-- Alpine Linux 3.25 (amd64/arm64) usa OpenRC e pacotes musl nativos. HTTPS do painel fixo em 2610; publicação web (80/443) opcional, SSH/SFTP separado. MySQL e PageSpeed indisponíveis no Alpine; MariaDB, PostgreSQL e Valkey (protocolo Redis) no perfil completo.
+- Alpine Linux 3.25 (amd64/arm64) usa OpenRC e pacotes musl nativos. HTTPS do painel fixo em 2610; publicação web (80/443) ativa por padrão, SSH/SFTP separado. MySQL e PageSpeed indisponíveis no Alpine; MariaDB, PostgreSQL e Valkey (protocolo Redis) no perfil completo.
 
 O Mini Panel (`mpn`) é um painel de administração de servidor web escrito em Go e distribuído como um único binário. Ele foi feito para VPS de baixa especificação (a partir de 256 MiB de RAM), sem exigir contêineres nem um runtime Go separado.
 

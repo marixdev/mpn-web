@@ -4,13 +4,14 @@ description: "Mini Panel'i bir Debian, Ubuntu, AlmaLinux veya Rocky Linux VPS'e 
 ---
 
 :::note
-Alpine 3.25: curl yoksa `apk add curl` çalıştırın. Siteleri 80/443 üzerinde yayınlamak için root olarak `mpn site publish -apply` çalıştırın ve sağlayıcı güvenlik duvarında portları açın. Panel portu 2610 sabittir. Güncellemeden önce yedek alın; ikili dosya geri dönüşü tüm verileri geri yüklemez. Alpine otomatik kaldırmayı desteklemez.
+Alpine 3.25: curl yoksa `apk add curl` çalıştırın. Siteler varsayılan olarak IPv4 ve IPv6 (80/443) üzerinden herkese açıktır; sağlayıcı güvenlik duvarında bu portları açın. Panel portu 2610 sabittir. Güncellemeden önce yedek alın; ikili dosya geri dönüşü tüm verileri geri yüklemez. Alpine otomatik kaldırmayı desteklemez.
 :::
 
 ## 1.5.0 desteği ve sınırları
 
 - En az 256 MiB RAM; 512 MiB önerilir. 256 MiB'de statik site, ters proxy, PHP ve SQLite CLI vardır; veritabanı yönetimi, ağır hizmetler ve arka plan uygulamaları gizlenir. 128 MiB resmen desteklenmez.
-- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) isteğe bağlı, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
+- Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) varsayılan olarak açık, SSH/SFTP ayrı. Alpine'da MySQL ve PageSpeed yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
+- systemd RAM algılama düzeltildi: işlem başına sınırlar artık özellikleri yanlışlıkla gizlemiyor.
 - Tüm ailelerde Nginx 1.30.9. Debian/Ubuntu ve EL'de PageSpeed; ModSecurity isteğe bağlı. SELinux enforcing bırakılmalı.
 
 ## Gereksinimler

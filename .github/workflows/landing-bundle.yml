@@ -29,6 +29,9 @@ jobs:
         run: |
           tar -czf website.tar.gz -C dist .
           sha256sum website.tar.gz > website.tar.gz.sha256
+          (cd dist && zip -qr ../website.zip .)
+          sha256sum website.zip > website.zip.sha256
+          du -h website.tar.gz website.zip
       - name: Publish static deployment bundle (not a Mini Panel binary release)
         uses: softprops/action-gh-release@v2
         with:
@@ -39,3 +42,5 @@ jobs:
           files: |
             website.tar.gz
             website.tar.gz.sha256
+            website.zip
+            website.zip.sha256

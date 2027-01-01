@@ -12,7 +12,7 @@ Alpine 3.25：curl がなければ `apk add curl` を実行します。サイト
 - RAM 最小 256 MiB、512 MiB 推奨。256 MiB では静的サイト、リバースプロキシ、PHP、SQLite CLI を利用でき、DB 管理や重いサービス、バックグラウンドアプリは非表示。128 MiB は正式サポート外。
 - Alpine Linux 3.25（amd64/arm64）は OpenRC と musl ネイティブパッケージを使用。パネル HTTPS は 2610 固定、Web 公開（80/443）は既定で有効、SSH/SFTP は別設定。Alpine では MySQL は非対応。完全プロファイルで MariaDB、PostgreSQL、Valkey（Redis プロトコル）を利用可能。
 - systemd の RAM 検出を修正し、個別プロセスの制限で機能が誤って非表示になる問題を解消。
-- 全 OS 系統で Nginx 1.30.9。PageSpeed は Debian/Ubuntu、EL、および完全メモリプロファイル（公称 512 MiB 以上）の Alpine amd64/arm64、ModSecurity は任意。SELinux enforcing を維持。
+- 全 OS 系統で Nginx 1.30.9。PageSpeed は Debian/Ubuntu、EL、および完全メモリプロファイル（公称 512 MiB 以上）の Alpine amd64/arm64、ModSecurity と OWASP CRS は全3系統で利用でき、Alpine の完全メモリプロファイルで有効化時に自動インストール。SELinux enforcing を維持。
 
 ## 要件
 
@@ -33,7 +33,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 
 1. オペレーティングシステムとアーキテクチャを確認し、サポート対象外であれば停止します。
 2. [最新の GitHub リリース](https://github.com/marixdev/mini-panel/releases/latest)から `mpn` プログラムをダウンロードして検証します。`SHA256SUMS` は、リリースキーで minisign 署名が検証された場合にのみ信頼されます (`openssl` を使用し、追加のものはダウンロードしません)。そのうえで、プログラムが SHA-256 と一致する必要があります。署名がない、または誤っている場合や不一致の場合、インストーラーは停止し、何もインストールしません。
-3. 全 OS 系統で Nginx 1.30.9。PageSpeed は Debian/Ubuntu、EL、および完全メモリプロファイル（公称 512 MiB 以上）の Alpine amd64/arm64、ModSecurity は任意。SELinux enforcing を維持。
+3. 全 OS 系統で Nginx 1.30.9。PageSpeed は Debian/Ubuntu、EL、および完全メモリプロファイル（公称 512 MiB 以上）の Alpine amd64/arm64、ModSecurity と OWASP CRS は全3系統で利用でき、Alpine の完全メモリプロファイルで有効化時に自動インストール。SELinux enforcing を維持。
 4. パネルを 2 つのサービスとしてインストールします。`mpn-web` (非特権で、Nginx のみが開ける Unix ソケットでのみ待ち受け) と `mpn-root` (特権ヘルパー) です。自己署名 TLS 証明書を使用するため、パネルは最初から HTTPS で提供されます。
 5. 手順と **セットアップリンク** を表示します。形式は `https://<your-ip>:2610/setup?t=…` です。このリンクには、管理者アカウントを作成するための一度限りのキーが含まれています。
 

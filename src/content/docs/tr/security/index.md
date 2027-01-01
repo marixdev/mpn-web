@@ -69,6 +69,8 @@ Bir web sitesine gönderilen her isteği denetleyerek SQL enjeksiyonu, XSS, yetk
 
 Panel ilk seferde `libnginx-mod-http-modsecurity` ve `modsecurity-crs` paketlerini kurar. Kural kümesi yaklaşık 30 ila 60 MB RAM kullanır. Yakalanan istekler `/var/log/mpn/modsec_audit.log` dosyasına yazılır (7 gün saklanır). Gerçekten engellenen istekler ayrıca `/var/log/mpn/sites/<website>/error.log` dosyasına yazılır.
 
+Alpine 3.25 (AMD64/ARM64) üzerinde ModSecurity ve OWASP CRS tam bellek profilinde (nominal 512 MiB ve üzeri) kullanılabilir. Güvenlik sayfasında algılama veya engellemeyi seçmek doğrulanmış yerel Nginx 1.30.9 modülünü otomatik kurar. Kapalı modülü kaldırır; 256 MiB'de gizlidir. Alpine denetim günlüğü: `/var/log/mpn-modsec/audit.log`.
+
 ## Cloudflare arkasındaki ziyaretçi adresleri
 
 Web siteleri Cloudflare üzerinden proxy'lendiğinde Nginx yalnızca Cloudflare'in adreslerini görür. Günlüklerin, fail2ban'ın ve güvenlik duvarının ziyaretçinin gerçek adresini görmesi için **Cloudflare arkasındaki ziyaretçi adresleri** kartını açın. Terminalden: `mpn security cloudflare -on -apply`.

@@ -69,6 +69,8 @@ Jalankan **Deteksi saja** selama beberapa hari sebelum beralih ke **Blokir**, un
 
 Pada pertama kali, panel memasang `libnginx-mod-http-modsecurity` dan `modsecurity-crs`. Kumpulan aturan menggunakan sekitar 30 hingga 60 MB RAM. Permintaan yang terdeteksi dicatat ke `/var/log/mpn/modsec_audit.log` (disimpan 7 hari). Permintaan yang benar-benar diblokir juga ditulis ke `/var/log/mpn/sites/<website>/error.log`.
 
+Pada Alpine 3.25 (AMD64/ARM64), ModSecurity dengan OWASP CRS tersedia pada profil memori lengkap (nominal 512 MiB atau lebih). Pilih Deteksi atau Blokir di Keamanan untuk memasang otomatis modul native Nginx 1.30.9 yang terverifikasi. Nonaktifkan melepas modul; fitur disembunyikan pada 256 MiB. Log audit Alpine: `/var/log/mpn-modsec/audit.log`.
+
 ## Alamat pengunjung di balik Cloudflare
 
 Ketika situs web diproksi oleh Cloudflare, Nginx hanya melihat alamat Cloudflare. Aktifkan kartu **Alamat pengunjung di balik Cloudflare** agar log, fail2ban, dan firewall melihat alamat asli pengunjung. Dari terminal: `mpn security cloudflare -on -apply`.

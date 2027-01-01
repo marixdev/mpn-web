@@ -12,7 +12,7 @@ Alpine 3.25: curl yoksa `apk add curl` çalıştırın. Siteler varsayılan olar
 - En az 256 MiB RAM; 512 MiB önerilir. 256 MiB'de statik site, ters proxy, PHP ve SQLite CLI vardır; veritabanı yönetimi, ağır hizmetler ve arka plan uygulamaları gizlenir. 128 MiB resmen desteklenmez.
 - Alpine Linux 3.25 (amd64/arm64) OpenRC ve yerel musl paketlerini kullanır. HTTPS paneli 2610'a sabit; web yayını (80/443) varsayılan olarak açık, SSH/SFTP ayrı. Alpine'da MySQL yok; tam profilde MariaDB, PostgreSQL ve Valkey (Redis protokolü) var.
 - systemd RAM algılama düzeltildi: işlem başına sınırlar artık özellikleri yanlışlıkla gizlemiyor.
-- Tüm ailelerde Nginx 1.30.9. Debian/Ubuntu, EL ve tam bellek profilindeki (nominal 512 MiB ve üzeri) Alpine amd64/arm64'te PageSpeed; ModSecurity isteğe bağlı. SELinux enforcing bırakılmalı.
+- Tüm ailelerde Nginx 1.30.9. Debian/Ubuntu, EL ve tam bellek profilindeki (nominal 512 MiB ve üzeri) Alpine amd64/arm64'te PageSpeed; OWASP CRS ile ModSecurity üç sistem ailesinde de var; Alpine tam bellek profilinde etkinleştirilince otomatik kurulur. SELinux enforcing bırakılmalı.
 
 ## Gereksinimler
 
@@ -33,7 +33,7 @@ Kurulum programı şunları yapar:
 
 1. İşletim sistemini ve mimariyi denetler, desteklenmiyorlarsa durur.
 2. `mpn` programını [en son GitHub sürümünden](https://github.com/marixdev/mini-panel/releases/latest) indirir ve doğrular. `SHA256SUMS` dosyasına yalnızca minisign imzası sürüm anahtarıyla doğrulandıktan sonra güvenilir (`openssl` kullanılır, ek bir şey indirilmez), ardından programın SHA-256 değeri eşleşmelidir. İmzanın eksik veya yanlış olması ya da bir uyuşmazlık, kurulum programını durdurur ve hiçbir şey kurulmaz.
-3. Tüm ailelerde Nginx 1.30.9. Debian/Ubuntu, EL ve tam bellek profilindeki (nominal 512 MiB ve üzeri) Alpine amd64/arm64'te PageSpeed; ModSecurity isteğe bağlı. SELinux enforcing bırakılmalı.
+3. Tüm ailelerde Nginx 1.30.9. Debian/Ubuntu, EL ve tam bellek profilindeki (nominal 512 MiB ve üzeri) Alpine amd64/arm64'te PageSpeed; OWASP CRS ile ModSecurity üç sistem ailesinde de var; Alpine tam bellek profilinde etkinleştirilince otomatik kurulur. SELinux enforcing bırakılmalı.
 4. Paneli iki servis olarak kurar: `mpn-web` (yetkisiz, yalnızca Nginx'in açabildiği bir Unix soketini dinler) ve `mpn-root` (yetkili yardımcı). Panel, kendinden imzalı bir TLS sertifikasıyla baştan HTTPS sunar.
 5. Yönergeleri ve **kurulum bağlantısını** yazdırır. Bağlantı `https://<your-ip>:2610/setup?t=…` biçimindedir. Bağlantı, yönetici hesabını oluşturmak için tek kullanımlık bir anahtar taşır.
 

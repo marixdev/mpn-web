@@ -77,6 +77,8 @@ Chạy **Chỉ ghi nhận** vài ngày trước khi chuyển sang **Chặn**, đ
 
 Lần đầu, panel cài `libnginx-mod-http-modsecurity` và `modsecurity-crs`, bộ luật tốn khoảng 30 đến 60 MB RAM. Yêu cầu bắt được nằm trong `/var/log/mpn/modsec_audit.log` (giữ 7 ngày). Yêu cầu bị chặn thật còn ghi vào `/var/log/mpn/sites/<website>/error.log`.
 
+Trên Alpine 3.25 (AMD64/ARM64), ModSecurity với OWASP CRS khả dụng ở cấu hình RAM đầy đủ (từ 512 MiB danh định). Chọn Ghi nhận hoặc Chặn trong Bảo mật để tự cài module native Nginx 1.30.9 đã kiểm tra SHA-256. Tắt sẽ gỡ module khỏi Nginx; tính năng được ẩn ở mức 256 MiB. Nhật ký Alpine: `/var/log/mpn-modsec/audit.log`.
+
 ## Địa chỉ khách sau Cloudflare
 
 Khi website đi qua proxy của Cloudflare, Nginx chỉ thấy địa chỉ của Cloudflare. Bật thẻ **Địa chỉ khách sau Cloudflare** thì nhật ký, fail2ban và tường lửa thấy địa chỉ thật của khách. Từ terminal: `mpn security cloudflare -on -apply`.

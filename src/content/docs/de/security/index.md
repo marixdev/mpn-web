@@ -69,6 +69,8 @@ Betreiben Sie den Modus **Nur erkennen** einige Tage, bevor Sie auf **Blockieren
 
 Beim ersten Mal installiert das Panel `libnginx-mod-http-modsecurity` und `modsecurity-crs`. Das Regelwerk benötigt etwa 30 bis 60 MB RAM. Erfasste Anfragen werden in `/var/log/mpn/modsec_audit.log` geschrieben (7 Tage aufbewahrt). Tatsächlich blockierte Anfragen werden zusätzlich in `/var/log/mpn/sites/<website>/error.log` geschrieben.
 
+Auf Alpine 3.25 (AMD64/ARM64) ist ModSecurity mit OWASP CRS im vollständigen Speicherprofil (nominell ab 512 MiB) verfügbar. Erkennung oder Blockieren unter Sicherheit installiert das geprüfte native Nginx-1.30.9-Modul automatisch. Aus entlädt das Modul; bei 256 MiB bleibt es verborgen. Alpine-Auditlog: `/var/log/mpn-modsec/audit.log`.
+
 ## Besucheradressen hinter Cloudflare
 
 Wenn Websites über Cloudflare geproxyt werden, sieht Nginx nur die Adressen von Cloudflare. Aktivieren Sie die Karte **Besucheradressen hinter Cloudflare**, damit Logs, fail2ban und die Firewall die echte Adresse des Besuchers sehen. Im Terminal: `mpn security cloudflare -on -apply`.

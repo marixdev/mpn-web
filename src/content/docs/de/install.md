@@ -12,7 +12,7 @@ Alpine 3.25: bei Bedarf `apk add curl` ausführen. Websites sind standardmäßig
 - Mindestens 256 MiB RAM; 512 MiB empfohlen. Bei 256 MiB: statische Websites, Reverse-Proxy, PHP und SQLite-CLI; Datenbankverwaltung, schwere Dienste und Hintergrund-Apps sind ausgeblendet. 128 MiB werden nicht offiziell unterstützt.
 - Alpine Linux 3.25 (amd64/arm64) nutzt OpenRC und musl-Pakete. HTTPS-Panel fest auf 2610; Websites standardmäßig öffentlich (80/443), SSH/SFTP separat. MySQL fehlt auf Alpine; MariaDB, PostgreSQL und Valkey (Redis-Protokoll) stehen im vollständigen Profil bereit.
 - RAM-Erkennung unter systemd korrigiert: Prozesslimits blenden Funktionen nicht mehr fälschlich aus.
-- Nginx 1.30.9 auf allen Familien. PageSpeed auf Debian/Ubuntu, EL und Alpine amd64/arm64 im vollständigen Speicherprofil (nominell ab 512 MiB); ModSecurity optional. SELinux enforcing beibehalten.
+- Nginx 1.30.9 auf allen Familien. PageSpeed auf Debian/Ubuntu, EL und Alpine amd64/arm64 im vollständigen Speicherprofil (nominell ab 512 MiB); ModSecurity mit OWASP CRS ist auf allen drei OS-Familien verfügbar und wird auf Alpine im vollständigen Speicherprofil beim Aktivieren automatisch installiert. SELinux enforcing beibehalten.
 
 ## Voraussetzungen
 
@@ -33,7 +33,7 @@ Das Installationsprogramm führt folgende Schritte aus:
 
 1. Es prüft das Betriebssystem und die Architektur und bricht ab, wenn diese nicht unterstützt werden.
 2. Es lädt das Programm `mpn` vom [neuesten GitHub-Release](https://github.com/marixdev/mini-panel/releases/latest) herunter und prüft es. `SHA256SUMS` wird nur dann als vertrauenswürdig behandelt, wenn die minisign-Signatur mit dem Release-Schlüssel verifiziert wurde (mit `openssl`, es wird nichts Zusätzliches heruntergeladen); anschließend muss das Programm mit seinem SHA-256-Wert übereinstimmen. Eine fehlende oder falsche Signatur oder eine Abweichung stoppt das Installationsprogramm, und es wird nichts installiert.
-3. Nginx 1.30.9 auf allen Familien. PageSpeed auf Debian/Ubuntu, EL und Alpine amd64/arm64 im vollständigen Speicherprofil (nominell ab 512 MiB); ModSecurity optional. SELinux enforcing beibehalten.
+3. Nginx 1.30.9 auf allen Familien. PageSpeed auf Debian/Ubuntu, EL und Alpine amd64/arm64 im vollständigen Speicherprofil (nominell ab 512 MiB); ModSecurity mit OWASP CRS ist auf allen drei OS-Familien verfügbar und wird auf Alpine im vollständigen Speicherprofil beim Aktivieren automatisch installiert. SELinux enforcing beibehalten.
 4. Es installiert das Panel als zwei Dienste, `mpn-web` (unprivilegiert, lauscht nur auf einem Unix-Socket, den ausschließlich Nginx öffnen kann) und `mpn-root` (der privilegierte Helfer), mit einem selbstsignierten TLS-Zertifikat, sodass das Panel von Anfang an per HTTPS erreichbar ist.
 5. Es gibt Anweisungen und den **Einrichtungslink** aus, in der Form `https://<your-ip>:2610/setup?t=…`. Der Link enthält einen einmaligen Schlüssel zum Anlegen des Administratorkontos.
 

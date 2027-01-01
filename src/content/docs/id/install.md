@@ -12,7 +12,7 @@ Alpine 3.25: jalankan `apk add curl` jika belum ada curl. Situs tersedia secara 
 - RAM minimal 256 MiB; 512 MiB disarankan. Pada 256 MiB: situs statis, reverse proxy, PHP dan CLI SQLite; pengelolaan basis data, layanan berat serta aplikasi latar disembunyikan. 128 MiB tidak didukung resmi.
 - Alpine Linux 3.25 (amd64/arm64) memakai OpenRC dan paket musl asli. HTTPS panel tetap di 2610; publikasi web (80/443) aktif secara bawaan, SSH/SFTP terpisah. MySQL tidak tersedia di Alpine; MariaDB, PostgreSQL dan Valkey (protokol Redis) tersedia pada profil lengkap.
 - Perbaikan deteksi RAM systemd: batas memori proses tidak lagi menyembunyikan fitur secara keliru.
-- Nginx 1.30.9 di semua keluarga. PageSpeed pada Debian/Ubuntu, EL, dan Alpine amd64/arm64 dengan profil memori lengkap (nominal 512 MiB atau lebih); ModSecurity opsional. Pertahankan SELinux enforcing.
+- Nginx 1.30.9 di semua keluarga. PageSpeed pada Debian/Ubuntu, EL, dan Alpine amd64/arm64 dengan profil memori lengkap (nominal 512 MiB atau lebih); ModSecurity dengan OWASP CRS tersedia pada ketiga keluarga dan dipasang otomatis saat diaktifkan pada profil lengkap Alpine. Pertahankan SELinux enforcing.
 
 ## Persyaratan
 
@@ -33,7 +33,7 @@ Installer akan:
 
 1. Memeriksa sistem operasi dan arsitektur, lalu berhenti jika tidak didukung.
 2. Mengunduh program `mpn` dari [rilis GitHub terbaru](https://github.com/marixdev/mini-panel/releases/latest) dan memeriksanya. `SHA256SUMS` hanya dipercaya setelah tanda tangan minisign-nya diverifikasi dengan kunci rilis (menggunakan `openssl`, tanpa mengunduh tambahan apa pun), lalu program harus cocok dengan SHA-256-nya. Tanda tangan yang hilang atau salah, atau ketidakcocokan, akan menghentikan installer dan tidak ada yang diinstal.
-3. Nginx 1.30.9 di semua keluarga. PageSpeed pada Debian/Ubuntu, EL, dan Alpine amd64/arm64 dengan profil memori lengkap (nominal 512 MiB atau lebih); ModSecurity opsional. Pertahankan SELinux enforcing.
+3. Nginx 1.30.9 di semua keluarga. PageSpeed pada Debian/Ubuntu, EL, dan Alpine amd64/arm64 dengan profil memori lengkap (nominal 512 MiB atau lebih); ModSecurity dengan OWASP CRS tersedia pada ketiga keluarga dan dipasang otomatis saat diaktifkan pada profil lengkap Alpine. Pertahankan SELinux enforcing.
 4. Menginstal panel sebagai dua layanan, `mpn-web` (tanpa hak istimewa, mendengarkan pada Unix socket yang hanya dapat dibuka Nginx) dan `mpn-root` (helper berhak istimewa), dengan sertifikat TLS self-signed sehingga panel melayani HTTPS sejak awal.
 5. Menampilkan petunjuk dan **tautan penyiapan**, dalam bentuk `https://<your-ip>:2610/setup?t=…`. Tautan ini membawa kunci sekali pakai untuk membuat akun administrator.
 

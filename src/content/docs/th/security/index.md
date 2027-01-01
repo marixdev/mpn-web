@@ -69,6 +69,8 @@ description: ใบรับรอง SSL ของแผงควบคุม�
 
 ครั้งแรก แผงควบคุมจะติดตั้ง `libnginx-mod-http-modsecurity` และ `modsecurity-crs` ชุดกฎใช้ RAM ประมาณ 30 ถึง 60 MB คำขอที่ถูกจับได้จะบันทึกไปที่ `/var/log/mpn/modsec_audit.log` (เก็บไว้ 7 วัน) คำขอที่ถูกบล็อกจริงยังถูกเขียนไปที่ `/var/log/mpn/sites/<website>/error.log` ด้วย
 
+บน Alpine 3.25 (AMD64/ARM64) ModSecurity พร้อม OWASP CRS ใช้ได้ในโปรไฟล์หน่วยความจำเต็ม (ตั้งแต่ 512 MiB ตามสเปก) เลือกตรวจจับหรือบล็อกในหน้าความปลอดภัยเพื่อติดตั้งโมดูล Nginx 1.30.9 แบบ native ที่ตรวจสอบแล้วโดยอัตโนมัติ เมื่อปิดจะยกเลิกการโหลดโมดูล และซ่อนที่ 256 MiB บันทึก Alpine: `/var/log/mpn-modsec/audit.log`
+
 ## ที่อยู่ของผู้เยี่ยมชมที่อยู่หลัง Cloudflare
 
 เมื่อเว็บไซต์ผ่านพร็อกซีของ Cloudflare Nginx จะเห็นเฉพาะที่อยู่ของ Cloudflare เปิดการ์ด **ที่อยู่ของผู้เยี่ยมชมที่อยู่หลัง Cloudflare** เพื่อให้บันทึก fail2ban และไฟร์วอลล์เห็นที่อยู่จริงของผู้เยี่ยมชม จากเทอร์มินัล: `mpn security cloudflare -on -apply`

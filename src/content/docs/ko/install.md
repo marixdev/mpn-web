@@ -12,7 +12,7 @@ Alpine 3.25: curl이 없으면 `apk add curl`을 실행하세요. 웹사이트�
 - 최소 RAM 256 MiB, 512 MiB 권장. 256 MiB에서는 정적 사이트, 리버스 프록시, PHP, SQLite CLI를 제공하며 DB 관리, 무거운 서비스와 백그라운드 앱은 숨깁니다. 128 MiB는 공식 지원하지 않습니다.
 - Alpine Linux 3.25(amd64/arm64)는 OpenRC 및 musl 네이티브 패키지를 사용합니다. 패널 HTTPS 2610 고정, 웹 공개(80/443)는 기본 활성화, SSH/SFTP는 별도입니다. Alpine에는 MySQL이 없으며 전체 프로필에서 MariaDB, PostgreSQL, Valkey(Redis 프로토콜)를 제공합니다.
 - systemd RAM 감지 오류를 수정하여 개별 프로세스 제한 때문에 기능이 숨겨지지 않도록 했습니다.
-- 모든 계열에서 Nginx 1.30.9. PageSpeed는 Debian/Ubuntu, EL 및 전체 메모리 프로필(명목 512 MiB 이상)의 Alpine amd64/arm64에서 제공, ModSecurity는 선택. SELinux enforcing 유지.
+- 모든 계열에서 Nginx 1.30.9. PageSpeed는 Debian/Ubuntu, EL 및 전체 메모리 프로필(명목 512 MiB 이상)의 Alpine amd64/arm64에서 제공, 세 OS 계열에서 ModSecurity 및 OWASP CRS를 지원하며 Alpine 전체 메모리 프로필에서 활성화 시 자동 설치. SELinux enforcing 유지.
 
 ## 요구 사항
 
@@ -33,7 +33,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 
 1. 운영 체제와 아키텍처를 확인하고, 지원되지 않으면 중단합니다.
 2. [최신 GitHub 릴리스](https://github.com/marixdev/mini-panel/releases/latest)에서 `mpn` 프로그램을 다운로드하고 검증합니다. `SHA256SUMS`는 릴리스 키로 minisign 서명이 검증된 후에만 신뢰됩니다(`openssl`을 사용하며 추가로 다운로드하는 것은 없습니다). 이후 프로그램이 SHA-256과 일치해야 합니다. 서명이 없거나 잘못된 경우, 또는 불일치하는 경우 설치 프로그램은 중단되고 아무것도 설치하지 않습니다.
-3. 모든 계열에서 Nginx 1.30.9. PageSpeed는 Debian/Ubuntu, EL 및 전체 메모리 프로필(명목 512 MiB 이상)의 Alpine amd64/arm64에서 제공, ModSecurity는 선택. SELinux enforcing 유지.
+3. 모든 계열에서 Nginx 1.30.9. PageSpeed는 Debian/Ubuntu, EL 및 전체 메모리 프로필(명목 512 MiB 이상)의 Alpine amd64/arm64에서 제공, 세 OS 계열에서 ModSecurity 및 OWASP CRS를 지원하며 Alpine 전체 메모리 프로필에서 활성화 시 자동 설치. SELinux enforcing 유지.
 4. 패널을 두 개의 서비스, 즉 `mpn-web`(권한 없음, Nginx만 열 수 있는 Unix 소켓에서만 수신 대기)과 `mpn-root`(권한 있는 도우미)로 설치하며, 자체 서명 TLS 인증서를 사용하여 패널이 처음부터 HTTPS로 제공됩니다.
 5. 안내와 **설정 링크**를 `https://<your-ip>:2610/setup?t=…` 형식으로 출력합니다. 이 링크에는 관리자 계정을 만들기 위한 일회용 키가 들어 있습니다.
 

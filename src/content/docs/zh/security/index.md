@@ -77,6 +77,8 @@ description: 面板自身的 SSL 证书、带 OWASP 规则的 ModSecurity Web �
 
 首次使用时，面板会安装 `libnginx-mod-http-modsecurity` 和 `modsecurity-crs`。规则集约占用 30 至 60 MB 内存。被捕获的请求会记录到 `/var/log/mpn/modsec_audit.log`（保留 7 天）。实际被拦截的请求还会写入 `/var/log/mpn/sites/<website>/error.log`。
 
+Alpine 3.25（AMD64/ARM64）完整内存配置（标称 512 MiB 及以上）支持 ModSecurity 和 OWASP CRS。在安全页面选择检测或拦截即可自动安装已验证的 Nginx 1.30.9 原生模块。关闭时卸载模块，256 MiB 配置隐藏功能。Alpine 审计日志：`/var/log/mpn-modsec/audit.log`。
+
 ## Cloudflare 后的访客地址
 
 网站经 Cloudflare 代理时，Nginx 只能看到 Cloudflare 的地址。开启 **Cloudflare 后的访客地址**卡片后，日志、fail2ban 和防火墙会看到访客的真实地址。在终端中：`mpn security cloudflare -on -apply`。

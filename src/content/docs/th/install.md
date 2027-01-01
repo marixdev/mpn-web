@@ -12,7 +12,7 @@ Alpine 3.25: หากไม่มี curl ให้รัน `apk add curl` เ
 - RAM ขั้นต่ำ 256 MiB แนะนำ 512 MiB ที่ 256 MiB รองรับเว็บสแตติก reverse proxy PHP และ SQLite CLI ไม่แสดงการจัดการฐานข้อมูล บริการหนัก และแอปเบื้องหลัง 128 MiB ไม่รองรับอย่างเป็นทางการ
 - Alpine Linux 3.25 (amd64/arm64) ใช้ OpenRC และแพ็กเกจ musl โดยกำเนิด HTTPS ของแผงคงที่พอร์ต 2610 การเผยแพร่เว็บ (80/443) เปิดตามค่าเริ่มต้น SSH/SFTP แยกต่างหาก ไม่มี MySQL บน Alpine; MariaDB, PostgreSQL และ Valkey (โปรโตคอล Redis) มีในโปรไฟล์เต็ม
 - แก้ไขการตรวจจับ RAM บน systemd เพื่อไม่ให้ขีดจำกัดของแต่ละโปรเซสซ่อนฟีเจอร์โดยผิดพลาด
-- Nginx 1.30.9 ทุกตระกูล PageSpeed บน Debian/Ubuntu, EL และ Alpine amd64/arm64 ในโปรไฟล์หน่วยความจำเต็ม (ตั้งแต่ 512 MiB ตามสเปก); ModSecurity เป็นตัวเลือก คง SELinux enforcing
+- Nginx 1.30.9 ทุกตระกูล PageSpeed บน Debian/Ubuntu, EL และ Alpine amd64/arm64 ในโปรไฟล์หน่วยความจำเต็ม (ตั้งแต่ 512 MiB ตามสเปก); ModSecurity พร้อม OWASP CRS รองรับทั้งสามตระกูลและติดตั้งอัตโนมัติเมื่อเปิดใช้บน Alpine โปรไฟล์เต็ม คง SELinux enforcing
 
 ## ข้อกำหนด
 
@@ -33,7 +33,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 
 1. ตรวจสอบระบบปฏิบัติการและสถาปัตยกรรม และหยุดทำงานหากไม่รองรับ
 2. ดาวน์โหลดโปรแกรม `mpn` จาก[GitHub release ล่าสุด](https://github.com/marixdev/mini-panel/releases/latest) แล้วตรวจสอบ โดย `SHA256SUMS` จะได้รับความเชื่อถือก็ต่อเมื่อลายเซ็น minisign ผ่านการตรวจสอบด้วยคีย์ของ release (ใช้ `openssl` โดยไม่ต้องดาวน์โหลดสิ่งเพิ่มเติม) จากนั้นโปรแกรมต้องตรงกับ SHA-256 หากลายเซ็นหายไปหรือไม่ถูกต้อง หรือค่าไม่ตรงกัน ตัวติดตั้งจะหยุดและไม่ติดตั้งอะไรเลย
-3. Nginx 1.30.9 ทุกตระกูล PageSpeed บน Debian/Ubuntu, EL และ Alpine amd64/arm64 ในโปรไฟล์หน่วยความจำเต็ม (ตั้งแต่ 512 MiB ตามสเปก); ModSecurity เป็นตัวเลือก คง SELinux enforcing
+3. Nginx 1.30.9 ทุกตระกูล PageSpeed บน Debian/Ubuntu, EL และ Alpine amd64/arm64 ในโปรไฟล์หน่วยความจำเต็ม (ตั้งแต่ 512 MiB ตามสเปก); ModSecurity พร้อม OWASP CRS รองรับทั้งสามตระกูลและติดตั้งอัตโนมัติเมื่อเปิดใช้บน Alpine โปรไฟล์เต็ม คง SELinux enforcing
 4. ติดตั้งแผงควบคุมเป็นสองบริการ ได้แก่ `mpn-web` (ไม่มีสิทธิ์พิเศษ รับฟังเฉพาะบน Unix socket ที่ Nginx เท่านั้นที่เปิดได้) และ `mpn-root` (ตัวช่วยที่มีสิทธิ์พิเศษ) พร้อมใบรับรอง TLS แบบ self-signed เพื่อให้แผงควบคุมให้บริการผ่าน HTTPS ตั้งแต่เริ่มต้น
 5. แสดงคำแนะนำและ**ลิงก์ตั้งค่า** ในรูปแบบ `https://<your-ip>:2610/setup?t=…` ลิงก์นี้มีคีย์แบบใช้ครั้งเดียวสำหรับสร้างบัญชีผู้ดูแลระบบ
 

@@ -69,6 +69,8 @@ description: パネル自体のSSL証明書、OWASPルールを使用したModSe
 
 初回は、パネルが`libnginx-mod-http-modsecurity`と`modsecurity-crs`をインストールします。ルールセットは約30〜60 MBのRAMを使用します。検出されたリクエストは`/var/log/mpn/modsec_audit.log`に記録されます（7日間保持）。実際にブロックされたリクエストは`/var/log/mpn/sites/<website>/error.log`にも書き込まれます。
 
+Alpine 3.25 (AMD64/ARM64) では、完全メモリプロファイル（公称 512 MiB 以上）で ModSecurity と OWASP CRS を利用できます。セキュリティで検出またはブロックを選択すると検証済みの Nginx 1.30.9 ネイティブモジュールが自動インストールされます。オフでモジュールをアンロードし、256 MiB では非表示です。Alpine 監査ログ: `/var/log/mpn-modsec/audit.log`。
+
 ## Cloudflare配下のアクセス元アドレス
 
 ウェブサイトがCloudflareのプロキシ経由になっている場合、Nginxにはv Cloudflareのアドレスしか見えません。**Cloudflare配下のアクセス元アドレス**カードを有効にすると、ログ、fail2ban、ファイアウォールが訪問者の実際のアドレスを認識できるようになります。ターミナルからは`mpn security cloudflare -on -apply`で有効にできます。

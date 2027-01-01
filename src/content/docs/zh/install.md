@@ -12,7 +12,7 @@ Alpine 3.25：若没有 curl，请运行 `apk add curl`。网站默认通过 IPv
 - 最低 RAM 256 MiB，建议 512 MiB。256 MiB 配置提供静态站、反向代理、PHP 和 SQLite CLI；隐藏数据库管理、重型服务及后台应用。128 MiB 不在正式支持范围。
 - Alpine Linux 3.25（amd64/arm64）使用 OpenRC 和原生 musl 软件包。面板 HTTPS 固定 2610；网站默认公开（80/443），SSH/SFTP 独立。Alpine 不提供 MySQL；完整配置可用 MariaDB、PostgreSQL 和 Valkey（Redis 协议）。
 - 修复 systemd 内存检测：面板进程的内存限制不再导致功能被错误隐藏。
-- 所有系统系列统一 Nginx 1.30.9。Debian/Ubuntu、EL 和完整内存配置的 Alpine amd64/arm64（标称 512 MiB 及以上）提供 PageSpeed；ModSecurity 可选。保持 SELinux enforcing。
+- 所有系统系列统一 Nginx 1.30.9。Debian/Ubuntu、EL 和完整内存配置的 Alpine amd64/arm64（标称 512 MiB 及以上）提供 PageSpeed；三个系统系列均支持 ModSecurity 和 OWASP CRS；Alpine 完整内存配置下启用时自动安装，关闭时不加载模块。保持 SELinux enforcing。
 
 ## 系统要求
 
@@ -33,7 +33,7 @@ curl -fsSL https://mpanel.biz/install.sh | sh
 
 1. 检查操作系统和架构，如果不受支持则停止。
 2. 从[最新 GitHub 发布版](https://github.com/marixdev/mini-panel/releases/latest)下载 `mpn` 程序，并进行校验。只有用发布密钥验证了 `SHA256SUMS` 的 minisign 签名后才信任它（使用 `openssl`，不会额外下载任何内容），然后程序的 SHA-256 必须与之一致。签名缺失或错误，或不一致，安装程序都会停止，不安装任何内容。
-3. 所有系统系列统一 Nginx 1.30.9。Debian/Ubuntu、EL 和完整内存配置的 Alpine amd64/arm64（标称 512 MiB 及以上）提供 PageSpeed；ModSecurity 可选。保持 SELinux enforcing。
+3. 所有系统系列统一 Nginx 1.30.9。Debian/Ubuntu、EL 和完整内存配置的 Alpine amd64/arm64（标称 512 MiB 及以上）提供 PageSpeed；三个系统系列均支持 ModSecurity 和 OWASP CRS；Alpine 完整内存配置下启用时自动安装，关闭时不加载模块。保持 SELinux enforcing。
 4. 将面板安装为两个服务：`mpn-web`（非特权，监听只有 Nginx 能打开的 Unix 套接字）和 `mpn-root`（特权辅助程序）。同时生成自签名 TLS 证书，使面板从一开始就通过 HTTPS 提供服务。
 5. 输出说明和**设置链接**，格式为 `https://<your-ip>:2610/setup?t=…`。该链接带有用于创建管理员账户的一次性密钥。
 

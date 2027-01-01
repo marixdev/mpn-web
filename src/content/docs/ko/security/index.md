@@ -69,6 +69,8 @@ description: 패널 자체의 SSL 인증서, OWASP 규칙을 사용하는 ModSec
 
 처음 사용할 때 패널은 `libnginx-mod-http-modsecurity`와 `modsecurity-crs`를 설치합니다. 규칙 세트는 RAM을 약 30~60MB 사용합니다. 탐지된 요청은 `/var/log/mpn/modsec_audit.log`에 기록됩니다(7일간 보관). 실제로 차단된 요청은 `/var/log/mpn/sites/<website>/error.log`에도 기록됩니다.
 
+Alpine 3.25 (AMD64/ARM64)에서 ModSecurity 및 OWASP CRS는 전체 메모리 프로필(명목 512 MiB 이상)에서 사용할 수 있습니다. 보안에서 탐지 또는 차단을 선택하면 검증된 Nginx 1.30.9 네이티브 모듈이 자동 설치됩니다. 끄기는 모듈을 언로드하며 256 MiB에서는 숨겨집니다. Alpine 감사 로그: `/var/log/mpn-modsec/audit.log`.
+
 ## Cloudflare 뒤에 있는 방문자 주소
 
 웹사이트가 Cloudflare를 통해 프록시되면 Nginx에는 Cloudflare의 주소만 보입니다. **Cloudflare 뒤에 있는 방문자 주소** 카드를 켜면 로그, fail2ban, 방화벽이 방문자의 실제 주소를 볼 수 있습니다. 터미널에서는 `mpn security cloudflare -on -apply`를 사용하세요.

@@ -69,6 +69,8 @@ Patakbuhin ang **Detect only** sa loob ng ilang araw bago lumipat sa **Block**, 
 
 Sa unang beses, ini-install ng panel ang `libnginx-mod-http-modsecurity` at `modsecurity-crs`. Gumagamit ang rule set ng humigit-kumulang 30 hanggang 60 MB ng RAM. Ang mga nahuling request ay mapupunta sa `/var/log/mpn/modsec_audit.log` (itinatago nang 7 araw). Ang mga request na talagang hinarang ay isinusulat din sa `/var/log/mpn/sites/<website>/error.log`.
 
+Sa Alpine 3.25 (AMD64/ARM64), available ang ModSecurity na may OWASP CRS sa full memory profile (512 MiB nominal pataas). Piliin ang Detection o Blocking sa Security para awtomatikong i-install ang beripikadong native Nginx 1.30.9 module. Inaalis sa Nginx ng Off ang module; nakatago ito sa 256 MiB. Alpine audit log: `/var/log/mpn-modsec/audit.log`.
+
 ## Mga address ng bisita sa likod ng Cloudflare
 
 Kapag ang mga website ay naka-proxy sa Cloudflare, mga address lang ng Cloudflare ang nakikita ng Nginx. I-on ang card na **Visitor addresses behind Cloudflare** para makita ng mga log, fail2ban at firewall ang tunay na address ng bisita. Mula sa terminal: `mpn security cloudflare -on -apply`.

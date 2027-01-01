@@ -4,7 +4,7 @@ description: SSH/SFTP 로그인을 켜고, 비밀번호를 재설정하고, 패�
 ---
 
 :::note
-Alpine WordPress 설치기는 네이티브 PHP 8.3–8.5를 지원합니다. 다른 앱 설치기 및 WordPress 관리자는 Alpine 1.5.0에서 지원되지 않습니다. SSH/SFTP는 사이트별로 별도 활성화합니다.
+Alpine의 전체 메모리 프로필(정격 512 MiB 이상)은 네이티브 PHP 8.3–8.5 및 Nginx에서 WordPress 관리자와 원클릭 PHP 앱(WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB)을 지원합니다. Composer 기반 앱에는 1 GiB를 권장합니다. 이러한 설치기는 소스에서 빌드한 구형 PHP 및 Apache 하이브리드를 지원하지 않습니다. SSH/SFTP는 사이트별로 별도 활성화합니다.
 :::
 
 SSH/SFTP는 별도의 탭이 아니라 [개요](/websites/overview-tab/) 탭에 있는 카드입니다. 이전 주소 `/sites/<name>/ssh`도 계속 작동하며 개요로 리디렉션됩니다.

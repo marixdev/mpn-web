@@ -4,7 +4,7 @@ description: ติดตั้ง WordPress หรือเฟรมเวิ�
 ---
 
 :::note
-ตัวติดตั้ง WordPress บน Alpine รองรับ PHP แบบ native 8.3–8.5 ตัวติดตั้งแอปอื่นและตัวจัดการ WordPress ยังไม่รองรับใน Alpine 1.5.0 เปิด SSH/SFTP แยกตามเว็บไซต์
+โปรไฟล์หน่วยความจำเต็มของ Alpine (512 MiB ขึ้นไปตามค่าที่ระบุ) รองรับตัวจัดการ WordPress และแอป PHP แบบคลิกเดียว (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) ด้วย PHP native 8.3–8.5 และ Nginx แนะนำ 1 GiB สำหรับแอปที่ใช้ Composer ตัวติดตั้งเหล่านี้ไม่รองรับ PHP รุ่นเก่าที่คอมไพล์จากซอร์สหรือ Apache hybrid เปิด SSH/SFTP แยกตามเว็บไซต์
 :::
 
 ## การติดตั้งแอปพลิเคชัน

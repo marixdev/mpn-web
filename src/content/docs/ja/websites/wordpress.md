@@ -4,7 +4,7 @@ description: WordPressまたはPHPフレームワークをインストールし�
 ---
 
 :::note
-Alpine の WordPress インストーラーはネイティブ PHP 8.3–8.5 に対応します。その他のアプリインストーラーと WordPress マネージャーは Alpine 1.5.0 では未対応です。SSH/SFTP はサイト単位で別途有効化します。
+Alpine のフルメモリプロファイル（公称 512 MiB 以上）は、ネイティブ PHP 8.3–8.5 と Nginx で WordPress マネージャーとワンクリック PHP アプリ（WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB）をサポートします。Composer を使うアプリには 1 GiB を推奨します。これらのインストーラーはソースからビルドした旧 PHP と Apache ハイブリッドには対応しません。SSH/SFTP はサイト単位で別途有効化します。
 :::
 
 ## アプリケーションのインストール

@@ -4,7 +4,7 @@ description: Instal WordPress atau framework PHP, kelola plugin, tema, dan pemba
 ---
 
 :::note
-Pada Alpine, penginstal WordPress mendukung PHP native 8.3–8.5. Penginstal aplikasi lain dan pengelola WordPress belum didukung pada Alpine 1.5.0. SSH/SFTP diaktifkan terpisah per situs.
+Pada Alpine, profil memori penuh (nominal 512 MiB atau lebih) mendukung pengelola WordPress dan aplikasi PHP sekali klik (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) dengan PHP native 8.3–8.5 dan Nginx. Disarankan 1 GiB untuk aplikasi berbasis Composer. Penginstal ini tidak mendukung PHP lama yang dikompilasi dari sumber atau Apache hybrid. SSH/SFTP diaktifkan terpisah per situs.
 :::
 
 ## Menginstal aplikasi

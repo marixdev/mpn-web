@@ -4,7 +4,7 @@ description: Aktifkan login SSH/SFTP, atur ulang kata sandi, dan pulihkan kunci 
 ---
 
 :::note
-Pada Alpine, penginstal WordPress mendukung PHP native 8.3–8.5. Penginstal aplikasi lain dan pengelola WordPress belum didukung pada Alpine 1.5.0. SSH/SFTP diaktifkan terpisah per situs.
+Pada Alpine, profil memori penuh (nominal 512 MiB atau lebih) mendukung pengelola WordPress dan aplikasi PHP sekali klik (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) dengan PHP native 8.3–8.5 dan Nginx. Disarankan 1 GiB untuk aplikasi berbasis Composer. Penginstal ini tidak mendukung PHP lama yang dikompilasi dari sumber atau Apache hybrid. SSH/SFTP diaktifkan terpisah per situs.
 :::
 
 SSH/SFTP adalah kartu di tab [Overview](/websites/overview-tab/), bukan tab tersendiri. Alamat lama `/sites/<name>/ssh` masih berfungsi dan mengarahkan ke Overview.

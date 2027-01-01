@@ -4,7 +4,7 @@ description: I-enable ang SSH/SFTP login, i-reset ang password at ibalik ang key
 ---
 
 :::note
-Sa Alpine, native PHP 8.3–8.5 ang suportado ng WordPress installer. Hindi suportado ang ibang app installer at WordPress manager sa Alpine 1.5.0. Hiwalay na i-enable ang SSH/SFTP kada website.
+Sa Alpine, suportado ng full memory profile (nominal na 512 MiB o higit pa) ang WordPress manager at one-click PHP apps (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) gamit ang native PHP 8.3–8.5 at Nginx. Inirerekomenda ang 1 GiB para sa Composer apps. Hindi suportado ng mga installer na ito ang lumang PHP na binuo mula sa source o Apache hybrid. Hiwalay na i-enable ang SSH/SFTP kada website.
 :::
 
 Ang SSH/SFTP ay isang card sa tab na [Overview](/websites/overview-tab/), hindi hiwalay na tab. Gumagana pa rin ang lumang address na `/sites/<name>/ssh` at ire-redirect ka nito sa Overview.

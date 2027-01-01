@@ -4,7 +4,7 @@ description: Bật đăng nhập SSH/SFTP, đặt lại mật khẩu và khoá c
 ---
 
 :::note
-Trên Alpine, trình cài WordPress tích hợp hỗ trợ PHP gốc 8.3–8.5. Các trình cài ứng dụng khác và trình quản lý WordPress chưa được hỗ trợ trên Alpine 1.5.0. SSH/SFTP được bật riêng theo website.
+Trên Alpine, cấu hình đầy đủ (từ 512 MiB RAM danh định) hỗ trợ trình quản lý WordPress và cài đặt ứng dụng PHP một lần nhấp (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) với PHP gốc 8.3–8.5 và Nginx. Khuyến nghị 1 GiB cho ứng dụng dùng Composer. Các trình cài này không hỗ trợ PHP cũ biên dịch từ mã nguồn hoặc Apache hybrid trên Alpine. SSH/SFTP bật riêng theo website.
 :::
 
 SSH/SFTP là một thẻ trong tab [Tổng quan](/vi/websites/overview-tab/), không phải tab riêng. Địa chỉ cũ `/sites/<tên>/ssh` vẫn dùng được và chuyển về Tổng quan.

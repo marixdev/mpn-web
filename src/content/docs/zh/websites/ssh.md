@@ -4,7 +4,7 @@ description: 启用 SSH/SFTP 登录，重置密码并恢复面板密钥。
 ---
 
 :::note
-Alpine 的 WordPress 安装器支持原生 PHP 8.3–8.5；其他应用安装器和 WordPress 管理器在 Alpine 1.5.0 中暂不支持。SSH/SFTP 按网站单独启用。
+Alpine 完整内存配置（标称 512 MiB 或以上）支持 WordPress 管理器及一键 PHP 应用安装（WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB），使用原生 PHP 8.3–8.5 和 Nginx。Composer 应用建议使用 1 GiB。这些安装器不支持从源码构建的旧版 PHP 或 Apache 混合模式。SSH/SFTP 按网站单独启用。
 :::
 
 SSH/SFTP 是[概览](/zh/websites/overview-tab/)标签页中的一张卡片，而不是独立的标签页。旧地址 `/sites/<name>/ssh` 仍然有效，会自动跳转到概览。

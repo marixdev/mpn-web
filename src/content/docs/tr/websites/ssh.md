@@ -4,7 +4,7 @@ description: SSH/SFTP girişini etkinleştirin, parolayı sıfırlayın ve panel
 ---
 
 :::note
-Alpine WordPress yükleyicisi yerel PHP 8.3–8.5 destekler. Diğer uygulama yükleyicileri ve WordPress yöneticisi Alpine 1.5.0'da desteklenmez. SSH/SFTP site bazında ayrı açılır.
+Alpine tam bellek profili (nominal 512 MiB veya üzeri), yerel PHP 8.3–8.5 ve Nginx ile WordPress yöneticisini ve tek tıklamayla PHP uygulamalarını (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) destekler. Composer tabanlı uygulamalar için 1 GiB önerilir. Bu yükleyiciler kaynaktan derlenmiş eski PHP ve Apache hibrit modunu desteklemez. SSH/SFTP site bazında ayrı açılır.
 :::
 
 SSH/SFTP, [Overview](/websites/overview-tab/) sekmesindeki bir karttır; kendi başına bir sekme değildir. Eski adres `/sites/<name>/ssh` hâlâ çalışır ve Overview sayfasına yönlendirir.

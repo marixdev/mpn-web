@@ -4,7 +4,7 @@ description: Install WordPress or a PHP framework, manage plugins, themes and up
 ---
 
 :::note
-On Alpine, the built-in WordPress installer supports native PHP 8.3–8.5. Other app installers and the WordPress manager are not part of Alpine support in 1.5.0. SSH/SFTP is enabled separately per site.
+On Alpine, the full memory profile (nominal 512 MiB or more) supports the WordPress manager and one-click PHP applications (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) with native PHP 8.3–8.5 and Nginx. For Composer-based applications, 1 GiB is recommended. Legacy source-built PHP and Apache hybrid are not supported by these installers on Alpine. SSH/SFTP is enabled separately per site.
 :::
 
 ## Installing an application

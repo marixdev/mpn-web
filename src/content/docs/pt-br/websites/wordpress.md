@@ -3,6 +3,10 @@ title: Aplicativos WordPress e PHP
 description: Instale o WordPress ou um framework PHP e gerencie plugins, temas e atualizações.
 ---
 
+:::note
+No Alpine, o perfil de memória completo (512 MiB nominais ou mais) suporta o gerenciador WordPress e aplicativos PHP com um clique (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) com PHP nativo 8.3–8.5 e Nginx. Recomenda-se 1 GiB para aplicativos Composer. Estes instaladores não suportam PHP legado compilado do código-fonte nem Apache híbrido. SSH/SFTP é habilitado separadamente por site.
+:::
+
 ## Instalando um aplicativo
 
 Para um site PHP, seja ao criá-lo ([Adicionando um site](/websites/add/)) ou depois, na aba Visão geral, você pode escolher um aplicativo para o painel baixar e configurar:

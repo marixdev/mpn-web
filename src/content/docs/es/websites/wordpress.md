@@ -4,7 +4,7 @@ description: Instala WordPress o un framework PHP, y gestiona plugins, temas y a
 ---
 
 :::note
-En Alpine el instalador WordPress admite PHP nativo 8.3–8.5. Los demás instaladores y el gestor WordPress no están soportados en Alpine 1.5.0. SSH/SFTP se habilita por sitio.
+En Alpine, el perfil de memoria completo (512 MiB nominales o más) admite el gestor WordPress y aplicaciones PHP con un clic (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) con PHP nativo 8.3–8.5 y Nginx. Se recomienda 1 GiB para aplicaciones con Composer. Estos instaladores no admiten PHP antiguo compilado desde código fuente ni Apache híbrido. SSH/SFTP se habilita por sitio.
 :::
 
 ## Instalar una aplicación

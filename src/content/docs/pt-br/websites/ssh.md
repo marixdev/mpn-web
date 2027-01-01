@@ -3,6 +3,10 @@ title: SSH/SFTP
 description: Ative o login SSH/SFTP, redefina a senha e restaure a chave do painel.
 ---
 
+:::note
+No Alpine, o perfil de memória completo (512 MiB nominais ou mais) suporta o gerenciador WordPress e aplicativos PHP com um clique (WordPress, Laravel, CodeIgniter, CakePHP, Yii, phpBB) com PHP nativo 8.3–8.5 e Nginx. Recomenda-se 1 GiB para aplicativos Composer. Estes instaladores não suportam PHP legado compilado do código-fonte nem Apache híbrido. SSH/SFTP é habilitado separadamente por site.
+:::
+
 SSH/SFTP é um card na aba [Visão geral](/websites/overview-tab/), não uma aba própria. O endereço antigo `/sites/<name>/ssh` continua funcionando e redireciona para a Visão geral.
 
 Use-o para enviar arquivos e gerenciar o site pela linha de comando ou por um software SFTP.

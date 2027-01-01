@@ -14,7 +14,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,7 +22,14 @@ jobs:
       - name: Require published official release
         run: |
           set -euo pipefail
-          curl -fsSL https://api.github.com/repos/marixdev/mini-panel/releases/tags/v1.5.0 | jq -e '(.draft == false) and (.prerelease == false) and ([.assets[].name] | contains(["SHA256SUMS","SHA256SUMS.minisig","mpn_linux_amd64","mpn_linux_arm64"]))'
+          for attempt in $(seq 1 60); do
+            if curl -fsSL https://api.github.com/repos/marixdev/mini-panel/releases/tags/v1.5.0 | jq -e '(.draft == false) and (.prerelease == false) and ([.assets[].name] | contains(["SHA256SUMS","SHA256SUMS.minisig","mpn_linux_amd64","mpn_linux_arm64","mpn-cloud_linux_amd64","mpn-cloud_linux_arm64"]))'; then
+              exit 0
+            fi
+            sleep 25
+          done
+          echo "::error::Official 1.5.0 release was not published; production is unchanged"
+          exit 1
       - uses: actions/setup-node@v4
         with:
           node-version: 24

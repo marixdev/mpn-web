@@ -1,0 +1,95 @@
+name: Deploy forum release recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-forum-release-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mpanel-forum
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: marixdev/nodebb-theme-harbor
+          ref: 4be7db9319c52a786a582ccaa9f47f56d4f9335d
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test --prefix nodebb-plugin-mini-panel-releases
+      - name: Deploy reviewed release-sync service with rollback
+        env:
+          SSH_KEY: ${{ secrets.MPN_PRODUCTION_SSH_KEY }}
+          SSH_HOST_KEYS: ${{ secrets.MPN_PRODUCTION_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${SSH_KEY:?Missing production SSH key}"
+          : "${SSH_HOST_KEYS:?Missing verified production host keys}"
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$work/key"
+          printf '%s\n' "$SSH_HOST_KEYS" > "$work/known_hosts"
+          cat > "$work/config" <<CONFIG
+          Host mpn-production
+            HostName c.mpanel.biz
+            User root
+            IdentityFile $work/key
+            UserKnownHostsFile $work/known_hosts
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            BatchMode yes
+            ConnectTimeout 15
+          CONFIG
+          remote=$(ssh -F "$work/config" mpn-production 'test -d /home/mpnforum/htdocs/node_modules/nodebb-plugin-mini-panel-releases && mktemp -d /tmp/mpn-forum-release.XXXXXXXX')
+          [[ "$remote" =~ ^/tmp/mpn-forum-release\.[A-Za-z0-9]+$ ]]
+          trap 'ssh -F "$work/config" mpn-production "rm -r -- $remote" || true; rm -rf "$work"' EXIT
+          scp -F "$work/config" nodebb-plugin-mini-panel-releases/service.js "mpn-production:$remote/service.js"
+          ssh -F "$work/config" mpn-production bash -s -- "$remote" <<'REMOTE'
+          set -euo pipefail
+          stage=$1
+          target=$(readlink -f /home/mpnforum/htdocs/node_modules/nodebb-plugin-mini-panel-releases/service.js)
+          case "$target" in /home/mpnforum/*/service.js) ;; *) echo "Unexpected plugin path"; exit 1 ;; esac
+          test -f "$target"
+          grep -Fq 'if (saved && !refresh) return saved;' "$target" || grep -Fq 'Explicit sync recovers only that release' "$target"
+          mapfile -t units < <(systemctl list-units --type=service --state=running --no-legend --plain | awk '$1 ~ /mpnforum/ {print $1}')
+          test "${#units[@]}" = 1
+          unit=${units[0]}
+          [[ "$unit" =~ ^[a-zA-Z0-9_.@-]+\.service$ ]]
+          [[ "$(systemctl show -p User --value "$unit")" == mpnforum ]] || [[ "$(systemctl show -p WorkingDirectory --value "$unit")" == /home/mpnforum/htdocs ]]
+          exec 9>/run/lock/mpanel-forum-release.lock
+          flock -n 9
+          cp -p "$target" "$stage/original.js"
+          backup="/root/mpn-forum-release-service-$(date +%s).js"
+          cp -p "$target" "$backup"
+          chmod 0600 "$backup"
+          owner=$(stat -c '%u' "$target")
+          group=$(stat -c '%g' "$target")
+          mode=$(stat -c '%a' "$target")
+          install -o "$owner" -g "$group" -m "$mode" "$stage/service.js" "$target.mpn-new"
+          mv -f "$target.mpn-new" "$target"
+          ready() {
+            systemctl restart "$unit" || return 1
+            for i in $(seq 1 15); do
+              if systemctl is-active --quiet "$unit" && curl -fkSs --max-time 5 --resolve forum.mpanel.biz:443:127.0.0.1 https://forum.mpanel.biz/ >/dev/null; then return 0; fi
+              sleep 2
+            done
+            return 1
+          }
+          if ! ready; then
+            install -o "$owner" -g "$group" -m "$mode" "$stage/original.js" "$target.mpn-new"
+            mv -f "$target.mpn-new" "$target"
+            systemctl restart "$unit"
+            exit 1
+          fi
+          grep -Fq 'Explicit sync recovers only that release' "$target"
+          echo 'Forum release recovery deployed'
+          REMOTE

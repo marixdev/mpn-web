@@ -1,0 +1,102 @@
+name: Deploy corrected installation guidance while 1.5.0 is withdrawn
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-pending-install-docs.yml'
+      - 'scripts/pending-install-notice.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mpanel-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm release is withdrawn
+        run: |
+          set -euo pipefail
+          code=$(curl -sSL -o /tmp/release.json -w '%{http_code}' https://api.github.com/repos/marixdev/mini-panel/releases/tags/v1.5.0)
+          test "$code" = 404
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build installation docs with temporary warning
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/pending-install-notice.mjs
+          npm ci
+          npm run build
+          test -d dist/_astro
+          for lang in en vi zh ja ko de fr es pt-br id ru tr th fil; do
+            path="$lang/install/index.html"
+            if [ "$lang" = en ]; then path=install/index.html; fi
+            test -s "dist/$path"
+            if grep -Fq 'site publish -apply' "dist/$path"; then
+              echo "::error::obsolete publish instruction in $path"; exit 1
+            fi
+          done
+          grep -Fq 'temporarily withdrawn' dist/install/index.html
+          grep -Fq 'đã tạm thời được gỡ' dist/vi/install/index.html
+      - name: Deploy only installation HTML and its versioned assets
+        env:
+          SSH_KEY: ${{ secrets.MPN_PRODUCTION_SSH_KEY }}
+          SSH_HOST_KEYS: ${{ secrets.MPN_PRODUCTION_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sSL -o /tmp/release.json -w '%{http_code}' https://api.github.com/repos/marixdev/mini-panel/releases/tags/v1.5.0)
+          test "$code" = 404
+          : "${SSH_KEY:?Configure MPN_PRODUCTION_SSH_KEY}"
+          : "${SSH_HOST_KEYS:?Configure MPN_PRODUCTION_KNOWN_HOSTS}"
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$work/key"
+          printf '%s\n' "$SSH_HOST_KEYS" > "$work/known_hosts"
+          cat > "$work/config" <<CONFIG
+          Host mpn-production
+            HostName c.mpanel.biz
+            User root
+            IdentityFile $work/key
+            UserKnownHostsFile $work/known_hosts
+            StrictHostKeyChecking yes
+            BatchMode yes
+            ConnectTimeout 15
+          CONFIG
+          remote=$(ssh -F "$work/config" mpn-production 'mktemp -d /tmp/mpn-docs.XXXXXXXX')
+          [[ "$remote" =~ ^/tmp/mpn-docs\.[A-Za-z0-9]+$ ]]
+          trap 'ssh -F "$work/config" mpn-production "rm -r -- $remote" || true; rm -rf "$work"' EXIT
+          mkdir "$work/site"
+          cp -a dist/_astro "$work/site/"
+          for lang in en vi zh ja ko de fr es pt-br id ru tr th fil; do
+            path="$lang/install/index.html"
+            if [ "$lang" = en ]; then path=install/index.html; fi
+            install -D -m 0644 "dist/$path" "$work/site/$path"
+          done
+          rsync -rz -e "ssh -F $work/config" "$work/site/" "mpn-production:$remote/site/"
+          ssh -F "$work/config" mpn-production bash -s -- "$remote" <<'REMOTE'
+          set -euo pipefail
+          stage=$1
+          docroot=/home/mpanelweb/htdocs
+          test -d "$docroot"
+          owner=$(stat -c '%u:%g' "$docroot")
+          exec 9>/run/lock/mpanel-production.lock
+          flock -n 9
+          test -s "$stage/site/install/index.html"
+          rsync -r --chown="$owner" --delay-updates "$stage/site/_astro/" "$docroot/_astro/"
+          rsync -r --chown="$owner" --delay-updates --exclude='_astro/' "$stage/site/" "$docroot/"
+          curl -fkSs --resolve mpanel.biz:443:127.0.0.1 https://mpanel.biz/install/ > "$stage/live.html"
+          grep -Fq 'temporarily withdrawn' "$stage/live.html"
+          if grep -Fq 'site publish -apply' "$stage/live.html"; then exit 1; fi
+          REMOTE
